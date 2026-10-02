@@ -2,7 +2,7 @@
 
 **Proyecto:** Haleon CV / Participación y Cumplimiento en Entrepaño
 **Estado:** Definición — pre-desarrollo. No se ha entrenado ni escrito código.
-**Última actualización:** 2026-09-22 (v2 — reencuadre de alcance, ver §11)
+**Última actualización:** 2026-10-02 (v4.2 — reglas y planogramas del Plan Victoria, ver §2.8 y §11)
 **Documento vivo:** se pule iterativamente antes de comprometer arquitectura.
 
 ---
@@ -29,20 +29,25 @@
 
 ### 1.1 El problema real
 
-En la góndola de la farmacia hay **N entrepaños específicos asignados a Haleon**. Dentro de esos entrepaños, la marca define mediante un **documento de participación objetivo** cómo debe repartirse el espacio entre sus propios productos. La auditoría consiste en verificar ese reparto y asignar a la tienda una **categoría de cumplimiento**.
+El sistema audita la exhibición del **Plan Victoria**, el programa de fidelización de Haleon para droguerías independientes (detalle completo en §2.8). **Hoy hay 11 puntos de venta inscritos.**
 
-> La competencia es **Haleon contra Haleon**, no Haleon contra terceros.
+Cada droguería está inscrita en una categoría — **Diamante, Oro, Plata o Bronce** — que define cuántos **entrepaños** debe dedicar a Haleon (5+, 4, 3 o 2). Para cada combinación de categoría, región (Costa / resto del país), variante de cubo y tipo de mueble, el programa define un **planograma**: qué grupos de producto van en cada entrepaño, el **mínimo de caras** por grupo, el **orden** de izquierda a derecha y qué va apilado o parado.
+
+La auditoría mensual verifica ese planograma a partir de fotos. El resultado alimenta el indicador de **exhibición, que vale 50 de los 100 puntos** del programa; los otros 50 son la compra mínima mensual, que no es visible en una foto.
+
+> La competencia es **Haleon contra Haleon**: se mide la ejecución del propio portafolio, no el share frente a terceros.
+> La categoría **no la asigna el sistema**: es la de inscripción del PDV. El sistema dice si el PDV cumple la exhibición que su categoría exige.
 
 ### 1.2 Salidas del sistema
 
 | # | Salida | Descripción |
 |---|---|---|
-| S1 | **Mix de participación real** | % de participación de cada SKU Haleon dentro del entrepaño asignado |
-| S2 | **Desviación vs objetivo** | Comparación contra el documento de participación |
-| S3 | **Categoría de cumplimiento** | Clasificación de la tienda según qué tanto se ajusta al objetivo |
-| S4 | **Alertas de intruso** | Producto dentro del entrepaño asignado que no pertenece a la marca |
-| S5 | **Voids / quiebres** | Huecos de anaquel dentro del entrepaño asignado |
-| S6 | Planometría | Posición de cada SKU: entrepaño, orden horizontal, contigüidad de bloque |
+| S1 | **Conteo de caras por grupo** | Caras válidas de cada grupo (Dolex Verdes, Dolex Rojos, Advil Adultos, Niños…) en cada entrepaño, aplicando las reglas de apilado |
+| S2 | **Cumplimiento de mínimos** | Cada grupo contra su mínimo de caras según categoría y región: cumple / no cumple y cuántas faltan |
+| S3 | **Cumplimiento de planograma** | Número de entrepaños, riel correcto, orden de izquierda a derecha, apilados y parados, comparados contra el planograma de referencia |
+| S4 | **Alertas de intruso** | Producto no-Haleon dentro de un entrepaño asignado |
+| S5 | **Voids / quiebres** | Huecos dentro del entrepaño asignado |
+| S6 | **Puntaje de exhibición** | Aporte a los 50 puntos del indicador de exhibición (fórmula pendiente, §6.13) |
 
 ### 1.3 Delimitaciones explícitas del alcance
 
@@ -52,7 +57,8 @@ Esto define tanto lo que hay que hacer como lo que **no** hay que hacer:
 |---|---|
 | Detectar y clasificar SKUs Haleon dentro del entrepaño asignado | Clasificar productos de competencia por SKU |
 | Marcar como **intruso** cualquier cosa que no sea de la marca dentro del entrepaño | Contar o hacer analítica sobre competencia |
-| Nivel de granularidad: **SKU / variante** | Distinguir **presentación** (20 vs 40 vs 200 tabletas) |
+| Nivel de granularidad: **SKU / variante**, agregado a **grupo** para el conteo | Distinguir **presentación** (20 vs 40 vs 200 tabletas) — con una posible excepción: Dolex Avanzado x10, por la regla de apilado (§6.12) |
+| Detectar cubos exhibidores, apilados y productos parados | Inventario mínimo por SKU (no es observable en una foto frontal) |
 | Solo los entrepaños asignados | El resto de la góndola |
 | — | Productos recortados o en otras zonas fuera del entrepaño asignado |
 
@@ -69,7 +75,8 @@ Esto define tanto lo que hay que hacer como lo que **no** hay que hacer:
 1. **Identificar correctamente cuál es el entrepaño asignado** pasa a ser la etapa de la que todo depende. Si se equivoca, todo lo demás es ruido.
 2. **El umbral de rechazo open-set se convierte en una alarma de negocio.** Deja de ser un detalle técnico: es la salida S4 y tiene costo operativo si falla en cualquier dirección.
 3. **El documento de participación objetivo es un insumo de primera clase.** Su taxonomía define las clases del modelo.
-4. **La métrica que importa es la categoría asignada a la tienda**, no el mAP ni el top-1.
+4. **La métrica que importa es el conteo exacto de caras por grupo** y, con él, el cumplimiento correcto de cada mínimo. Una cara de menos en un grupo con mínimo 3 puede tumbar el cumplimiento; el mAP y el top-1 no capturan eso.
+5. **Cada PDV necesita su ficha** (categoría, región, variante de cubo, tipo de mueble) para saber contra cuál de los ~31 planogramas de referencia comparar.
 
 ---
 
@@ -189,6 +196,8 @@ Ambos tipos se reportan como métricas separadas. El Tipo B es más costoso: una
 ## 2.7 Lectura del caso canónico
 
 > El usuario confirma que **la foto 1 es representativa del formato esperado**: frontal, góndola completa, 3-4 entrepaños visibles. Esta sección la recorre bajo el alcance de §1 para hacer el problema concreto.
+
+> ⚠️ **Contexto histórico:** este análisis es **anterior al documento del Plan Victoria** (§2.8). Sus conclusiones sobre geometría, apilamiento, resolución y tasa base de intrusos siguen vigentes. Las de participación porcentual (§2.7.2, §2.7.3) quedaron superadas: el programa mide caras contra mínimos, no porcentajes. El ejercicio sigue siendo útil como evidencia de por qué la unidad de medida tenía que venir del negocio y no de una decisión técnica.
 
 ### 2.7.1 Qué hay en cada entrepaño
 
@@ -328,6 +337,316 @@ Pero el margen es nulo:
 
 ---
 
+## 2.8 El documento de participación: Plan Victoria
+
+> Fuente: *AV Plan Victoria SWAT 3, julio 2026 (Interno-Maestro)*, 25 páginas, vigente desde el 01-jul-2026. Documento de **uso interno con prohibición de reproducción**: no se versiona en el repo (ver `.gitignore`). Aquí solo se extraen las reglas que el sistema debe evaluar.
+> **Hoy hay 11 puntos de venta en el programa.**
+
+### 2.8.1 Qué es
+
+Programa de fidelización de Haleon para **droguerías independientes**. Vigencia de 10 meses (feb–nov), medición y pago **mensual** al PDV vía tarjeta. El cumplimiento tiene **2 indicadores de 50 puntos cada uno**:
+
+| Indicador | Qué mide | ¿Lo mide el sistema de CV? |
+|---|---|---|
+| **Transferencia** | Compra mensual mínima del PDV | ❌ No — es dato comercial |
+| **Exhibición en entrepaños** | Número de caras y de entrepaños (planometría) | ✅ **Sí — este es el alcance del modelo** |
+
+### 2.8.2 Categorías
+
+La categoría **no la asigna el sistema**: es el nivel en el que está inscrita la droguería, y define cuántos entrepaños debe tener y qué exigencia de caras aplica.
+
+| Categoría | Entrepaños** | Pago PDV mensual | Transferencia mínima mensual |
+|---|---|---|---|
+| Diamante | 5 o más | $212.000 | $2.400.000 |
+| Oro | 4 | $169.000 | $2.020.000 |
+| Plata | 3 | $127.000 | $1.460.000 |
+| Bronce | 2 | $84.000 | $900.000 |
+
+\*\* +1 entrepaño de Cuidado Oral (Sensodyne / Corega) y +1 de Today (preservativos), en el "entrepaño más caliente".
+
+⚠️ **Inconsistencia en el documento:** la página de transferencias mínimas dice Bronce = 3 entrepaños; la de indicadores y el planograma de Bronce muestran **2**. Se asume 2.
+
+### 2.8.3 La unidad de medida es el número de caras
+
+**Resuelve §6.2:** no es lineal ni área. Cada entrepaño exige un **mínimo de caras por grupo**. Los grupos son familias de marca, no SKUs individuales — y en Dolex, **el grupo lo define el color del empaque** (Dolex Verdes vs Dolex Rojos).
+
+Exigencia de caras por categoría y región (Total País sin Costa; Costa difiere donde se indica):
+
+| Grupo | Diamante | Oro | Plata | Bronce |
+|---|---|---|---|---|
+| Dolex Verdes | 5 (Costa: **7**) | 5 (Costa: **6**) | 4 | 2 |
+| Dolex Rojos | 3 | 3 | 2 | 1 |
+| Total Voltaren | 2 | 1 | 1 | 1 |
+| Total Advil Adultos | 6 (Costa: **4**) | 5 (Costa: **4**) | 3 | 2 |
+| Advil Espalda y Cuello | 3 | 3 | 3 | 1 |
+| Total Niños | 16 | 6 | 6 | 4 |
+| Total Antigripales | 4 | 3 | 2 | 2 |
+| Advil Gripa Max | 3 | 3 | 2 | 1 |
+| Total AdviTabs | 3 | 3 | 2 | 2 |
+| Total Scott | 5 | 3 | 2 | — |
+| Total Centrum | 6 | 5 | 4 | 3 |
+
+Todos los valores, incluidos los de Costa, están verificados contra las imágenes de las tablas de medición del documento.
+
+### 2.8.4 Composición de cada entrepaño
+
+Los entrepaños se numeran por **prioridad**, no por posición física. La composición **cambia según la categoría**:
+
+| Prioridad | Diamante | Oro | Plata | Bronce |
+|---|---|---|---|---|
+| 1 | Dolex adultos + Voltaren | Dolex adultos + Voltaren | Dolex adultos + Niños | Dolex + Advil adultos + Voltaren |
+| 2 | Advil adultos | Advil adultos | Advil adultos + Voltaren | Antigripales + Niños + Centrum |
+| 3 | Niños | Niños + Scott + Centrum | Antigripales + Centrum + Scott | — |
+| 4 | Antigripales | Antigripales | — | — |
+| 5 | Scott + Centrum | — | — | — |
+
+Cada entrepaño lleva su riel: *"5X Más Rápido / Alivio efectivo del dolor"* (Dolex), *"Alivia dolores fuertes de espalda y cuello"* (Advil), *"Eficaz contra la fiebre y el dolor"* (Niños), *"Alivio al instante del dolor de garganta"* (Antigripales), *"El multivitamínico más completo del mercado"* (Centrum).
+
+**Corrige §2.7.1:** el riel **sí** está asociado a un tipo de entrepaño en el programa. La foto canónica tenía rieles de una campaña anterior (*"9 síntomas de la gripa"*, *"22 vitaminas"*) y un E1 mezclado, que bajo el Plan Victoria es simplemente un entrepaño fuera de norma. Consecuencia: el riel sirve para saber **qué tabla de exigencia aplicar** a ese entrepaño. Sigue sin servir para declarar intruso a un producto Haleon (ver 2.8.6).
+
+Regla de expansión: con más de 5 entrepaños se mantiene la prioridad — con 6 se duplica la prioridad 1 (Dolex); con 7, la 1 y la 2 (Advil).
+
+En **Costa**, Voltaren pasa del entrepaño 1 (Dolex) al 2 (Advil) en Diamante y Oro. Las variantes **con cubo** reordenan los entrepaños de Advil y antigripales. Todo el detalle está en §2.8.7.
+
+### 2.8.5 Reglas de conteo — afectan directamente al modelo
+
+| Regla | Implicación |
+|---|---|
+| **Caras apiladas solo valen** para Centrum, Dolex Activgel, Dolex Avanzado **x10**, Advil Fem y Advil Gripa Max; y en pediátricos solo si los 16 frascos no caben (solo Diamante y mueble multimarca) | Resuelve §6.10. El conteo de apiladas depende del **SKU**, no solo del grupo → el reconocimiento debe llegar a SKU para decidir si una cara apilada cuenta |
+| Dolex Avanzado **x10** es la única presentación de Avanzado con apilado válido | ⚠️ **Choca con "sin presentación"**: para esta regla sí importa la presentación (x10 vs x100/x200). Ver §6.12 |
+| **Cubos** (exhibidores de AdviTabs y Advil Gripa Max): valen como caras, **no** como inventario; con cubo se extiende la excepción de apilado a Advil Adultos, Gripa Max y AdviTabs | Nueva clase a detectar: `cubo_exhibidor`. Cambia la regla de apilado según su presencia |
+| Voltaren: apilado válido si es frontal y no le quita espacio a analgésicos adultos | Requiere orientación y relación espacial |
+| Sensodyne y Voltaren son las **únicas** que pueden exhibirse **paradas** | Nueva señal: orientación del empaque |
+| Se pueden incluir referencias adicionales si se cumple el mínimo de caras | Un SKU Haleon fuera de la tabla **no es intruso** |
+
+### 2.8.6 Qué resuelve y qué abre
+
+| Pregunta | Estado tras el documento |
+|---|---|
+| §6.0 ¿"marca" = Haleon o cada marca? | ✅ **Haleon**, medido por **grupos** de familia dentro de entrepaños con composición definida |
+| §6.2 Unidad de participación | ✅ **Número de caras** por grupo, contra un mínimo |
+| §6.3 Desviación → categoría | ✅ Parcial: la categoría es de inscripción; el sistema aporta el indicador de exhibición (50 pts). **Abierto:** ¿cumplimiento binario o proporcional? |
+| §6.4 Lista de SKUs | ✅ 25 SKUs OTC y vitaminas + 11 de Cuidado Oral + 6 Today. Centrum Men/Women/Silver son SKUs distintos pero se miden como **Total Centrum** |
+| §6.6 ¿Orden o posición? | ✅ **Sí importa**: el planograma prescribe secuencia izquierda→derecha y posición vertical (ver §2.8.7) |
+| §6.14 Grupos anidados | ✅ Son **disjuntos**: Espalda y Cuello, Gripa Max y AdviTabs se cuentan aparte (ver §2.8.7) |
+| §6.9 Denominador | ✅ Deja de aplicar: no hay porcentajes, hay mínimos |
+| §6.10 Exhibidores escalonados | ✅ Reglas explícitas de apilado por SKU |
+
+**Cambio conceptual de fondo:** el problema ya no es estimar un *mix porcentual*, es **contar caras por grupo y verificar mínimos**. Es más simple de medir y más fácil de auditar, pero el error de conteo es ahora la métrica crítica: una cara de menos en Dolex Rojos (mínimo 3) puede tumbar el cumplimiento.
+
+### 2.8.7 Planograma de referencia: orden y posición dentro del entrepaño
+
+Además del mínimo de caras, cada planograma del documento muestra **qué SKUs van, en qué orden de izquierda a derecha y en qué posición vertical** (a ras de anaquel, apilado o parado). Es un planograma completo, no solo una tabla de conteos.
+
+Notación: `×n` = caras de frente · `[apil.]` = apilado sobre el anterior · `[parado]` = exhibido de pie · `→` = siguiente posición a la derecha.
+
+#### Diamante — Total País sin Costa (5 entrepaños)
+
+| Prioridad · Riel | Secuencia izquierda → derecha | Verificación |
+|---|---|---|
+| **1 · Dolex 5X / Alivio efectivo del dolor** | Dolex Rápida Acción ×3 → Dolex Avanzado ×1 → Dolex ActivGel ×1 → Dolex Forte ×3 → Voltaren ×2 [parado] | Verdes 5 · Rojos 3 · Voltaren 2 |
+| **2 · Alivia dolores fuertes de espalda y cuello** | Advil Ultra ×2 → Advil Espalda y Cuello ×3 → Advil Max ×3 → Advil Fem ×1 [apil. sobre el último Max] | Adultos 6 (Ultra 2 + Max 3 + Fem 1) · EyC 3 |
+| **3 · Eficaz contra la fiebre y el dolor** | Dolex Bebés 1-24 ×3 → Dolex Niños 2+ frasco ×7 → Dolex Niños 2+ caja ×1 → Dolex Niños 7+ ×2 → Advil Children ×3 | Niños 16 |
+| **4 · Alivio al instante del dolor de garganta** | Dolex Gripa Multi Síntomas ×2 → Dolex Gripa ×1 → Advil Gripa ×1 → Advil Gripa Max ×3 → AdviTabs ×3 (1 abajo + 2 [apil.]) | Antigripales 4 · Gripa Max 3 · AdviTabs 3 |
+| **5 · El multivitamínico más completo** | Scott ×5 → Centrum ×6 (Advance, Women, Men, Silver, Silver Women, Silver Men) | Scott 5 · Centrum 6 |
+
+#### Oro — Total País sin Costa (4 entrepaños)
+
+| Prioridad · Riel | Secuencia izquierda → derecha | Verificación |
+|---|---|---|
+| **1 · Dolex 5X** | Dolex Rápida Acción ×3 → Dolex Avanzado ×1 → Dolex ActivGel ×1 → Dolex Forte ×3 → Voltaren ×1 [parado] | Verdes 5 · Rojos 3 · Voltaren 1 |
+| **2 · Espalda y cuello** | Advil Ultra ×2 → Advil Espalda y Cuello ×3 → Advil Max ×2 → Advil Fem ×1 [apil. sobre el último Max] | Adultos 5 · EyC 3 |
+| **3 · Fiebre y dolor** | Dolex Bebés 1-24 ×1 → Dolex Niños 2+ frasco ×1 → Dolex Niños 2+ caja ×1 → Dolex Niños 7+ ×1 → Advil Children ×2 → Scott ×3 → Centrum ×5 | Niños 6 · Scott 3 · Centrum 5 |
+| **4 · Garganta** | Dolex Gripa Multi Síntomas ×2 → Advil Gripa ×1 → Advil Gripa Max ×3 → AdviTabs ×3 (1 abajo + 2 [apil.]) | Antigripales 3 · Gripa Max 3 · AdviTabs 3 |
+
+#### Plata — Total País (3 entrepaños)
+
+| Prioridad · Riel | Secuencia izquierda → derecha | Verificación |
+|---|---|---|
+| **1 · Dolex 5X** | Dolex Rápida Acción ×2 → Dolex ActivGel ×1 con Dolex Avanzado [apil. encima] → Dolex Forte ×2 → Dolex Bebés 1-24 ×1 → Dolex Niños 2+ ×2 → Dolex Niños 7+ ×1 → Advil Children ×2 | Verdes 4 · Rojos 2 · Niños 6 |
+| **2 · Espalda y cuello** | Advil Ultra ×2 → Advil Espalda y Cuello ×3 → Advil Max ×1 → Advil Fem ×1 → Voltaren ×1 [parado] | Adultos ≥3 · EyC 3 · Voltaren 1 |
+| **3 · Garganta** | Dolex Gripa Multi Síntomas ×1 → Advil Gripa ×1 → Advil Gripa Max ×2 [uno apil. sobre otro] → AdviTabs ×2 → Centrum ×4 (Women, Men, Silver Women, Silver Men) → Scott ×2 | Antigripales 2 · Gripa Max 2 · AdviTabs 2 · Centrum 4 · Scott 2 |
+
+#### Bronce — Total País (2 entrepaños)
+
+| Prioridad · Riel | Secuencia izquierda → derecha | Verificación |
+|---|---|---|
+| **1 · Dolex 5X** | Dolex Rápida Acción ×1 → Dolex ActivGel ×1 → Dolex Forte ×1 → Advil Ultra ×1 → Advil Espalda y Cuello ×2 → Advil Max ×1 → Voltaren ×1 [parado] | Verdes 2 · Rojos 1 · Adultos 2 · EyC ≥1 · Voltaren 1 |
+| **2 · Garganta** | Dolex Gripa Multi Síntomas ×1 → Advil Gripa ×1 → Advil Gripa Max ×1 → AdviTabs ×2 [apil.] → Advil Children ×1 → Dolex Bebés 1-24 ×1 → Dolex Niños 2+ ×1 → Dolex Niños 7+ ×1 → Scott ×1 → Centrum ×3 [columna apilada: Silver, Women, Advance] | Antigripales 2 · Gripa Max 1 · AdviTabs 2 · Niños 4 · Centrum 3 |
+
+#### Diamante — Costa (5 entrepaños)
+
+| Prioridad · Riel | Secuencia izquierda → derecha | Verificación |
+|---|---|---|
+| **1 · Dolex 5X** | Dolex Rápida Acción ×4 → Dolex Avanzado ×1 → Dolex ActivGel ×2 → Dolex Forte ×3 | Verdes 7 · Rojos 3 |
+| **2 · Espalda y cuello** | Advil Ultra ×2 → Advil Espalda y Cuello ×3 → Advil Max ×2 → Advil Fem ×1 [apil. sobre el último Max] → Voltaren ×2 [parado] | Adultos 5 (mín. 4) · EyC 3 · Voltaren 2 |
+| **3 · Fiebre y dolor** | Igual que sin Costa: Dolex Bebés 1-24 ×3 → Dolex Niños 2+ frasco ×7 → Dolex Niños 2+ caja ×1 → Dolex Niños 7+ ×2 → Advil Children ×3 | Niños 16 |
+| **4 · Garganta** | Igual que sin Costa: Dolex Gripa Multi Síntomas ×2 → Dolex Gripa ×1 → Advil Gripa ×1 → Advil Gripa Max ×3 → AdviTabs ×3 (1 abajo + 2 [apil.]) | Antigripales 4 · Gripa Max 3 · AdviTabs 3 |
+| **5 · Multivitamínico** | Igual que sin Costa: Scott ×5 → Centrum ×6 | Scott 5 · Centrum 6 |
+
+#### Oro — Costa (4 entrepaños)
+
+| Prioridad · Riel | Secuencia izquierda → derecha | Verificación |
+|---|---|---|
+| **1 · Dolex 5X** | Dolex Rápida Acción ×4 → Dolex Avanzado ×1 → Dolex ActivGel ×1 → Dolex Forte ×3 | Verdes 6 · Rojos 3 |
+| **2 · Espalda y cuello** | Advil Ultra ×2 → Advil Espalda y Cuello ×3 → Advil Max ×1 → Advil Fem ×1 → Voltaren ×1 [parado] | Adultos 4 · EyC 3 · Voltaren 1 |
+| **3 · Fiebre y dolor** | Igual que sin Costa: Dolex Bebés 1-24 ×1 → Dolex Niños 2+ frasco ×1 → Dolex Niños 2+ caja ×1 → Dolex Niños 7+ ×1 → Advil Children ×2 → Scott ×3 → Centrum ×5 | Niños 6 · Scott 3 · Centrum 5 |
+| **4 · Garganta** | Igual que sin Costa: Dolex Gripa Multi Síntomas ×2 → Advil Gripa ×1 → Advil Gripa Max ×3 → AdviTabs ×3 (1 abajo + 2 [apil.]) | Antigripales 3 · Gripa Max 3 · AdviTabs 3 |
+
+**Qué cambia en Costa respecto al resto del país:**
+- **Más Dolex verdes:** Rápida Acción sube de 3 a **4** caras, y en Diamante ActivGel sube a 2.
+- **Menos Advil adultos:** el mínimo baja (Diamante 6 → 4, Oro 5 → 4).
+- **Voltaren se muda al entrepaño de Advil** y deja de estar en el de Dolex, que queda solo con verdes y rojos.
+- Niños, antigripales y vitaminas no cambian.
+
+#### Variantes con cubo — vigentes desde julio 2026
+
+Para Diamante, Oro y Plata el documento muestra, junto al plano actual, dos variantes alternativas: **con cubo AdviTabs** y **con cubo Advil Gripa Max**. Bronce no tiene variante con cubo.
+
+Reglas de las variantes:
+- Los cubos **sí** valen como caras, **no** como inventario.
+- Con cubo se extiende la excepción de caras apiladas a **Advil Adultos, Advil Gripa Max y AdviTabs**.
+- **Solo cambian dos entrepaños:** el de Advil adultos y el de antigripales. Dolex adultos, Niños y Multivitamínico quedan igual que en el plano actual de su categoría y región.
+- El cubo siempre **abre el entrepaño por la izquierda**.
+
+**Entrepaño de Advil adultos con cubo** (igual en ambas variantes de cubo):
+
+| Categoría · Región | Secuencia izquierda → derecha |
+|---|---|
+| Diamante sin Costa | Exhibidor grande Advil Espalda y Cuello → EyC ×3 → columna Ultra ×2 [apil.] → columna Max ×2 [apil.] → columna Fem [arriba] / Max [abajo] *(Voltaren sigue en el entrepaño de Dolex)* |
+| Diamante Costa | Exhibidor grande EyC → EyC ×2 [apil.] → Ultra ×2 → Max ×1 → columna Fem [arriba] / Max [abajo] → Voltaren ×2 [parado] |
+| Oro sin Costa | Exhibidor grande EyC → EyC ×3 → columna Ultra ×2 [apil.] → columna Max ×2 [apil.] → Fem ×1 |
+| Oro Costa | Exhibidor grande EyC → EyC ×3 → columna Ultra ×2 [apil.] → columna Fem [arriba] / Max [abajo] → Voltaren ×1 [parado] |
+| Plata | Exhibidor grande EyC → 2 columnas EyC ×2 [apil.] → columna Ultra ×2 [apil.] → columna Max ×2 [apil.] → Fem ×1 → Voltaren ×1 [parado] |
+
+> **Cambio de orden:** en el plano actual el orden es Ultra → Espalda y Cuello → Max → Fem. **Con cubo, Espalda y Cuello pasa adelante**: EyC → Ultra → Max → Fem.
+
+**Entrepaño de antigripales con cubo** (Diamante y Oro, ambas regiones):
+
+| Variante | Secuencia izquierda → derecha |
+|---|---|
+| **Cubo AdviTabs** | Cubo AdviTabs → AdviTabs ×2 [apil.] → Advil Gripa Max ×2 [apil.] → Advil Gripa Max ×1 → Advil Gripa ×1 → Dolex Gripa ×1 *(solo Diamante)* → Dolex Gripa Multi Síntomas ×2 |
+| **Cubo Advil Gripa Max** | Cubo Gripa Max → Advil Gripa Max ×2 [apil.] → Advil Gripa ×1 → Dolex Gripa Multi Síntomas ×2 → Dolex Gripa ×1 *(solo Diamante)* → AdviTabs ×1 → AdviTabs ×2 [apil.] |
+
+**Entrepaño de antigripales + vitaminas con cubo** (Plata):
+
+| Variante | Secuencia izquierda → derecha |
+|---|---|
+| **Cubo AdviTabs** | Cubo AdviTabs → AdviTabs ×2 [apil.] → Advil Gripa Max ×2 [apil.] → Advil Gripa ×1 → Dolex Gripa Multi Síntomas ×1 → Scott ×2 → Centrum ×4 (2 columnas de 2 [apil.]: Women 50+ / Women, Men 50+ / Men) |
+| **Cubo Advil Gripa Max** | Cubo Gripa Max → Advil Gripa Max ×2 [apil.] → Advil Gripa ×1 → Dolex Gripa Multi Síntomas ×1 → AdviTabs ×2 [apil.] → Scott ×2 → Centrum ×4 (2×2 [apil.]) |
+
+> **Cambio de orden:** en el plano actual antigripales va de Dolex a Advil (Multi Síntomas a la izquierda, AdviTabs a la derecha). **Con cubo la secuencia se invierte en buena parte:** el cubo y los apilados de Advil abren por la izquierda y Dolex Multi Síntomas pasa al centro o a la derecha. En Plata, además, Centrum va **después** de Scott y en bloque apilado 2×2.
+
+#### Mueble multimarca Haleon
+
+Es un **mueble dedicado de Haleon**, con letrero HALEON en la base. Se usa por categoría y su planograma interno sigue la lógica de los planos de góndola, en general con más caras.
+
+| Categoría | Medidas (ancho × alto × profundo) | Entrepaños, de arriba hacia abajo |
+|---|---|---|
+| Diamante sin Costa | 90 × 190 × 30 cm | Dolex adultos → Advil adultos → Antigripales → Niños → Scott + Centrum |
+| Diamante Costa | 90 × 190 × 30 cm | Igual |
+| Oro sin Costa | 80 × 180 × 30 cm | Dolex adultos → Advil adultos → Antigripales → Niños → Scott + Centrum |
+| Oro Costa | 80 × 180 × 30 cm | Dolex adultos → Dolex Rápida Acción ×2 + Niños → Advil adultos + Voltaren → Antigripales → Scott + Centrum |
+| Plata | 80 × 170 × 30 cm | Dolex adultos → Advil adultos → Antigripales → Niños → Scott + Centrum |
+
+- Oro y Plata en mueble multimarca tienen **5 entrepaños**, no 4 ni 3 como en góndola. En mueble, Scott llega a 5 caras también en Oro y Plata.
+- Hay variantes del mueble con cubo AdviTabs y con cubo Gripa Max, que siguen las reglas de arriba. En mueble multimarca **aplica además la excepción de apilado para Dolex y Advil Children**.
+- **Ventaja para el modelo:** las medidas físicas son conocidas, así que el mueble es una referencia de escala perfecta. Y el entrepaño asignado es trivial de identificar: todo el mueble es Haleon.
+- Las secuencias internas del mueble se leyeron a baja resolución; si se van a usar como referencia exacta hay que transcribirlas con el archivo fuente.
+
+#### Catálogo de planogramas de referencia
+
+El planograma que aplica a una medición depende de **cuatro claves**:
+
+```
+planograma = f(categoría, región, variante_cubo, tipo_mueble)
+
+categoría      ∈ {Diamante, Oro, Plata, Bronce}
+región         ∈ {Costa, Resto del país}          (Plata y Bronce: Total País)
+variante_cubo  ∈ {sin cubo, cubo AdviTabs, cubo Gripa Max}   (Bronce: solo sin cubo)
+tipo_mueble    ∈ {góndola de la droguería, mueble multimarca Haleon}
+```
+
+| | Góndola | Mueble multimarca |
+|---|---|---|
+| Diamante | 2 regiones × 3 variantes = 6 | 2 regiones × 3 variantes = 6 |
+| Oro | 2 × 3 = 6 | 2 × 3 = 6 |
+| Plata | 1 × 3 = 3 | 1 × 3 = 3 |
+| Bronce | 1 × 1 = 1 | — |
+| **Total** | **16** | **15** |
+
+**~31 planogramas de referencia.** Más el entrepaño adicional de Cuidado Oral (3 opciones de ancho: 65 / 80 / 110 cm en Diamante; 60 / 75 en Oro; 35 / 60 en Plata; 26 / 40 en Bronce) y el de Today.
+
+Consecuencias:
+- **Cada PDV necesita un maestro** con su categoría, región, variante de cubo y tipo de mueble. Sin eso el sistema no sabe contra qué comparar. Con 11 PDV es trivial de mantener a mano.
+- **La variante de cubo se puede inferir de la foto**: si hay un cubo de AdviTabs o de Gripa Max a la izquierda del entrepaño, aplica esa variante. Requiere la clase `cubo_exhibidor` en el detector (§2.8.5).
+- Los planogramas son **datos, no código**: se cargan como secuencias estructuradas (grupo, SKU, caras, apilado, orientación) y el motor de cumplimiento los consume.
+
+#### Discrepancias e inconsistencias del documento
+
+| # | Discrepancia | Supuesto adoptado |
+|---|---|---|
+| D1 | Bronce: 3 entrepaños en la página de transferencias, 2 en la de indicadores y en el planograma | 2 |
+| D2 | Oro Costa: la tabla de medición agrupa Voltaren con Dolex, pero el planograma lo ubica en el entrepaño de Advil | Vale la posición del planograma; el conteo de Voltaren no depende del entrepaño |
+| D3 | El planograma a veces muestra **más** caras que el mínimo (Diamante Costa: Advil Adultos 5 vs mín. 4; Plata: Advil Adultos 4 vs mín. 3; Plata con cubo: EyC 5 vs mín. 3) | El mínimo es la regla de cumplimiento; el planograma es la referencia de orden |
+| D4 | En las variantes con cubo, el entrepaño de Advil abre con un **exhibidor grande de Espalda y Cuello**, pero el texto solo nombra cubos de AdviTabs y Gripa Max | Sin resolver: ¿ese exhibidor cuenta como cara? |
+| D5 | Plata en góndola: Centrum va antes que Scott; en Plata con cubo, Scott va antes que Centrum | Cada variante tiene su propio orden |
+
+#### Patrones constantes entre categorías
+
+Son las reglas implícitas que el sistema puede verificar aunque cambie la cantidad de caras:
+
+| Patrón | Detalle |
+|---|---|
+| **Bloques contiguos por grupo** | Nunca se intercalan grupos: todos los Dolex Verdes juntos, luego los Rojos |
+| **Orden fijo dentro de Dolex adultos** | Rápida Acción → Avanzado → ActivGel → Forte. Verdes antes que Rojos |
+| **Voltaren siempre al extremo derecho, parado** | En las 4 categorías. Su entrepaño cambia: Dolex en el resto del país, Advil en Costa y en Plata |
+| **Orden fijo dentro de Advil adultos** | Sin cubo: Ultra → Espalda y Cuello → Max → Fem. **Con cubo: Espalda y Cuello → Ultra → Max → Fem.** Fem va apilado o al final |
+| **Orden fijo en antigripales** | Sin cubo: Dolex Gripa → Advil Gripa → Advil Gripa Max → AdviTabs, con AdviTabs al extremo derecho y apilado. **Con cubo: el cubo abre a la izquierda y Dolex Multi Síntomas se desplaza al centro o a la derecha** |
+| **El cubo abre el entrepaño** | Siempre en el extremo izquierdo |
+| **Orden fijo en niños** | Dolex Bebés → Dolex Niños 2+ → Dolex Niños 7+ → Advil Children (excepto Bronce, donde Advil Children va primero) |
+| **Vitaminas: Scott antes que Centrum** | Salvo en Plata, donde Centrum va antes que Scott |
+| **Formatos grandes a la izquierda** | Las cajas altas (Rápida Acción, Multi Síntomas) abren el entrepaño |
+
+#### Hallazgos que corrigen lo anterior
+
+1. **El orden sí importa.** En §2.8.6 dije que solo importaba qué grupos van en qué entrepaño; es incorrecto. El planograma prescribe secuencia y posición vertical.
+2. **Needleman-Wunsch vuelve a ser central**, no opcional. Cada entrepaño es una secuencia esperada de SKUs y se alinea contra la secuencia observada: gaps = faltantes, sustituciones = SKU equivocado, inserciones = referencias adicionales o intrusos. Es exactamente el caso de uso del sistema 7-Eleven (§3.5).
+3. **Los grupos anidados son disjuntos (resuelve §6.14).** En Diamante, "Total Advil Adultos = 6" se cumple con Ultra 2 + Max 3 + Fem 1, **sin** Espalda y Cuello; y "Total Antigripales = 4" con Dolex Gripa 3 + Advil Gripa 1, **sin** Gripa Max ni AdviTabs. Espalda y Cuello, Gripa Max y AdviTabs se cuentan **aparte**.
+4. **El reconocimiento debe llegar a SKU, no solo a grupo.** Para verificar el orden hay que distinguir Rápida Acción de Avanzado y de ActivGel, aunque los tres sean "Dolex Verdes".
+5. **La posición vertical es parte del planograma**: Fem sobre Max, AdviTabs apilados, Centrum en columna en Bronce. Confirma que la cabeza de apilamiento de C6 no es accesoria.
+6. **El planograma es una fuente de galería.** Las imágenes del documento muestran el frente de cada SKU; sirven para sembrar la galería de embeddings mientras llegan fotos reales (con la salvedad de que son renders, no fotos de anaquel).
+7. **Dolex Niños 2+ tiene dos formatos** (frasco y caja de tabletas) que cuentan en el mismo grupo: dos entradas de galería bajo la misma etiqueta de grupo.
+
+#### Cómo cambia la evaluación de un entrepaño
+
+```
+Para cada entrepaño detectado:
+  1. Identificar el riel            → qué planograma de referencia aplica
+  2. Secuencia observada            → SKUs ordenados por x, con nivel vertical
+  3. Conteo por grupo vs mínimo     → cumple / no cumple (regla dura)
+  4. Alineamiento con la secuencia  → faltantes, sustituciones, desorden (regla de orden)
+  5. Validación de apilados/parados → caras válidas según §2.8.5
+  6. No-Haleon dentro del entrepaño → alerta de intruso
+```
+
+Queda abierto si el orden **puntúa** o solo se reporta (§6.15).
+
+### 2.8.8 Implicaciones del volumen: 11 puntos de venta
+
+- **Volumen de datos muy bajo.** 11 PDV × medición mensual × pocas fotos ≈ decenas de fotos al mes. No alcanza para entrenar un detector ni un backbone desde datos propios en el corto plazo.
+- **Refuerza la arquitectura elegida:** detector pre-entrenado (SKU-110K) + galería de embeddings con pocos ejemplos por SKU. La galería puede arrancar con **packshots** y crops de los planogramas del propio documento.
+- **Validación por tienda con 11 tiendas es estadísticamente frágil.** Hay que complementar con validación por foto y por grupo, y con revisión humana.
+- **Human-in-the-loop desde el día 1:** con este volumen, revisar cada resultado es viable y produce las etiquetas que el modelo necesita. El sistema arranca como *asistente del auditor*, no como auditor automático.
+- **El caso de negocio es la escala:** con 11 PDV un auditor humano alcanza; el valor del sistema aparece cuando el programa crezca.
+
+### 2.8.9 Fuera del alcance de la CV
+
+- **Inventario mínimo** por SKU (columna *Inv. Min*): no es observable desde una foto frontal (profundidad del anaquel). Se mide por otro canal.
+- **Transferencia mínima**: dato comercial.
+
+---
+
 ## 3. Estado del arte — hallazgos que cierran decisiones
 
 ### 3.1 Detección densa en anaqueles
@@ -424,11 +743,13 @@ La salida S4 (alerta de intruso) es literalmente un problema de open-set recogni
 Foto de góndola
         │
  [0] DETECCIÓN DE ESTRUCTURA
-     Detector 3 clases: riel_promocional | cenefa_sección | montante_vertical
+     Detector 4 clases: riel_promocional | cenefa_sección | montante_vertical | cubo_exhibidor
         │
  [1] IDENTIFICACIÓN DEL ENTREPAÑO ASIGNADO        ←── etapa de la que todo depende
-     · Clasificar cada riel detectado (¿cuál de los N rieles Haleon es?)
+     · Clasificar cada riel detectado (¿cuál de los 5 rieles del Plan Victoria es?)
      · Un riel Haleon ⇒ el entrepaño inmediatamente superior es asignado
+     · El tipo de riel + la ficha del PDV + el cubo detectado ⇒ planograma de referencia
+       que aplica a ese entrepaño (§2.8.7, catálogo de ~31 planogramas)
      · Definir el polígono del entrepaño: riel (abajo) × montantes (lados) × siguiente nivel (arriba)
      · TODO lo que quede fuera se descarta sin procesar
      · Rectificar cada entrepaño por separado (homografía desde las 4 esquinas del riel)
@@ -455,13 +776,16 @@ Foto de góndola
      · NOTA: no aplicar el voto para suprimir una alerta de intruso aislada —
        un intruso es precisamente un elemento que rompe el bloque
         │
- [5] MOTOR DE PARTICIPACIÓN Y CUMPLIMIENTO
-     · S1 — Mix real: % por SKU dentro del entrepaño
-     · S2 — Desviación contra el documento de participación objetivo
-     · S3 — Score de cumplimiento → categoría de tienda
-     · S4 — Alertas de intruso, con posición
-     · S5 — Voids: huecos medidos en cm dentro del entrepaño
-     · S6 — Planometría: entrepaño, orden horizontal, contigüidad de bloque
+ [5] MOTOR DE CUMPLIMIENTO PLAN VICTORIA
+     · Secuencia observada por entrepaño: SKUs ordenados por x, con nivel vertical
+       (a ras / apilado / parado) y cubos
+     · S1 — Caras válidas por grupo, aplicando reglas de apilado por SKU y de cubo (§2.8.5)
+     · S2 — Cada grupo contra su mínimo (categoría × región)
+     · S3 — Needleman-Wunsch contra la secuencia del planograma de referencia:
+            faltantes, sustituciones, desorden, referencias adicionales
+     · S4 — Alertas de intruso, con posición y evidencia
+     · S5 — Voids dentro del entrepaño
+     · S6 — Puntaje de exhibición (sobre 50), fórmula pendiente §6.13
 ```
 
 ### Notas de diseño
@@ -479,7 +803,7 @@ Foto de góndola
 | # | Componente | Base / punto de partida | Estrategia | Datos necesarios | Esfuerzo |
 |---|---|---|---|---|---|
 | C1 | **Validador de calidad de imagen** | — | **Construir** (reglas: resolución, blur, ángulo, riel visible) | Ninguno | Bajo |
-| C2 | **Detector de estructura** (rieles, cenefas, montantes) | Detector ligero pre-entrenado en COCO | **Reentrenar** (fine-tune, 3 clases) | ~200-300 imgs anotadas | Bajo |
+| C2 | **Detector de estructura** (rieles, cenefas, montantes, cubos) | Detector ligero pre-entrenado en COCO | **Reentrenar** (fine-tune, 4 clases) | ~200-300 imgs anotadas | Bajo |
 | C3 | **Clasificador de riel** (¿cuál de los N Haleon?) | Embeddings del backbone C6 | **Usar tal cual** + galería de plantillas | 5-10 crops por riel | Muy bajo |
 | C4 | **Delimitador de entrepaño asignado** | — | **Construir** (geometría: riel × montantes × nivel superior) | Reglas + validación manual | **Medio — crítico** |
 | C5 | **Rectificación por entrepaño** | OpenCV, homografía de 4 puntos | **Usar tal cual** (geometría clásica) | Ninguno | Bajo |
@@ -492,17 +816,19 @@ Foto de góndola
 | C10 | **OCR sobre el crop** | PaddleOCR / DocTR / TrOCR | **Usar tal cual** al inicio | Opcional | Bajo |
 | C11 | **Fusión visual + texto** | — | **Construir** (fusión tardía de embeddings) | Reusa datos de C7 | Medio |
 | C12 | **Re-ranking geométrico** | — | **Construir** (reglas / voto de vecindad) | Ninguno | Bajo |
-| C13 | **Motor de participación** (S1, S2) | — | **Construir** (lógica de negocio) | Definiciones §6 | Medio |
-| C14 | **Motor de categorización** (S3) | — | **Construir** (reglas de scoring → categoría) | **Documento de participación objetivo** | Medio |
+| C13 | **Motor de conteo y mínimos** (S1, S2) | — | **Construir** (reglas de apilado, cubos y orientación por SKU) | Reglas §2.8.5 + tabla de mínimos §2.8.3 | Medio |
+| C14 | **Motor de planograma y puntaje** (S3, S6) | Needleman-Wunsch | **Construir** (alineamiento por entrepaño + fórmula de puntaje) | Catálogo C19 + respuesta a §6.13 y §6.15 | Medio |
 | C15 | **Motor de alertas** (S4) | — | **Construir** (umbral + reglas de supresión de ruido) | Set de negativos de C9 | Medio |
-| C16 | **Taxonomía de SKU** | — | **Construir** (artefacto de datos) | Documento de participación + maestro Haleon | **Medio — bloqueante** |
+| C16 | **Taxonomía de SKU y grupos** | — | **Construir** (artefacto de datos: SKU → grupo → entrepaño) | Plan Victoria §2.8 | Bajo — ya definida en el documento |
 | C17 | *Generador de sintéticos* | Blender + packshots | **Construir**, solo si faltan ejemplos | Packshots de catálogo | Alto — probablemente innecesario |
+| C18 | **Ficha de PDV** | — | **Construir** (maestro de datos) | Categoría, región, variante de cubo y tipo de mueble de cada uno de los 11 PDV | Muy bajo |
+| C19 | **Catálogo de planogramas** | — | **Construir** (artefacto de datos: secuencias estructuradas) | Los ~31 planogramas de §2.8.7 | Bajo — transcripción ya hecha |
 
 ### Resumen ejecutivo
 
 - **Se usa tal cual:** rectificación clásica (C5), índice vectorial (C8), OCR (C10), clasificador de riel por galería (C3).
 - **Se reentrena:** detector de estructura (C2), detector de facings (C6), **backbone de embeddings (C7 — el grueso del esfuerzo de ML)**.
-- **Se construye desde cero:** validador de calidad (C1), **delimitador de entrepaño (C4)**, calibrador de umbral (C9), fusión visual-texto (C11), re-ranking (C12), y los tres motores de negocio (C13, C14, C15) más la taxonomía (C16).
+- **Se construye desde cero:** validador de calidad (C1), **delimitador de entrepaño (C4)**, calibrador de umbral (C9), fusión visual-texto (C11), re-ranking (C12), los tres motores de negocio (C13, C14, C15) y tres artefactos de datos: taxonomía (C16), ficha de PDV (C18) y catálogo de planogramas (C19).
 - **No se entrena nada multiclase end-to-end. No se construye galería de competencia.**
 
 ### Componentes eliminados por el reencuadre
@@ -512,8 +838,10 @@ Foto de góndola
 | Galería y clasificación de SKUs de competencia | La competencia solo se rechaza, no se identifica |
 | Detección exhaustiva de toda la categoría | El denominador es el entrepaño asignado |
 | Reconocimiento de presentación / conteo de tabletas | Fuera de alcance explícito |
-| Needleman-Wunsch a nivel góndola | Importan proporciones, no orden exacto (a validar en §6.6) |
 | Delimitación de ROI por cenefa de sección | Superada por la delimitación por entrepaño, más precisa |
+| Cálculo de participación porcentual (mix) | El Plan Victoria mide caras contra mínimos, no porcentajes (§2.8.3) |
+
+> Needleman-Wunsch estuvo en esta lista en v2 y **se restableció en v4.1**: el planograma del Plan Victoria sí prescribe orden (§2.8.7). Ahora vive en C14.
 
 ---
 
@@ -538,7 +866,7 @@ Bajo la lectura (b), la foto canónica dispararía alertas sobre Advil Children,
 
 Afecta directamente: qué dispara S4, el denominador de S1, la taxonomía C16, y el diseño de C13.
 
-**Estado:** ⬜ pendiente — **resolver antes que cualquier otra pregunta de §6**
+**Estado:** ✅ resuelta en §2.8 — "marca" = portafolio Haleon, medido por grupos de familia. Advil Children, Centrum y Scott en un entrepaño Haleon no son intrusos.
 
 ### 6.1 ¿Cómo se identifica un entrepaño asignado? 🔴 máxima prioridad
 
@@ -671,6 +999,32 @@ Sin este dato no se puede fijar el punto de operación del umbral (C9).
 
 **Estado:** ⬜ pendiente — pedir histórico de auditorías manuales
 
+### 6.12 ¿Hay que distinguir la presentación de Dolex Avanzado?
+
+Derivada de §2.8.5. El alcance dice "sin presentación", pero el Plan Victoria solo valida el apilado de **Dolex Avanzado x10**. Opciones:
+- Distinguir x10 de x100/x200 solo para este SKU (las cajas difieren mucho en tamaño, puede ser viable).
+- No validar apilados de Dolex Avanzado y contarlos como una sola cara (conservador).
+
+**Estado:** ⬜ pendiente
+
+### 6.13 ¿El indicador de exhibición es binario o proporcional?
+
+¿Los 50 puntos se ganan solo si **todos** los grupos cumplen su mínimo, o se otorgan en proporción a los grupos/entrepaños que cumplen? ¿Hay tolerancia? ¿Cuenta el entrepaño de Cuidado Oral / Today?
+
+**Estado:** ⬜ pendiente — define el motor C14
+
+### 6.14 ¿Cómo se relacionan los grupos anidados?
+
+"Total Advil Adultos" y "Advil Espalda y Cuello" aparecen en el mismo entrepaño; igual "Total Antigripales" con "Advil Gripa Max" y "Total AdviTabs". ¿Espalda y Cuello **cuenta dentro** de Total Advil Adultos, o son caras adicionales? Cambia el mínimo real de caras del entrepaño.
+
+**Estado:** ✅ resuelta en §2.8.7 — son disjuntos
+
+### 6.15 ¿El orden dentro del entrepaño puntúa?
+
+El planograma prescribe secuencia y posición (§2.8.7). ¿Un entrepaño con el conteo correcto pero en desorden pierde puntos, o el orden solo se reporta como recomendación? ¿Hay tolerancia (p. ej. bloques correctos pero invertidos)?
+
+**Estado:** ⬜ pendiente — define si el alineamiento de secuencias es regla dura o diagnóstico
+
 ### Decisiones ya cerradas por el reencuadre
 
 | Pregunta anterior | Resolución |
@@ -743,12 +1097,17 @@ Sin este dato no se puede fijar el punto de operación del umbral (C9).
 | **Alerta S4** | **Curva P/R sobre set adversarial Tipo B** | Define el punto de operación del umbral |
 | Reconocimiento | Tasa de abstención | Un sistema que abstiene 5% vale más que uno que adivina todo |
 | Geometría | Error de escala px/cm por entrepaño | Afecta el mix si se mide en lineal |
-| **End-to-end** | **Error absoluto del mix en puntos porcentuales, por SKU** | S1/S2 |
-| **End-to-end** | **Accuracy de la categoría de cumplimiento asignada + matriz de confusión** | **S3 — la métrica que define si el producto sirve** |
+| **End-to-end** | **% de grupos con conteo de caras exacto** (y error medio en caras) | S1 — un error de una cara puede cambiar el cumplimiento |
+| **End-to-end** | **Accuracy de cumple / no cumple por grupo + matriz de confusión** | **S2 — la métrica que define si el producto sirve** |
+| **End-to-end** | Accuracy de la detección de faltantes, sustituciones y desorden contra el planograma | S3 |
+| **End-to-end** | Error del puntaje de exhibición frente al auditor humano | S6 |
+| Estructura | Accuracy de la selección del planograma de referencia (variante de cubo inferida) | Si se elige el planograma equivocado, todo el cumplimiento se evalúa contra la referencia equivocada |
 
-**Criterio de referencia:** el sistema es útil si asigna la misma categoría que asignaría un auditor humano, en un porcentaje alto de tiendas. Un error de 1 punto porcentual en el mix de un SKU no importa si no cambia la categoría; un error de 3 puntos justo en el borde de un umbral, sí.
+**Criterio de referencia:** el sistema es útil si dictamina **cumple / no cumple igual que el auditor humano** para cada grupo, en un porcentaje alto de mediciones. Contar 6 caras donde hay 7 no importa si el mínimo es 5; sí importa si el mínimo es 7.
 
-> Recomendación: reportar la métrica de categoría junto con la **distancia al umbral más cercano**, para saber cuántas tiendas están en zona de riesgo.
+> Recomendación: reportar el dictamen de cada grupo junto con su **margen sobre el mínimo** (caras observadas − mínimo). Los grupos con margen 0 o ±1 son la zona de riesgo y conviene que el auditor los revise.
+
+> Con 11 PDV, "un porcentaje alto" se mide sobre pocas decenas de mediciones al mes: hay que reportar intervalos de confianza, no solo el porcentaje.
 
 ---
 
@@ -815,6 +1174,9 @@ Salida: saber si el cuello de botella es la identificación del entrepaño, el r
 |---|---|---|
 | 2026-09-22 | v1 | Planteamiento inicial: SoS de Haleon vs competencia sobre la categoría completa |
 | 2026-09-22 | **v2** | **Reencuadre:** la competencia es Haleon vs Haleon dentro de entrepaños asignados. La competencia externa solo genera alerta de intruso, no se clasifica ni se cuenta. Se elimina el requisito de presentación. Salida principal pasa a ser una categoría de cumplimiento contra un documento de participación objetivo |
+| 2026-10-02 | **v4.2** | Se transcriben los planogramas de **Costa** (Diamante, Oro), las **variantes con cubo** (AdviTabs y Gripa Max: cambian el orden de los entrepaños de Advil y antigripales) y el **mueble multimarca**. Se define el catálogo de ~31 planogramas de referencia indexados por categoría × región × variante de cubo × tipo de mueble. Se alinean §1, §4, §5 y §8 con el Plan Victoria: salen el mix porcentual y la asignación de categoría; entran conteo de caras, mínimos, planograma y puntaje de exhibición. Nuevos componentes C18 (ficha de PDV) y C19 (catálogo de planogramas) |
+| 2026-10-02 | **v4.1** | Se transcriben los planogramas de Diamante, Oro, Plata y Bronce (Total País): secuencia izquierda→derecha, apilados y parados por entrepaño (§2.8.7). El orden **sí** importa; Needleman-Wunsch vuelve a ser central; grupos anidados son disjuntos; el reconocimiento debe llegar a SKU para verificar el orden |
+| 2026-10-02 | **v4** | Se recibe el documento del **Plan Victoria** (§2.8). La medición es por **número de caras por grupo** contra mínimos por categoría (Diamante/Oro/Plata/Bronce) y región (Costa / resto del país), no por porcentajes. La categoría es de inscripción, no la asigna el sistema; el sistema alimenta el indicador de exhibición (50 de 100 pts). Reglas de apilado por SKU, cubos y orientación. 11 PDV en el programa hoy |
 | 2026-09-23 | **v3** | Se confirma el formato canónico de foto y se analiza bajo el alcance v2 (§2.7). Tres hallazgos nuevos: el riel delimita pero no dicta pertenencia; los exhibidores escalonados rompen supuestos de fila y de columna; la alerta de intruso sufre colapso de precisión por tasa base baja. Se reevalúa a la baja la criticidad de la resolución y se reencuadra R4 |
 
 ### Decisiones tomadas
@@ -831,6 +1193,8 @@ Salida: saber si el cuello de botella es la identificación del entrepaño, el r
 | 2026-09-22 | El **umbral de rechazo se calibra con un set de negativos**, se reporta como curva P/R | §3.4 — el softmax es mal detector de desconocidos |
 | 2026-09-22 | Sintéticos: refuerzo opcional, probablemente innecesario con ~25-30 SKUs | §3.6 |
 | 2026-09-22 | Needleman-Wunsch **degradado a opcional** | §3.5 — importan proporciones, no orden |
+| 2026-10-02 | Needleman-Wunsch **restablecido como central**, por entrepaño, contra la secuencia del planograma del Plan Victoria. Revierte la decisión del 2026-09-22 | §2.8.7 — el planograma prescribe orden y posición |
+| 2026-10-02 | El riel **sí** identifica qué planograma aplica al entrepaño; sigue sin usarse para declarar intruso a un producto Haleon. Matiza la decisión del 2026-09-23 | §2.8.4 |
 | 2026-09-23 | **Prohibido** usar la marca del riel para validar qué SKUs hay encima | §2.7.1 — E1 tiene Centrum y Scott sobre un riel de Dolex Gripa |
 | 2026-09-23 | **Anulado** el voto de columna en el re-ranking salvo acuerdo del embedding | §2.7.4 — el bloque Centrum tiene Women sobre Men |
 | 2026-09-23 | C6b pasa de binario a **3 valores**: frontal / elevado en grada / back-stock | §2.7.4 — la grada produce facings legítimos elevados |
@@ -839,8 +1203,28 @@ Salida: saber si el cuello de botella es la identificación del entrepaño, el r
 
 ### Preguntas abiertas
 
-**Bloqueantes**
-- [ ] **§6.0 — ¿"marca" es Haleon, o cada marca (Dolex/Advil/Centrum) por separado?** ← fundacional, resolver primero
+**Resueltas por el Plan Victoria (§2.8)**
+- [x] §6.0 — "marca" = Haleon, medido por grupos de familia
+- [x] §6.2 — unidad = número de caras
+- [x] §6.4 — lista de SKUs y grupos
+- [x] §6.6 — importa qué grupos van en qué entrepaño, no el orden
+- [x] §6.9 — no aplica (mínimos, no porcentajes)
+- [x] §6.10 — reglas de apilado explícitas por SKU
+
+**Nuevas (v4)**
+- [ ] §6.12 — ¿Distinguir Dolex Avanzado x10 para validar su apilado?
+- [ ] §6.13 — ¿Indicador de exhibición binario o proporcional?
+- [x] §6.14 — grupos anidados: son disjuntos (§2.8.7)
+- [ ] §6.15 — ¿El orden dentro del entrepaño puntúa o solo se reporta?
+- [x] Transcribir planogramas de Costa, variantes con cubo y mueble multimarca (§2.8.7)
+- [x] Validar visualmente la tabla de caras de Costa
+- [ ] D1 — Bronce: ¿2 o 3 entrepaños? (se asume 2)
+- [ ] D2 — Oro Costa: ¿Voltaren pertenece al entrepaño de Dolex (tabla) o al de Advil (planograma)?
+- [ ] D4 — ¿El exhibidor grande de Advil Espalda y Cuello de las variantes con cubo cuenta como cara?
+- [ ] Transcribir en detalle las secuencias del mueble multimarca desde el archivo fuente (se leyeron a baja resolución)
+- [ ] ¿Cómo se sabe la región (Costa / resto) y la categoría de cada PDV? → maestro de los 11 PDV
+
+**Bloqueantes previas aún abiertas**
 - [ ] §6.1 — ¿Cómo se identifica el entrepaño asignado? ¿El riel es fiable?
 - [ ] §6.2 — ¿Unidad de participación: lineal, facings o área?
 - [ ] §6.3 — ¿Cómo se convierte la desviación en categoría de cumplimiento?
