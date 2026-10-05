@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ── Tokens de marca (docs/diseno/IDENTIDAD_VISUAL.md) ───────────────────────── */
+@theme inline {
+  --color-ink-950: #0b0d0b;
+  --color-ink-900: #121512;
+  --color-ink-800: #1c201c;
+  --color-ink-700: #2a2f2a;
+  --color-ink-500: #646b64;
+  --color-ink-300: #b7bdb6;
+  --color-ink-100: #e6e9e3;
+  --color-paper: #f6f7f3;
+
+  /* Verde Haleon: señal, nunca texto sobre claro (1,5:1). Texto verde en claro → haleon-700 */
+  --color-haleon: #30ea03;
+  --color-haleon-700: #1d7a0c;
+  /* Ojo de la máquina (Eficacia) */
+  --color-efi-blue: #1e5da1;
+  --color-efi-cyan: #13b8ec;
+  --color-efi-navy: #253a66;
+  /* Intruso: relleno o contorno; texto encima siempre en tinta */
+  --color-alerta: #ff4d2e;
+  --color-alerta-700: #c2330f;
+  /* Bajo mínimo / advertencia */
+  --color-aviso: #ffb020;
+  --color-aviso-700: #9a5b00;
+
+  --font-sans: var(--font-archivo);
+  --font-mono: var(--font-jetbrains);
+  --font-heading: var(--font-archivo);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: #f6f7f3;
+  --foreground: #0b0d0b;
+  --card: #ffffff;
+  --card-foreground: #0b0d0b;
+  --popover: #ffffff;
+  --popover-foreground: #0b0d0b;
+  --primary: #0b0d0b;
+  --primary-foreground: #ffffff;
+  --secondary: #e6e9e3;
+  --secondary-foreground: #0b0d0b;
+  --muted: #eef0eb;
+  --muted-foreground: #646b64;
+  --accent: #e6e9e3;
+  --accent-foreground: #0b0d0b;
+  --destructive: #c2330f;
+  --border: #e6e9e3;
+  --input: #e6e9e3;
+  --ring: #1e5da1;
+}
+
+.dark {
+  --background: #0b0d0b;
+  --foreground: #ffffff;
+  --card: #121512;
+  --card-foreground: #ffffff;
+  --popover: #121512;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #0b0d0b;
+  --secondary: #1c201c;
+  --secondary-foreground: #ffffff;
+  --muted: #1c201c;
+  --muted-foreground: #b7bdb6;
+  --accent: #1c201c;
+  --accent-foreground: #ffffff;
+  --destructive: #ff4d2e;
+  --border: #1c201c;
+  --input: #1c201c;
+  --ring: #13b8ec;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-variation-settings: "wdth" 100;
+  }
+  body {
+    @apply min-h-dvh;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
+
+/* ── Utilidades del sistema "la página es una góndola" ──────────────────────── */
+@utility expandido {
+  font-variation-settings: "wdth" 125;
+  letter-spacing: -0.02em;
+}
+
+/* Micro-etiqueta de máquina: mono, mayúsculas, 11 px */
+@utility micro {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@utility cifra {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tramado a 45°: ausencia o incertidumbre. Sin color: la ausencia no tiene marca */
+@utility tramado {
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in oklab, currentColor 55%, transparent) 0 1.5px,
+    transparent 1.5px 7px
+  );
+}
+
+/* Montantes de la góndola de fondo */
+@utility guias-montante {
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgb(11 13 11 / 0.035) 0 1px,
+    transparent 1px 96px
+  );
+}
+
+@keyframes hormigas {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+@keyframes cinta {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes cursor-parpadeo {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@utility animar-hormigas {
+  animation: hormigas 0.7s linear infinite;
+}
+@utility animar-cinta {
+  animation: cinta 28s linear infinite;
+}
+@utility animar-cursor {
+  animation: cursor-parpadeo 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animar-hormigas,
+  .animar-cinta,
+  .animar-cursor {
+    animation: none !important;
+  }
+}

@@ -1,3 +1,6 @@
 # Documentos internos de Haleon con prohibición de reproducción
 *.pdf
 *:Zone.Identifier
+
+# Datos reales: fotos de PDV y registros de auditoría (no se versionan)
+datos/

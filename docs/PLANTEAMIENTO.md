@@ -2,7 +2,7 @@
 
 **Proyecto:** Haleon CV / Participación y Cumplimiento en Entrepaño
 **Estado:** Definición — pre-desarrollo. No se ha entrenado ni escrito código.
-**Última actualización:** 2026-10-02 (v4.2 — reglas y planogramas del Plan Victoria, ver §2.8 y §11)
+**Última actualización:** 2026-10-05 (v6.1 — reorganización del repositorio, primer prototipo de la app web y discrepancia D6, ver §0.1 y §11)
 **Documento vivo:** se pule iterativamente antes de comprometer arquitectura.
 
 ---
@@ -11,10 +11,13 @@
 
 | Sección | Para qué sirve |
 |---|---|
+| §0.1 **Resumen vigente** | **Leer primero.** El planteamiento actual en una página |
 | §1 Objetivo | Qué problema resuelve y qué entrega |
 | §2 Evidencia | Qué aprendimos de las fotos reales de muestra |
 | §3 Estado del arte | Qué dice la literatura y qué decisiones cierra |
 | §4 Arquitectura | El pipeline propuesto, etapa por etapa |
+| §4.1 **Estrategia de modelado** | **Cómo se resuelve cada subproblema, alternativas, datos con 11 PDV, validación y ruta** |
+| §4.2 **Análisis de fallas** | **Supuestos que pueden ser falsos, fallas por etapa, las 10 más peligrosas y los cambios de diseño que salen de ahí** |
 | §5 **Inventario de componentes** | **Qué usamos tal cual, qué reentrenamos, qué construimos** |
 | §6 Decisiones bloqueantes | Lo que el negocio debe definir antes de anotar |
 | §7 Datos y anotación | Cómo conseguimos el dataset |
@@ -22,6 +25,53 @@
 | §9 Riesgos | Qué puede matar el proyecto |
 | §10 Fases | Orden de ejecución propuesto |
 | §11 Bitácora | Registro de decisiones, cambios de alcance y preguntas abiertas |
+
+> Las secciones §2.1 a §2.7 son **evidencia histórica**: se escribieron antes de conocer el Plan Victoria. Sus hallazgos de geometría, resolución, apilamiento y tasa base siguen vigentes; lo que digan sobre "participación porcentual" o "mix" está superado.
+
+---
+
+## 0.1 Resumen vigente (v6) — leer primero
+
+**Qué es.** Un **apoyo para el auditor** del Plan Victoria, el programa de fidelización de Haleon para droguerías independientes (11 PDV hoy). El sistema propone; el auditor decide.
+
+**Qué recibe.** Las fotos de la exhibición Haleon de cada droguería, tomadas cada mes por el equipo de campo y enviadas como archivo, más la **ficha del PDV**: categoría, región, variante de cubo y tipo de mueble.
+
+**Qué entrega.** Por cada entrepaño y cada grupo (Dolex Verdes, Dolex Rojos, Advil Adultos, Niños…): caras válidas, mínimo exigido, cumple o no cumple, diferencias contra el planograma, huecos y productos no-Haleon. Todo con **marcas de duda** donde el auditor debe mirar.
+
+**Cómo, en 9 pasos:**
+
+| # | Paso | Técnica | ¿Entrena? |
+|---|---|---|---|
+| 1 | Validar la foto | Reglas: resolución, desenfoque, ángulo, firma de compresión | No |
+| 2 | Encontrar los entrepaños | Emparejar los **rieles** contra su arte (plantillas), con el contenido como respaldo | No |
+| 3 | Elegir el planograma de referencia | Ficha del PDV + tipo de entrepaño + cubo → 1 de ~31 planogramas | No |
+| 4 | Detectar las cajas | Detector de 1 clase (pesos SKU-110K, ajuste fino) | Sí |
+| 5 | Leer la estructura | Columnas, apilados, parados, fondo: geometría sobre el entrepaño rectificado | No al inicio |
+| 6 | Identificar cada caja | Embeddings + galería (~24 clases) + OCR de desempate; rechazo de no-Haleon | Ajuste cuando haya datos |
+| 7 | Desempatar con el planograma | Solo entre candidatos visualmente cercanos, con salvaguardas | No |
+| 8 | Aplicar las reglas | Motor determinista: conteo, mínimos, diferencias con el planograma | No |
+| 9 | Revisión del auditor | Confirma lo marcado; sus correcciones alimentan el reentrenamiento | — |
+
+**Decisiones firmes**
+- Detectar y reconocer por separado; nada multiclase de punta a punta.
+- El modelo entrega la **estructura** del entrepaño; el cumplimiento lo calcula un motor de reglas.
+- La granularidad la fijan las reglas: Centrum, Scott, AdviTabs, Sensodyne y Today se cuentan como grupo.
+- El planograma solo desempata. Ningún "voto" de contexto puede cambiar el grupo de una caja identificada con seguridad.
+- Un VLM no cuenta caras: en escenas densas acierta el conteo exacto entre 20 % y 49 % de las veces.
+- Los datos no salen solo de los 11 PDV: galería con productos comprados, góndola de laboratorio y droguerías fuera del programa.
+
+**Lo que más falta** (detalle en §11)
+- Los registros de auditoría: cómo cuenta realmente el auditor y con qué edición de reglas.
+- La fórmula del puntaje de exhibición y si el orden puntúa (§6.13, §6.15).
+- Cómo se aplican hoy las reglas de criterio (pediátricos "si no caben", Voltaren "sin quitar espacio").
+- Dónde y cómo se exhiben Cuidado Oral y Today.
+- Cuántas fotos llegan por PDV y si se solapan.
+
+**Dónde está cada cosa:** reglas y planogramas en §2.8 · estrategia de modelado en §4.1 · **análisis de fallas en §4.2** · componentes en §5 · métricas en §8 · decisiones y preguntas en §11.
+
+**Estado (2026-10-05)**
+- **Modelo:** en definición. El análisis de fallas (§4.2) queda **pendiente de validar** con los registros de auditoría y con las respuestas de §11.
+- **App web:** prototipo navegable en `web/`, con datos de demostración. Implementa el motor de reglas (C13), el alineamiento con planograma (C14), el catálogo de planogramas (C19), las fichas de PDV (C18) y el validador de calidad de foto (C1) — este último funciona de verdad en el navegador. Ver `web/README.md`.
 
 ---
 
@@ -174,12 +224,14 @@ Más cenefas de sección: `Comerciales` (azul) y `OTC` (naranja).
 | O10 | Huecos de anaquel reales | Foto 1: estante 1 (~25 cm), estante 3 (~35 cm) | Salida S5, medible en cm dentro del entrepaño |
 | O11 | **Producto de competencia recortado en el borde** | Bordes de foto 1 y 3 | Nuevo: define regla de solape parcial con el entrepaño — §6.5 |
 
+> **Lectura v6:** donde esta tabla dice "mix" o "unidad de participación", léase **conteo de caras por grupo** (§2.8.3). O7 ya no aplica: Centrum se mide como un solo grupo.
+
 ### 2.6 Casos adversariales — ahora divididos en dos tipos
 
-**Tipo A — Confusión entre SKUs Haleon** (afecta el mix S1/S2)
+**Tipo A — Confusión entre SKUs Haleon** (afecta el conteo por grupo y el orden: S1, S2, S3)
 - Dolex Rápida Acción ↔ Dolex Avanzado ↔ Dolex ActivGel (los tres verdes)
 - Advil Gripa ↔ Advil Gripa Max ↔ Dolex Multi Síntomas (los tres azules)
-- Centrum Men ↔ Women ↔ Silver +50 ↔ Silver Men ↔ Silver Women ↔ Advance
+- ~~Centrum Men ↔ Women ↔ Silver +50 ↔ Silver Men ↔ Silver Women ↔ Advance~~ *(ya no aplica: se cuenta como Total Centrum)*
 - Dolex Niños 2+ ↔ Dolex Niños 7+ ↔ Dolex Bebés 1-24m
 - Advil Max ↔ Dolex Forte (ambos rojos)
 
@@ -591,6 +643,9 @@ Consecuencias:
 | D3 | El planograma a veces muestra **más** caras que el mínimo (Diamante Costa: Advil Adultos 5 vs mín. 4; Plata: Advil Adultos 4 vs mín. 3; Plata con cubo: EyC 5 vs mín. 3) | El mínimo es la regla de cumplimiento; el planograma es la referencia de orden |
 | D4 | En las variantes con cubo, el entrepaño de Advil abre con un **exhibidor grande de Espalda y Cuello**, pero el texto solo nombra cubos de AdviTabs y Gripa Max | Sin resolver: ¿ese exhibidor cuenta como cara? |
 | D5 | Plata en góndola: Centrum va antes que Scott; en Plata con cubo, Scott va antes que Centrum | Cada variante tiene su propio orden |
+| D6 | El texto solo valida AdviTabs apilado **con cubo**, pero los planogramas **sin cubo** de Diamante, Oro y Bronce lo muestran apilado | Se cuenta y se marca para el auditor. *(Hallada en v6.1 al implementar el motor de reglas)* |
+
+> **Verificación con el motor de reglas (v6.1):** se cargaron los 16 planogramas de góndola en el motor y se evaluó cada uno contra sí mismo. **Todos cumplen sus mínimos, pero solo si se aceptan D4 y D6.** Sin D4, las variantes con cubo de Diamante Costa no alcanzan el mínimo de Espalda y Cuello; sin D6, los planos sin cubo no alcanzan el de AdviTabs. Es evidencia fuerte de que ambos supuestos reflejan la intención del programa, pero hay que confirmarlos con Haleon.
 
 #### Patrones constantes entre categorías
 
@@ -634,7 +689,7 @@ Queda abierto si el orden **puntúa** o solo se reporta (§6.15).
 
 ### 2.8.8 Implicaciones del volumen: 11 puntos de venta
 
-- **Volumen de datos muy bajo.** 11 PDV × medición mensual × pocas fotos ≈ decenas de fotos al mes. No alcanza para entrenar un detector ni un backbone desde datos propios en el corto plazo.
+- **Pocas fotos, muchas instancias.** 11 PDV × medición mensual ≈ decenas de fotos al mes, pero cada foto trae 40-60 caras. No alcanza para entrenar un detector **desde cero**, pero sí para **ajustar** uno pre-entrenado en SKU-110K (§4.1.5).
 - **Refuerza la arquitectura elegida:** detector pre-entrenado (SKU-110K) + galería de embeddings con pocos ejemplos por SKU. La galería puede arrancar con **packshots** y crops de los planogramas del propio documento.
 - **Validación por tienda con 11 tiendas es estadísticamente frágil.** Hay que complementar con validación por foto y por grupo, y con revisión humana.
 - **Human-in-the-loop desde el día 1:** con este volumen, revisar cada resultado es viable y produce las etiquetas que el modelo necesita. El sistema arranca como *asistente del auditor*, no como auditor automático.
@@ -710,7 +765,9 @@ La salida S4 (alerta de intruso) es literalmente un problema de open-set recogni
 
 **Ajuste propio:** con rieles visibles, la rectificación se hace **por entrepaño con geometría clásica** desde las 4 esquinas del riel, sin entrenar nada al inicio. ShelfRectNet queda como plan B.
 
-**Nota sobre Needleman-Wunsch:** con el nuevo alcance su utilidad baja. El objetivo no es que los SKUs estén en un orden exacto, sino que las **proporciones** se cumplan. El alineamiento de secuencias pasa a ser opcional, útil solo si el documento de participación también especifica orden o contigüidad.
+**Nota sobre Needleman-Wunsch:** en v2 se degradó a opcional porque se creía que importaban proporciones y no orden. **El Plan Victoria lo contradice:** el planograma prescribe orden y posición (§2.8.7). Es central otra vez, aplicado por entrepaño y sobre columnas (§4.1.3).
+
+**Ajuste v5 sobre los rieles:** la rectificación y la identificación del riel se hacen por **emparejamiento con plantilla** contra el arte del riel (§4.1.4), no detectando sus 4 esquinas.
 
 ### 3.6 Datos sintéticos
 
@@ -734,6 +791,15 @@ La salida S4 (alerta de intruso) es literalmente un problema de open-set recogni
 - Domain-Adaptive Data Synthesis (SPS8k) — https://link.springer.com/chapter/10.1007/978-3-031-44237-7_23
 - Co-Training Semi-Supervised para retail denso — https://arxiv.org/abs/2509.09750
 - Retail Shelf Monitoring con Deep Hough Transform (VISAPP 2026) — https://www.scitepress.org/Papers/2026/143457/143457.pdf
+- Tonioni & Di Stefano — Product recognition in store shelves as a sub-graph isomorphism problem (ICIAP 2017) — https://alessiotonioni.github.io/publication/planogram
+- Computer Vision Based Planogram Compliance Evaluation (Applied Sciences 2023) — https://www.mdpi.com/2076-3417/13/18/10145
+- SAM 3: Segment Anything with Concepts (Meta, 2025) — https://arxiv.org/pdf/2511.16719
+- HoloCount: A Holistic Visual Counting Benchmark for MLLMs — https://arxiv.org/html/2607.06420v1
+- CAPTURE: Evaluating Spatial Reasoning in VLMs (ICCV 2025) — https://openaccess.thecvf.com/content/ICCV2025/papers/Pothiraj_CAPTURE_Evaluating_Spatial_Reasoning_in_Vision_Language_Models_via_Occluded_ICCV_2025_paper.pdf
+- CountGD: Multi-Modal Open-World Counting — https://arxiv.org/html/2407.04619
+- T-Rex2: Generic Object Detection via Text-Visual Prompt Synergy — https://arxiv.org/pdf/2403.14610
+- LightGlue: Local Feature Matching at Light Speed (ICCV 2023) — https://arxiv.org/pdf/2306.13643
+- RoMa v2: Dense Feature Matching — https://arxiv.org/pdf/2511.15706
 
 ---
 
@@ -743,13 +809,16 @@ La salida S4 (alerta de intruso) es literalmente un problema de open-set recogni
 Foto de góndola
         │
  [0] DETECCIÓN DE ESTRUCTURA
-     Detector 4 clases: riel_promocional | cenefa_sección | montante_vertical | cubo_exhibidor
+     · Rieles: emparejamiento con plantilla contra una galería de artes (sin entrenar, §4.1.4)
+     · Montantes, cubos y letrero HALEON: detector ligero o entradas de galería
         │
  [1] IDENTIFICACIÓN DEL ENTREPAÑO ASIGNADO        ←── etapa de la que todo depende
-     · Clasificar cada riel detectado (¿cuál de los 5 rieles del Plan Victoria es?)
+     · Tipo de entrepaño (Dolex adultos, Advil, Niños, Antigripales, Vitaminas)
+       = acuerdo entre el riel y el contenido; si discrepan, se marca (§4.2, B3)
      · Un riel Haleon ⇒ el entrepaño inmediatamente superior es asignado
-     · El tipo de riel + la ficha del PDV + el cubo detectado ⇒ planograma de referencia
-       que aplica a ese entrepaño (§2.8.7, catálogo de ~31 planogramas)
+     · Ficha del PDV del mes + tipo de entrepaño + cubo ⇒ planograma de referencia
+       (§2.8.7, catálogo de ~31 planogramas)
+     · Cuidado Oral y Today se tratan como exhibiciones aparte (§4.2, B4)
      · Definir el polígono del entrepaño: riel (abajo) × montantes (lados) × siguiente nivel (arriba)
      · TODO lo que quede fuera se descarta sin procesar
      · Rectificar cada entrepaño por separado (homografía desde las 4 esquinas del riel)
@@ -757,8 +826,9 @@ Foto de góndola
         │
  [2] DETECCIÓN DE FACINGS — 1 clase, solo dentro del polígono del entrepaño
      · Supresión aprendida tipo Soft-IoU (bloques de cajas idénticas contiguas)
-     · Cabeza auxiliar: frontal | fondo          → evita inflar el mix y falsas alertas
-     · Cabeza auxiliar: índice de apilamiento
+     · Estructura por geometría primero: columnas, nivel de apilado, parado, frente/fondo/grada
+       (cabezas aprendidas solo si la geometría no alcanza)
+     · Verificación de conteo por ancho de bloque (§4.2.4)
      · Regla de solape parcial para facings en el borde del entrepaño (§6.5)
         │
  [3] RECONOCIMIENTO CONTRA GALERÍA **SOLO-HALEON**
@@ -769,8 +839,8 @@ Foto de góndola
      ├── distancia ≤ umbral  →  SKU Haleon identificado
      └── distancia >  umbral  →  INTRUSO  →  alerta S4
         │
- [4] RE-RANKING GEOMÉTRICO
-     · Voto de vecinos en la fila (los productos van en bloques)
+ [4] RE-RANKING GEOMÉTRICO  ⚠ es un prior: mismas salvaguardas que el planograma (§4.1.3)
+     · Voto de vecinos en la fila (los productos van en bloques) — solo desempata
      · Voto de columna SOLO si el embedding también coincide
        ⚠ El bloque Centrum tiene Women sobre Men — la columna NO implica mismo SKU (§2.7.4)
      · NOTA: no aplicar el voto para suprimir una alerta de intruso aislada —
@@ -792,9 +862,315 @@ Foto de góndola
 
 - **La etapa [1] es el nuevo punto crítico.** Antes era "delimitar ROI para limpiar ruido"; ahora define el universo completo del análisis. Un entrepaño mal identificado no degrada el resultado: lo invalida.
 - **Rectificación por entrepaño, no global.** La góndola no es un plano perfecto y en la foto 3 una homografía única no ajusta todos los niveles.
-- **El umbral de [3] es un parámetro de negocio.** Demasiado estricto → falsas alertas sobre producto Haleon legítimo mal iluminado u ocluido por un sticker. Demasiado laxo → Dolofen contado como Dolex, que es doble error (alerta perdida + mix inflado). Se calibra con curva, no con un número.
+- **El umbral de [3] es un parámetro de negocio.** Demasiado estricto → falsas alertas sobre producto Haleon legítimo mal iluminado u ocluido por un sticker. Demasiado laxo → Dolofen contado como Dolex, que es doble error (alerta perdida + caras de más en Dolex Verdes). Se calibra con curva, no con un número.
 - **Degradación elegante.** Si la confianza no alcanza para "Dolex ActivGel", reportar "Dolex" con confianza declarada, o abstenerse. Nunca forzar.
-- **No confiar en el tamaño de la caja como señal.** Al colapsar presentaciones, las dimensiones del empaque pasan de ser señal a ser ruido. El modelo debe apoyarse en diseño gráfico y texto, no en proporciones.
+- **El tamaño de la caja es señal solo entre clases que el plan trata como distintas.** Dolex Rápida Acción (caja grande) y Dolex Avanzado x10 (caja pequeña) son clases diferentes, y ahí el tamaño ayuda. Dentro de una misma clase, los formatos distintos (Advil Max x10 y x72) se indexan como entradas separadas de la galería bajo la misma etiqueta, y el tamaño no debe pesar.
+
+---
+
+## 4.1 Estrategia de modelado con el Plan Victoria (v5)
+
+> Esta sección replantea **cómo se resuelve el modelo** ahora que se conocen las reglas del Plan Victoria (§2.8). El pipeline de §4 sigue siendo válido; aquí se decide qué técnica va en cada etapa, con qué datos y cómo se valida. No implica desarrollo todavía.
+
+### 4.1.1 Qué hay que predecir realmente
+
+El sistema no necesita "una etiqueta por caja". Para cada entrepaño necesita una **estructura**:
+
+```
+entrepaño = {
+  riel:        tipo de riel (Dolex adultos, Advil, Niños, Antigripales, Vitaminas, CO, Today)
+  columnas:    lista ordenada de izquierda a derecha
+               cada columna = pila vertical de ítems (1 = a ras, 2+ = apilado)
+               cada ítem    = clase visual | cubo | no-Haleon | no identificable
+               atributos    = parado / acostado, frente / fondo
+  huecos:      tramos vacíos
+}
+```
+
+El conteo de caras, el cumplimiento de mínimos y la comparación con el planograma se **derivan de forma determinista** de esa estructura con el motor de reglas (C13/C14). Lo que aprende el modelo es la estructura, no el cumplimiento.
+
+#### La granularidad la definen las reglas, no el catálogo
+
+| La regla necesita… | Nivel de detalle | Ejemplos |
+|---|---|---|
+| Contar caras por grupo | **Grupo** | Dolex Verdes, Total Centrum, Total Scott |
+| Validar si un apilado cuenta | **SKU** de la lista de apilado válido | Centrum, Dolex ActivGel, Dolex Avanzado x10, Advil Fem, Advil Gripa Max |
+| Verificar el orden | **SKU dentro de cada grupo** | Rápida Acción → Avanzado → ActivGel → Forte |
+| Nada | — | Centrum Men vs Women, sabores de Scott y AdviTabs, variantes de Sensodyne y Today |
+
+**Consecuencia:** el caso que más preocupaba al inicio — distinguir Centrum Men, Women y las variantes Silver con texto de 6-8 px — **ya no hace falta**. Todo Centrum es un solo grupo y no tiene orden interno exigido.
+
+#### Clases visuales propuestas (~24 + 3 estructurales)
+
+| Familia | Clases visuales |
+|---|---|
+| Dolex (10) | Rápida Acción (caja grande) · Avanzado x10 (caja pequeña) · ActivGel · Forte · Gripa Multi Síntomas (caja grande) · Gripa (caja pequeña) · Bebés 1-24 · Niños 2+ frasco · Niños 2+ caja · Niños 7+ |
+| Advil (8) | Ultra · Espalda y Cuello · Max · Fem · Gripa · Gripa Max · Children · AdviTabs |
+| Otros Haleon (6) | Voltaren · Scott · Centrum · Sensodyne · Corega · Today |
+| Estructurales (3) | Cubo AdviTabs · Cubo Gripa Max · Exhibidor Espalda y Cuello |
+| Open-set (2) | Otro Haleon (referencia adicional, p. ej. Advil Teens, Caltrate) · No-Haleon |
+
+**Propuesta para cerrar §6.12:** Dolex Avanzado x10 y Dolex Rápida Acción (Avanzado RA x100/x200) tienen **empaques distintos** — caja pequeña con banda azul frente a caja grande verde. No hay que leer la presentación: son dos clases visuales. A confirmar con Haleon.
+
+### 4.1.2 Alternativas evaluadas contra este problema
+
+| Enfoque | Cómo funcionaría | A favor | En contra | Veredicto |
+|---|---|---|---|---|
+| **A. Detector 1 clase + galería de embeddings + reglas** | Detecta todas las cajas, identifica cada recorte por similitud, aplica reglas | Alta de SKU sin reentrenar, rechazo open-set nativo, error separable por etapa | Requiere anotar cajas | ✅ **Núcleo** |
+| **B. Reconocimiento condicionado por el planograma** | Usa la secuencia esperada como información previa para resolver recortes ambiguos | Sabemos qué debería haber: Tonioni y Di Stefano plantean el reconocimiento como emparejamiento con el planograma y reportan >90 % de precisión y recall, por encima de la detección sin restricciones | **Riesgo de sesgo de confirmación** (ver 4.1.3) | ✅ **Como desempate, con salvaguardas** |
+| **C. Detección / conteo por ejemplar, sin entrenamiento** (SAM 3, T-Rex2, CountGD) | Se le da una imagen del producto y devuelve todas sus instancias | Cero entrenamiento, ideal con pocos datos. SAM 3 (Meta, nov-2025) acepta ejemplares de imagen y devuelve cada instancia | Confunde parecidos (los tres Dolex verdes); no garantiza conteo exacto en bloques densos | ⚙️ **Para pre-anotar y como línea base** |
+| **D. VLM de punta a punta** (Gemini, Qwen-VL, Claude, GPT) | Se le pasa la foto y el planograma y se le pide el conteo | Rapidísimo de montar | En escenas densas el conteo exacto es muy pobre: en HoloCount, Qwen3.5-27B logra 20 % y Gemini 3.1 Pro 49 % de acierto exacto, con subconteo sistemático. No determinista | ❌ **Como contador**. ✅ Como asistente que explica resultados |
+| **E. Detector multiclase** (~24 clases) | Un YOLO o RF-DETR que detecta y clasifica a la vez | Con ~24 clases fijas deja de ser absurdo; más simple de operar | Pocas muestras de clases raras; no rechaza intrusos; reentrenar con cada cambio de empaque | ⚙️ **Línea base de comparación** en la fase 1 |
+
+### 4.1.3 La idea central: el planograma como información previa, con salvaguardas
+
+Sabemos qué **debería** haber en cada entrepaño y en qué orden. Desaprovecharlo sería un error. Pero hay un riesgo serio que no aparece en la literatura académica y sí en este negocio: **a la droguería se le paga según el resultado.**
+
+> **Sesgo de confirmación:** si el planograma pesa demasiado, el sistema "ve" el producto esperado aunque haya otro, y declara cumplimiento donde no lo hay. Eso convierte un error de modelo en un pago indebido.
+
+Diseño propuesto:
+
+1. **Dos pasadas.** Primero se etiqueta cada recorte **solo con la evidencia visual**. Después se alinea con el planograma.
+2. **El planograma solo desempata.** Solo puede elegir entre candidatos que ya están visualmente cerca (top-k con margen entre el 1.º y el 2.º menor que un umbral). **Nunca cambia el grupo** de una detección con confianza visual alta.
+3. **Toda discrepancia entre la evidencia visual y el planograma se registra** y va a revisión humana.
+4. **Se mide aparte el desempeño en entrepaños que NO cumplen**, que es justo donde el sesgo haría daño. Las fotos de ejemplo sirven para eso: son góndolas con rieles de otra campaña y un entrepaño mezclado.
+5. **Las mismas reglas valen para el voto de vecinos** del re-ranking (§4, etapa 4). Que los productos vayan en bloques también es un prior: un intruso o un faltante dentro de un bloque es justo lo que el voto de vecinos "corregiría".
+
+> **Ajuste v6:** el sistema es un apoyo y no dictamina pagos (§4.1.6), pero el riesgo no desaparece: se traslada al **sesgo de automatización**. Si el auditor confía en la propuesta, el sesgo del sistema se vuelve el del dictamen. Ver §4.2, H1.
+
+El alineamiento se hace por entrepaño con Needleman-Wunsch sobre **columnas**, no sobre cajas sueltas. Una columna es una pila vertical, así los apilados no rompen la secuencia. La similitud visual de cada columna con cada posición esperada es el puntaje de sustitución.
+
+### 4.1.4 Cómo se resuelve cada subproblema
+
+| # | Subproblema | Técnica propuesta | ¿Entrena? | Datos |
+|---|---|---|---|---|
+| 1 | Calidad de la foto | Reglas: resolución, desenfoque, ángulo, riel visible, firma de WhatsApp | No | — |
+| 2 | **Rieles: cuál es, dónde está, escala** | **Emparejamiento con plantilla**: el riel es un gráfico impreso, plano y de diseño conocido. Se empareja la foto contra el arte de cada riel con SuperPoint + LightGlue (o RoMa, más preciso pero ~10× más lento). En un solo paso da identidad del riel, homografía para rectificar y escala en cm | **No** | El arte de cada riel |
+| 3 | Mueble multimarca | Mismo emparejamiento sobre el letrero HALEON; las medidas del mueble son conocidas | No | Arte del letrero |
+| 4 | **Cajas (caras)** | Detector de 1 clase con pesos de SKU-110K, ajustado con nuestras cajas. Supresión adaptada a bloques de cajas idénticas | Sí, ajuste fino | ~30-100 fotos (~1.500-5.000 cajas) |
+| 5 | **Estructura vertical**: apilado, parado, fondo, grada | **Geometría sobre el entrepaño rectificado.** Columnas por solape horizontal; nivel de apilado por orden vertical dentro de la columna; parado por proporción y por la orientación del texto (OCR); fondo por la distancia del borde inferior al riel y por la escala | No al inicio; clasificador ligero si las reglas no alcanzan | — |
+| 6 | **Identidad** | Embeddings (DINOv3 o SigLIP2) + kNN contra galería; OCR como desempate de la palabra de variante; salida jerárquica grupo → SKU | Ajuste fino con ArcFace cuando haya datos | Galería (ver 4.1.5) |
+| 7 | Cubos y exhibidores | Entradas de galería (son cajas impresas grandes) o clases del detector de estructura | Opcional | Pocas fotos |
+| 8 | Planograma esperado | Ficha del PDV + tipo de riel + cubo detectado → uno de los ~31 planogramas | No | Ficha C18 + catálogo C19 |
+| 9 | Decodificación con planograma | §4.1.3 | No | — |
+| 10 | Conteo y cumplimiento | Motor de reglas determinista | No | Reglas §2.8.5 |
+| 11 | Intrusos | Umbral open-set conservador + cola de verificación humana | Calibración | Negativos |
+
+**Observación clave sobre los rieles:** los rieles de las fotos de ejemplo (*"9 síntomas de la gripa"*, *"22 vitaminas"*, *"Alivia la fiebre en 15 minutos"*) **no son los mismos artes** del planograma del Plan Victoria (*"Alivio al instante del dolor de garganta"*, *"El multivitamínico más completo"*, *"Eficaz contra la fiebre y el dolor"*). **Los rieles rotan con las campañas.** Por eso:
+- El reconocedor de rieles debe ser una **galería de artes actualizable**, no clases entrenadas.
+- La correspondencia riel → planograma va por **tipo de entrepaño** (Dolex adultos, Advil, Niños, Antigripales, Vitaminas), no por arte exacto. Cada campaña nueva solo agrega artes a la galería.
+
+### 4.1.5 Estrategia de datos con 11 PDV
+
+**Las fotos son pocas, pero las instancias no.** Una foto tiene ~40-60 caras. Con 11 PDV y ~2 fotos por medición mensual salen ~22 fotos y **~1.100 caras al mes**. Para ajustar un detector de una sola clase desde SKU-110K, unas pocas decenas de fotos bien anotadas ya alcanzan.
+
+Fuentes de datos, en orden de valor:
+
+| Fuente | Qué aporta | Costo |
+|---|---|---|
+| **Histórico de auditorías manuales** del Plan Victoria (feb-sep 2026), si existe con fotos y conteos | Verdad de campo de cumplimiento, sin anotar nada | Cero — hay que preguntar si existe |
+| **Fotos de droguerías fuera del programa** tomadas por el equipo de campo de Eficacia | Los productos Haleon están en casi todas las droguerías. Sirven para entrenar el detector y la galería (no para validar cumplimiento) | Bajo: ya visitan esas droguerías |
+| **Jornada de captura de galería**: comprar 1 unidad de cada SKU (~30 productos) y fotografiarla desde varios ángulos, luces y distancias | ~50 vistas por SKU en una tarde. Galería inicial completa | Muy bajo |
+| **Góndola de laboratorio**: con esos productos, armar en oficina un entrepaño que replique el planograma y fotografiar variantes controladas: cumple, falta 1, desorden, apilado inválido, intruso | Casos de **incumplimiento**, que en campo son raros y son justo los que importan para validar | Bajo |
+| Imágenes de los planogramas del PDF | Semilla de galería (son renders, con brecha de dominio) | Cero |
+| Packshots oficiales de Haleon | Galería limpia de alta resolución | Pedirlos |
+| Pre-anotación con SKU-110K y SAM 3 | Acelera la anotación de cajas 5-10× | Bajo |
+
+**Partición:** con 11 PDV, la validación por tienda se hace con **leave-one-store-out**: se entrena con 10 y se evalúa con la que queda, rotando. Los casos de la góndola de laboratorio son un conjunto de prueba aparte, dedicado al incumplimiento.
+
+### 4.1.6 Cómo saber que funciona
+
+> **Definido el 2026-10-02:** el sistema será un **apoyo para clasificar**. El auditor sigue tomando la decisión final; el sistema propone. No dictamina pagos por sí solo.
+
+1. **Verdad de campo** = el conteo del auditor sobre la misma foto. Los registros de auditoría del plan son la primera fuente.
+2. **Métricas** (§8): conteo exacto por grupo, coincidencia del dictamen cumple / no cumple, y desempeño separado en entrepaños que no cumplen.
+3. **Fase de validación:** durante los primeros meses el sistema corre en paralelo a la auditoría manual y se compara mes a mes. Mide si la propuesta es útil, no si puede reemplazar al auditor.
+4. **Criterio de utilidad**, a acordar: por ejemplo, que el auditor acepte sin cambios la mayoría de los grupos y que **nunca** se le proponga "cumple" sobre un entrepaño que no cumple sin marcarlo como dudoso.
+5. **Modo de operación — asistente del auditor:** el sistema propone el conteo y el dictamen de cada grupo, y **destaca para revisión** los grupos con margen 0 o ±1 sobre el mínimo, los desacuerdos visual-planograma, las cajas no identificadas y las alertas de intruso.
+
+**Qué cambia por ser un apoyo y no un dictamen automático:**
+
+| Aspecto | Antes (si dictaminara pagos) | Ahora (apoyo para clasificar) |
+|---|---|---|
+| Punto de operación | Ultra conservador | Se puede **marcar más dudas**: es mejor que el auditor revise un caso de más que uno de menos |
+| Alerta de intruso | Precisión crítica para no perder la confianza (§2.7.5) | Sigue importando, pero una alerta falsa cuesta un clic del auditor, no un pago |
+| Sesgo hacia el planograma (§4.1.3) | Riesgo de pago indebido | Sigue siendo el riesgo principal: un auditor que confía en la propuesta puede aprobar un error. Las salvaguardas se mantienen |
+| Datos | Había que conseguirlos aparte | **Cada corrección del auditor es una etiqueta nueva.** El uso diario alimenta el reentrenamiento |
+| Métrica de valor | Exactitud | Exactitud **y tiempo ahorrado por auditoría** |
+
+### 4.1.7 Ruta propuesta
+
+| Fase | Qué | Sale con |
+|---|---|---|
+| **F0 · Insumos** (sin modelo) | Ficha de los 11 PDV · catálogo de planogramas como datos · protocolo de captura y canal sin compresión · artes de los rieles · histórico de auditorías · compra de productos | Todo lo que el modelo necesita para tener contra qué compararse |
+| **F1 · Línea base sin entrenar** | Rieles por plantilla + detector SKU-110K + embeddings sin ajustar + galería de la jornada de captura + motor de reglas. Comparar contra: SAM 3 por ejemplar, un VLM y el detector multiclase (E) | Números reales: dónde falla — ¿conteo, identidad, estructura o selección de planograma? |
+| **F2 · Ajuste** | Ajuste fino del detector y de los embeddings; decodificación con planograma y salvaguardas | Modelo candidato |
+| **F3 · Validación en paralelo** | 11 PDV en paralelo con la auditoría manual, más auditoría ciega de una muestra | Evidencia de utilidad y medición del sesgo de automatización |
+| **F4 · Asistente y escala** | El auditor revisa lo marcado; auditoría ciega periódica; más PDV | Producto |
+
+> **Ajuste v6:** antes de F1, **medir cuánto tarda hoy una auditoría manual**. Y F1 debería apuntar a un MVP — entrepaños, conteo, identidad propuesta y mínimos — antes del pipeline completo (§4.2.4, punto 11).
+
+### 4.1.8 Reevaluación honesta del riesgo
+
+| Antes del Plan Victoria se creía que… | Ahora |
+|---|---|
+| El reto era el reconocimiento fino (Centrum, presentaciones) | Casi todo es distinguible por diseño y color a la resolución actual; Centrum se cuenta como grupo |
+| La resolución era el techo del proyecto | Sigue importando para el margen, pero ya no bloquea |
+| El riesgo principal era el modelo | Los riesgos principales son **contar exacto** en bloques densos y apilados, **elegir el planograma correcto** y **no sesgar el resultado hacia el cumplimiento** cuando hay dinero de por medio |
+
+---
+
+## 4.2 Análisis de fallas desde cero (v6)
+
+> **Método:** se supone que el sistema ya está en uso y falló al tercer mes, y se pregunta por qué. Para eso se recorre una medición mensual completa de una droguería, de la foto al dictamen, y se revisa cada supuesto en el que se apoya el diseño.
+> Las fallas peligrosas son las **silenciosas**: las que producen un dictamen equivocado sin que nada lo marque como dudoso.
+
+### 4.2.1 Supuestos que damos por ciertos y pueden ser falsos
+
+| # | Supuesto | Por qué podría ser falso | Qué se rompe | Cómo verificarlo |
+|---|---|---|---|---|
+| SU1 | **Una foto = una góndola completa** con todos los entrepaños Haleon | Encuadres parciales; varias tomas solapadas de la misma góndola; exhibición repartida en varios muebles | Caras contadas **dos veces**, o entrepaños reportados como ausentes | Las primeras fotos reales |
+| SU2 | **Todo entrepaño asignado tiene un riel visible** | Rieles caídos o tapados por cajas altas; rieles de campañas anteriores (las 3 fotos de ejemplo los tienen); Today se exhibe en una tira colgante, no en un estante | El entrepaño no se encuentra | Primeras fotos + planogramas |
+| SU3 | **El riel indica qué exigir en ese entrepaño** | Un riel puede estar instalado en el estante equivocado | Se aplica **el planograma equivocado** a todo el entrepaño, sin que nada lo marque | Fotos + registros |
+| SU4 | **La ficha del PDV es estable** | Un PDV puede subir de Oro a Diamante, cambiar de mueble o poner un cubo entre un mes y otro | Mínimos equivocados | Registros de varios meses |
+| SU5 | **Las reglas escritas son las que aplica el auditor** | La práctica de campo puede diferir del documento | El sistema "discrepa" del auditor sin estar mal, o coincide estando mal | **Registros de auditoría** |
+| SU6 | **Las reglas son deterministas** | Tres no lo son: pediátricos apilados solo "si los 16 frascos no caben"; Voltaren apilado "sin quitar espacio a analgésicos"; parados "sin afectar la visibilidad de la marca" | El motor no puede decidirlas | Preguntar cómo las aplica hoy el auditor |
+| SU7 | **Las reglas no cambian** | El documento es la edición **SWAT 3** (julio 2026); hubo ediciones anteriores, y los cubos valen "a partir de julio" | Comparar meses medidos con reglas distintas | Fecha de cada registro |
+| SU8 | **Todo producto Haleon que aparezca está en la galería** | La foto 3 tiene **Advil Teens**, que no está en el plan. Hay empaques promocionales y ediciones especiales | **Falsa alerta de intruso** sobre producto Haleon legítimo | Portafolio Haleon completo |
+| SU9 | **Un detector de cajas también cuenta frascos** | Scott son frascos redondos, brillantes y solapados entre sí | Subconteo de Scott | Primeras fotos |
+| SU10 | **Las correcciones del auditor son verdad de campo** | Si el auditor acepta propuestas sin mirar (sesgo de automatización), el sistema se valida a sí mismo | El reentrenamiento **aprende sus propios errores** | Auditorías ciegas periódicas |
+| SU11 | **Una cara es la cara frontal de una caja** | Cajas de lado, rotadas o de espaldas | El conteo no coincide con el del auditor | Preguntar |
+| SU12 | **Más datos de entrenamiento resuelven lo que falle** | Con 11 PDV, varias fallas son de reglas, captura u operación, no de modelo | Se invierte en entrenar lo que no era el problema | Línea base F1 por etapa |
+
+### 4.2.2 Fallas por etapa
+
+Probabilidad: **A** alta · **M** media · **B** baja. "¿Se nota sola?" indica si el sistema puede marcarla como dudosa sin ayuda.
+
+#### A. Captura e ingesta
+
+| # | Falla | Efecto en el dictamen | Prob. | ¿Se nota sola? | Mitigación |
+|---|---|---|---|---|---|
+| A1 | Varias tomas solapadas de la misma góndola | Caras contadas dos veces → **"cumple" falso** | M | **No** | Protocolo: una foto por góndola o una por entrepaño, sin solape. Si llegan varias, se asocia cada una a los entrepaños que cubre y se deduplica |
+| A2 | Un entrepaño queda fuera del encuadre | Grupos en cero → **"no cumple" falso** | A | Parcial | Comparar rieles detectados contra los que exige la ficha. Distinguir **"no visible"** de **"ausente"** |
+| A3 | Exhibición repartida (Cuidado Oral o Today en el mostrador) | Falta un entrepaño | A | Parcial | La unidad de análisis es **la medición del PDV**, no la foto: varias fotos se agregan |
+| A4 | Foto archivada en el PDV o mes equivocado | Planograma equivocado | B-M | **No** | Fecha EXIF contra el registro; convención de nombres (§7.1.1) |
+| A5 | Reenvío comprimido | Pérdida de resolución | M | Sí | Rechazo automático: 1.600 px sin EXIF |
+| A6 | Foto de otro mes reutilizada | Dictamen sobre una góndola vieja | B | Sí | Huella perceptual de la imagen + EXIF |
+| A7 | Ángulo fuerte, desenfoque, poca luz, reflejo de vitrina | Detección y lectura degradadas | M | Sí | Validador de calidad |
+
+#### B. Estructura: rieles y entrepaños
+
+| # | Falla | Efecto | Prob. | ¿Se nota sola? | Mitigación |
+|---|---|---|---|---|---|
+| B1 | Riel tapado por cajas altas o caído | Entrepaño no encontrado | M | Parcial | El emparejamiento tolera oclusión parcial; respaldo: inferir el tipo por el contenido |
+| B2 | Riel de una campaña anterior | No está en la galería de artes | **A** (pasa en las 3 fotos de ejemplo) | Sí | Galería con artes históricos + respaldo por contenido |
+| B3 | **Riel instalado en el estante equivocado** | **Todo el entrepaño se evalúa contra otro planograma** | M | **No** | El tipo de entrepaño se decide por **acuerdo entre riel y contenido**; si discrepan, se marca. Además es un hallazgo de POP |
+| B4 | Exhibición sin riel por diseño (Today en tira colgante, Cuidado Oral en otro mueble) | El método de rieles no aplica | A | — | Tratar Cuidado Oral y Today como exhibiciones aparte |
+| B5 | 6 o 7 entrepaños (prioridad duplicada) | ¿Cada uno cumple el mínimo solo o se suman? | B | Sí | Regla a confirmar |
+| B6 | Góndola confundida con mueble multimarca | Planograma equivocado (en mueble, Oro y Plata tienen 5 entrepaños) | B | Parcial | Ficha + detección del letrero HALEON |
+
+#### C. Conteo
+
+| # | Falla | Efecto | Prob. | ¿Se nota sola? | Mitigación |
+|---|---|---|---|---|---|
+| C1 | **Cajas idénticas pegadas: se fusionan o se parten** | ±1 cara → puede voltear el dictamen | **A** | **No** | Ajuste fino en bloques densos + **verificación por ancho** (ver 4.2.4) |
+| C2 | Apilado cortado por el estante de arriba | Faltan caras apiladas | M | No | Si una columna toca el techo del entrepaño, marcar "posible apilado oculto" |
+| C3 | Frascos solapados (Scott) | Subconteo | A | No | Incluir frascos en el ajuste fino; verificación por ancho |
+| C4 | Producto del fondo contado, o producto en grada no contado | ±caras | M | No | Geometría + casos de laboratorio |
+| C5 | Cajas de lado, rotadas o de espaldas | Conteo distinto al del auditor | M | Parcial | Regla de negocio (SU11) + clase "cara no frontal" |
+| C6 | Productos cortados en el borde del entrepaño | ±1 cara | M | Sí | Regla de solape (§6.5) |
+
+#### D. Identidad
+
+| # | Falla | Efecto | Prob. | ¿Se nota sola? | Mitigación |
+|---|---|---|---|---|---|
+| D1 | **Producto Haleon fuera de la galería** (Advil Teens, Caltrate, ediciones especiales) | **Falsa alerta de intruso** | **A** | Parcial | Galería con el **portafolio Haleon completo** bajo la etiqueta "otro Haleon"; la alerta solo sale tras verificación |
+| D2 | Empaque nuevo o promocional | Confianza baja o falsa alerta | M | Parcial | Abstención + alta rápida en la galería |
+| D3 | Competidor parecido aceptado como Haleon (Dolofen como ActivGel) | Caras de más + alerta perdida | M | **No** | Umbral + OCR de la marca + conjunto adversarial |
+| D4 | Confusión entre SKUs **del mismo grupo** (Rápida Acción ↔ Avanzado ↔ ActivGel) | Afecta el **orden**, no el conteo del grupo | M | No | Propiedad útil del diseño: el conteo por grupo es robusto a estos errores |
+| D5 | Confusión **entre grupos** (Advil Max ↔ Fem; Gripa Max ↔ AdviTabs) | Mueve caras de un grupo a otro | B-M | No | Métrica de confusión por grupo |
+| D6 | Brecha entre galería (renders, laboratorio) y tienda | Confianza baja al inicio | A al inicio | Sí | Priorizar recortes reales en la galería |
+
+#### E. Planograma y decodificación
+
+| # | Falla | Efecto | Prob. | ¿Se nota sola? | Mitigación |
+|---|---|---|---|---|---|
+| E1 | Ficha del PDV desactualizada | Mínimos equivocados | M | **No** | Ficha **versionada por mes**; validar número de entrepaños detectados contra la categoría |
+| E2 | Variante de cubo mal inferida | Orden esperado equivocado en 2 entrepaños | M | Parcial | La ficha manda; la foto valida; la discrepancia se marca |
+| E3 | **Sesgo hacia lo esperado por el planograma** | El sistema "ve" lo que debería haber | M | **No** | Salvaguardas §4.1.3 |
+| E4 | **Sesgo hacia lo esperado por el voto de vecinos** (re-ranking de §4 etapa 4) | Un producto distinto dentro de un bloque se "corrige" al SKU del bloque — justo el caso de un intruso o un faltante | M | **No** | **El voto de vecinos es otra forma de prior**: se le aplican las mismas salvaguardas que al planograma |
+| E5 | El planograma muestra más caras que el mínimo (D3 de §2.8.7) | El diff marca "faltantes" en un entrepaño que sí cumple → confunde | A | Sí | Separar en la salida **"cumple el mínimo"** de **"difiere del planograma"** |
+| E6 | Alineamiento confuso con apilados y SKUs repetidos | Diferencias mal localizadas | M | Parcial | Alinear por columnas, con tolerancias |
+
+#### F. Reglas
+
+| # | Falla | Efecto | Prob. | ¿Se nota sola? | Mitigación |
+|---|---|---|---|---|---|
+| F1 | Reglas de criterio (SU6) | El motor no puede decidir | A | — | No se automatizan: se marcan siempre para el auditor |
+| F2 | Fórmula del puntaje desconocida (§6.13) y orden sin definir (§6.15) | No se puede proponer un puntaje | A | — | Proponer conteo y dictamen por grupo; el puntaje lo pone el auditor hasta conocer la fórmula |
+| F3 | Edición de reglas distinta según el mes | Comparación injusta entre meses | M | **No** | Catálogo de reglas y planogramas **versionado por vigencia** |
+| F4 | Discrepancias del documento (D1, D2, D4 de §2.8.7) | Ambigüedad en 3 casos | A | — | Confirmar con Haleon |
+
+#### G. Validación
+
+| # | Falla | Efecto | Prob. | ¿Se nota sola? | Mitigación |
+|---|---|---|---|---|---|
+| G1 | La verdad de campo usa otra edición de reglas, o se tomó en otro momento que la foto | Discrepancias falsas | M | **No** | Comparar solo foto y conteo del mismo momento; registrar la edición de reglas |
+| G2 | **Muestra pequeña** | Con 22 auditorías sin errores, el error real todavía podría ser de hasta **~13 %** (regla del tres: 3/22) | A | — | Reportar intervalos de confianza; sumar casos de laboratorio |
+| G3 | Fuga entre entrenamiento y prueba (misma tienda, mismo mes) | Métricas infladas | M | **No** | Leave-one-store-out |
+| G4 | La góndola de laboratorio es más fácil que la real | Optimismo | M | — | Reportarla por separado |
+
+#### H. Operación
+
+| # | Falla | Efecto | Prob. | ¿Se nota sola? | Mitigación |
+|---|---|---|---|---|---|
+| H1 | **Sesgo de automatización**: el auditor acepta sin mirar | Los errores del sistema se vuelven oficiales **y** el reentrenamiento aprende de ellos | **A** | **No** | **Auditoría ciega periódica**: una muestra de PDV cada mes se audita sin ver la propuesta. Vigilar tasas de aceptación sospechosamente altas |
+| H2 | Cambian las reglas o los planogramas y el catálogo no | Evaluación contra reglas viejas | M | **No** | Responsable de actualizar el catálogo y versión explícita |
+| H3 | **Esfuerzo desproporcionado para 11 PDV** | Se construye un sistema de 19 componentes que cuesta más que la auditoría manual | M | Sí | Medir cuánto tarda hoy una auditoría; empezar por un MVP (4.2.4) |
+
+### 4.2.3 Las 10 fallas más peligrosas
+
+Ordenadas por **efecto sobre el dictamen × probabilidad × que sean silenciosas**:
+
+| # | Falla | Por qué está arriba |
+|---|---|---|
+| 1 | **H1 · Sesgo de automatización** | Silenciosa, probable, y **corrompe el ciclo de datos**: el sistema termina reentrenándose con sus propios errores |
+| 2 | **A1 / A3 · Fotos solapadas o exhibición repartida** | Doble conteo o entrepaños "ausentes"; la unidad de análisis estaba mal definida (foto en vez de PDV) |
+| 3 | **C1 · Cajas idénticas fusionadas o partidas** | Es la métrica central; una cara voltea el dictamen |
+| 4 | **B3 · Riel en el estante equivocado** | Arruina el entrepaño completo sin marcar nada |
+| 5 | **E3 / E4 · Sesgo hacia lo esperado** (planograma **y** vecinos) | El voto de vecinos tenía el mismo riesgo que el planograma y no tenía salvaguarda |
+| 6 | **D1 · Producto Haleon fuera de la galería** | Ya pasó en una de las 3 fotos de ejemplo (Advil Teens) |
+| 7 | **F1 / F2 · Reglas de criterio y fórmula desconocida** | Parte del dictamen no es automatizable hoy |
+| 8 | **SU5 / G1 · Reglas escritas ≠ práctica del auditor** | Toda la validación depende de esto |
+| 9 | **E1 · Ficha desactualizada** | Silenciosa; todos los mínimos salen mal |
+| 10 | **D3 · Competidor parecido aceptado** | Caras de más y alerta perdida a la vez |
+
+### 4.2.4 Cambios de diseño que salen de este análisis
+
+1. **La unidad de análisis es la medición mensual del PDV, no la foto.** Varias fotos se asocian a los entrepaños que cubren, se deduplican, y la salida distingue **"no visible"** de **"ausente"**. *(A1, A2, A3)*
+2. **El tipo de entrepaño se decide por acuerdo entre riel y contenido**, no solo por el riel. Si discrepan, se marca. *(B1, B2, B3)*
+3. **Verificación de conteo por ancho, independiente del detector.** Si se conoce la clase de un bloque y el ancho típico de su caja, el ancho del bloque predice cuántas caras tiene. Si la predicción no coincide con lo detectado, se marca el bloque. Es una segunda opinión geométrica justo donde el detector es débil. *(C1, C3)*
+4. **Toda información de contexto es un prior y se trata igual.** Esto vale para el planograma y para el voto de vecinos: solo desempata entre candidatos cercanos y nunca cambia el grupo de una caja segura. *(E3, E4)*
+5. **La salida separa "cumple el mínimo" de "difiere del planograma".** Son dos preguntas distintas y el planograma a veces pide más que el mínimo. *(E5)*
+6. **Las reglas de criterio siempre van al auditor.** El motor no las resuelve. *(F1)*
+7. **Reglas, planogramas y fichas versionados por mes.** Edición SWAT, vigencia de cubos y categoría del PDV en cada medición. *(F3, E1, H2)*
+8. **La galería cubre todo el portafolio Haleon OTC**, no solo los SKUs del plan. Lo que no está en el plan es "otro Haleon", no intruso. *(D1)*
+9. **Auditoría ciega periódica** para medir el sesgo de automatización y conservar etiquetas independientes. *(H1, SU10)*
+10. **Cuidado Oral y Today como exhibiciones aparte**, con su propio tratamiento. *(B4)*
+11. **Un MVP antes del pipeline completo.** Con 11 PDV, la primera versión útil puede ser: encontrar entrepaños, contar cajas, proponer la identidad y aplicar los mínimos, con el auditor confirmando con un clic. La fusión con OCR, la calibración fina de intrusos y la decodificación con planograma se agregan cuando los datos muestren que hacen falta. Antes de construir, **medir cuánto tarda hoy una auditoría manual**: es la línea base del valor. *(H3, SU12)*
+
+### 4.2.5 Qué pueden confirmar o refutar los registros de auditoría
+
+Los registros que van a llegar atacan directamente varias de estas fallas:
+
+| Pregunta | Falla o supuesto |
+|---|---|
+| ¿Cuentan caras por grupo como la tabla del documento? ¿Cómo tratan apilados, cajas de lado y reglas de criterio? | SU5, SU6, SU11, F1 |
+| ¿Qué edición de reglas aplicaba en cada registro? ¿Antes o después de julio? | SU7, F3, G1 |
+| ¿La categoría o el mueble de algún PDV cambió entre los dos registros? | SU4, E1 |
+| ¿Cómo se calcula el puntaje de exhibición? ¿El orden resta? | F2, §6.13, §6.15 |
+| ¿Traen fotos? ¿Del mismo momento que el conteo? ¿Cuántas por PDV? | A1, A3, G1 |
+| ¿Qué grupos fallan más? ¿Cada cuánto aparece producto no-Haleon? | Priorización de C1, tasa base de §2.7.5 |
 
 ---
 
@@ -803,14 +1179,14 @@ Foto de góndola
 | # | Componente | Base / punto de partida | Estrategia | Datos necesarios | Esfuerzo |
 |---|---|---|---|---|---|
 | C1 | **Validador de calidad de imagen** | — | **Construir** (reglas: resolución, blur, ángulo, riel visible) | Ninguno | Bajo |
-| C2 | **Detector de estructura** (rieles, cenefas, montantes, cubos) | Detector ligero pre-entrenado en COCO | **Reentrenar** (fine-tune, 4 clases) | ~200-300 imgs anotadas | Bajo |
-| C3 | **Clasificador de riel** (¿cuál de los N Haleon?) | Embeddings del backbone C6 | **Usar tal cual** + galería de plantillas | 5-10 crops por riel | Muy bajo |
+| C2 | **Detector de estructura** (montantes, cubos, letrero HALEON) | Detector ligero pre-entrenado en COCO, o entradas de galería | **Reentrenar** solo si hace falta | Pocas decenas de fotos | Bajo |
+| C3 | **Emparejador de rieles** (identidad, rectificación y escala) | SuperPoint + LightGlue (o RoMa) contra una galería de artes de rieles | **Usar tal cual**; la galería se actualiza por campaña | Arte de cada riel, actual e histórico | Bajo |
 | C4 | **Delimitador de entrepaño asignado** | — | **Construir** (geometría: riel × montantes × nivel superior) | Reglas + validación manual | **Medio — crítico** |
 | C5 | **Rectificación por entrepaño** | OpenCV, homografía de 4 puntos | **Usar tal cual** (geometría clásica) | Ninguno | Bajo |
 | C5b | *Plan B rectificación* | ShelfRectNet | **Reentrenar** si C5 falla | ~1-2k imgs con esquinas | Medio |
 | C6 | **Detector de facings** | Pesos pre-entrenados en **SKU-110K** | **Reentrenar** (fine-tune, 1 clase) | ~300-500 imgs anotadas | Medio |
-| C6b | Cabeza de profundidad: **facing frontal / facing elevado en grada / back-stock** | Cabeza auxiliar sobre C6 | **Construir + entrenar** | Etiqueta de 3 valores en C6 | **Medio** — subió de Bajo tras §2.7.4 |
-| C7 | **Backbone de embeddings** | **DINOv3** o SigLIP2 | **Reentrenar** (fine-tune con ArcFace/Proxy-Anchor) | Galería de crops de ~25-30 SKUs Haleon | **Alto — núcleo del proyecto** |
+| C6b | Estructura del entrepaño: **columnas, apilado, parado, frontal / grada / fondo** + verificación de conteo por ancho | Geometría sobre el entrepaño rectificado | **Construir** reglas; cabeza aprendida solo si las reglas no alcanzan | Etiquetas de estructura en F1 | **Medio** |
+| C7 | **Backbone de embeddings** | **DINOv3** o SigLIP2 | Sin ajustar al inicio; **reentrenar** (ArcFace/Proxy-Anchor) cuando haya recortes reales | Galería de ~24 clases visuales + portafolio Haleon completo como "otro Haleon" | **Alto — núcleo del reconocimiento** |
 | C8 | **Índice vectorial** | FAISS / HNSW | **Usar tal cual** | — | Muy bajo |
 | C9 | **Calibrador de umbral de rechazo** | — | **Construir** (curva P/R sobre set de negativos) | **Set de negativos curado** (competencia + clutter) | Medio |
 | C10 | **OCR sobre el crop** | PaddleOCR / DocTR / TrOCR | **Usar tal cual** al inicio | Opcional | Bajo |
@@ -821,14 +1197,17 @@ Foto de góndola
 | C15 | **Motor de alertas** (S4) | — | **Construir** (umbral + reglas de supresión de ruido) | Set de negativos de C9 | Medio |
 | C16 | **Taxonomía de SKU y grupos** | — | **Construir** (artefacto de datos: SKU → grupo → entrepaño) | Plan Victoria §2.8 | Bajo — ya definida en el documento |
 | C17 | *Generador de sintéticos* | Blender + packshots | **Construir**, solo si faltan ejemplos | Packshots de catálogo | Alto — probablemente innecesario |
-| C18 | **Ficha de PDV** | — | **Construir** (maestro de datos) | Categoría, región, variante de cubo y tipo de mueble de cada uno de los 11 PDV | Muy bajo |
-| C19 | **Catálogo de planogramas** | — | **Construir** (artefacto de datos: secuencias estructuradas) | Los ~31 planogramas de §2.8.7 | Bajo — transcripción ya hecha |
+| C18 | **Ficha de PDV**, versionada por mes | — | **Construir** (maestro de datos) | Categoría, región, variante de cubo y tipo de mueble de cada uno de los 11 PDV, por mes | Muy bajo |
+| C19 | **Catálogo de planogramas y reglas**, versionado por vigencia | — | **Construir** (artefacto de datos: secuencias estructuradas + edición SWAT) | Los ~31 planogramas de §2.8.7 | Bajo — transcripción ya hecha |
+| C20 | **Agregador de la medición del PDV** | — | **Construir**: asocia varias fotos a entrepaños, deduplica, distingue "no visible" de "ausente" | — | Medio |
+| C21 | **Muestreo de auditoría ciega** | — | **Construir** (proceso + herramienta): una muestra mensual de PDV se audita sin ver la propuesta | — | Bajo |
 
 ### Resumen ejecutivo
 
-- **Se usa tal cual:** rectificación clásica (C5), índice vectorial (C8), OCR (C10), clasificador de riel por galería (C3).
-- **Se reentrena:** detector de estructura (C2), detector de facings (C6), **backbone de embeddings (C7 — el grueso del esfuerzo de ML)**.
-- **Se construye desde cero:** validador de calidad (C1), **delimitador de entrepaño (C4)**, calibrador de umbral (C9), fusión visual-texto (C11), re-ranking (C12), los tres motores de negocio (C13, C14, C15) y tres artefactos de datos: taxonomía (C16), ficha de PDV (C18) y catálogo de planogramas (C19).
+- **Se usa tal cual:** emparejador de rieles (C3), rectificación clásica (C5), índice vectorial (C8), OCR (C10).
+- **Se reentrena:** detector de facings (C6), **backbone de embeddings (C7)** cuando haya recortes reales; detector de estructura (C2) solo si hace falta.
+- **Se construye desde cero:** validador de calidad (C1), **delimitador de entrepaño (C4)**, estructura del entrepaño (C6b), calibrador de umbral (C9), fusión visual-texto (C11), re-ranking (C12), los tres motores de negocio (C13, C14, C15), el agregador de la medición (C20), el muestreo de auditoría ciega (C21) y tres artefactos de datos: taxonomía (C16), ficha de PDV (C18) y catálogo de planogramas (C19).
+- **MVP (§4.2.4):** C1, C3, C4, C5, C6, C6b, C7 sin ajustar, C13, C16, C18, C19, C20. El resto entra cuando los datos lo justifiquen.
 - **No se entrena nada multiclase end-to-end. No se construye galería de competencia.**
 
 ### Componentes eliminados por el reencuadre
@@ -884,7 +1263,7 @@ Preguntas derivadas:
 
 > ⚠️ **Evidencia de §2.7.1:** el riel **no dicta qué SKUs van encima**. En E1 hay Centrum y Scott sobre un riel de Dolex Gripa. El riel sirve como delimitador geométrico, pero **usar su marca para validar el contenido generaría falsas alertas sobre producto Haleon legítimo**.
 
-**Estado:** ⬜ pendiente — bloquea C4, que bloquea todo lo demás
+**Estado:** 🟡 parcial — el Plan Victoria asocia cada riel a un tipo de entrepaño (§2.8.4) y en el mueble multimarca todo es Haleon. Sigue abierto: rieles ausentes o de otra campaña, riel en el estante equivocado, y Cuidado Oral / Today sin riel. Decisión v6: el tipo de entrepaño sale del **acuerdo entre riel y contenido** (§4.2.4).
 
 ### 6.2 ¿Cuál es la unidad de participación?
 
@@ -900,7 +1279,7 @@ El documento de participación objetivo probablemente ya implica una de estas. *
 
 > ⚠️ **Medido en §2.7.3:** sobre el entrepaño E2 de la foto canónica, Dolex Rápida Acción da **15.4 % por facings** vs **26.3 % por lineal**, y **intercambia el primer lugar** con Dolex Niños 2+. La definición no ajusta los números: cambia cuál SKU es el dominante, y con ello la categoría de la tienda.
 
-**Estado:** ⬜ pendiente — depende del documento de participación. **Máxima urgencia junto con §6.1**
+**Estado:** ✅ resuelta en §2.8.3 — **número de caras** por grupo contra un mínimo.
 
 ### 6.3 ¿Cómo se convierte la desviación en categoría de cumplimiento?
 
@@ -910,7 +1289,7 @@ El documento de participación objetivo probablemente ya implica una de estas. *
 - ¿Las alertas de intruso penalizan la categoría, o son una salida independiente?
 - ¿Hay umbral de tolerancia? (ej. ±3 puntos porcentuales se considera cumplido)
 
-**Estado:** ⬜ pendiente — define C14 por completo
+**Estado:** 🟡 parcial — las categorías son Diamante, Oro, Plata y Bronce, y son **de inscripción**: el sistema no las asigna (§2.8.2). Lo que queda abierto pasó a §6.13 (fórmula del puntaje) y §6.15 (si el orden puntúa).
 
 ### 6.4 ¿Cuál es la lista exacta de SKUs del documento de participación?
 
@@ -920,7 +1299,7 @@ Esto define literalmente las clases del modelo. Casos concretos a resolver:
 - ¿Advil Espalda y Cuello y Advil Max son distintos?
 - ¿Qué pasa con un SKU Haleon presente en el entrepaño pero **ausente del documento**? ¿Cuenta en el denominador? ¿Genera alerta?
 
-**Estado:** ⬜ pendiente — bloquea C16 y la anotación de la galería
+**Estado:** ✅ resuelta en §2.8 y §4.1.1 — Centrum se mide como un grupo; Niños 2+ y 7+ son SKUs distintos del mismo grupo; Espalda y Cuello y Max son grupos distintos; un SKU Haleon fuera del plan es **referencia adicional permitida**, no intruso.
 
 ### 6.5 ¿Qué se hace con un facing parcialmente dentro del entrepaño?
 
@@ -942,13 +1321,13 @@ Y en vertical: un producto que sobresale del entrepaño hacia arriba.
 
 Si solo especifica proporciones, Needleman-Wunsch se descarta y C12 se simplifica.
 
-**Estado:** ⬜ pendiente
+**Estado:** ✅ resuelta en §2.8.7 — el planograma **sí** especifica orden de izquierda a derecha, contigüidad de bloques y posición vertical (apilado, parado). Lo que falta es si el orden **puntúa** (§6.15).
 
 ### 6.7 ¿Cuál es el costo relativo de cada tipo de error en la alerta de intruso?
 
 Define el punto de operación del umbral de C9:
 - **Falsa alerta** (Haleon legítimo marcado como intruso): manda a alguien a revisar un entrepaño correcto. Costo operativo, pérdida de confianza en el sistema.
-- **Alerta perdida** (intruso contado como Haleon): infla el mix y oculta un incumplimiento real.
+- **Alerta perdida** (intruso contado como Haleon): suma caras falsas a un grupo y oculta un incumplimiento real.
 
 ¿Cuál duele más al negocio?
 
@@ -972,7 +1351,7 @@ Derivada de §2.7.2. El riel abarca el módulo completo; los productos ocupan me
 
 Son sistemas de incentivos distintos y dan categorías distintas para la misma foto.
 
-**Estado:** ⬜ pendiente — debería estar implícito en el documento de participación
+**Estado:** ✅ ya no aplica — el Plan Victoria mide caras contra mínimos, no porcentajes. Los huecos se reportan aparte (S5).
 
 ### 6.10 ¿Cómo se mide un exhibidor escalonado (grada)?
 
@@ -985,7 +1364,7 @@ Derivada de §2.7.4. El bloque Centrum de la foto canónica tiene SKUs distintos
 
 Esto también define la etiqueta de anotación de C6b: hay que distinguir **facing elevado en grada** (cuenta) de **back-stock detrás de una fila** (no cuenta), que visualmente se parecen.
 
-**Estado:** ⬜ pendiente
+**Estado:** ✅ resuelta en §2.8.5 — el plan define qué SKUs pueden contarse apilados. Queda abierta la regla de criterio de pediátricos ("solo si los 16 frascos no caben"), que va al auditor (§4.2, F1).
 
 ### 6.11 ¿Cuál es la tasa base real de intrusos?
 
@@ -997,7 +1376,7 @@ Derivada de §2.7.5. En la foto canónica hay **cero intrusos** en los tres entr
 
 Sin este dato no se puede fijar el punto de operación del umbral (C9).
 
-**Estado:** ⬜ pendiente — pedir histórico de auditorías manuales
+**Estado:** ⬜ pendiente — se estimará con los registros de auditoría que van a llegar. Al ser un apoyo, una alerta falsa cuesta una revisión, no un pago (§4.1.6).
 
 ### 6.12 ¿Hay que distinguir la presentación de Dolex Avanzado?
 
@@ -1005,7 +1384,7 @@ Derivada de §2.8.5. El alcance dice "sin presentación", pero el Plan Victoria 
 - Distinguir x10 de x100/x200 solo para este SKU (las cajas difieren mucho en tamaño, puede ser viable).
 - No validar apilados de Dolex Avanzado y contarlos como una sola cara (conservador).
 
-**Estado:** ⬜ pendiente
+**Estado:** 🟡 propuesta en §4.1.1 — Avanzado x10 y Rápida Acción son empaques distintos (caja pequeña vs caja grande), así que se tratan como dos clases visuales sin leer la presentación. Falta confirmación de Haleon.
 
 ### 6.13 ¿El indicador de exhibición es binario o proporcional?
 
@@ -1030,10 +1409,10 @@ El planograma prescribe secuencia y posición (§2.8.7). ¿Un entrepaño con el 
 | Pregunta anterior | Resolución |
 |---|---|
 | ¿Alcance de categoría y denominador del SoS? | ✅ El entrepaño asignado. No la categoría completa |
-| ¿Granularidad de identificación? | ✅ Nivel SKU/variante. **Sin presentación** |
+| ¿Granularidad de identificación? | ✅ ~24 clases visuales fijadas por las reglas (§4.1.1). **Sin presentación** |
 | ¿Hay que clasificar competencia? | ✅ No. Solo rechazo binario → alerta |
-| ¿Existe planograma digital de referencia? | ✅ Sí — el documento de participación. Pero especifica proporciones, no posiciones (a confirmar en §6.6) |
-| ¿Tamaño del catálogo? | ✅ ~25-30 SKUs Haleon tras colapsar presentaciones |
+| ¿Existe planograma digital de referencia? | ✅ Sí — el Plan Victoria: ~31 planogramas con mínimos, orden y posición (§2.8.7) |
+| ¿Tamaño del catálogo? | ✅ 25 SKUs OTC y vitaminas + 11 de Cuidado Oral + 6 Today en el plan, más el resto del portafolio Haleon como "otro Haleon" |
 
 ---
 
@@ -1042,32 +1421,53 @@ El planograma prescribe secuencia y posición (§2.8.7). ¿Un entrepaño con el 
 ### 7.1 Protocolo de captura
 
 1. **Sin recompresión.** App propia, envío como archivo, o carga directa. Mínimo 8 MP. **Nunca WhatsApp como foto.**
+   > **Definido el 2026-10-02:** el equipo de campo enviará las fotos **como archivo** a un grupo, y luego se suben al proyecto. Si el grupo es de WhatsApp, deben enviarse con la opción **Documento**, no como foto o imagen; así llegan con la resolución original y con EXIF (fecha y hora de la toma), que sirve para enlazar cada foto con su registro de auditoría.
 2. **Encuadre que cubra todos los entrepaños asignados**, cámara perpendicular al plano, a media altura del bloque asignado.
 3. **El riel completo, de borde a borde, visible en cada toma.** Sin riel no hay identificación de entrepaño, ni rectificación, ni escala. Es requisito duro.
 4. Si los entrepaños asignados no caben → una toma por entrepaño, o tomas con ~40% de solape.
 5. **Sin flash** sobre empaques satinados.
 6. **Test de aceptación en sitio:** ¿se lee la palabra de variante en una caja Dolex ("FORTE", "ActivGel", "Avanzado")? Si no, repetir la toma.
 
-> El test de la palabra de variante reemplaza al antiguo test del Centrum, que era más exigente porque apuntaba a la presentación. Sigue siendo un criterio binario y verificable sin saber de ML. *(Si §6.4 confirma que las variantes de Centrum son SKUs distintos, el listón vuelve a subir.)*
+> El test de la palabra de variante reemplaza al antiguo test del Centrum, que era más exigente porque apuntaba a la presentación. Sigue siendo un criterio binario y verificable sin saber de ML. *(El Plan Victoria confirmó que Centrum se mide como un solo grupo, así que el listón no vuelve a subir.)*
+7. **Todo lo de la marca en la foto:** cada toma debe incluir todos los entrepaños Haleon del PDV, incluido el de Cuidado Oral / Today si existe.
+
+### 7.1.1 Organización de las fotos y los registros
+
+Las fotos reales y los registros de auditoría son **datos**, no documentación: no se versionan en Git (peso, y contienen información de PDV y de pagos). Viven en `datos/`, excluida por `.gitignore`.
+
+```
+datos/
+  auditorias/          registros de auditoría tal como llegan
+  fotos/
+    <AAAA-MM>/         mes de medición
+      <codigo_pdv>/    un directorio por PDV
+        <codigo_pdv>_<AAAA-MM-DD>_<n>.jpg
+```
+
+- `codigo_pdv` es el mismo identificador del PDV que use el registro de auditoría, para poder cruzar foto y conteo del auditor sin ambigüedad.
+- Se conservan los archivos originales sin editar. Cualquier recorte o anotación va en otra carpeta.
 
 ### 7.2 Estrategia de anotación por fases
 
-| Fase | Qué se anota | Volumen estimado | Truco de eficiencia |
+> **Recalibrado en v6** al volumen real: 11 PDV ≈ 20-30 fotos al mes. Los volúmenes de v2 (300-500 imágenes) no son alcanzables con fotos del programa y no hacen falta para ajustar modelos pre-entrenados.
+
+| Fase | Qué se anota | Volumen realista | Truco de eficiencia |
 |---|---|---|---|
-| F0 | Rieles, cenefas, montantes | ~200-300 imgs | Objetos grandes y pocos → rápido |
-| F0b | **Polígono del entrepaño asignado** | mismo set | Validación humana de la hipótesis §6.1 |
-| F1 | Cajas de facings dentro del entrepaño | ~300-500 imgs | Pseudo-labels de modelo SKU-110K, solo corregir → 5-10× más rápido |
-| F1b | Atributo frontal/fondo | mismo set | Binario sobre F1 |
-| F2 | **Galería Haleon** (~25-30 SKUs) | ~50 crops por SKU | Clustering de embeddings sin entrenar → el anotador valida clusters completos |
-| F2b | **Set de negativos** | ~500-1000 crops | Competencia + clutter + fondo. **No se etiquetan por SKU**, solo como "no-Haleon". Sirven para calibrar C9 |
-| F3 | Active learning | continuo | Priorizar crops cerca del umbral de rechazo y detecciones de score bajo |
+| F0 | **Rieles**: solo hace falta su arte, no anotarlos | 1 arte por riel, actual e histórico | Pedir los artes a Haleon; si no, recortarlos de fotos |
+| F0b | **Entrepaños**: tipo y límites | Todas las fotos que lleguen (pocas) | Validación humana de §6.1 |
+| F1 | **Cajas** dentro de los entrepaños, con su estructura (columna, nivel de apilado, parado, frente/fondo/grada) | 30-60 fotos ≈ 1.500-3.500 cajas en los primeros 2-3 meses, más laboratorio y droguerías fuera del programa | Pre-anotación con SKU-110K y SAM 3; el anotador solo corrige |
+| F2 | **Galería**: ~24 clases + portafolio Haleon completo como "otro Haleon" | ~50 vistas por clase | Jornada de captura con productos comprados (§4.1.5) + recortes reales agrupados por similitud |
+| F2b | **Negativos**: competencia y fondo | Unos cientos de recortes | Salen gratis de las fotos: todo lo que está fuera de los entrepaños Haleon |
+| F3 | **Correcciones del auditor** + **auditoría ciega** | Continuo | Las correcciones entran como etiquetas; las de la auditoría ciega son las únicas independientes del sistema (§4.2, H1) |
 
 **Nota sobre F2b:** este set es nuevo y es consecuencia directa del reencuadre. Sin él no hay forma de calibrar el umbral de intruso, y la literatura advierte que sin ejemplos que mapeen a "rechazar" el modelo asigna todo al SKU conocido más cercano.
 
 ### 7.3 Reglas de partición de datos
 
-- **Split de validación por tienda/cadena, NUNCA aleatorio por imagen.** Con fotos casi idénticas, el split aleatorio infla métricas y oculta el sobreajuste al layout.
-- Holdout de tienda nunca vista para medir generalización real.
+- **Split por tienda, NUNCA aleatorio por imagen.** Con fotos casi idénticas, el split aleatorio infla métricas y oculta el sobreajuste al layout.
+- Con 11 PDV: **leave-one-store-out** (entrenar con 10, evaluar con la restante, rotando).
+- Fotos de droguerías fuera del programa: solo en entrenamiento, nunca en la evaluación de cumplimiento.
+- La góndola de laboratorio se reporta como conjunto aparte.
 - Los sets adversariales **Tipo A** y **Tipo B** (§2.6) se reportan por separado.
 
 ### 7.4 Aumentos de datos requeridos por la evidencia
@@ -1077,26 +1477,29 @@ El planograma prescribe secuencia y posición (§2.8.7). ¿Un entrepaño con el 
 - Variación de **temperatura de color** e iluminación
 - **Perspectiva** hasta ~30°
 - Degradación por **compresión JPEG** — robustez ante el canal
-- **Variación de proporciones de caja** dentro de una misma etiqueta de SKU, para que el modelo no se apoye en el tamaño (presentaciones colapsadas)
+- **Variación de proporciones de caja** solo dentro de clases que agrupan varios formatos (Advil Max x10 y x72). **No** entre Dolex Rápida Acción y Avanzado x10, donde el tamaño sí distingue la clase (§4, notas de diseño)
 
 ---
 
 ## 8. Métricas
 
-> La métrica que define el éxito es **si la tienda recibe la categoría correcta**, no el mAP.
+> La métrica que define el éxito es **si el sistema dictamina cumple / no cumple igual que el auditor, grupo por grupo**, y si le ahorra tiempo. No el mAP. *(La "categoría correcta" de v2 ya no aplica: la categoría es de inscripción.)*
 
 | Capa | Métrica | Por qué |
 |---|---|---|
 | Estructura | **Accuracy de identificación del entrepaño asignado** | Si falla, todo lo demás es ruido |
 | Detección | mAP@50 dentro del entrepaño | Estándar |
-| Detección | **MAE del conteo de facings por entrepaño** | Propaga directo al mix |
+| Detección | **MAE del conteo de caras por entrepaño** | Propaga directo al dictamen por grupo |
 | Reconocimiento | Top-1 sobre galería Haleon completa | — |
 | Reconocimiento | **Accuracy en set adversarial Tipo A** | El top-1 global lo dominan los SKUs fáciles |
 | **Alerta S4** | **Precisión y recall de alerta de intruso, medidos a la tasa base REAL** | Salida de negocio directa. Medirla sobre un set balanceado miente: a tasa base realista la precisión colapsa (§2.7.5) |
 | **Alerta S4** | **Tasa de falso positivo por facing** | Es el número que hay que empujar a ~0.06 % para tener precisión útil |
 | **Alerta S4** | **Curva P/R sobre set adversarial Tipo B** | Define el punto de operación del umbral |
 | Reconocimiento | Tasa de abstención | Un sistema que abstiene 5% vale más que uno que adivina todo |
-| Geometría | Error de escala px/cm por entrepaño | Afecta el mix si se mide en lineal |
+| Geometría | Error de escala px/cm por entrepaño | Solo para medir huecos en cm y el ancho del entrepaño de Cuidado Oral |
+| Estructura | **% de entrepaños "no visibles" vs "ausentes" bien distinguidos** | Evita dictar "no cumple" por un encuadre (§4.2, A2) |
+| Operación | **Tasa de aceptación sin cambios** y **discrepancia en la auditoría ciega** | Mide el sesgo de automatización (§4.2, H1) |
+| Valor | **Minutos por auditoría**, antes y después | Justifica el sistema con 11 PDV (§4.2, H3) |
 | **End-to-end** | **% de grupos con conteo de caras exacto** (y error medio en caras) | S1 — un error de una cara puede cambiar el cumplimiento |
 | **End-to-end** | **Accuracy de cumple / no cumple por grupo + matriz de confusión** | **S2 — la métrica que define si el producto sirve** |
 | **End-to-end** | Accuracy de la detección de faltantes, sustituciones y desorden contra el planograma | S3 |
@@ -1117,52 +1520,39 @@ El planograma prescribe secuencia y posición (§2.8.7). ¿Un entrepaño con el 
 |---|---|---|---|
 | R1 | **Entrepaño asignado mal identificado** | **Crítico — invalida todo el análisis** | Validación humana en F0b; regla de rechazo si no hay riel claro |
 | R2 | **Umbral de intruso mal calibrado** | Crítico — falsas alertas o incumplimientos ocultos | Set de negativos F2b + curva P/R + decisión de negocio §6.7 |
-| R3 | Confusión Dolofen ↔ Dolex (Tipo B) | Alto — alerta perdida + mix inflado | Set adversarial Tipo B en validación desde día 1 + OCR |
-| R4 | Canal de ingesta comprime las fotos | Alto (antes crítico) | Arreglar ingesta; el listón bajó al no requerir presentación |
-| R5 | Segunda fila contada como facing | Alto — infla el mix **y** puede disparar falsas alertas | Cabeza frontal/fondo explícita |
-| R6 | Documento de participación con taxonomía no distinguible visualmente | Alto | Cerrar §6.4 antes de anotar; negociar granularidad si hace falta |
+| R3 | Confusión Dolofen ↔ Dolex (Tipo B) | Alto — alerta perdida + caras de más | Set adversarial Tipo B en validación desde día 1 + OCR |
+| R4 | Canal de ingesta comprime las fotos | Medio (antes crítico, luego alto) | **Mitigado:** las fotos se enviarán como archivo (§7.1). Verificar con las primeras fotos que lleguen: resolución > 1600 px y EXIF presente |
+| R5 | Segunda fila contada como facing | Alto — infla el conteo **y** puede disparar falsas alertas | Geometría frente/fondo/grada (C6b) |
+| R6 | ~~Documento de participación con taxonomía no distinguible visualmente~~ | Cerrado | El Plan Victoria fijó una granularidad distinguible (§4.1.1) |
 | R7 | Sobreajuste a una cadena/layout | Alto | Split por tienda, holdout de cadena nunca vista |
-| R8 | Definición de unidad de participación cambia tras anotar | Alto — obliga a re-anotar | Cerrar §6.2 leyendo el documento, antes de F1 |
+| R8 | ~~Definición de unidad de participación cambia tras anotar~~ → **las reglas cambian entre ediciones SWAT** | Medio | Catálogo de reglas versionado por vigencia (C19) |
 | R9 | Ausencia o mala instalación del riel en la foto | Medio-alto — sin riel no hay entrepaño ni escala | Validador de calidad rechaza en sitio; definir fallback §6.1 |
 | R10 | Sticker de precio oculta la variante | Medio — falsa alerta | Aumento con oclusiones sintéticas |
-| R11 | Cajas idénticas contiguas mal separadas por NMS | Medio — sesga el mix | Supresión aprendida tipo Soft-IoU |
+| R11 | Cajas idénticas contiguas mal separadas por NMS | **Alto** (subió en v6: es la métrica central, §4.2 C1) — ±1 cara voltea el dictamen | Supresión aprendida tipo Soft-IoU + verificación por ancho |
 | R12 | Catálogo Haleon rota (rediseño de empaque) | Bajo-medio | Arquitectura desacoplada lo mitiga; definir proceso de alta en galería |
-| R13 | **Colapso de precisión de la alerta por tasa base baja** | **Crítico — mata la confianza del equipo de campo** | Punto de operación conservador, verificación en 2 etapas, abstención por defecto, evidencia visual en la alerta (§2.7.5) |
-| R14 | **Exhibidores escalonados mal interpretados** | Alto — sesga el mix y rompe el re-ranking | Etiqueta de 3 valores en C6b; anular voto de columna sin acuerdo del embedding (§2.7.4) |
+| R13 | **Colapso de precisión de la alerta por tasa base baja** | Alto (antes crítico: al ser un apoyo, una alerta falsa cuesta un clic, no un pago) | Punto de operación conservador, verificación en 2 etapas, abstención por defecto, evidencia visual en la alerta (§2.7.5) |
+| R14 | **Exhibidores escalonados mal interpretados** | Alto — sesga el conteo y rompe el re-ranking | Etiqueta de 3 valores en C6b; anular voto de columna sin acuerdo del embedding (§2.7.4) |
 | R15 | Usar la marca del riel para validar el contenido del entrepaño | Alto — falsas alertas sobre Centrum y Scott, que son Haleon legítimo | Prohibido por diseño: el riel delimita, no dicta pertenencia (§2.7.1) |
-| R16 | Asignación por tramo horizontal y no por entrepaño completo | Alto — cambia el denominador | Resolver §6.1; el hueco de E1 en la foto canónica es la señal ambigua |
+| R16 | ~~Asignación por tramo horizontal y no por entrepaño completo~~ | Cerrado | El Plan Victoria asigna entrepaños completos |
+| R17 | **Sesgo de automatización** del auditor | **Crítico** — silencioso y corrompe el reentrenamiento | Auditoría ciega periódica (C21) — §4.2, H1 |
+| R18 | **Doble conteo por fotos solapadas** o entrepaños fuera de encuadre | **Alto** | Agregador de la medición del PDV (C20) — §4.2, A1-A3 |
+| R19 | **Riel en el estante equivocado** | Alto — silencioso | Tipo de entrepaño por acuerdo riel + contenido — §4.2, B3 |
+| R20 | **Producto Haleon fuera de la galería** marcado como intruso | Alto — ya ocurrió en una foto de ejemplo | Galería con el portafolio completo — §4.2, D1 |
+| R21 | **Sistema desproporcionado para 11 PDV** | Medio | Medir tiempo actual de auditoría; MVP — §4.2, H3 |
+
+> El análisis completo de fallas, con probabilidad y detectabilidad, está en **§4.2**.
 
 ---
 
 ## 10. Fases propuestas
 
-### Fase 0 — Definición (actual)
-- **Obtener y leer el documento de participación objetivo** — es el insumo que cierra §6.2, §6.3, §6.4 y §6.6
-- Cerrar §6.1 (identificación del entrepaño) — es lo que bloquea el diseño de C4
-- Construir taxonomía de SKU (C16)
-- Definir protocolo de captura y arreglar canal de ingesta
+> **Superada en v5.** La ruta vigente está en **§4.1.7**, con los ajustes de v6 en §4.2.4: medir antes el tiempo actual de auditoría y apuntar F1 a un MVP.
 
-### Fase 1 — Validación de hipótesis
-Objetivo: confirmar con evidencia, no con suposición, que el enfoque se sostiene.
-- ¿El riel identifica de forma fiable el entrepaño asignado? → revisar sobre un lote de fotos reales
-- ¿El backbone off-the-shelf separa los SKUs Haleon entre sí? (Tipo A)
-- ¿Rechaza Dolofen frente a Dolex? (Tipo B)
-- ¿La escala px/cm desde el riel es consistente entre fotos?
-
-Salida: saber si el cuello de botella es la identificación del entrepaño, el reconocimiento o el rechazo.
-
-### Fase 2 — Dataset
-- Anotación F0 → F0b → F1 → F2 → F2b según §7.2
-- Congelar splits y sets adversariales Tipo A y Tipo B
-
-### Fase 3 — Modelos
-- C2 detector de estructura · C6 detector de facings · C7 backbone de embeddings
-
-### Fase 4 — Motores de negocio
-- C4 delimitador · C9 calibrador de umbral · C13 participación · C14 categorización · C15 alertas
-
-### Fase 5 — Robustez y escala
-- Active learning, nuevas cadenas, proceso de alta de SKUs
+Estado de la antigua Fase 0:
+- ✅ Documento de participación obtenido y transcrito (Plan Victoria, §2.8)
+- 🟡 Identificación del entrepaño: parcial (§6.1)
+- ✅ Taxonomía de SKU y grupos definida (§4.1.1)
+- 🟡 Canal de ingesta: definido (archivo), falta verificar con fotos reales
 
 ---
 
@@ -1174,6 +1564,10 @@ Salida: saber si el cuello de botella es la identificación del entrepaño, el r
 |---|---|---|
 | 2026-09-22 | v1 | Planteamiento inicial: SoS de Haleon vs competencia sobre la categoría completa |
 | 2026-09-22 | **v2** | **Reencuadre:** la competencia es Haleon vs Haleon dentro de entrepaños asignados. La competencia externa solo genera alerta de intruso, no se clasifica ni se cuenta. Se elimina el requisito de presentación. Salida principal pasa a ser una categoría de cumplimiento contra un documento de participación objetivo |
+| 2026-10-05 | **v6.1** | Repositorio reorganizado (`docs/`, `web/`, `datos/`). **Primer desarrollo de la app web** con datos de demostración. Al implementar el motor de reglas se verificó que los 16 planogramas cumplen sus mínimos solo con los supuestos D4 y D6; D6 es una discrepancia nueva del documento. El análisis de fallas de v6 queda pendiente de validar |
+| 2026-10-05 | **v6** | **Análisis de fallas desde cero** (§4.2): 12 supuestos que pueden ser falsos, ~45 fallas por etapa y las 10 más peligrosas. Cambios de diseño: la unidad de análisis es la medición del PDV y no la foto; tipo de entrepaño por acuerdo riel + contenido; verificación de conteo por ancho; el voto de vecinos es un prior con las mismas salvaguardas; separar "cumple el mínimo" de "difiere del planograma"; reglas de criterio siempre al auditor; reglas y fichas versionadas; galería con el portafolio completo; auditoría ciega; MVP primero. **Consolidación del documento:** resumen vigente (§0.1) y corrección de ~20 afirmaciones de versiones anteriores que ya no eran ciertas |
+| 2026-10-02 | **v5.1** | El sistema será un **apoyo para clasificar**, no un dictamen automático. Las fotos llegarán como archivo (sin recompresión). Se compartirán los 2 últimos registros de auditoría como primera verdad de campo. Se define la carpeta `datos/` fuera de Git |
+| 2026-10-02 | **v5** | Estrategia de modelado con el Plan Victoria (§4.1): la salida del modelo es la **estructura** del entrepaño y el cumplimiento se deriva por reglas; la granularidad visual la fijan las reglas (~24 clases); el planograma se usa como información previa **solo para desempatar**, con salvaguardas contra el sesgo de confirmación; rieles por emparejamiento de plantillas; estrategia de datos más allá de los 11 PDV; modo sombra antes de afectar pagos |
 | 2026-10-02 | **v4.2** | Se transcriben los planogramas de **Costa** (Diamante, Oro), las **variantes con cubo** (AdviTabs y Gripa Max: cambian el orden de los entrepaños de Advil y antigripales) y el **mueble multimarca**. Se define el catálogo de ~31 planogramas de referencia indexados por categoría × región × variante de cubo × tipo de mueble. Se alinean §1, §4, §5 y §8 con el Plan Victoria: salen el mix porcentual y la asignación de categoría; entran conteo de caras, mínimos, planograma y puntaje de exhibición. Nuevos componentes C18 (ficha de PDV) y C19 (catálogo de planogramas) |
 | 2026-10-02 | **v4.1** | Se transcriben los planogramas de Diamante, Oro, Plata y Bronce (Total País): secuencia izquierda→derecha, apilados y parados por entrepaño (§2.8.7). El orden **sí** importa; Needleman-Wunsch vuelve a ser central; grupos anidados son disjuntos; el reconocimiento debe llegar a SKU para verificar el orden |
 | 2026-10-02 | **v4** | Se recibe el documento del **Plan Victoria** (§2.8). La medición es por **número de caras por grupo** contra mínimos por categoría (Diamante/Oro/Plata/Bronce) y región (Costa / resto del país), no por porcentajes. La categoría es de inscripción, no la asigna el sistema; el sistema alimenta el indicador de exhibición (50 de 100 pts). Reglas de apilado por SKU, cubos y orientación. 11 PDV en el programa hoy |
@@ -1192,7 +1586,25 @@ Salida: saber si el cuello de botella es la identificación del entrepaño, el r
 | 2026-09-22 | Rectificación **por entrepaño**, no global | §4 — la góndola no es plano perfecto |
 | 2026-09-22 | El **umbral de rechazo se calibra con un set de negativos**, se reporta como curva P/R | §3.4 — el softmax es mal detector de desconocidos |
 | 2026-09-22 | Sintéticos: refuerzo opcional, probablemente innecesario con ~25-30 SKUs | §3.6 |
-| 2026-09-22 | Needleman-Wunsch **degradado a opcional** | §3.5 — importan proporciones, no orden |
+| 2026-09-22 | Needleman-Wunsch **degradado a opcional** *(revertida el 2026-10-02)* | §3.5 — importan proporciones, no orden |
+| 2026-10-05 | La unidad de análisis es la **medición mensual del PDV** (varias fotos agregadas y deduplicadas), no la foto. La salida distingue "no visible" de "ausente" | §4.2 — A1, A2, A3 |
+| 2026-10-05 | El tipo de entrepaño se decide por **acuerdo entre riel y contenido** | §4.2 — B1, B2, B3 |
+| 2026-10-05 | **Verificación de conteo por ancho de bloque**, independiente del detector | §4.2 — C1, C3 |
+| 2026-10-05 | El **voto de vecinos** del re-ranking es un prior y lleva las mismas salvaguardas que el planograma | §4.2 — E4 |
+| 2026-10-05 | La salida separa **"cumple el mínimo"** de **"difiere del planograma"** | §4.2 — E5 |
+| 2026-10-05 | Las **reglas de criterio** (pediátricos, Voltaren, parados) no se automatizan: van al auditor | §4.2 — F1 |
+| 2026-10-05 | Reglas, planogramas y fichas **versionados por vigencia** | §4.2 — F3, E1 |
+| 2026-10-05 | La galería cubre el **portafolio Haleon completo**; lo que no está en el plan es "otro Haleon", no intruso | §4.2 — D1 (Advil Teens en la foto 3) |
+| 2026-10-05 | **Auditoría ciega periódica** sobre una muestra de PDV | §4.2 — H1 |
+| 2026-10-05 | **MVP antes del pipeline completo**, y medir el tiempo actual de auditoría como línea base | §4.2 — H3 |
+| 2026-10-05 | "Modo sombra antes de afectar pagos" pasa a **validación en paralelo**: el sistema es un apoyo y no dictamina pagos. Corrige la decisión del 2026-10-02 | §4.1.6 |
+| 2026-10-02 | El modelo predice la **estructura** del entrepaño (columnas, pilas, clases, huecos); el cumplimiento lo calcula un motor de reglas determinista | §4.1.1 |
+| 2026-10-02 | Granularidad visual fijada por las reglas: ~24 clases + 3 estructurales. **No** se distinguen variantes de Centrum, Scott, AdviTabs, Sensodyne ni Today | §4.1.1 |
+| 2026-10-02 | El planograma se usa como información previa **solo para desempatar** entre candidatos visualmente cercanos; nunca cambia el grupo de una detección segura; toda discrepancia va a revisión | §4.1.3 — riesgo de sesgo de confirmación con pagos de por medio |
+| 2026-10-02 | **Descartado** el VLM como contador; permitido como asistente que explica | §4.1.2 — HoloCount: 20-49 % de conteo exacto en escenas densas |
+| 2026-10-02 | Rieles por **emparejamiento con plantilla** (SuperPoint + LightGlue) contra una galería de artes actualizable por campaña; riel → planograma por tipo de entrepaño | §4.1.4 — los artes de los rieles rotan entre campañas |
+| 2026-10-02 | Estructura vertical (apilado, parado, fondo) **por geometría** sobre el entrepaño rectificado antes de entrenar nada | §4.1.4 |
+| 2026-10-02 | **Modo sombra** obligatorio antes de que el sistema afecte pagos *(corregida el 2026-10-05: validación en paralelo)* | §4.1.6 |
 | 2026-10-02 | Needleman-Wunsch **restablecido como central**, por entrepaño, contra la secuencia del planograma del Plan Victoria. Revierte la decisión del 2026-09-22 | §2.8.7 — el planograma prescribe orden y posición |
 | 2026-10-02 | El riel **sí** identifica qué planograma aplica al entrepaño; sigue sin usarse para declarar intruso a un producto Haleon. Matiza la decisión del 2026-09-23 | §2.8.4 |
 | 2026-09-23 | **Prohibido** usar la marca del riel para validar qué SKUs hay encima | §2.7.1 — E1 tiene Centrum y Scott sobre un riel de Dolex Gripa |
@@ -1203,13 +1615,41 @@ Salida: saber si el cuello de botella es la identificación del entrepaño, el r
 
 ### Preguntas abiertas
 
+**Nuevas (v6.1) — salen de implementar el motor de reglas**
+- [ ] **D6** — ¿AdviTabs apilado sin cubo cuenta? Los planogramas sin cubo lo muestran, el texto no lo permite
+- [ ] Confirmar **D4** — los planogramas con cubo solo cumplen si el exhibidor de Espalda y Cuello cuenta como cara
+- [ ] ¿Una cara de un grupo **fuera de su entrepaño** (p. ej. Centrum en el entrepaño de Dolex) suma al mínimo del grupo? Hoy el motor no la suma y la marca
+
+**Nuevas (v6) — salen del análisis de fallas (§4.2)** *(pendientes: se validan con los registros de auditoría)*
+- [ ] ¿Cuántas fotos se toman por PDV? ¿Se solapan? ¿Cubren una góndola o varios muebles? *(A1, A3)*
+- [ ] ¿Dónde y cómo se exhiben **Cuidado Oral y Today**? ¿Today va en tira colgante? ¿Tienen riel? *(B4)*
+- [ ] ¿Una caja **de lado, rotada o de espaldas** cuenta como cara? *(SU11, C5)*
+- [ ] Con **6 o 7 entrepaños**, ¿el entrepaño duplicado cumple el mínimo por sí solo o se suma al original? *(B5)*
+- [ ] ¿Cómo aplica hoy el auditor las **reglas de criterio**: pediátricos apilados "si no caben", Voltaren "sin quitar espacio", parados "sin afectar visibilidad"? *(SU6, F1)*
+- [ ] ¿Qué **edición de reglas** (SWAT 1, 2, 3…) aplicaba en cada registro de auditoría? *(SU7, G1)*
+- [ ] ¿La categoría, el mueble o el cubo de un PDV **pueden cambiar** entre meses? *(SU4, E1)*
+- [ ] ¿Cuál es el **portafolio Haleon OTC completo** que puede aparecer en una droguería (Advil Teens, Caltrate, etc.)? *(SU8, D1)*
+- [ ] **¿Cuánto tarda hoy una auditoría manual** por PDV? *(H3)*
+- [ ] ¿Es viable una **auditoría ciega** mensual sobre una muestra de PDV? *(H1)*
+
 **Resueltas por el Plan Victoria (§2.8)**
 - [x] §6.0 — "marca" = Haleon, medido por grupos de familia
 - [x] §6.2 — unidad = número de caras
 - [x] §6.4 — lista de SKUs y grupos
-- [x] §6.6 — importa qué grupos van en qué entrepaño, no el orden
+- [x] §6.6 — el planograma **sí** prescribe orden y posición (§2.8.7). *(Corregido en v6: antes decía lo contrario)*
 - [x] §6.9 — no aplica (mínimos, no porcentajes)
 - [x] §6.10 — reglas de apilado explícitas por SKU
+
+**Nuevas (v5) — insumos para el modelo**
+- [x] ¿Existe histórico de auditorías? → **Sí**: se compartirán los 2 últimos registros de auditoría del plan
+- [x] ¿Cómo llegarán las fotos? → El equipo las envía **como archivo** a un grupo y se suben al proyecto
+- [ ] ¿El equipo de campo de Eficacia puede tomar fotos en droguerías **fuera** del programa?
+- [ ] ¿Los registros de auditoría traen fotos asociadas, o solo los conteos?
+- [ ] ¿Se pueden comprar unidades de cada SKU para la jornada de galería y la góndola de laboratorio?
+- [ ] ¿Haleon puede entregar packshots oficiales y los **artes de los rieles** en alta resolución?
+- [ ] ¿Cada cuánto rotan los artes de los rieles?
+- [x] ¿Afecta pagos directamente o es apoyo? → **Apoyo para clasificar**: el auditor decide (§4.1.6)
+- [ ] Confirmar con Haleon que Avanzado x10 y Rápida Acción son clases distintas (§6.12)
 
 **Nuevas (v4)**
 - [ ] §6.12 — ¿Distinguir Dolex Avanzado x10 para validar su apilado?
@@ -1224,30 +1664,27 @@ Salida: saber si el cuello de botella es la identificación del entrepaño, el r
 - [ ] Transcribir en detalle las secuencias del mueble multimarca desde el archivo fuente (se leyeron a baja resolución)
 - [ ] ¿Cómo se sabe la región (Costa / resto) y la categoría de cada PDV? → maestro de los 11 PDV
 
-**Bloqueantes previas aún abiertas**
-- [ ] §6.1 — ¿Cómo se identifica el entrepaño asignado? ¿El riel es fiable?
-- [ ] §6.2 — ¿Unidad de participación: lineal, facings o área?
-- [ ] §6.3 — ¿Cómo se convierte la desviación en categoría de cumplimiento?
-- [ ] §6.4 — ¿Lista exacta de SKUs del documento de participación?
-- [ ] **Conseguir el documento de participación objetivo** — cierra §6.2, §6.3, §6.4, §6.6
-
-- [ ] §6.9 — ¿El denominador es el ancho del riel o el espacio ocupado?
-- [ ] §6.10 — ¿Cómo se mide un exhibidor escalonado (bloque Centrum)?
+**Bloqueantes previas**
+- [ ] §6.1 — Identificación del entrepaño: 🟡 parcial (acuerdo riel + contenido; faltan Cuidado Oral, Today y rieles ausentes)
+- [x] §6.2 — Unidad: número de caras
+- [x] §6.3 — Categoría: de inscripción. Lo abierto pasó a §6.13 y §6.15
+- [x] §6.4 — Lista de SKUs y grupos
+- [x] Documento de participación: Plan Victoria, transcrito en §2.8
+- [x] §6.9 — No aplica
+- [x] §6.10 — Reglas de apilado por SKU
 
 **Importantes**
 - [ ] §6.5 — Regla de solape parcial en el borde del entrepaño
-- [ ] §6.6 — ¿El documento especifica orden, contigüidad o posición, además de proporciones?
-- [ ] §6.7 — ¿Qué error duele más: falsa alerta o alerta perdida?
-- [ ] §6.8 — Fotos por góndola e inferencia on-device vs servidor
-- [ ] §6.11 — ¿Cuál es la tasa base real de intrusos? (pedir histórico de auditorías)
+- [ ] §6.7 — ¿Qué error duele más: falsa alerta o alerta perdida? *(menos crítico al ser un apoyo)*
+- [ ] §6.8 — Fotos por PDV e inferencia en el teléfono o en servidor
+- [ ] §6.11 — Tasa base real de intrusos *(se estimará con los registros)*
 
 **Operativas**
-- [ ] ¿Cuál es el largo físico real del riel promocional? (necesario para la escala px/cm)
-- [ ] ¿Cuántas cadenas y formatos de góndola hay que cubrir?
-- [ ] ¿Cuántos entrepaños asignados hay por góndola? ¿Es constante?
-- [ ] ¿Hay acceso a packshots de catálogo para la galería inicial?
 - [ ] ¿Quién anota y con qué herramienta?
-- [ ] ¿Existe un histórico de auditorías manuales para validar contra verdad de campo?
+- [x] ~~¿Largo físico del riel?~~ → menos relevante: se cuentan caras, no cm. Solo sirve para medir huecos y el ancho de Cuidado Oral
+- [x] ~~¿Cuántas cadenas y formatos?~~ → droguerías independientes; formatos: góndola o mueble multimarca
+- [x] ~~¿Cuántos entrepaños por góndola?~~ → lo fija la categoría (§2.8.2)
+- [x] ~~¿Histórico de auditorías?~~ → llegan los 2 últimos registros
 
 ### Ideas parqueadas
 
@@ -1255,4 +1692,4 @@ Salida: saber si el cuello de botella es la identificación del entrepaño, el r
 - Detección open-vocabulary / por ejemplar (OWLv2, DINO-X, T-Rex2) para bootstrap de anotación. No como motor de producción.
 - Stitching multi-imagen (depende de §6.8).
 - Cumplimiento de material POP: ¿está instalado el riel correcto en el entrepaño correcto? Sale casi gratis de C3 y es una salida de negocio adicional.
-- Seguimiento temporal: comparar el mix de la misma tienda entre visitas para detectar deterioro de la ejecución.
+- Seguimiento temporal: comparar el conteo por grupo de la misma tienda entre meses para detectar deterioro de la ejecución.

@@ -2,7 +2,7 @@
 
 **Estado:** Definición · mockup v1
 **Última actualización:** 2026-10-02 (alineado con el Plan Victoria)
-**Prompt derivado:** [PROMPT_MOCKUP_V1.md](PROMPT_MOCKUP_V1.md)
+**Prompt derivado:** [PROMPT_MOCKUP_V1.md](PROMPT_MOCKUP_V1.md) · **Mockup generado:** [mockup-v1.html](mockup-v1.html) (generado con la versión del prompt previa al Plan Victoria)
 
 ---
 
@@ -81,7 +81,7 @@ Formato numérico es-CO: coma decimal, punto de miles (`26,3 %`, `1.248`).
 Tres cosas del proyecto son la misma forma, una barra horizontal:
 
 1. El logo de Haleon: su único elemento de color es el **travesaño horizontal de la E**.
-2. La góndola: su elemento estructural es el **riel promocional** bajo cada entrepaño, que además es el ancla de todo el pipeline de visión (ver `PLANTEAMIENTO.md` §2.4).
+2. La góndola: su elemento estructural es el **riel promocional** bajo cada entrepaño, que además es el ancla de todo el pipeline de visión (ver [PLANTEAMIENTO.md](../PLANTEAMIENTO.md) §2.4).
 3. El dato: el cumplimiento se lee **entrepaño por entrepaño, de izquierda a derecha**, y las categorías del Plan Victoria son literalmente un número de entrepaños (Diamante 5, Oro 4, Plata 3, Bronce 2).
 
 De ahí salen los principios del estilo:
@@ -136,7 +136,7 @@ Componentes seleccionados y su función en el producto:
 - [ ] Obtener los logos oficiales en SVG, versión positiva y negativa, de Haleon y Eficacia
 - [ ] Obtener las reglas de co-branding de Haleon para socios (área de resguardo, fondos permitidos, orden del lockup)
 - [ ] Confirmar si Haleon exige su tipografía corporativa en herramientas de socios
-- [x] Categorías: son las del Plan Victoria — **Diamante, Oro, Plata, Bronce** — y son de inscripción, no las calcula el sistema (ver `PLANTEAMIENTO.md` §2.8)
+- [x] Categorías: son las del Plan Victoria — **Diamante, Oro, Plata, Bronce** — y son de inscripción, no las calcula el sistema (ver [PLANTEAMIENTO.md](../PLANTEAMIENTO.md) §2.8)
 - [ ] Fórmula del puntaje de exhibición sobre 50 (pendiente con Haleon; los valores del mockup son ilustrativos)
 - [ ] Alinear o no con la identidad gráfica del Plan Victoria (verde neón, "La Tienda Perfecta", medallas metálicas). Decisión actual: el producto usa la identidad Haleon × Eficacia y representa los niveles con el glifo de entrepaños, no con medallas
 
