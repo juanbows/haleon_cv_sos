@@ -15,6 +15,7 @@ Sistema de visión por computador de apoyo a la auditoría de exhibición del **
 docs/
   PLANTEAMIENTO.md          documento vivo: alcance, evidencia, Plan Victoria, estrategia de modelado,
                             análisis de fallas, decisiones y preguntas abiertas
+  ARQUITECTURA_DATOS.md     diseño del almacenamiento y gestión de datos (Supabase)
   diseno/
     IDENTIDAD_VISUAL.md     paleta, tipografía y concepto visual
     PROMPT_MOCKUP_V1.md     prompt usado para el mockup

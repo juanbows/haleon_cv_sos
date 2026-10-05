@@ -2,7 +2,7 @@
 
 **Proyecto:** Haleon CV / Participación y Cumplimiento en Entrepaño
 **Estado:** Definición — pre-desarrollo. No se ha entrenado ni escrito código.
-**Última actualización:** 2026-10-05 (v6.1 — reorganización del repositorio, primer prototipo de la app web y discrepancia D6, ver §0.1 y §11)
+**Última actualización:** 2026-10-05 (v6.2 — diseño de la arquitectura de datos en Supabase, ver `ARQUITECTURA_DATOS.md` y §11)
 **Documento vivo:** se pule iterativamente antes de comprometer arquitectura.
 
 ---
@@ -72,6 +72,7 @@
 **Estado (2026-10-05)**
 - **Modelo:** en definición. El análisis de fallas (§4.2) queda **pendiente de validar** con los registros de auditoría y con las respuestas de §11.
 - **App web:** prototipo navegable en `web/`, con datos de demostración. Implementa el motor de reglas (C13), el alineamiento con planograma (C14), el catálogo de planogramas (C19), las fichas de PDV (C18) y el validador de calidad de foto (C1) — este último funciona de verdad en el navegador. Ver `web/README.md`.
+- **Datos:** arquitectura diseñada sobre Supabase, sin implementar. Ver [ARQUITECTURA_DATOS.md](ARQUITECTURA_DATOS.md).
 
 ---
 
@@ -1564,6 +1565,7 @@ Estado de la antigua Fase 0:
 |---|---|---|
 | 2026-09-22 | v1 | Planteamiento inicial: SoS de Haleon vs competencia sobre la categoría completa |
 | 2026-09-22 | **v2** | **Reencuadre:** la competencia es Haleon vs Haleon dentro de entrepaños asignados. La competencia externa solo genera alerta de intruso, no se clasifica ni se cuenta. Se elimina el requisito de presentación. Salida principal pasa a ser una categoría de cumplimiento contra un documento de participación objetivo |
+| 2026-10-05 | **v6.2** | **Arquitectura de datos** ([ARQUITECTURA_DATOS.md](ARQUITECTURA_DATOS.md)): Supabase como plataforma, esquemas por dominio, evidencia inmutable, resultados versionados, propuesta y decisión humana separadas, trabajador de visión con GPU fuera de Supabase, región us-east-1 por la Ley 1581. Diseño sin implementar |
 | 2026-10-05 | **v6.1** | Repositorio reorganizado (`docs/`, `web/`, `datos/`). **Primer desarrollo de la app web** con datos de demostración. Al implementar el motor de reglas se verificó que los 16 planogramas cumplen sus mínimos solo con los supuestos D4 y D6; D6 es una discrepancia nueva del documento. El análisis de fallas de v6 queda pendiente de validar |
 | 2026-10-05 | **v6** | **Análisis de fallas desde cero** (§4.2): 12 supuestos que pueden ser falsos, ~45 fallas por etapa y las 10 más peligrosas. Cambios de diseño: la unidad de análisis es la medición del PDV y no la foto; tipo de entrepaño por acuerdo riel + contenido; verificación de conteo por ancho; el voto de vecinos es un prior con las mismas salvaguardas; separar "cumple el mínimo" de "difiere del planograma"; reglas de criterio siempre al auditor; reglas y fichas versionadas; galería con el portafolio completo; auditoría ciega; MVP primero. **Consolidación del documento:** resumen vigente (§0.1) y corrección de ~20 afirmaciones de versiones anteriores que ya no eran ciertas |
 | 2026-10-02 | **v5.1** | El sistema será un **apoyo para clasificar**, no un dictamen automático. Las fotos llegarán como archivo (sin recompresión). Se compartirán los 2 últimos registros de auditoría como primera verdad de campo. Se define la carpeta `datos/` fuera de Git |
@@ -1597,6 +1599,9 @@ Estado de la antigua Fase 0:
 | 2026-10-05 | La galería cubre el **portafolio Haleon completo**; lo que no está en el plan es "otro Haleon", no intruso | §4.2 — D1 (Advil Teens en la foto 3) |
 | 2026-10-05 | **Auditoría ciega periódica** sobre una muestra de PDV | §4.2 — H1 |
 | 2026-10-05 | **MVP antes del pipeline completo**, y medir el tiempo actual de auditoría como línea base | §4.2 — H3 |
+| 2026-10-05 | **Supabase** como plataforma de datos; el cómputo de visión corre en un **trabajador con GPU externo** que consume una cola pgmq | ARQUITECTURA_DATOS §2 — las Edge Functions tienen 2 s de CPU y 256 MB |
+| 2026-10-05 | **Región us-east-1**, no São Paulo, pendiente de validación legal | ARQUITECTURA_DATOS §6.2 — Brasil no está en la lista de países adecuados de la SIC (Circular 005 de 2017) |
+| 2026-10-05 | El motor de reglas TypeScript se vuelve un **paquete compartido**: una sola implementación para la evaluación oficial y la app | ARQUITECTURA_DATOS §2.2 |
 | 2026-10-05 | "Modo sombra antes de afectar pagos" pasa a **validación en paralelo**: el sistema es un apoyo y no dictamina pagos. Corrige la decisión del 2026-10-02 | §4.1.6 |
 | 2026-10-02 | El modelo predice la **estructura** del entrepaño (columnas, pilas, clases, huecos); el cumplimiento lo calcula un motor de reglas determinista | §4.1.1 |
 | 2026-10-02 | Granularidad visual fijada por las reglas: ~24 clases + 3 estructurales. **No** se distinguen variantes de Centrum, Scott, AdviTabs, Sensodyne ni Today | §4.1.1 |
