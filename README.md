@@ -12,6 +12,7 @@ Sistema de visión por computador de apoyo a la auditoría de exhibición del **
 ## Contenido
 
 ```
+CLAUDE.md                   contexto para retomar el trabajo: estado, reglas y pendientes
 docs/
   PLANTEAMIENTO.md          documento vivo: alcance, evidencia, Plan Victoria, estrategia de modelado,
                             análisis de fallas, decisiones y preguntas abiertas
@@ -26,6 +27,7 @@ datos/                      fotos, registros de auditoría y documentos internos
 
 ## Empezar
 
+- Para retomar el trabajo (estado, reglas y pendientes): [CLAUDE.md](CLAUDE.md).
 - Para entender el proyecto: [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md), sección 0.1.
 - Para ejecutar la app: `cd web && npm install && npm run dev`.
 

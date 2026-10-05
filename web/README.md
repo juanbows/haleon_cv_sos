@@ -16,6 +16,17 @@ npm run lint
 
 Requiere Node 20.9 o superior. Usa **Next.js 16**, que cambia varias APIs: antes de tocar código lee `AGENTS.md`.
 
+## Verificar
+
+```bash
+npx playwright install chromium   # solo la primera vez
+npm run verificar      # motor de reglas contra los 16 planogramas y resumen de la demo
+npm run fotos-prueba   # fotos sintéticas en .pruebas/ para probar /mediciones/nueva
+npm run captura -- http://localhost:3000/alertas .pruebas/alertas.png   # captura + errores de consola
+```
+
+Las opciones de `captura` (tamaño, pasos como clics o teclas, página completa) están en el encabezado de `scripts/captura.mjs`.
+
 ## Pantallas
 
 | Ruta | Qué muestra |
