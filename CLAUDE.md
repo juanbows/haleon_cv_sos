@@ -1,12 +1,12 @@
 # Contexto para retomar el trabajo
 
-Este archivo resume lo necesario para continuar el proyecto en una sesión nueva o en otra máquina. El detalle vive en los documentos enlazados; aquí está el estado, las reglas de trabajo y lo pendiente.
+Este archivo resume lo necesario para continuar el proyecto en una sesión nueva o en otra máquina. El detalle vive en los documentos enlazados; aquí está el estado, las reglas de trabajo, las decisiones tomadas y lo pendiente.
 
-**Última actualización:** 2026-10-05
+**Última actualización:** 2026-10-07
 
 ## Qué es
 
-Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías independientes de Colombia, ejecutado por **Eficacia** (trade marketing). Nombre de trabajo del producto: **Riel**.
+Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías independientes de Colombia, ejecutado por **Eficacia** (trade marketing). En pantalla el producto se llama **Plan Victoria**, con la frase **"Cada cara cuenta."** "Riel" queda como nombre interno del código y de los documentos.
 
 - Cada droguería (PDV) tiene N **entrepaños asignados a Haleon**. Se cuentan **caras por grupo** (Dolex Verdes, Dolex Rojos, Advil Adultos, Niños, Antigripales, Scott, Centrum…) contra los **mínimos** de su categoría (Diamante, Oro, Plata, Bronce) y su región (Costa o resto del país). El documento también fija el **orden** y la **posición** de cada producto (planograma).
 - La competencia es **Haleon contra Haleon**. Un producto no Haleon dentro de un entrepaño asignado genera una **alerta de intruso**; no se clasifica ni se cuenta. La competencia fuera del entrepaño o recortada en el borde se ignora.
@@ -20,35 +20,99 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
 | Frente | Estado | Documento |
 |---|---|---|
 | Modelo de visión | **En definición.** No se ha entrenado ni escrito código de ML. El análisis de fallas (§4.2) está pendiente de validar con los registros de auditoría | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 es el resumen vigente) |
-| App web | **Prototipo navegable** con datos de demostración y motor de reglas real. Sin inicio de sesión | [web/README.md](web/README.md) |
-| Datos | **Arquitectura diseñada** sobre Supabase. No hay proyecto creado ni vinculado | [docs/ARQUITECTURA_DATOS.md](docs/ARQUITECTURA_DATOS.md) |
-| Identidad visual | Definida: Haleon `#30EA03` sobre tinta `#0B0D0B`, Eficacia `#1E5DA1`→`#13B8EC`, Archivo + JetBrains Mono | [docs/diseno/IDENTIDAD_VISUAL.md](docs/diseno/IDENTIDAD_VISUAL.md) |
+| App web | **Prototipo navegable** con datos de demostración y motor de reglas real, protegido con **registro e inicio de sesión reales** contra Supabase. Pantalla de carga animada al abrir. Las pantallas del panel todavía muestran datos de demostración | [web/README.md](web/README.md), [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md) §6–§8 |
+| Datos | **Fase D0 creada** en el proyecto Supabase `svpdgcollmmvyxfvtast` (us-east-1): 43 tablas en 8 esquemas, todas con RLS, 6 buckets privados, hook de token, registro directo y semilla del Plan Victoria SWAT 3. 54 pruebas de comportamiento pasan y el asesor de Supabase solo avisa de la protección de contraseñas filtradas (plan Pro; la app ya la hace por su cuenta). La app aún **no lee** datos de la base: no hay esquema `api` expuesto (fase D1) | [docs/ARQUITECTURA_DATOS.md](docs/ARQUITECTURA_DATOS.md) §11 |
+| Identidad visual | Haleon `#30EA03` sobre tinta `#0B0D0B`, Eficacia `#1E5DA1`→`#13B8EC`, Archivo + JetBrains Mono. Logos reales en `web/public/brand/` | [docs/diseno/IDENTIDAD_VISUAL.md](docs/diseno/IDENTIDAD_VISUAL.md) |
 
 ## Reglas de trabajo
 
 - **Modelo: documentar antes de desarrollar.** No entrenar, no montar baselines ni escribir código de ML hasta que el usuario lo pida. Las ideas y decisiones se agregan a `docs/PLANTEAMIENTO.md` y se registran en la bitácora (§11).
-- **App web: una pieza a la vez.** El usuario pide los apartados uno por uno; desarrollar lo pedido sin adelantar ni analizar los demás. Verificar en el navegador con capturas antes de dar algo por terminado.
-- **Supabase:** no crear ni vincular el proyecto, ni aplicar migraciones, sin pedido explícito. El orden propuesto está en `docs/ARQUITECTURA_DATOS.md` §9.
-- **Confidencialidad:** el PDF del Plan Victoria es material interno con prohibición de reproducción. **Nunca se versiona** (`*.pdf` y `datos/` están en `.gitignore`). En el repositorio solo viven las reglas extraídas. Lo mismo vale para las fotos reales y los registros de auditoría.
+- **App web: una pieza a la vez.** El usuario pide los apartados uno por uno; desarrollar lo pedido sin adelantar ni analizar los demás. Verificar en el navegador con capturas (`npm run captura`) antes de dar algo por terminado, al tamaño de pantalla del usuario (≈1342 × 600) y en teléfono (390 × 844).
+- **Acceso simple, datos protegidos.** El usuario descartó segundo factor, códigos, apps autenticadoras, ingreso con Google, confirmación de correo y lista de dominios. No volver a proponerlos como requisito. La seguridad va del lado de los datos: RLS por rol y programa, Storage privado con URLs firmadas cortas, trazabilidad, secretos fuera del navegador.
+- **Supabase:** la app se conecta por `web/.env.local` (nunca versionado). No aplicar migraciones ni cambiar ajustes del proyecto sin pedido explícito. Toda migración nueva sigue estos pasos:
+  - archivo nuevo en `supabase/migrations/`; nunca editar una ya aplicada;
+  - prueba en seco dentro de una transacción que se deshace;
+  - `npm run supabase:pruebas`;
+  - `npx supabase db advisors --linked`.
+
+  Además:
+  - políticas RLS una por comando, nunca `for all`;
+  - funciones nuevas con `set search_path = ''` y sin EXECUTE para PUBLIC;
+  - en variables `NEXT_PUBLIC_` solo va la clave publicable, jamás la secreta.
+- **Datos de prueba:** las cuentas temporales que se creen para probar (p. ej. `prueba-…@example.com`) se borran al terminar (`delete from auth.users where email = …`). Las capturas van a `web/.pruebas/` (ignorada).
+- **Confidencialidad:**
+  - El PDF del Plan Victoria es material interno con prohibición de reproducción. **Nunca se versiona** (`*.pdf` y `datos/` están en `.gitignore`). En el repositorio solo viven las reglas extraídas. Lo mismo vale para las fotos reales y los registros de auditoría.
+  - El correo del administrador no se escribe en el repositorio.
 - **Commits y push** solo cuando el usuario los pida.
-- **Next.js 16** cambia varias APIs: antes de tocar código de `web/`, leer `web/AGENTS.md` y la guía en `web/node_modules/next/dist/docs/`.
+- **Next.js 16** cambia varias APIs (por ejemplo, `middleware` ahora es `proxy.ts`): antes de tocar código de `web/`, leer `web/AGENTS.md` y la guía en `web/node_modules/next/dist/docs/`.
 - **Idioma:** documentos, interfaz y código de dominio en español (es-CO).
 - **La métrica que decide el éxito** es la coincidencia del dictamen cumple/no cumple por grupo con el auditor, y el tiempo ahorrado. No el mAP ni el top-1.
+- **El usuario dicta por voz:** algunos términos técnicos llegan mal transcritos ("punto M" = `.env`). Interpretarlos por contexto.
+
+## Decisiones de acceso (2026-10-06)
+
+Detalle y razones en [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md).
+
+| Tema | Decisión |
+|---|---|
+| Pasarela | Supabase Auth: correo corporativo y contraseña de al menos 12 caracteres. Se rechazan contraseñas filtradas consultando Have I Been Pwned desde el servidor |
+| Registro | **Directo**, sin confirmación de correo ni lista de dominios. El disparador `core.crear_perfil` crea el perfil como **supervisor** del Plan Victoria, con acceso a todas las droguerías. Solo tendrán el enlace cargos administrativos |
+| Administrador principal | El usuario del proyecto: su cuenta se promovió a `admin` con SQL. Para promover a otra persona: `update core.usuario set rol = 'admin' where id = (select id from auth.users where email = '…')` |
+| Sesión | Abrir la web (`/`) o `/ingresar` **cierra la sesión** y muestra el ingreso. Las cookies son `HttpOnly`, `SameSite=Lax` y **de navegador**: se pierden al cerrarlo. Recargar dentro del panel no saca a nadie |
+| Cuenta desactivada | `core.usuario.activo = false` corta el acceso de inmediato y muestra `/pendiente` ("Cuenta sin acceso") |
+| Aviso de privacidad | Mínimo: casilla sin marcar al registrarse. **Responsable del tratamiento: Eficacia.** La aceptación (versión y fecha) queda en `user_metadata.aviso_privacidad` |
+| Riesgo aceptado | Quien consiga el enlace puede crearse una cuenta y ver toda la información. Si el enlace circula de más, se limita por dominio con el hook *Before User Created* o se vuelve a la revisión previa quitando el disparador |
+
+**Ajustes vigentes de Auth en Supabase:**
+- confirmación de correo **desactivada**;
+- contraseña mínima de **12** caracteres;
+- redirecciones permitidas a `http://localhost:3000/**`;
+- URL del sitio `http://localhost:3000`;
+- hook de token registrado en `pg-functions://postgres/app/custom_access_token_hook`, que lleva rol, programa y nombre al token.
+
+Al desplegar en un dominio real hay que cambiar la URL del sitio y las redirecciones.
+
+## Interfaz de acceso
+
+- **Pantallas** en `web/src/app/(acceso)/`: `/ingresar`, `/registro`, `/recuperar`, `/restablecer` y `/pendiente`, más `/auth/confirmar`, que canjea el enlace de recuperación.
+- **Diseño de la pantalla de acceso:**
+  - Base: pantalla 6 del mockup.
+  - Izquierda, la vitrina oscura animada "vista máquina": rieles, productos en *dither*, detecciones con corchetes y el titular "Cada entrepaño Haleon, verificado antes de que alguien lo pida."
+  - Derecha, en papel: título "Plan Victoria" con letras que suben y un destello verde ocasional, la frase "Cada cara cuenta." en peso ligero, una línea gris y el formulario, alineados a la izquierda.
+  - Logos en la esquina superior derecha.
+- **Lo que el usuario pidió quitar** (no volver a ponerlo): la línea verde junto al título, la etiqueta "Acceso · Haleon × Eficacia" y la línea "Vista máquina · ciclo N".
+- **Pantalla de carga** en `web/src/components/carga/`, inspirada en `docs/diseno/pantalla-carga-mock.jpeg`. Se muestra una vez por pestaña.
+- **Logos:**
+  - Originales en `logos/`; versiones recortadas y sin fondo en `web/public/brand/`.
+  - Eficacia se dibuja 1,6 veces más alto que Haleon para equilibrarlos (`logo-slot.tsx`).
 
 ## Mapa del repositorio
 
 ```
 CLAUDE.md                   este archivo
 README.md                   presentación del repositorio
+logos/                      logos originales de Haleon y Eficacia (fuente de web/public/brand/)
 docs/
   PLANTEAMIENTO.md          documento vivo: alcance, evidencia, Plan Victoria transcrito (§2.8),
                             estrategia de modelado (§4.1), análisis de fallas (§4.2), componentes,
                             decisiones, riesgos, preguntas abiertas y bitácora (§11)
-  ARQUITECTURA_DATOS.md     almacenamiento y gestión de datos en Supabase
-  diseno/                   identidad visual, prompt y mockup inicial
+  ARQUITECTURA_DATOS.md     almacenamiento y gestión de datos en Supabase (D0 implementada: §11)
+  ACCESO_Y_SEGURIDAD.md     registro, inicio de sesión, sesión y protección contra filtraciones
+  diseno/                   identidad visual, prompt y mockup inicial, mock de la pantalla de carga
+supabase/                   CLI de Supabase, vinculada a svpdgcollmmvyxfvtast
+  migrations/               esquema de la base; la semilla del plan se genera desde web/src/domain
+  pruebas/estructura.sql    54 pruebas de RLS e integridad (se deshacen al terminar)
+  seed.sql                  PDV de demostración, solo para una base local
 web/                        app Next.js 16 (ver web/README.md)
   src/domain/               Plan Victoria como datos + motor de reglas (TypeScript puro, sin UI)
-  scripts/                  verificación del motor, fotos de prueba y capturas de pantalla
+  src/app/(acceso)/         pantallas de ingreso, registro, recuperación y cuenta sin acceso
+  src/app/(app)/ (oscuro)/  panel (exige sesión y rol)
+  src/components/acceso/    vitrina animada, formularios, encabezado
+  src/components/carga/     pantalla de carga
+  src/lib/acceso/           sesión del servidor (getClaims), acciones, reglas de contraseña, rutas
+  src/lib/supabase/         clientes, cookies, tipos generados y chequeo de coherencia con el dominio
+  src/proxy.ts              refresca la sesión, redirige al ingreso y cierra la sesión al abrir la web
+  scripts/                  verificación del motor, semilla, pruebas de Supabase, fotos de prueba, capturas
 datos/                      NO se versiona: PDF del plan (datos/referencia/), fotos y registros
 ```
 
@@ -62,12 +126,30 @@ npx playwright install chromium   # solo la primera vez, para las capturas
 npm run dev            # http://localhost:3000
 npm run verificar      # motor de reglas: los 16 planogramas cumplen sus mínimos + resumen de la demo
 npm run fotos-prueba   # genera en .pruebas/ una foto válida y una reenviada por WhatsApp
-npm run captura -- http://localhost:3000/panorama .pruebas/panorama.png   # captura y errores de consola
+npm run captura -- http://localhost:3000/ingresar .pruebas/ingresar.png 1342 601 3000   # captura y errores de consola
+npm run supabase:probar   # comprueba web/.env.local contra el proyecto de Supabase
+npm run supabase:pruebas  # 54 pruebas de RLS e integridad contra la base (no dejan datos)
+npm run supabase:tipos    # regenera src/lib/supabase/tipos-bd.ts tras una migración
+npm run semilla           # regenera la migración de semilla del plan desde el dominio
 npm run lint
 npm run build
+
+# SQL contra la base (desde web/; la CLI encuentra ../supabase)
+npx supabase db query --linked -o json "select …"
+npx supabase db push --linked        # aplica migraciones nuevas
+npx supabase db advisors --linked    # asesor de seguridad y rendimiento
 ```
 
 Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con los supuestos D4 y D6 marcados; la demo tiene 9 grupos bajo mínimo en 6 droguerías y 3 intrusos.
+
+### En una máquina nueva
+
+1. `cd web && npm install && npx playwright install chromium`. Se recomienda Node 22: `@supabase/supabase-js` dejará de soportar Node 20.
+2. **Iniciar sesión en la CLI de Supabase** con la cuenta dueña del proyecto: `npx supabase login`. Si no hay terminal interactiva (como al trabajar con un agente), correrlo con `--no-browser` dentro de una pseudoterminal (`script -qfec "…/supabase login --no-browser" log`). Luego abrir el enlace en el navegador y escribir el código de verificación.
+3. Vincular desde la raíz: `npx --prefix web supabase link --project-ref svpdgcollmmvyxfvtast`.
+4. **Crear `web/.env.local`** a partir de `web/.env.example`. La clave publicable sale de `npx supabase projects api-keys --project-ref svpdgcollmmvyxfvtast` o del panel. Nunca usar la secreta.
+5. `npm run supabase:probar`, `npm run supabase:pruebas` y `npm run dev`.
+6. Copiar a mano el PDF del plan en `datos/referencia/`: no está en el repositorio.
 
 ## Pendiente
 
@@ -75,12 +157,21 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 - [ ] **Los 2 últimos registros de auditoría** del plan. Al recibirlos: contrastarlos contra las reglas del motor, ver qué edición SWAT aplicaba, si traen fotos y cómo se calcula el puntaje. Definen el importador (`historico` en la arquitectura de datos) y la primera verdad de campo.
 - [ ] **Discrepancias del documento** (D1–D6, `docs/PLANTEAMIENTO.md` §2.8): sobre todo D4 (¿el exhibidor de Espalda y Cuello cuenta como cara?) y D6 (¿AdviTabs apilado sin cubo cuenta?). Los 16 planogramas solo cumplen sus propios mínimos asumiendo ambas.
 - [ ] **Fórmula del puntaje de exhibición** (§6.13) y si el **orden** puntúa (§6.15). Hoy el puntaje es provisional: grupos que cumplen / grupos totales × 50.
-- [ ] Resto de preguntas abiertas: `docs/PLANTEAMIENTO.md` §11 y `docs/ARQUITECTURA_DATOS.md` §10 (dueño de los datos, región, quién firma el dictamen, retención de fotos).
-- [ ] **Logos** de Haleon y Eficacia en `web/public/brand/` (ver `LEEME.md` ahí).
+- [ ] Resto de preguntas abiertas: `docs/PLANTEAMIENTO.md` §11 y `docs/ARQUITECTURA_DATOS.md` §10 (dueño de los datos, quién firma el dictamen, retención de fotos).
+- [ ] **Cargar los 11 PDV reales** con sus fichas: la base solo tiene las reglas del plan y la cuenta del administrador.
+- [ ] **Logos vectoriales (SVG) oficiales**, si se consiguen: reemplazan a los PNG generados.
+- [ ] **Token de la CLI de la cuenta anterior** (otra cuenta del usuario, con proyectos de otros clientes) guardado en `~/.supabase/access-token.cuenta-anterior` de la máquina original: borrarlo o revocarlo cuando el usuario confirme que no lo necesita. No mezclar esa cuenta con este proyecto.
+
+**Pendiente técnico de acceso y protección de datos**
+- [ ] Marca de agua en las fotos que muestra la app y registro de descargas (`auditoria.acceso`).
+- [ ] Cabeceras de seguridad (CSP con nonce, HSTS, `frame-ancestors`).
+- [ ] SMTP propio: con el correo por defecto de Supabase, "recuperar contraseña" solo llega a miembros del equipo del proyecto (2 correos por hora).
+- [ ] Plan Pro antes de producción: el plan Free pausa el proyecto a los 7 días sin uso.
+- [ ] Renombrar el proyecto de Supabase, que conserva el nombre por defecto.
+- [ ] Pantalla para que el administrador gestione usuarios (rol, activo). Hoy se hace con SQL.
 
 **Siguientes pasos posibles** (solo cuando se pidan)
-- Fase D0 de datos: proyecto Supabase, migraciones mínimas, RLS, buckets y semilla desde `web/src/domain`.
-- Conectar la app a Supabase (D1) e inicio de sesión.
+- Fase D1: esquema `api` (vistas y RPC), exponerlo en la API de datos y que las pantallas del panel lean de Supabase en lugar de los datos de demostración.
 - Validar el análisis de fallas con los registros reales y ajustar el planteamiento del modelo.
 
 ## Glosario
