@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Archivo, JetBrains_Mono } from "next/font/google"
+import { PantallaCarga, ScriptCarga } from "@/components/carga/pantalla-carga"
 import "./globals.css"
 
 const archivo = Archivo({
@@ -15,16 +16,21 @@ const jetbrains = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "Riel · Inteligencia de góndola",
-    template: "%s · Riel",
+    default: "Plan Victoria · Cada cara cuenta",
+    template: "%s · Plan Victoria",
   },
   description: "Apoyo para la auditoría de exhibición del Plan Victoria — Haleon × Eficacia",
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es-CO" className={`${archivo.variable} ${jetbrains.variable}`}>
-      <body>{children}</body>
+    // suppressHydrationWarning: ScriptCarga marca <html> antes de que React hidrate.
+    <html lang="es-CO" className={`${archivo.variable} ${jetbrains.variable}`} suppressHydrationWarning>
+      <body>
+        <ScriptCarga />
+        <PantallaCarga />
+        {children}
+      </body>
     </html>
   )
 }

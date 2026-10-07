@@ -6,8 +6,8 @@ import Image from "next/image"
 import { cn } from "@/lib/utils"
 
 const LOGOS = {
-  haleon: { archivo: "/brand/haleon.svg", proporcion: 6.42, etiqueta: "LOGO HALEON" },
-  eficacia: { archivo: "/brand/eficacia.svg", proporcion: 4.02, etiqueta: "LOGO EFICACIA" },
+  haleon: { archivo: "/brand/haleon.png", proporcion: 6.41, etiqueta: "LOGO HALEON" },
+  eficacia: { archivo: "/brand/eficacia.png", proporcion: 4.05, etiqueta: "LOGO EFICACIA" },
 } as const
 
 /**
@@ -26,7 +26,7 @@ export function LogoSlot({
   const logo = LOGOS[marca]
   const [falta, setFalta] = useState(false)
   const ancho = Math.round(alto * logo.proporcion)
-  const archivo = negativo ? logo.archivo.replace(".svg", "-negativo.svg") : logo.archivo
+  const archivo = negativo ? logo.archivo.replace(".png", "-negativo.png") : logo.archivo
 
   if (falta) {
     return (
@@ -56,12 +56,21 @@ export function LogoSlot({
   )
 }
 
-export function CoBrand({ alto = 16, negativo = false }: { alto?: number; negativo?: boolean }) {
+/**
+ * Las letras de Haleon llenan toda su altura; en Eficacia el texto ocupa menos de la mitad
+ * por el óvalo. A igual altura, Haleon pesa el doble. Eficacia se dibuja 1,6 veces más alto
+ * para que ambos ocupen el mismo ancho y se lean del mismo tamaño.
+ */
+const EQUILIBRIO_EFICACIA = 1.6
+
+/** `alto` es la altura de las letras de Haleon. */
+export function CoBrand({ alto = 12, negativo = false }: { alto?: number; negativo?: boolean }) {
+  const altoEficacia = Math.round(alto * EQUILIBRIO_EFICACIA)
   return (
-    <div className="flex items-center gap-3">
+    <div className="flex items-center" style={{ gap: Math.round(alto * 0.9) }}>
       <LogoSlot marca="haleon" alto={alto} negativo={negativo} />
-      <span className={cn("h-4 w-px", negativo ? "bg-ink-800" : "bg-ink-100")} />
-      <LogoSlot marca="eficacia" alto={alto} negativo={negativo} />
+      <span className={cn("w-px", negativo ? "bg-ink-800" : "bg-ink-100")} style={{ height: altoEficacia }} />
+      <LogoSlot marca="eficacia" alto={altoEficacia} negativo={negativo} />
     </div>
   )
 }
@@ -69,7 +78,7 @@ export function CoBrand({ alto = 16, negativo = false }: { alto?: number; negati
 export function Marca({ className }: { className?: string }) {
   return (
     <span className={cn("flex items-center gap-2", className)}>
-      <span className="expandido text-[22px] font-extrabold leading-none">Riel</span>
+      <span className="expandido text-[19px] font-extrabold leading-none whitespace-nowrap">Plan Victoria</span>
       <span className="bg-haleon inline-block h-[3px] w-4 rounded-[1px]" aria-hidden />
     </span>
   )

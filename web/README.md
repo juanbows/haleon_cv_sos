@@ -14,7 +14,36 @@ npm run build     # compilación de producción
 npm run lint
 ```
 
-Requiere Node 20.9 o superior. Usa **Next.js 16**, que cambia varias APIs: antes de tocar código lee `AGENTS.md`.
+Requiere Node 20.9 o superior (se recomienda Node 22: `@supabase/supabase-js` dejará de soportar Node 20). Usa **Next.js 16**, que cambia varias APIs: antes de tocar código lee `AGENTS.md`.
+
+## Conectar Supabase
+
+La app está conectada al proyecto **`svpdgcollmmvyxfvtast`** (región us-east-1). La CLI está vinculada a ese proyecto desde la carpeta `supabase/` de la raíz del repositorio.
+
+En una máquina nueva, `.env.local` no viene con el repositorio. Para recrearlo:
+
+1. `npx supabase login` desde `web/`. Abre el navegador para autorizar con la cuenta del proyecto. Si no hay terminal interactiva, usa `--no-browser` y pega el código de verificación.
+2. Copia `.env.example` como `.env.local` y completa la URL (`https://svpdgcollmmvyxfvtast.supabase.co`) y la clave **publicable**. La clave sale de `npx supabase projects api-keys --project-ref svpdgcollmmvyxfvtast` o del panel (*Project Settings → API*). Nunca uses la secreta.
+3. `npm run supabase:probar` comprueba la conexión. Luego reinicia `npm run dev`: las variables `NEXT_PUBLIC_` se leen al arrancar o al compilar.
+
+Sin `.env.local` la app funciona igual, con los datos de demostración. Las pantallas todavía no leen de Supabase: eso llega con la fase D1 de `docs/ARQUITECTURA_DATOS.md`.
+
+La estructura de la base (fase D0) está en `../supabase/migrations/` y se describe en `docs/ARQUITECTURA_DATOS.md` §11. Comandos:
+
+```bash
+npm run supabase:pruebas   # 54 pruebas de RLS e integridad contra la base; no dejan datos
+npm run supabase:tipos     # regenera src/lib/supabase/tipos-bd.ts después de una migración
+npm run semilla            # regenera la semilla del plan (migración) desde src/domain
+```
+
+`src/lib/supabase/coherencia.ts` hace fallar `tsc` si los tipos de la base y los del dominio dejan de coincidir.
+
+| Archivo | Para qué |
+|---|---|
+| `src/lib/supabase/config.ts` | Lee las variables y se niega a usar una clave secreta en el navegador |
+| `src/lib/supabase/cliente.ts` | Cliente para componentes de cliente |
+| `src/lib/supabase/servidor.ts` | Cliente para Server Components, Server Actions y Route Handlers (uno por petición) |
+| `src/lib/supabase/sesion.ts` + `src/proxy.ts` | Refrescan la sesión en cada navegación con `getClaims()`, que verifica la firma del token |
 
 ## Verificar
 
@@ -31,6 +60,9 @@ Las opciones de `captura` (tamaño, pasos como clics o teclas, página completa)
 
 | Ruta | Qué muestra |
 |---|---|
+| `/ingresar` · `/registro` | Acceso con correo y contraseña; vitrina animada "vista máquina" (pantalla 6 del mockup) |
+| `/pendiente` | Cuenta creada que aún no habilita un administrador: no ve datos |
+| `/recuperar` · `/restablecer` | Enlace por correo y contraseña nueva |
 | `/panorama` | Indicadores del programa, cumplimiento por categoría, droguerías, grupos más incumplidos, alertas |
 | `/droguerias` | Ficha mensual de cada PDV: categoría, región, cubo, mueble; enlaces al análisis y al planograma aplicado |
 | `/mediciones/nueva` | Carga de fotos con **validación real en el navegador** (resolución, EXIF, firma de WhatsApp, fecha) y procesamiento |

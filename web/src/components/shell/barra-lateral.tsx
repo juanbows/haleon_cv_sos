@@ -2,7 +2,9 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Bell, LayoutGrid, Rows3, Smartphone, Store, Upload } from "lucide-react"
+import { Bell, LayoutGrid, LogOut, Rows3, Smartphone, Store, Upload } from "lucide-react"
+
+import { salir } from "@/lib/acceso/acciones"
 
 import { cn } from "@/lib/utils"
 
@@ -17,13 +19,24 @@ const NAV = [
   { href: "/captura", label: "Captura guiada", icono: Smartphone },
 ]
 
-export function BarraLateral({ alertas }: { alertas: number }) {
+export interface UsuarioBarra {
+  nombre: string
+  rol: string
+  demostracion?: boolean
+}
+
+function iniciales(nombre: string) {
+  const partes = nombre.split(/[\s@._-]+/).filter(Boolean)
+  return ((partes[0]?.[0] ?? "") + (partes[1]?.[0] ?? "")).toUpperCase() || "·"
+}
+
+export function BarraLateral({ alertas, usuario }: { alertas: number; usuario: UsuarioBarra }) {
   const ruta = usePathname()
 
   return (
     <aside className="bg-paper border-ink-100 sticky top-0 flex h-dvh w-[232px] shrink-0 flex-col border-r">
       <div className="flex h-[72px] items-center px-5">
-        <Link href="/panorama" aria-label="Riel, inicio">
+        <Link href="/panorama" aria-label="Plan Victoria, inicio">
           <Marca />
         </Link>
       </div>
@@ -67,11 +80,27 @@ export function BarraLateral({ alertas }: { alertas: number }) {
         <CoBrand />
         <div className="bg-ink-100 h-px" />
         <div className="flex items-center gap-2.5">
-          <div className="bg-ink-100 flex size-8 items-center justify-center rounded-full text-xs font-semibold">LG</div>
-          <div className="flex flex-col">
-            <span className="text-[13px] font-semibold">Laura Gómez</span>
-            <span className="text-ink-500 text-[11px]">Supervisora Eficacia</span>
+          <div className="bg-ink-100 flex size-8 shrink-0 items-center justify-center rounded-full text-xs font-semibold">
+            {iniciales(usuario.nombre)}
           </div>
+          <div className="flex min-w-0 flex-1 flex-col">
+            <span className="truncate text-[13px] font-semibold" title={usuario.nombre}>
+              {usuario.nombre}
+            </span>
+            <span className="text-ink-500 text-[11px]">{usuario.rol}</span>
+          </div>
+          {!usuario.demostracion && (
+            <form action={salir}>
+              <button
+                type="submit"
+                className="text-ink-500 hover:text-ink-950 hover:bg-ink-100 flex size-8 items-center justify-center rounded-md transition-colors"
+                aria-label="Salir"
+                title="Salir"
+              >
+                <LogOut className="size-4" strokeWidth={1.5} />
+              </button>
+            </form>
+          )}
         </div>
       </div>
     </aside>

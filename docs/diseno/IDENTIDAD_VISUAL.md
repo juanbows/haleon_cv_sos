@@ -132,7 +132,7 @@ Componentes seleccionados y su función en el producto:
 
 ## 6. Pendientes
 
-- [ ] Confirmar el nombre del producto ("Riel" es provisional)
+- [x] ~~Confirmar el nombre del producto~~ → en pantalla se usa **Plan Victoria** con la frase **"Cada cara cuenta."** (2026-10-06). "Riel" queda como nombre interno
 - [ ] Obtener los logos oficiales en SVG, versión positiva y negativa, de Haleon y Eficacia
 - [ ] Obtener las reglas de co-branding de Haleon para socios (área de resguardo, fondos permitidos, orden del lockup)
 - [ ] Confirmar si Haleon exige su tipografía corporativa en herramientas de socios
