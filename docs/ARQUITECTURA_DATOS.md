@@ -1,7 +1,7 @@
 # Arquitectura de datos — Riel · Plan Victoria
 
-**Estado:** Diseño — no implementado. Ningún proyecto de Supabase creado todavía.
-**Fecha:** 2026-10-05
+**Estado:** Fase **D0 implementada** el 2026-10-06 en el proyecto `svpdgcollmmvyxfvtast` (us-east-1). Lo construido y en qué se apartó del diseño está en el §11. Las fases D1 a D5 siguen en diseño.
+**Fecha:** 2026-10-05 · actualizado 2026-10-06
 **Relación con otros documentos:** el qué y el porqué del sistema están en [PLANTEAMIENTO.md](PLANTEAMIENTO.md); este documento define cómo se guarda, versiona, protege y explota la información.
 
 ---
@@ -325,6 +325,8 @@ create trigger dictamen_inmutable
 
 **Rol en el JWT y políticas RLS**
 
+> Implementado de otra forma: las políticas leen el rol de `core.usuario`, no del JWT (ver §11).
+
 ```sql
 -- El hook de token copia core.usuario.rol a app_metadata.rol.
 create function app.rol() returns text language sql stable as $$
@@ -353,6 +355,8 @@ create policy medicion_crear on captura.medicion
 ```
 
 **Originales inmutables en Storage**
+
+> Implementado con la ruta `{pdv_id}/{AAAA-MM}/…` en lugar del código del PDV (ver §11).
 
 ```sql
 -- Ruta: fotos-originales/{codigo_pdv}/{AAAA-MM}/{uuid}.jpg
@@ -557,7 +561,7 @@ A esta escala no hace falta un warehouse. Si algún día se necesita cruzar con 
 
 | Fase | Entregable | Depende de |
 |---|---|---|
-| **D0 · Fundaciones** | Proyecto en us-east-1, migraciones `core` + `plan` + `captura` + `vision` (MVP) + `evaluacion` + `revision`, RLS, buckets, hook de token y semilla con los datos de demostración | Aprobación de región y plan |
+| **D0 · Fundaciones** ✅ 2026-10-06 | Proyecto en us-east-1, migraciones `core` + `plan` + `captura` + `vision` + `evaluacion` + `revision` + `historico`, RLS, buckets, hook de token y semilla del Plan Victoria (ver §11) | — |
 | **D1 · App conectada** | La app lee de Supabase por el esquema `api` en lugar de los módulos TypeScript; inicio de sesión | D0 |
 | **D2 · Ingesta real** | Subida de fotos con URL firmada, validación en el servidor, cobertura de entrepaños | D1 + canal de fotos |
 | **D3 · Histórico** | Importación de los registros de auditoría manual y vista de concordancia | Formato de los registros |
@@ -578,6 +582,52 @@ A esta escala no hace falta un warehouse. Si algún día se necesita cruzar con 
 - [ ] **¿Qué porcentaje de auditoría ciega es operable?** El diseño asume 20 %.
 
 ---
+
+## 11. Implementación de D0 (2026-10-06)
+
+**Dónde:** proyecto `svpdgcollmmvyxfvtast`, región us-east-1, Postgres 17. Migraciones en `supabase/migrations/`, aplicadas con `supabase db push`.
+
+| Migración | Contenido |
+|---|---|
+| `…150000_fundaciones` | `btree_gist`, los 9 esquemas, tipos del programa y roles |
+| `…150100_core_y_plan` | Maestros, reglas por edición, `plan.planograma_para()` y protección de ediciones en uso |
+| `…150200_captura` | Mediciones (congeladas al crearse, máquina de estados), fotos inmutables, chequeos, cobertura, derivados y ficha congelada al usarse |
+| `…150300_vision_y_evaluacion` | Modelos, versiones de pipeline, análisis, entrepaños y cajas detectadas; evaluación y sus hijas |
+| `…150400_revision_e_historico` | Revisión, conteos, correcciones, alertas, dictamen inmutable al firmar, muestra ciega; importaciones y auditoría manual |
+| `…150500_auditoria` | `auditoria.cambio` y disparadores sobre las tablas sensibles |
+| `…150600_seguridad` | Funciones de RLS, políticas, permisos y hook de token |
+| `…150700_storage` | 6 buckets privados y sus políticas por carpeta |
+| `…150800_semilla_plan_swat3` | Plan Victoria SWAT 3: programa, catálogos, reglas, categorías, D1–D6 y los 16 planogramas. **Generada** desde `web/src/domain` (`npm run semilla`) |
+| `…160000_politicas_por_comando` | Separa las políticas de escritura por comando (aviso de rendimiento del asesor de Supabase) |
+| `…170000_hook_nombre` | El hook de token también lleva el nombre de la persona (para la interfaz) |
+| `…180000_registro_directo` | Disparador `core.crear_perfil`: toda cuenta nueva queda como supervisor del Plan Victoria (ver ACCESO_Y_SEGURIDAD §7) |
+
+**Verificación**
+
+- `npm run supabase:pruebas` corre 54 pruebas de comportamiento en una transacción que se deshace: lo que ve cada rol, mediciones congeladas, evidencia inmutable, auditoría ciega, dictamen firmado, ediciones protegidas, registro de cambios, hook y Storage. Pasan las 54.
+- El asesor de Supabase (`supabase db advisors`) no reporta avisos de seguridad ni de rendimiento.
+- `plan.planograma_para()` elige el mismo planograma que `planogramaPara()` del dominio en las 24 combinaciones de ficha.
+- `web/src/lib/supabase/coherencia.ts` hace fallar `tsc` si los tipos de la base y los del dominio dejan de coincidir.
+
+**En qué se apartó del diseño**
+
+| Diseño (§4) | Implementado | Por qué |
+|---|---|---|
+| Las políticas leen el rol del JWT | Las políticas leen `core.usuario`; el hook copia rol y programa al JWT **solo para la interfaz** | Desactivar a alguien surte efecto de inmediato, sin esperar a que venza su token (1 h) |
+| Rutas de Storage `{codigo_pdv}/…` | `{pdv_id}/{AAAA-MM}/…` | El código del PDV puede cambiar y solo es único dentro de un programa; el uuid no |
+| Valores como `auditor_campo`, `no_visible` | `auditor-campo`, `no-visible` | Misma ortografía que el dominio en TypeScript: el motor escribe sin traducir |
+| `ubicacion` geográfica | `latitud` y `longitud` | No hace falta PostGIS para validar la distancia del GPS |
+| — | `plan.categoria_edicion` | Entrepaños, pago y transferencia por categoría también cambian por edición |
+| — | `plan.region_planograma` (`costa`, `resto`, `total`) | Plata y Bronce no distinguen región |
+| Validaciones descritas en §5 | Disparadores en la base: la medición resuelve ficha, edición y planograma al crearse; la ruta de la foto debe caer en la carpeta de su PDV y su mes; una ficha usada solo puede cerrar su vigencia | Las reglas se cumplen aunque el cliente mande otra cosa |
+| Muestra ciega como regla de la interfaz | RLS oculta cajas, evaluación y alertas de una medición sorteada hasta que se cierra una revisión ciega, y obliga a que la revisión sea ciega | La regla no depende de la interfaz |
+
+**Lo que todavía no existe**
+
+- **Esquema `api`.** Ningún esquema propio está expuesto por la API de datos; las tablas no son accesibles desde el navegador. Las vistas y funciones RPC llegan en D1.
+- **Esquema `ml`, colas (pgmq) y cron.** Llegan con el modelo (D5) y con la muestra ciega automática (D4).
+- **Datos reales.** La base solo tiene las reglas del plan. Los 11 PDV de demostración están en `supabase/seed.sql`, que solo se carga en una base local (`supabase db reset`), nunca en el proyecto remoto.
+- **Ajustes de Auth.** El hook de token quedó registrado. El registro sigue abierto, la contraseña mínima es de 6 caracteres y la protección contra contraseñas filtradas está apagada: se definen con el diseño del inicio de sesión.
 
 ## Fuentes
 
