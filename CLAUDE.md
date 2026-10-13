@@ -2,7 +2,7 @@
 
 Este archivo resume lo necesario para continuar el proyecto en una sesión nueva o en otra máquina. El detalle vive en los documentos enlazados; aquí está el estado, las reglas de trabajo, las decisiones tomadas y lo pendiente.
 
-**Última actualización:** 2026-10-07
+**Última actualización:** 2026-10-13
 
 ## Qué es
 
@@ -13,13 +13,13 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
 - Granularidad: **SKU sin presentación** (20, 40 o 200 tabletas da igual).
 - La categoría es de inscripción, no la asigna el sistema. El sistema aporta el **indicador de exhibición** (50 de 100 puntos).
 - **El sistema propone y el auditor decide.** Es un apoyo para clasificar, no dictamina pagos.
-- Hoy hay **11 PDV** en el programa. Las fotos las toma el equipo de campo, las envía como archivo a un grupo y el usuario las sube.
+- Hoy hay **11 PDV** en el programa. Las fotos las toma el equipo de campo, las envía a un grupo de WhatsApp **como documento** (así conservan resolución y EXIF) y el usuario las descarga y las sube. Para entrenar también se fotografían droguerías fuera del programa.
 
 ## Estado actual
 
 | Frente | Estado | Documento |
 |---|---|---|
-| Modelo de visión | **En definición.** No se ha entrenado ni escrito código de ML. El análisis de fallas (§4.2) está pendiente de validar con los registros de auditoría | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 es el resumen vigente) |
+| Modelo de visión | **En definición.** No se ha entrenado ni escrito código de ML. Plan de construcción y analítica en su versión 2, sobre 36 fotos de captura propia (originales de 9–12 MP). Las fotos de agosto son solo ejemplo del formato: no se entrena con ellas. Fase siguiente: M0, protocolo de captura y campaña de fotos | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 y §2.9), [docs/MODELO.md](docs/MODELO.md) |
 | App web | **Prototipo navegable** con datos de demostración y motor de reglas real, protegido con **registro e inicio de sesión reales** contra Supabase. Pantalla de carga animada al abrir. Las pantallas del panel todavía muestran datos de demostración | [web/README.md](web/README.md), [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md) §6–§8 |
 | Datos | **Fase D0 creada** en el proyecto Supabase `svpdgcollmmvyxfvtast` (us-east-1): 43 tablas en 8 esquemas, todas con RLS, 6 buckets privados, hook de token, registro directo y semilla del Plan Victoria SWAT 3. 54 pruebas de comportamiento pasan y el asesor de Supabase solo avisa de la protección de contraseñas filtradas (plan Pro; la app ya la hace por su cuenta). La app aún **no lee** datos de la base: no hay esquema `api` expuesto (fase D1) | [docs/ARQUITECTURA_DATOS.md](docs/ARQUITECTURA_DATOS.md) §11 |
 | Identidad visual | Haleon `#30EA03` sobre tinta `#0B0D0B`, Eficacia `#1E5DA1`→`#13B8EC`, Archivo + JetBrains Mono. Logos reales en `web/public/brand/` | [docs/diseno/IDENTIDAD_VISUAL.md](docs/diseno/IDENTIDAD_VISUAL.md) |
@@ -103,6 +103,7 @@ docs/
                             decisiones, riesgos, preguntas abiertas y bitácora (§11)
   ARQUITECTURA_DATOS.md     almacenamiento y gestión de datos en Supabase (D0 implementada: §11)
   ACCESO_Y_SEGURIDAD.md     registro, inicio de sesión, sesión y protección contra filtraciones
+  MODELO.md                 construcción y analítica del modelo: pipeline v7, datos, evaluación, hoja de ruta M0–M4
   diseno/                   identidad visual, prompt y mockup inicial, mock de la pantalla de carga
 supabase/                   CLI de Supabase, vinculada a svpdgcollmmvyxfvtast
   migrations/               esquema de la base; la semilla del plan se genera desde web/src/domain
@@ -119,6 +120,7 @@ web/                        app Next.js 16 (ver web/README.md)
   src/proxy.ts              refresca la sesión, redirige al ingreso y cierra la sesión al abrir la web
   scripts/                  verificación del motor, semilla, pruebas de Supabase, fotos de prueba, capturas
 datos/                      NO se versiona: PDF del plan (datos/referencia/), fotos y registros
+mock de fotos/              NO se versiona: 36 fotos ilustrativas (octubre), separadas de forma provisional; no son el lote de entrenamiento
 ```
 
 ## Cómo trabajar
@@ -159,7 +161,10 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 ## Pendiente
 
 **Esperando al usuario o a Haleon**
-- [ ] **Los 2 últimos registros de auditoría** del plan. Al recibirlos: contrastarlos contra las reglas del motor, ver qué edición SWAT aplicaba, si traen fotos y cómo se calcula el puntaje. Definen el importador (`historico` en la arquitectura de datos) y la primera verdad de campo.
+- [ ] **Registros de auditoría.** Llegó el de **agosto de 2026**: está en `datos/registros/` con sus fotos en `datos/fotos/2026-08/`, ninguno se versiona, y se analizó en `docs/PLANTEAMIENTO.md` §2.9.
+  - Viene **sin llenar** (sin novedades ni KPI): todavía no sirve para medir la coincidencia con el auditor.
+  - Falta la versión llenada y el segundo registro.
+  - Sus fotos son **solo ejemplo del formato**: no se entrena con ellas. Las de entrenamiento se capturarán con el protocolo de `docs/MODELO.md` §2.5; hay un primer lote de 36 en `mock de fotos/`. Today no tiene mínimos: si no está completo, solo genera alerta. Cuidado Oral se especifica con planogramas por ancho, con Sensodyne y Corega por categoría (§2.8.10); queda la inconsistencia D7 en Bronce.
 - [ ] **Discrepancias del documento** (D1–D6, `docs/PLANTEAMIENTO.md` §2.8): sobre todo D4 (¿el exhibidor de Espalda y Cuello cuenta como cara?) y D6 (¿AdviTabs apilado sin cubo cuenta?). Los 16 planogramas solo cumplen sus propios mínimos asumiendo ambas.
 - [ ] **Fórmula del puntaje de exhibición** (§6.13) y si el **orden** puntúa (§6.15). Hoy el puntaje es provisional: grupos que cumplen / grupos totales × 50.
 - [ ] Resto de preguntas abiertas: `docs/PLANTEAMIENTO.md` §11 y `docs/ARQUITECTURA_DATOS.md` §10 (dueño de los datos, quién firma el dictamen, retención de fotos).
@@ -190,5 +195,5 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 | Ficha | Categoría, región, variante de cubo y tipo de mueble de un PDV en un mes |
 | Planograma | Orden y posición prescritos para cada entrepaño según la ficha |
 | SWAT | Edición del Plan Victoria; la vigente es SWAT 3 (julio de 2026) |
-| D1–D6 | Contradicciones encontradas en el documento del plan, con el supuesto que usa el motor |
+| D1–D7 | Contradicciones encontradas en el documento del plan, con el supuesto que usa el motor (D7: Sensodyne en Bronce, §2.8.10) |
 | Auditoría ciega | Revisión en la que el auditor cuenta sin ver la propuesta del sistema, para medir el sesgo de automatización |

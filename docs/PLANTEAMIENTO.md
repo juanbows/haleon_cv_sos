@@ -2,7 +2,7 @@
 
 **Proyecto:** Haleon CV / Participación y Cumplimiento en Entrepaño
 **Estado:** Definición — pre-desarrollo. No se ha entrenado ni escrito código.
-**Última actualización:** 2026-10-05 (v6.2 — diseño de la arquitectura de datos en Supabase, ver `ARQUITECTURA_DATOS.md` y §11)
+**Última actualización:** 2026-10-13 (v7 — análisis del primer registro real, la liquidación de agosto de 2026: §2.9)
 **Documento vivo:** se pule iterativamente antes de comprometer arquitectura.
 
 ---
@@ -36,13 +36,19 @@
 
 **Qué recibe.** Las fotos de la exhibición Haleon de cada droguería, tomadas cada mes por el equipo de campo y enviadas como archivo, más la **ficha del PDV**: categoría, región, variante de cubo y tipo de mueble.
 
+> **Realidad de agosto de 2026 (§2.9):**
+> - Las fotos llegan desde una plataforma de formularios: **3 por droguería** (OTC, *Today*, Cuidado Oral) y **todo el OTC en una sola foto**.
+> - Son de **0,44 MP típicos**, sin EXIF, con un **sello de fecha y GPS impreso** y casi la mitad **giradas 90°**.
+> - **Today y Cuidado Oral también se liquidan.**
+
 **Qué entrega.** Por cada entrepaño y cada grupo (Dolex Verdes, Dolex Rojos, Advil Adultos, Niños…): caras válidas, mínimo exigido, cumple o no cumple, diferencias contra el planograma, huecos y productos no-Haleon. Todo con **marcas de duda** donde el auditor debe mirar.
 
 **Cómo, en 9 pasos:**
 
 | # | Paso | Técnica | ¿Entrena? |
 |---|---|---|---|
-| 1 | Validar la foto | Reglas: resolución, desenfoque, ángulo, firma de compresión | No |
+| 0 | Normalizar orientación y leer el sello | Probar 4 giros y quedarse con el que deja rieles horizontales; OCR del sello (código, fecha, GPS) y enmascararlo (§2.9.6) | No |
+| 1 | Validar la foto | Reglas: resolución (px/cm por la altura del riel), desenfoque, ángulo, firma de compresión, fecha y GPS del sello | No |
 | 2 | Encontrar los entrepaños | Emparejar los **rieles** contra su arte (plantillas), con el contenido como respaldo | No |
 | 3 | Elegir el planograma de referencia | Ficha del PDV + tipo de entrepaño + cubo → 1 de ~31 planogramas | No |
 | 4 | Detectar las cajas | Detector de 1 clase (pesos SKU-110K, ajuste fino) | Sí |
@@ -64,13 +70,19 @@
 - Los registros de auditoría: cómo cuenta realmente el auditor y con qué edición de reglas.
 - La fórmula del puntaje de exhibición y si el orden puntúa (§6.13, §6.15).
 - Cómo se aplican hoy las reglas de criterio (pediátricos "si no caben", Voltaren "sin quitar espacio").
-- Dónde y cómo se exhiben Cuidado Oral y Today.
-- Cuántas fotos llegan por PDV y si se solapan.
+- ~~Dónde y cómo se exhiben Cuidado Oral y Today~~: Cuidado Oral en entrepaño con riel Sensodyne; Today en ganchos o vitrina, sin riel (§2.9.4).
+- ~~Mínimos de Today~~: **no tiene mínimos**. Siempre debe estar completo; si no lo está, solo se genera una alerta (§2.9.6).
+- ~~Mínimos de Cuidado Oral~~: el documento los da como **planogramas por ancho** (Sensodyne y Corega por opción, §2.8.10). Falta confirmar cómo los evalúa el auditor y la inconsistencia D7 de Bronce.
+- ~~Cuántas fotos llegan por PDV~~: 3, una por sección, sin solape (§2.9.3).
+- **Las fotos originales:** a 0,44 MP el SKU es marginal (§2.9.3).
+- **El registro llenado:** con novedades, KPI y gana / no gana, para medir la coincidencia con el auditor (§2.9.8).
+
+**Construcción y analítica del modelo** (pipeline v7, datos, entrenamiento, evaluación, analítica y hoja de ruta M0–M4): [MODELO.md](MODELO.md).
 
 **Dónde está cada cosa:** reglas y planogramas en §2.8 · estrategia de modelado en §4.1 · **análisis de fallas en §4.2** · componentes en §5 · métricas en §8 · decisiones y preguntas en §11.
 
-**Estado (2026-10-05)**
-- **Modelo:** en definición. El análisis de fallas (§4.2) queda **pendiente de validar** con los registros de auditoría y con las respuestas de §11.
+**Estado (2026-10-13)**
+- **Modelo:** en definición. **Primer registro real analizado** (agosto, §2.9): confirma o refuta 7 supuestos y suma dos pasos al pipeline (orientación y sello). Falta la versión llenada para validar el análisis de fallas (§4.2).
 - **App web:** prototipo navegable en `web/`, con datos de demostración. Implementa el motor de reglas (C13), el alineamiento con planograma (C14), el catálogo de planogramas (C19), las fichas de PDV (C18) y el validador de calidad de foto (C1) — este último funciona de verdad en el navegador. Ver `web/README.md`.
 - **Datos:** arquitectura diseñada sobre Supabase, sin implementar. Ver [ARQUITECTURA_DATOS.md](ARQUITECTURA_DATOS.md).
 
@@ -701,6 +713,197 @@ Queda abierto si el orden **puntúa** o solo se reporta (§6.15).
 - **Inventario mínimo** por SKU (columna *Inv. Min*): no es observable desde una foto frontal (profundidad del anaquel). Se mide por otro canal.
 - **Transferencia mínima**: dato comercial.
 
+### 2.8.10 Cuidado Oral y Today: el "entrepaño más caliente" (leído el 2026-10-13)
+
+Cada página de estrategia del documento (Total País y Costa, por categoría) trae a la derecha la **exhibición de Cuidado Oral y la de Today**. Las páginas de Costa repiten exactamente las de Total País.
+
+**Cuidado Oral no tiene una tabla de "# caras" como el OTC.** Se especifica con **planogramas por ancho del entrepaño**: hay 2 o 3 opciones, todas sobre el riel Sensodyne "La mejor tecnología para la sensibilidad".
+
+| Categoría | Opción (ancho) | Sensodyne | Corega | Acomodo de Sensodyne |
+|---|---|---|---|---|
+| Diamante | 65 cm | 9 | 5 | Parado (vertical) |
+| Diamante | 80 cm | 9 | 5 | Acostado en 3 filas apiladas |
+| Diamante | 110 cm | 16 | 5 | 12 acostados en 3 filas más 4 parados |
+| Oro | 60 cm | 9 | 4 | Parado |
+| Oro | 75 cm | 9 | 4 | Acostado en 3 filas |
+| Plata | 35 cm | 6 | 2 | Parado |
+| Plata | 60 cm | 6 | 2 | Acostado en 2 filas |
+| Bronce | 26 cm | 5 | 1 | Parado |
+| Bronce | 40 cm | 4 | 1 | Acostado en 2 filas |
+
+- **Sensodyne:** las variantes son Protección Completa (x50 y x90), Repara y Protege (normal y blanqueadora), Rápido Alivio y Sensibilidad & Encías. Las dos últimas solo aparecen en Diamante y Oro.
+- **Corega:** Tabs y cremas (sin sabor y menta, en dos tamaños).
+- **Reglas que ya estaban escritas** y aplican aquí:
+  - Sensodyne es, con Voltaren, la única marca que puede ir **parada**.
+  - En Cuidado Oral el planograma **apila** los tubos acostados. La regla de "solo son válidas las caras apiladas en OTC" no lo limita, porque no es OTC.
+- **El riel también cambia con el ancho:** en las opciones angostas (26 y 35 cm) el arte va en dos líneas ("La mejor tecnología / para la sensibilidad"); en las anchas, en una. El arte del riel ayuda a saber qué opción aplica.
+- ⚠️ **D7 · Inconsistencia en Bronce:** la opción de 26 cm muestra 5 Sensodyne y la de 40 cm, 4. Supuesto mientras se confirma: el mínimo de Sensodyne en Bronce es **4**, el menor de las dos opciones.
+
+**Mínimos implícitos para el motor** (supuesto hasta confirmarlo): Sensodyne y Corega deben tener al menos las caras de la opción más pequeña de su categoría.
+
+| Categoría | Sensodyne | Corega |
+|---|---|---|
+| Diamante | 9 | 5 |
+| Oro | 9 | 4 |
+| Plata | 6 | 2 |
+| Bronce | 4 (D7) | 1 |
+
+Si se conoce el ancho del entrepaño, se usa la opción correspondiente. En Diamante, a 110 cm, son 16 Sensodyne.
+
+**Today (preservativos):** una **tira de ganchos con 7 caras de las 6 referencias**: Triple Pleasure, Punto G, Long Action, Hot Sensation, Real Sensation y Lubricado ×2. Es la misma en todas las categorías y no tiene tabla de caras.
+
+- **Regla** (dada por el usuario, según el documento): no hay mínimo. Siempre debe estar completa; si no lo está, **solo se genera una alerta**.
+- **"Completa"**, por la lámina, significa probablemente que estén las 6 referencias en la tira (a confirmar).
+
+---
+
+## 2.9 Primer registro real: liquidación de agosto de 2026 (v7)
+
+> **Nota (v7.2, 2026-10-13):** las fotos de agosto son **ejemplos del formato** con que llegan hoy las fotos; **no se usan para entrenar**. Las fotos de entrenamiento se capturarán con un protocolo propio. Un primer lote de 36 fotos originales (9–12 MP) cambia la premisa de resolución del punto 5 de §2.9.6; ver [MODELO.md](MODELO.md) §2.
+
+**Fuente.** Archivo "08. AGOSTO – FORMATO LIQUIDACION PLAN VICTORIA" (xlsx), en `datos/registros/`; no se versiona. Las fotos que enlaza se archivaron en `datos/fotos/2026-08/`. Esta sección solo resume hallazgos: **no incluye nombres de droguerías, personas, correos ni direcciones**. Las droguerías se identifican por categoría y región.
+
+### 2.9.1 Qué es el archivo
+
+Tres hojas:
+
+| Hoja | Qué contiene | Filas |
+|---|---|---|
+| **LIQUIDACION** | Una fila por droguería y mes: regional, ciudad, usuario que captura, código de PDV, categoría, entrepaños OTC (sí/no y cantidad), **enlaces a 3 fotos** (OTC, *Today*, Cuidado Oral; la de Multivitamínicos va vacía), entrepaños Today y Cuidado Oral (sí, 1 cada uno) y las columnas del resultado | 12 droguerías |
+| **COPI** | **Pedidos por transferencia a Copidrogas**: droguería (código Copidrogas), fecha, material, cantidad, precio, total con y sin IVA, transferencista, estado | 202 líneas, todas procesadas |
+| **AXA** | **Facturas del distribuidor AXA** (CEDI farma) a droguerías del programa: código de barras, SKU, cantidades y valores | 24 líneas, 2 droguerías |
+
+**Columnas del resultado (vacías en este archivo, es la plantilla):** objetivo de ventas, ventas depósitos, OTC, SDY (Sensodyne), TODAY, total entrepaños, novedad OTC, novedad Cuidado Oral, novedad Today, novedad final, accionable, **KPI ventas**, **KPI entrepaños**, total, **gana / no gana** y auditoría.
+
+### 2.9.2 Cómo se liquida (lo que el formato deja ver)
+
+- **Dos KPI:** ventas y entrepaños. Coincide con lo que ya sabíamos: la exhibición vale la mitad.
+  - **KPI ventas:** las ventas por depósitos (Copidrogas y AXA, sin IVA) contra un objetivo. Al cruzarlas con la **transferencia mínima** de cada categoría (Diamante 2,40 M; Oro 2,02 M; Plata 1,46 M), 11 de las 12 droguerías la superan. La que no tiene ventas tampoco tiene fotos.
+  - **KPI entrepaños:** OTC más Cuidado Oral (Sensodyne) más Today, con una "novedad" por sección.
+- **La fórmula todavía no se ve:** las columnas del resultado están vacías. Sigue abierta la §6.13.
+- **Las ventas se unen por código:** el código Copidrogas aparece como prefijo del nombre del PDV en la liquidación.
+
+### 2.9.3 Las fotos: cómo llegan de verdad
+
+| Medida | Valor | Supuesto anterior |
+|---|---|---|
+| **Canal** | Plataforma de formularios de campo, con enlaces firmados que vencen en marzo de 2027. Un enlace externo (otro servicio) **ya estaba caído** | Archivos enviados por un grupo de mensajería |
+| **Fotos por droguería** | **3: una por sección** (OTC, Today, Cuidado Oral). **Todo el OTC (3 a 5 entrepaños) va en una sola foto** | Varias fotos por góndola, con solape (A1) |
+| **Resolución** | **0,15 a 1,35 MP**; la mayoría de **765 × 573 px (0,44 MP)**. La más baja, 450 × 600 | ~1,4–2 MP (1600 px) |
+| **Metadatos** | **Ninguno** (sin EXIF) | Igual |
+| **Sello impreso** | Franja inferior con código y nombre de la droguería, dirección, fecha y hora, latitud, longitud, altitud y precisión del GPS | — |
+| **Orientación** | **5 de las 11 fotos OTC están giradas 90°**: la góndola sale de lado y el sello queda horizontal | Fotos derechas |
+| **Fecha de toma** | Repartidas del 6 al 31 de agosto | — |
+| **Duplicados** | Una droguería subió **la misma foto** (recomprimida distinto) para Today y para Cuidado Oral. El hash exacto no la detecta; el **perceptual** sí (distancia 0) | — |
+
+**Resolución efectiva sobre la góndola** (estimada con el ancho del entrepaño, ~95–100 cm):
+
+| Caso | px/cm | Caja Dolex Niños (~8 cm) | Qué se distingue |
+|---|---|---|---|
+| Foto de 1147 px, frontal | ~10–11 | ~85 px | **SKU completo** (Bebés 1-24, Niños 2+, 7+, Children) |
+| Foto típica de 765 px (girada o no) | ~5 | ~40 px | **Marca y familia** por color y forma; el texto de variante casi no se lee |
+| Vitrina de mostrador, 450 px, tras vidrio | ~3 | ~25 px | Solo **marca** por color (Advil amarillo, Dolex verde) |
+
+**Conclusión:** la resolución real está **por debajo de lo supuesto en §2.1**, y además todo el OTC va en una foto. Con 0,44 MP, reconocer el SKU es marginal: llegan la marca y el grupo, el SKU no siempre. **Conseguir las fotos originales es otra vez la acción de mayor retorno**: configurar la plataforma de formularios para que guarde la imagen completa, o capturar desde la app.
+
+### 2.9.4 Lo que muestran las fotos
+
+**Rieles: un mismo tipo de entrepaño tiene varios artes.** En agosto aparecen:
+
+| Tipo de entrepaño | Artes vistos |
+|---|---|
+| Dolex adultos | "Prueba Dolex 5X veces más rápido"; "5x Más rápido · Alivio efectivo del dolor" |
+| Niños (fiebre y dolor) | "Alivia la fiebre y el dolor en 15 minutos" |
+| Advil adultos | "Máxima potencia · Alivia dolores fuertes de espalda y cuello" (con y sin "NUEVO") |
+| Antigripales | "El poder de combatir 9 síntomas de la gripa"; "Alivio al instante del dolor de garganta" (con AdviTabs "NUEVO") |
+| Multivitamínico | "Centrum · 22 vitaminas & minerales en 1 sola tableta" |
+| Cuidado Oral | "Sensodyne · La mejor tecnología para la sensibilidad" |
+
+Además aparecen **rieles de otras marcas** (por ejemplo, un riel rojo "TOS / GRIPA") y **señalización propia de la droguería** ("Analgésicos", "OTC", "Gripa – Tos", "Cuidado Oral") pegada a los entrepaños Haleon.
+
+**El riel no cubre todo el entrepaño.** En varias fotos, los productos Haleon van sobre el tramo del riel y, en la misma repisa, a continuación, siguen productos de otras marcas. **La zona asignada la marca el largo del riel**, no el entrepaño.
+
+**Muebles vistos:**
+- góndola de pared;
+- exhibidor de piso con paneles laterales de marca (Centrum, Advil MAX);
+- vitrina de mostrador tras vidrio (reflejos, ángulo);
+- Today en **ganchos** o dentro de vitrinas, sin entrepaño ni riel.
+
+**Plan contra realidad, en una droguería Plata (la foto más legible):**
+- El entrepaño de antigripales usa el **riel de Centrum**, no el de garganta, y mezcla antigripales, Centrum y Scott.
+- **No hay AdviTabs** (mínimo 2) y Gripa Max tiene 1 cara (mínimo 2).
+- Los entrepaños de Dolex y de Espalda y Cuello se ven completos.
+- El segundo Advil Ultra está apilado sin cubo, así que no cuenta.
+
+El planograma del documento es una guía. Lo que decide es el **mínimo por grupo** (D3), y los rieles reales pueden no coincidir con el tipo que dice el plan (SU3).
+
+**Today y Cuidado Oral:**
+- **Today** son preservativos. Se exhiben en ganchos o en vitrinas, junto a Durex y Piel, y casi siempre tras vidrio. Algunas exhibiciones llevan el aviso "NUEVA IMAGEN".
+- **Cuidado Oral** va en entrepaño con riel Sensodyne: Sensodyne y Corega. Colgate aparece al lado o debajo. ChapStick aparece junto a Today; Haleon la vendió en 2024, así que hay que confirmar si cuenta.
+
+**Datos maestros que no casan:**
+- **Ciudad:** la liquidación anota la ciudad de la ruta y el GPS marca el municipio real (por ejemplo, un municipio vecino). En un caso la ciudad está mal.
+- **Código:** en un caso, el código del sello no coincide con el del nombre ni con el de Copidrogas.
+- **Una droguería tiene 3 códigos distintos** según la fuente: el de la plataforma de campo, el de Copidrogas y el NIT o cédula del distribuidor.
+
+**Quién toma las fotos:** el usuario que sube las fotos de una droguería **parece ser la misma persona que figura como transferencista de Haleon** en sus pedidos. Si se confirma, quien vende también fotografía: más razón para validar fecha y GPS, y para la auditoría ciega (H1).
+
+### 2.9.5 Supuestos contrastados (§4.2.1)
+
+| Supuesto | Resultado |
+|---|---|
+| **A1 / SU1** · varias fotos por góndola, con solape | **Refutado para hoy:** 1 foto por sección. El agregador multi-foto deja de ser prioridad; la deduplicación entre fotos no hace falta |
+| **SU2** · todo entrepaño asignado tiene riel | **Falso para Today** (ganchos, sin riel) y para algunas vitrinas |
+| **SU3** · el riel indica qué exigir | **Matizado:** el riel real puede no ser el del plan, y un mismo tipo tiene varios artes |
+| **SU8** · todo Haleon visible está en la galería | **Falso:** Corega y Caltrate (este en las ventas) no están en las ~24 clases; ChapStick, a confirmar |
+| **SU9** · el detector de cajas cuenta frascos | Scott aparece en filas de 4 a 6 frascos solapados: **sigue siendo un riesgo** |
+| **SU5** · las reglas escritas son las del auditor | **Sin evidencia todavía:** las columnas de novedades y puntaje están vacías |
+| Resolución (§2.1) | **Peor de lo supuesto:** 0,44 MP típico, sin originales |
+
+### 2.9.6 Qué cambia en el diseño del modelo
+
+1. **Paso 0 nuevo · orientación.** Antes de cualquier detección se normaliza la rotación: se prueban las 4 orientaciones y se elige la que deja los rieles y las repisas en horizontal, con texto legible para el OCR. No se puede confiar en el sello ni en EXIF.
+2. **Paso 0b nuevo · sello.** Se detecta la franja del sello y se lee con OCR: código de la droguería, fecha, hora y GPS.
+   - **Validaciones:** que la fecha caiga en el período, que el GPS quede cerca de la ubicación registrada de la droguería y que el código coincida con su ficha. Así se reemplaza al EXIF ausente.
+   - **Enmascarado:** la franja se tapa antes de detectar. Lo que queda debajo se marca como **no visible**, no como ausente. Hoy el sello tapa con frecuencia el riel de Espalda y Cuello.
+3. **Zona asignada = tramo del riel.** Las cajas cuentan y los intrusos se buscan solo sobre la proyección del riel. Lo que sigue en la misma repisa más allá del riel no es intruso.
+4. **Galería de artes de riel por campaña** (tabla `plan.arte_riel`, ya diseñada). Al menos 2 artes por tipo de entrepaño. Como **negativos**, los rieles de otras marcas y la señalización de la droguería.
+5. **Reconocimiento jerárquico por resolución** *(superado en v7.2: con el archivo original hay ~18–25 px/cm y se lee la variante; ver [MODELO.md](MODELO.md) §2.2)*. Con ~5 px/cm se decide de forma confiable la **marca y el grupo**, por color, forma y arte. El SKU se propone con duda.
+   - Como los mínimos son **por grupo**, el dictamen cumple / no cumple suele salir aunque el SKU sea dudoso.
+   - El motor marca para el auditor solo cuando la duda cambia el grupo.
+   - El paso 1 (validar la foto) estima los px/cm con la altura del riel y avisa cuando la foto no alcanza para SKU.
+6. **Muebles y vidrio.** El entrenamiento y la validación incluyen exhibidores de piso, vitrinas con reflejos y fotos en ángulo, que en agosto fueron frecuentes.
+7. **Alcance ampliado: Today y Cuidado Oral entran en la liquidación** (columnas SDY, TODAY y sus novedades).
+   - **Cuidado Oral** se trata como un entrepaño más, con riel Sensodyne. Se evalúa contra la opción del plan por ancho, con los mínimos implícitos de §2.8.10: Sensodyne y Corega por categoría. Los tubos acostados se apilan, y Sensodyne puede ir parado.
+   - **Today** se trata como una zona de ganchos o vitrina sin riel. **Regla (dada por el usuario el 2026-10-13, según el documento del plan):**
+     - Today **no tiene mínimo de caras**: siempre debe estar completo.
+     - Si no está completo, **solo se genera una alerta** ("novedad Today").
+     - No cuenta como grupo que cumple o no cumple, ni entra en el puntaje de grupos.
+     - Al modelo le basta con encontrar la zona de Today y estimar si está completa. Queda pendiente definir "completa": las 6 referencias del portafolio (Lubricado, Triple Pleasure, Punto G, Real Sensation, Long Action, Hot Sensation) o la exhibición sin huecos.
+   - Hay que sumar a la galería **Sensodyne, Corega y Today** como grupos, y **Caltrate** (y ChapStick, si se confirma) como "otro Haleon", nunca como intrusos.
+   - Falta conocer los mínimos de estas dos secciones.
+8. **Duplicados:** el hash perceptual **avisa, no rechaza.** Una misma foto puede cubrir dos secciones a propósito cuando comparten vitrina.
+9. **La evidencia se archiva al ingerir.** Los enlaces vencen y uno ya se perdió; la arquitectura ya guarda el original con su sha256.
+
+### 2.9.7 Qué cambia en los datos (propuesta, sin aplicar)
+
+| Cambio | Por qué |
+|---|---|
+| `core.pdv_codigo` (programa, pdv, **sistema**, código), con sistemas: plataforma de campo, Copidrogas, distribuidor, sello | Una droguería tiene 3 o 4 códigos según la fuente y a veces no coinciden |
+| `captura.foto.seccion` (otc, today, cuidado-oral, multivitaminicos) y un origen nuevo, `formulario-campo`, con la URL de origen | Así llegan hoy: una foto por sección, desde la plataforma de campo |
+| Campos del sello en `captura.foto` (código leído, fecha y GPS del sello) y un chequeo `sello` en `foto_chequeo` | Reemplazan al EXIF para validar lugar y fecha |
+| `historico.venta` (pdv, período, fuente, EAN o material, cantidad, valor sin IVA) | El KPI de ventas se calcula con estas fuentes |
+| Importador del formato de liquidación (3 hojas) | Primer formato real de verdad de campo |
+
+### 2.9.8 Lo que este registro no resuelve
+
+- **No trae conteos de caras ni novedades:** todavía no sirve para medir la coincidencia del dictamen con el auditor. Hace falta la versión **llenada**: con novedades, KPI y gana / no gana.
+- ~~Mínimos de Today~~: no tiene; si está incompleto, solo alerta (§2.9.6).
+- ~~Mínimos de Cuidado Oral~~: planogramas por ancho (§2.8.10).
+- Cómo se convierten las "novedades" en el KPI de entrepaños.
+- Si el **objetivo de ventas** es la transferencia mínima de la categoría u otro valor.
+- Por qué hay 12 droguerías en agosto cuando el programa tenía 11.
+
 ---
 
 ## 3. Estado del arte — hallazgos que cierran decisiones
@@ -1173,6 +1376,11 @@ Los registros que van a llegar atacan directamente varias de estas fallas:
 | ¿Traen fotos? ¿Del mismo momento que el conteo? ¿Cuántas por PDV? | A1, A3, G1 |
 | ¿Qué grupos fallan más? ¿Cada cuánto aparece producto no-Haleon? | Priorización de C1, tasa base de §2.7.5 |
 
+**Lo que respondió el registro de agosto (§2.9):**
+- **Fotos:** sí trae, 3 por PDV, una por sección y sin solape (A1, A3).
+- **Quién las toma:** el usuario parece ser el mismo transferencista de Haleon (G1).
+- **Lo que sigue sin respuesta:** la forma de contar, la edición de reglas, el puntaje y los grupos que fallan. Las columnas de novedades y KPI vienen vacías.
+
 ---
 
 ## 5. Inventario de componentes — qué usamos, qué reentrenamos, qué construimos
@@ -1565,6 +1773,10 @@ Estado de la antigua Fase 0:
 |---|---|---|
 | 2026-09-22 | v1 | Planteamiento inicial: SoS de Haleon vs competencia sobre la categoría completa |
 | 2026-09-22 | **v2** | **Reencuadre:** la competencia es Haleon vs Haleon dentro de entrepaños asignados. La competencia externa solo genera alerta de intruso, no se clasifica ni se cuenta. Se elimina el requisito de presentación. Salida principal pasa a ser una categoría de cumplimiento contra un documento de participación objetivo |
+| 2026-10-13 | **v7.3** | Respuestas del usuario: el lote de octubre mezcla droguerías del programa con otras que sirven para entrenar la detección de productos; se separó en `programa/` (16) y `fuera-del-programa/` (20), con 3 dudosas. Las fotos llegan por un grupo de WhatsApp y el usuario las descarga: el protocolo pide **enviarlas como documento** (conservan resolución y EXIF), con la ubicación activa, y la validación pasa a hacerse en lote al cargar. Scott y Centrum fuera de riel no cuentan. Ver [MODELO.md](MODELO.md) §2.1 y §2.5 |
+| 2026-10-13 | **v7.2** | **Fotos de captura propia** (36, octubre, Samsung A05, 9–12 MP), analizadas en [MODELO.md](MODELO.md) §2. Las fotos de agosto quedan como ejemplo del formato y no se entrena con ellas. Con el original hay ~18–25 px/cm y se lee la variante: el reconocimiento pasa a nivel SKU con apariencia y OCR. Los problemas son de escena: ~18 fotos sin zona Haleon con riel, ~15 tras vidrio, rieles que no coinciden con su contenido, rieles de la competencia, etiquetas de precio, personas, marca de agua. Se propone un **protocolo de captura** (una foto frontal por zona, archivo original, vitrina abierta, sin marca de agua), tipo de riel por OCR de su texto, desenfoque de rostros al ingerir y una campaña inicial de ~200 fotos en ≥ 20 droguerías. MODELO.md pasa a la versión 2 |
+| 2026-10-13 | **v7.1** | **Plan de construcción y analítica del modelo** en [MODELO.md](MODELO.md): tres ramas por sección (OTC, Cuidado Oral, Today), paso 0 de orientación y sello, reconocimiento jerárquico con abstención, 5 fuentes de datos, inferencia en CPU, métricas por etapa y de punta a punta, analítica en 4 capas (liquidación prellenada, accionables, exhibición frente a ventas, confianza en la evidencia) y hoja de ruta M0–M4 |
+| 2026-10-13 | **v7** | **Primer registro real** (liquidación de agosto de 2026, §2.9). Fotos: 3 por PDV, una por sección, todo el OTC en una; 0,44 MP típicos, sin EXIF, con sello de fecha y GPS, la mitad giradas 90°. Liquidación: KPI de ventas (Copidrogas y AXA contra la transferencia mínima) y KPI de entrepaños (OTC, Sensodyne, Today) → gana / no gana. En la realidad: varios artes por tipo de riel, la zona Haleon la marca el tramo del riel, Today va en ganchos o vitrina sin riel, hay rieles de competencia, el plan de Plata no coincide con lo instalado y los códigos de PDV no casan entre fuentes. Nuevo paso 0 del pipeline (orientación y sello); el alcance se amplía a Today y Cuidado Oral |
 | 2026-10-06 | **v6.3** | **Base de datos creada** en Supabase (fase D0 de [ARQUITECTURA_DATOS.md](ARQUITECTURA_DATOS.md) §11): esquema completo con RLS, Storage, hook de token y las reglas del Plan Victoria SWAT 3 cargadas desde el dominio. 52 pruebas de comportamiento pasan |
 | 2026-10-05 | **v6.2** | **Arquitectura de datos** ([ARQUITECTURA_DATOS.md](ARQUITECTURA_DATOS.md)): Supabase como plataforma, esquemas por dominio, evidencia inmutable, resultados versionados, propuesta y decisión humana separadas, trabajador de visión con GPU fuera de Supabase, región us-east-1 por la Ley 1581. Diseño sin implementar |
 | 2026-10-05 | **v6.1** | Repositorio reorganizado (`docs/`, `web/`, `datos/`). **Primer desarrollo de la app web** con datos de demostración. Al implementar el motor de reglas se verificó que los 16 planogramas cumplen sus mínimos solo con los supuestos D4 y D6; D6 es una discrepancia nueva del documento. El análisis de fallas de v6 queda pendiente de validar |
@@ -1603,6 +1815,13 @@ Estado de la antigua Fase 0:
 | 2026-10-05 | **Supabase** como plataforma de datos; el cómputo de visión corre en un **trabajador con GPU externo** que consume una cola pgmq | ARQUITECTURA_DATOS §2 — las Edge Functions tienen 2 s de CPU y 256 MB |
 | 2026-10-05 | **Región us-east-1**, no São Paulo, pendiente de validación legal | ARQUITECTURA_DATOS §6.2 — Brasil no está en la lista de países adecuados de la SIC (Circular 005 de 2017) |
 | 2026-10-05 | El motor de reglas TypeScript se vuelve un **paquete compartido**: una sola implementación para la evaluación oficial y la app | ARQUITECTURA_DATOS §2.2 |
+| 2026-10-13 | **Paso 0: normalizar la orientación y leer el sello** (OCR de código, fecha y GPS; enmascarar la franja y marcar lo de abajo como no visible) | §2.9.3, §2.9.6 |
+| 2026-10-13 | La **zona asignada es el tramo del riel**, no el entrepaño entero | §2.9.4 |
+| 2026-10-13 | **Reconocimiento jerárquico por resolución:** marca y grupo confiables; SKU con duda bajo ~8 px/cm | §2.9.3, §2.9.6 |
+| 2026-10-13 | **Today y Cuidado Oral entran al alcance** del modelo (secciones propias en la liquidación) | §2.9.6 |
+| 2026-10-13 | Hash perceptual de duplicados: **avisa, no rechaza** | §2.9.3 |
+| 2026-10-13 | **Cuidado Oral se evalúa con los planogramas por ancho del plan**: mínimos implícitos de Sensodyne y Corega por categoría; Sensodyne puede ir parado y, en Cuidado Oral, los tubos acostados se apilan | Documento del plan, láminas de estrategia (§2.8.10) |
+| 2026-10-13 | **Today no tiene mínimo de caras:** siempre debe estar completo; si no, solo genera alerta. No entra en el cumple / no cumple por grupo | Usuario, según el documento del plan (§2.9.6) |
 | 2026-10-05 | "Modo sombra antes de afectar pagos" pasa a **validación en paralelo**: el sistema es un apoyo y no dictamina pagos. Corrige la decisión del 2026-10-02 | §4.1.6 |
 | 2026-10-02 | El modelo predice la **estructura** del entrepaño (columnas, pilas, clases, huecos); el cumplimiento lo calcula un motor de reglas determinista | §4.1.1 |
 | 2026-10-02 | Granularidad visual fijada por las reglas: ~24 clases + 3 estructurales. **No** se distinguen variantes de Centrum, Scott, AdviTabs, Sensodyne ni Today | §4.1.1 |
@@ -1620,6 +1839,21 @@ Estado de la antigua Fase 0:
 | 2026-09-23 | R4 (ingesta) reencuadrado: de "existencial" a **"margen de seguridad para la alerta"** | §2.7.6 — la resolución actual es marginalmente suficiente para nivel de variante en toma frontal |
 
 ### Preguntas abiertas
+
+**Nuevas (v7) — salen del registro de agosto (§2.9)**
+- [ ] ¿Se pueden obtener las **fotos originales** de la plataforma de formularios, o configurarla para que no las comprima a ~765 px?
+- [x] ~~Mínimos de Today~~ → **no tiene**: siempre debe estar completo; si no, solo alerta (usuario, 2026-10-13)
+- [ ] ¿Qué significa que Today esté **"completo"**? La lámina sugiere las 6 referencias en la tira de 7 ganchos (§2.8.10).
+- [x] ~~Mínimos de Cuidado Oral~~ → planogramas por ancho del entrepaño, con Sensodyne y Corega por opción (§2.8.10)
+- [ ] ¿El auditor evalúa Cuidado Oral **contra la opción por ancho** o contra el mínimo de la opción más pequeña? ¿Cuenta los tubos acostados apilados?
+- [ ] **D7:** en Bronce, ¿son 5 Sensodyne (opción de 26 cm) o 4 (opción de 40 cm)?
+- [ ] ¿Cómo se convierte la "novedad" de cada sección en el KPI de entrepaños?
+- [ ] ¿El **objetivo de ventas** es la transferencia mínima de la categoría? ¿Cómo se combinan los dos KPI en "gana / no gana"?
+- [ ] La **versión llenada** de la liquidación de agosto (o de septiembre), con novedades y resultado.
+- [ ] ¿Quién toma las fotos: el transferencista de Haleon o un auditor independiente?
+- [ ] ¿Por qué 12 droguerías en agosto si el programa tenía 11?
+- [ ] ¿ChapStick (vendida por Haleon en 2024) cuenta como Haleon en la exhibición?
+- [ ] ¿Qué hacer cuando el riel instalado no es el del plan (p. ej., antigripales sobre riel de Centrum en Plata)?
 
 **Nuevas (v6.1) — salen de implementar el motor de reglas**
 - [ ] **D6** — ¿AdviTabs apilado sin cubo cuenta? Los planogramas sin cubo lo muestran, el texto no lo permite

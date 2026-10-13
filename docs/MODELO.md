@@ -1,0 +1,433 @@
+# Construcción y analítica del modelo — Riel · Plan Victoria
+
+**Estado:** Propuesta. Sin entrenar ni escribir código de ML.
+**Versión:** 2 (2026-10-13).
+
+**Qué cambió frente a la versión 1:**
+- Se rehízo después de revisar **36 fotos de captura propia**, tomadas con teléfono entre el 2 y el 10 de octubre de 2026.
+- Las fotos de agosto (§2.9 del planteamiento) eran **solo ejemplos del formato**: **no se usan para entrenar**.
+- Las fotos de entrenamiento se van a capturar desde cero.
+
+**Se apoya en:** [PLANTEAMIENTO.md](PLANTEAMIENTO.md), en particular:
+- §2.8 Plan Victoria, incluido §2.8.10 Cuidado Oral y Today;
+- §2.9 el formato de liquidación;
+- §4 arquitectura;
+- §4.2 análisis de fallas.
+
+Las fotos están en `mock de fotos/`, separadas en `programa/` y `fuera-del-programa/` (§2.1), y no se versionan. Este documento no nombra droguerías, personas ni direcciones.
+
+---
+
+## 0. Resumen
+
+**La tesis cambió.** Con fotos originales de 9 a 12 MP, **la resolución deja de ser el cuello de botella**.
+- Se leen las variantes en las cajas:
+  - Ultra, Max, Gripa Max, Espalda y Cuello, Children;
+  - Niños 2+ / 7+, Bebés 1-24;
+  - en Today, Lubricado y Punto G.
+- Esto se cumple incluso a través del vidrio de una vitrina.
+- El SKU es alcanzable.
+
+Ahora los problemas son de **escena**:
+- **Encontrar la zona Haleon** dentro de una foto general de la droguería.
+- **Vidrio, reflejos y rejas.**
+- **Rieles que no coinciden** con lo que tienen encima.
+- **Oclusiones:** etiquetas de precio, tiras colgantes, personas.
+- La **variedad de muebles**.
+
+Por eso la palanca más barata no es el modelo sino un **protocolo de captura**.
+
+| # | Decisión | Por qué |
+|---|---|---|
+| 1 | **Protocolo de captura antes que modelo.** Una foto frontal por zona Haleon, con el riel completo, en archivo original | La mitad de las fotos de prueba no muestra ninguna zona Haleon con riel, y casi la mitad está tras vidrio (§2) |
+| 2 | **El archivo original entra al sistema.** Por WhatsApp, se envía como **documento**, no como foto | Con el original hay ~20 px/cm. Enviada como foto, WhatsApp la comprime y le quita el EXIF; con el formulario de agosto quedaba en ~5 px/cm |
+| 3 | **Reconocimiento a nivel SKU**, combinando apariencia y OCR. El grupo sale del SKU y la abstención queda para lo que de verdad no se ve | El texto de variante es legible y separa los pares que cambian el grupo (Gripa frente a Gripa Max, Niños frente a adultos) |
+| 4 | **Zona = tramo del riel, y el riel se reconoce por su texto** | Los textos de los rieles son grandes y distintos por tipo (§2.4) |
+| 5 | **El contenido se clasifica sin suponer que coincide con el riel** | Hay rieles con productos de otro grupo encima (§2.3) |
+| 6 | **Tres ramas por sección**: OTC, Cuidado Oral y Today | Así se liquida, y cada una tiene un mueble distinto |
+| 7 | **Datos: una campaña de captura propia, diseñada**, más una galería de producto | No hay histórico utilizable para entrenar |
+| 8 | **Privacidad al ingerir:** desenfocar rostros y descartar la marca de agua | Hay personas en 3 de las 36 fotos |
+| 9 | **La métrica que decide** es la coincidencia del cumple / no cumple por grupo con el auditor, y el tiempo ahorrado | Igual que en el planteamiento (§8) |
+
+---
+
+## 1. Qué tiene que producir
+
+### 1.1 Contrato de salida por medición (PDV y mes)
+
+| Sección | Lo que entrega el sistema | Columna de la liquidación que alimenta |
+|---|---|---|
+| **OTC** | Por entrepaño: tipo de riel, caras válidas por SKU y por grupo, mínimo, cumple / no cumple, diferencias con el planograma, intrusos, partes no visibles | **Novedad OTC**, OTC, total entrepaños |
+| **Cuidado Oral** | Caras de Sensodyne y de Corega, opción del plan que aplica, cumple / no cumple | **Novedad Cuidado Oral**, SDY |
+| **Today** | Referencias presentes y si la exhibición está completa. **Si no, solo alerta** | **Novedad Today**, TODAY |
+| **Medición** | Puntaje propuesto, **accionables** ("agregar 1 cara de Gripa Max en antigripales"), evidencia (recortes), dudas para el auditor | **Novedad final**, **Accionable**, **KPI entrepaños** |
+| **Captura** | Fecha, hora y GPS (EXIF, si la cámara tiene la ubicación activa), orientación, px/cm, nitidez, reflejos, duplicados, si es el archivo original | Validez de la evidencia |
+
+El KPI de ventas sale de Copidrogas y AXA (§2.9.2), no del modelo. El sistema puede mostrarlo al lado para que la liquidación salga completa.
+
+### 1.2 Qué decide quién
+
+| Lo decide el modelo | Lo decide el motor de reglas | Lo decide el auditor |
+|---|---|---|
+| Dónde está cada riel, caja y zona; qué SKU y grupo es cada caja; con qué confianza | Qué caras cuentan (apilados, parados, cubos), mínimos, cumple / no cumple, puntaje, accionables | Lo marcado con duda, las reglas de criterio, los intrusos y la firma |
+
+---
+
+## 2. Lo que muestran las fotos de captura (36, octubre de 2026)
+
+### 2.1 Inventario
+
+| Aspecto | Hallazgo |
+|---|---|
+| **Equipo** | Un solo teléfono: Samsung Galaxy A05, cámara principal con gran angular (22 mm equivalentes) |
+| **Resolución** | 34 originales de 9,4 MP (2296 × 4080, formato 9:16) o 12,5 MP (3060 × 4080, 3:4); una está recortada |
+| **Fotos degradadas** | 1 **captura de pantalla de la galería** (720 × 1600, con franjas negras) y 1 de una **app de sello** (1020 × 765, con dirección y GPS impresos: el mismo formato de agosto) |
+| **Formatos** | 25 JPEG y 11 **HEIC**. El navegador no muestra HEIC (salvo Safari): hay que convertirlo en el servidor |
+| **Metadatos** | EXIF con fecha y hora en todas las originales; **ninguna trae GPS** (la ubicación de la cámara está apagada) |
+| **Marca de agua** | 9 con la fecha impresa por la cámara, abajo a la izquierda. En una tapa el riel de Sensodyne |
+| **Orientación** | El EXIF corrige casi todas. **1 foto está de cabeza aunque el EXIF dice que no** |
+| **Nitidez** | 2 visiblemente movidas |
+
+**Qué muestran:**
+
+| Contenido | Fotos |
+|---|---|
+| **OTC con rieles Haleon** (góndola de pared, exhibidor de piso, exhibidor Haleon con cabezote) | 8 |
+| OTC o analgésicos **sin riel Haleon** (vitrina de mostrador, estante con la señalización de la droguería) | 5 |
+| **Cuidado Oral con riel Sensodyne** | 3 |
+| Cuidado Oral **sin riel** (Sensodyne y Corega en vitrinas, junto a Colgate) | 10 |
+| **Today** (base exhibidora y tira "Nueva imagen" dentro de vitrinas) | 2 |
+| Otras: vitaminas, Scott y Centrum **fuera de riel**, sin productos Haleon | 8 |
+
+**Cómo llegaron.** 34 de las 36 conservan resolución completa y EXIF: se enviaron como **archivo**, y así WhatsApp no las toca. Las 2 degradadas son una captura de pantalla y una foto de la app de sello.
+
+**Clasificación ilustrativa (2026-10-13).** El usuario confirmó que el lote mezcla droguerías del programa con otras que no lo están, que servirán para entrenar la detección de productos.
+
+Este lote **no es el de entrenamiento**: era para ver cómo son las fotos y qué hay que pulir. El usuario entregará más adelante las fotos definitivas, ya separadas. La separación provisional quedó así:
+
+| Carpeta | Fotos | Criterio |
+|---|---|---|
+| `programa/` | 16 | Muestran material Haleon del plan: rieles, exhibidor Haleon o exhibición de Today. Incluye 3 tomadas en la **misma droguería** minutos antes o después de otra que sí lo muestra |
+| `fuera-del-programa/` | 20 | Sin material del plan: vitrinas y estantes con productos Haleon sueltos, la señalización de la droguería u otras secciones |
+
+Hay 3 dudosas que el usuario debe confirmar. Las tres quedaron en `fuera-del-programa/`:
+- la foto de la app de sello (formato del formulario de campo, sin riel);
+- una vitrina con exhibidor de mostrador de AdviTabs y una tira de Today en gancho;
+- una vitrina de Cuidado Oral tomada 12 minutos después de una góndola del programa.
+
+**Para qué sirve cada carpeta:**
+- **Ambas** entrenan la detección de caras, el reconocimiento de producto y el rechazo de no Haleon.
+- Solo **`programa/`** sirve para evaluar la zona, el dictamen y las novedades.
+- Las fotos de `fuera-del-programa/` son además **negativos de zona**: el sistema debe responder "zona no encontrada".
+
+### 2.2 Resolución: lo que cambia con el original
+
+| | Formato de agosto (formulario) | Captura original (octubre) |
+|---|---|---|
+| Lado mayor | ~765 px | 4080 px |
+| Densidad en cajas* | ~5 px/cm | **~18 px/cm** (vitrina de lejos) a **~25 px/cm** (góndola de frente) |
+| Qué se lee | Marca y color | **Variante**: Ultra, Max, Gripa Max, Fem, Espalda y Cuello, Children, 2+, 7+, 1-24, Forte, ActivGel; en Today, el nombre de la referencia |
+
+\*Estimado con el ancho de las cajas de Advil, suponiendo unos 10 cm por caja.
+
+**Consecuencia:** basta con **una foto por góndola completa**, a ~1,5 m. No hacen falta tomas de cerca por entrepaño (hay una en el lote, y se ve muy bien). Pero solo si **el archivo original llega al sistema**. Si pasa por WhatsApp, por la plataforma de formularios o por una captura de pantalla, se vuelve a los 5 px/cm de agosto.
+
+### 2.3 Limitaciones reales
+
+| Limitación | Cuántas de 36 | Qué le hace al modelo | Mitigación |
+|---|---|---|---|
+| **No aparece ninguna zona Haleon con riel** (foto general, vitrina sin riel, otra sección) | ~18 | No hay zona asignada que medir; si se busca "Haleon en cualquier parte", se cuentan productos que no deben contar | **Protocolo**: una foto por zona. El modelo dice "zona no encontrada" en lugar de adivinar |
+| **Vidrio delante** (vitrina de mostrador, puertas) | ~15 | Reflejos de la calle, de luces y de quien toma la foto; contraste bajo; cajas duplicadas por reflejo | Abrir la vitrina o inclinarse un poco; aumentos de reflejo al entrenar; detección de reflejos en el paso de calidad |
+| **Rejas o barrotes** delante del mueble | 1 | Cortan las cajas en tiras | Pedir otra toma; marcar "no visible" |
+| **El riel no coincide con lo que tiene encima** (Scott sobre el riel de Gripa Max, Advil sobre el de Dolex) | 1 clara, otras parciales | Si el modelo supone que la zona del riel Dolex tiene Dolex, cuenta mal | Clasificar cada caja de forma independiente. El tipo de riel ubica el entrepaño del planograma; el contenido se mide aparte |
+| **Rieles de la competencia y señalización de la droguería** (Bayer+, Colgate "sensibilidad 2X", carteles "OTC", "Analgésicos", "Vitaminas") | ~12 | Se confunden con rieles Haleon | Incluirlos como **negativos** del detector de rieles; el OCR del texto del riel los descarta |
+| **Etiquetas de precio** sobre el nombre (Today, Centrum, vitaminas) | Frecuente | Tapan justo el texto que separa la variante | Fusionar apariencia y OCR. Si falta el texto, decide la apariencia y se marca la duda |
+| **Tiras colgantes y ganchos** (pilas, cepillos, productos colgados) delante de la góndola | 3 | Tapan columnas laterales | "No visible", nunca "ausente" |
+| **Personas** (clientes, dependiente, reflejo de quien toma la foto) | 3 | Privacidad (Ley 1581) y oclusión | Desenfocar rostros al ingerir |
+| **Ángulo y gran angular** (desde arriba, desde abajo, góndola en esquina) | ~6 | Perspectiva fuerte: cajas de los bordes deformadas, entrepaños que no quedan horizontales | Rectificar por entrepaño a partir del riel; protocolo de foto frontal |
+| **Profundidad**: cajas apiladas y detrás de otras, tubos acostados en pila | Frecuente | Contar caras frontales y no unidades exige reglas | Reglas de apilado del motor (ya existen) y anotación de "apilado" y "fondo" |
+| **Marca de agua de fecha** encima del contenido | 9 (1 tapa un riel) | Oculta parte de un entrepaño | Pedir que se desactive: el EXIF ya trae la fecha |
+| **Movidas o de cabeza** | 3 | Fallan la detección y el OCR | Chequeo de nitidez y de orientación por contenido; pedir otra toma al subir |
+| **Captura de pantalla y foto con sello de app** | 2 | Baja resolución, franjas negras, texto impreso encima | Rechazar al subir, con el mensaje "suba el archivo original" |
+
+### 2.4 Posibilidades que abre
+
+1. **SKU con OCR.** El texto de variante es la señal más fuerte para los pares que cambian de grupo. La apariencia (embeddings) propone el SKU y el OCR lo confirma o lo corrige.
+2. **Tipo de riel por su texto.** Cada riel tiene una frase larga, legible y propia. Las observadas:
+
+   | Riel (observado) | Texto |
+   |---|---|
+   | Dolex | "Se desintegra 5X Más Rápido · Alivio efectivo del dolor" |
+   | Dolex Niños | "Alivia la fiebre y el dolor en 15 minutos" |
+   | Advil Espalda y Cuello | "Alivia dolores fuertes de espalda y cuello" (también "Nuevo · Máxima potencia…") |
+   | AdviTabs | "Nuevo · Alivio al instante del dolor de garganta" |
+   | Advil Gripa Max | "Potente acción contra fuertes síntomas de gripa y tos" |
+   | Centrum | "22 vitaminas & minerales en 1 sola tableta" |
+   | Advil Max (cabezote) | "Potente y efectivo alivio contra el dolor fuerte" |
+   | Sensodyne | "La mejor tecnología para la sensibilidad" |
+   | Today | Base "Siente la seguridad del #1"; tira "Nueva imagen" |
+
+   Hay que contrastarlos con los tipos de entrepaño de §2.8. Al cambiar de campaña solo se agrega el texto o el arte nuevo: no hace falta reentrenar.
+3. **Exhibidor Haleon de piso** (cabezote Centrum, base Advil Max, varios rieles). Es una estructura fija y repetible, fácil de reconocer completa.
+4. **Today identificable por referencia.** Se lee el nombre (Lubricado, Punto G, Triple Pleasure) y cada una tiene franja de color propia. Se puede decir qué referencia falta, no solo que la exhibición está incompleta.
+5. **Consistencia entre tomas.** Dos fotos de la misma zona deben dar el mismo conteo. Sirve como métrica sin etiquetas y como control de calidad en campo.
+6. **Metadatos confiables** si la foto llega como documento: fecha y hora del EXIF, y GPS si la cámara tiene la ubicación activa. Reemplazan al sello impreso y permiten sugerir la droguería al cargar la foto.
+
+### 2.5 Protocolo de captura propuesto
+
+Es lo que más mejora el resultado y no cuesta modelo:
+
+1. **Una foto por zona Haleon:**
+   - la góndola OTC completa, con todos sus rieles y los bordes del mueble;
+   - Cuidado Oral con el riel Sensodyne;
+   - la exhibición de Today.
+
+   Si la góndola no cabe con el texto legible, **2 fotos con traslape** (arriba y abajo).
+2. **De frente**, centrada, a ~1–1,5 m, **sin zoom digital ni flash**, con el teléfono vertical y derecho.
+3. **Vitrinas:** abrir la puerta si se puede. Si no, inclinarse unos grados hasta que desaparezca el reflejo.
+4. **Sin personas en cuadro.** Si alguien aparece, el sistema lo desenfoca igual.
+5. **Desactivar la marca de agua** de la cámara y **activar la ubicación** (etiqueta GPS en las fotos). El GPS del EXIF es lo que dice en qué droguería se tomó.
+6. **Enviar al grupo de WhatsApp como documento** (📎 → Documento), nunca como foto ni como captura de pantalla. Como foto, WhatsApp la reduce y le borra el EXIF, aun con la opción HD. Como documento llega idéntica, con su nombre de cámara (`20261005_113054.jpg`).
+7. **Un mensaje de texto antes de cada droguería** con su código y el mes (por ejemplo, "PDV 1234 · octubre"). Al descargar, el texto se pierde pero ayuda a quien organiza las fotos. Si hay GPS, el sistema propone la droguería solo.
+8. Opcional: **una foto de contexto** de la droguería, para ubicar las zonas.
+
+**El flujo real:** el equipo de campo envía al grupo, el usuario descarga y sube a la app (o a `datos/` para entrenar). Como la revisión no ocurre en el momento de la toma, la validación es **al cargar**, en lote:
+- avisa si la foto llegó comprimida o sin EXIF (no se envió como documento);
+- avisa si está movida, si es una captura de pantalla o si no se encuentra ningún riel;
+- propone la droguería por GPS y el mes por la fecha del EXIF.
+
+Lo que no pase la validación se pide de nuevo al equipo de campo por el mismo grupo.
+
+---
+
+## 3. Arquitectura del pipeline (v8)
+
+```
+Foto original (OTC | Cuidado Oral | Today), HEIC o JPEG
+ │
+ ├─ 0. Ingesta ─────────────── decodificar HEIC; orientación EXIF + chequeo por contenido; desenfocar rostros;
+ │                             detectar marca de agua (máscara) y capturas de pantalla o reenvíos (rechazo)
+ ├─ 1. Calidad ─────────────── px/cm (altura del riel), nitidez, reflejos, duplicados → aviso o pedir otra toma
+ │
+ ├─ 2. Estructura
+ │    · Detector de RIELES (Haleon, competencia, señalización) → OCR del texto → tipo de entrepaño
+ │    · Rectificación por entrepaño; zona Haleon = tramo del riel × alto del entrepaño
+ │    · Today: detector de la base o tira de Today
+ │    · Sin riel Haleon → "zona no encontrada" (no se adivina)
+ │
+ ├─ 3. Detección de caras ──── detector de una clase, por mosaicos a resolución completa
+ ├─ 4. Geometría ───────────── columnas, apilados, parados, fondo; cubos y exhibidores
+ ├─ 5. Reconocimiento ──────── apariencia (embeddings + galería) ⊕ OCR de la caja → SKU → grupo; abstención; no Haleon
+ ├─ 6. Desempate con el plan ─ solo entre candidatos cercanos (salvaguardas de §4.1.3)
+ │
+ ├─ 7. Motor de reglas ─────── mínimos OTC, opción de Cuidado Oral, Today completo
+ ├─ 8. Redacción ───────────── novedades por sección, accionables, puntaje propuesto
+ └─ 9. Revisión ────────────── el auditor confirma lo marcado; las correcciones son etiquetas
+```
+
+| Paso | Técnica propuesta | ¿Se entrena? | Si falla |
+|---|---|---|---|
+| 0 · Ingesta | libheif para HEIC; EXIF; clasificador de giro pequeño (4 clases, autoetiquetado con giros de fotos derechas); detector de rostros más desenfoque | Solo el giro, barato | Pedir otra toma |
+| 1 · Calidad | Reglas: px/cm, varianza del laplaciano (umbral calibrado por cámara), brillo especular | No | Aviso, nunca bloqueo |
+| 2 · Rieles | Detector pequeño (YOLO con cajas orientadas) con clases Haleon, competencia y señalización; **OCR (PaddleOCR en español) del texto del riel** contra el catálogo de §2.4; arte por embedding como respaldo | Sí | Tipo por contenido (votación de grupos), marcado |
+| 3 · Caras | Detector de una clase (pesos SKU-110K más ajuste fino), **por mosaicos** sobre 9–12 MP | Sí | Verificación por ancho del bloque (§4.2) |
+| 4 · Geometría | Reglas sobre las cajas en la zona rectificada | No | "Estructura dudosa" |
+| 5 · Reconocimiento | Embeddings (DINOv2/v3 o SigLIP2) con galería kNN; **OCR del recorte** para la variante; fusión por reglas (el OCR manda si es legible y compatible con la marca); umbral de rechazo calibrado | Ajuste ligero | Abstención → auditor |
+| 7 · Motor | El de `web/src/domain`, ampliado con Cuidado Oral y Today | No | — |
+| 8 · Redacción | Plantillas deterministas | No | — |
+
+**Inferencia:** a 12 MP, con mosaicos, un detector y un clasificador pequeños, cada foto toma de 10 a 30 segundos en CPU. Con unas 36 fotos al mes no se justifica una GPU en producción. La GPU solo hace falta para entrenar.
+
+---
+
+## 4. Estrategia por sección
+
+### 4.1 OTC
+
+1. Rieles → entrepaños y su tipo, por el texto del riel. El tipo ubica el entrepaño en el planograma.
+2. Zona = tramo del riel. Lo que está fuera del tramo no cuenta ni es intruso.
+3. Cada caja se clasifica **sin suponer que corresponde al riel**. Scott sobre el riel de Gripa Max es Scott.
+4. Motor: mínimos por grupo, apilados, Voltaren parado, cubos. Las diferencias con el planograma son informativas (D3).
+5. Exhibidor Haleon de piso: se reconoce como estructura y cada riel se evalúa como entrepaño. Queda por confirmar cómo lo trata el plan.
+6. Lo tapado (precio, tira colgante, reflejo) → **no visible**, nunca "ausente".
+
+### 4.2 Cuidado Oral
+
+1. Riel Sensodyne → zona. Su largo sugiere la opción del plan (§2.8.10).
+2. Cada tubo visible es una cara, parado o acostado en pila.
+3. Grupos: Sensodyne (Rápido, Repara, Sensibilidad & Encías, Protección Completa, Econo Pack…) y Corega (Tabs y cremas).
+4. Colgate, Whole Fresh, Kin, Vitis y Oral-B cuentan como intrusos **solo dentro del tramo del riel**. En las fotos de prueba el riel Sensodyne casi siempre convive con Colgate en la misma repisa.
+5. **Sin riel Sensodyne** (10 de 13 fotos de Cuidado Oral): "zona no encontrada". Falta definir si eso es una novedad (riel ausente) o si esas droguerías no están en el programa.
+
+### 4.3 Today
+
+1. Se encuentra la base o la tira de Today: no hay riel.
+2. Se reconoce cada referencia por **nombre (OCR) y franja de color**.
+3. **Completa** = están las 6 referencias (interpretación por confirmar). Si falta alguna → alerta "novedad Today", con el nombre de la que falta.
+4. Today va dentro de vitrinas, junto a Piel, Dexex y KY, que son intrusos solo dentro de la zona. Los empaques apilados en profundidad muestran una sola cara.
+
+---
+
+## 5. Datos y anotación
+
+### 5.1 Fuentes
+
+| Fuente | Qué aporta | Volumen | Nota |
+|---|---|---|---|
+| **A · Campaña de captura propia** con el protocolo de §2.5, en droguerías **del programa y fuera de él** | La distribución verdadera, con calidad controlada | **Fuente principal** (§5.2) | Las 36 de octubre son el primer lote, ya separado en las dos carpetas |
+| **B · Galería de producto**: fotos limpias de cada SKU (5 ángulos) y recortes de las láminas del plan | Una referencia por SKU y por riel | ~50 SKU + ~10 rieles | Bajo costo |
+| **C · Variaciones dirigidas**: la misma zona fotografiada 3–4 veces (distancia, ángulo, vidrio abierto o cerrado) | Robustez y la métrica de consistencia entre tomas | Dentro de A | Sin costo extra |
+| **D · Sintéticos**: recortes pegados sobre góndolas reales, con reflejos y oclusiones | Casos raros (intrusos, reflejos) | A demanda | Solo si faltan casos |
+
+Las fotos de agosto **no se usan para entrenar**.
+
+### 5.2 Campaña de captura
+
+- **Cobertura antes que volumen:** que salgan todos los muebles (góndola de pared, exhibidor de piso, vitrina de mostrador, exhibidor Haleon), todas las categorías y las dos regiones.
+- **Meta inicial:** **~200 fotos de zona** en **≥ 20 droguerías**: las 11 del programa y otras con productos Haleon. Las de fuera del programa no necesitan protocolo de zona; basta con fotos de frente de vitrinas y estantes con productos Haleon. Reparto: ~100 OTC, ~60 Cuidado Oral, ~40 Today. Con 3–4 tomas por zona, son unas 50–60 zonas distintas.
+- **Rinde mucho:** una foto OTC tiene 40–80 caras, así que 100 fotos OTC son unas 5.000 cajas anotadas.
+- **Negativos:** fotos de rieles de la competencia, de señalización y de vitrinas sin Haleon. De esto ya hay en el lote de octubre.
+
+### 5.3 Esquema de etiquetas
+
+Cada foto lleva:
+- **Orientación**, y las regiones de **marca de agua** y de **rostros**.
+- **Rieles**: polígono, si es Haleon, competencia o señalización, tipo de entrepaño y **texto leído**.
+- **Zonas**: tramo del riel por entrepaño, y zona de Today.
+- **Caras**: caja, más:
+  - **SKU** (o grupo, si el anotador no lo distingue con seguridad);
+  - parada, apilada o al fondo;
+  - tapada (por precio, gancho o reflejo);
+  - intruso u otro Haleon.
+
+Además, a nivel de **dictamen**: caras por grupo y cumple / no cumple. Así se mide lo que importa sin depender de cada caja.
+
+### 5.4 Proceso
+
+1. **Preanotación** con el detector SKU-110K y SAM 3 o T-Rex2.
+2. **Corrección** en CVAT o Label Studio. Unos **10 minutos por foto OTC**, a nivel SKU.
+3. **Doble anotación** del 10 %, para medir el acuerdo entre anotadores (el techo realista del modelo).
+4. Esfuerzo inicial: ~200 fotos × ~8 min promedio ≈ **25–30 horas**.
+
+### 5.5 Particiones
+
+- **Una droguería afuera:** entrenar con todas menos una y probar con esa. Mide la generalización a una tienda nueva.
+- **Temporal:** entrenar con los primeros meses y probar con el último. Mide el efecto de campañas y artes nuevos.
+- Las tomas repetidas de una zona van **siempre juntas** en la misma partición.
+
+---
+
+## 6. Entrenamiento
+
+| Componente | Base | Datos | Aumentos clave |
+|---|---|---|---|
+| Orientación | EfficientNet-B0 | Fotos derechas con sus 4 giros | Recorte, brillo, JPEG |
+| Rieles | YOLO pequeño con cajas orientadas | A (rieles Haleon y negativos) | Perspectiva, oclusión, **reflejos** |
+| Caras | Detector de una clase, SKU-110K | A + D | Reflejos de vidrio, desenfoque, etiquetas de precio sintéticas |
+| Reconocimiento | DINOv2/v3 o SigLIP2, congelado al inicio, más una cabeza lineal | B + recortes de A | Color, escala, recorte parcial, reflejos |
+| OCR | PaddleOCR en español, sin entrenar | — | Solo un diccionario de variantes y textos de riel para corregir |
+| Rechazo de no Haleon | Distancia en el embedding | Recortes de la competencia de A (Colgate, Bayer, Genfar, MK…) | — |
+
+**Orden de entrega:**
+1. Ingesta y calidad.
+2. Rieles y zonas.
+3. Caras.
+4. SKU y grupo.
+5. Today.
+6. Intrusos.
+
+Cada paso se mide antes de seguir.
+
+---
+
+## 7. Evaluación
+
+### 7.1 Por etapa
+
+| Etapa | Métrica | Meta propuesta del MVP |
+|---|---|---|
+| Ingesta | Fotos rechazadas o reenviadas detectadas | 100 % de las capturas de pantalla y de los reenvíos |
+| Rieles | Recall (que no falte ninguno) y exactitud del tipo | ≥ 95 % y ≥ 97 % |
+| Zona | Foto sin zona Haleon bien marcada como "zona no encontrada" | ≥ 95 % |
+| Caras | Recall con IoU 0,5 | ≥ 92 % |
+| SKU | Exactitud sobre lo que no se abstiene; tasa de abstención | ≥ 95 %; ≤ 15 % |
+| Grupo | Exactitud | ≥ 98 % |
+| Today | Referencias presentes bien identificadas | ≥ 95 % |
+| No Haleon | Precisión de las alertas dentro de la zona | ≥ 60 % |
+| Consistencia | Diferencia de caras por grupo entre tomas de la misma zona | ≤ 1 cara en el 90 % de los grupos |
+
+### 7.2 De punta a punta (la que decide)
+
+| Métrica | Definición | Meta |
+|---|---|---|
+| **Coincidencia del dictamen** | % de grupos (PDV × mes × grupo) con el mismo cumple / no cumple que el auditor | MVP ≥ 90 %; objetivo ≥ 95 % |
+| Error de conteo | Error absoluto medio de caras por grupo | ≤ 1 cara |
+| Novedades | Coincidencia de novedad OTC, Cuidado Oral y Today con la liquidación llenada | ≥ 90 % |
+| **Tiempo** | Minutos por medición con el sistema frente a la línea base manual | −50 % |
+| Carga al auditor | % de grupos marcados para revisar | ≤ 20 % y bajando |
+
+### 7.3 Validación en campo
+
+1. **En paralelo:** el sistema propone y el auditor liquida como siempre; se comparan los resultados sin afectar pagos.
+2. **Auditoría ciega periódica**, para medir el sesgo de automatización.
+3. **Una versión se promueve** solo si mejora la coincidencia del dictamen en "una droguería afuera" y en el último mes.
+
+---
+
+## 8. Analítica que habilita
+
+| Capa | Para quién | Indicadores |
+|---|---|---|
+| **Droguería (mes)** | Auditor y transferencista | Puntaje propuesto; grupos bajo mínimo; novedades por sección; accionables; Today con la referencia que falta; evidencia con recortes |
+| **Programa** | Haleon y Eficacia | Cumplimiento por grupo, categoría, región y mes; grupos que más fallan; droguerías en riesgo de "no gana"; tendencia; **exhibición frente a ventas** (Copidrogas y AXA); **mezcla de SKU** dentro de cada grupo, posible ahora que se lee la variante |
+| **Operación de campo** | Supervisión Eficacia | Calidad de captura por usuario (movidas, reflejos, sin zona, reenviadas); cumplimiento del protocolo; ubicación y fecha frente a la droguería; tiempo de liquidación |
+| **Modelo** | Ciencia de datos | Coincidencia con el auditor; abstención; errores por par confundible; **textos o artes de riel nuevos**; consistencia entre tomas |
+
+**De mayor valor inmediato:**
+1. **Liquidación prellenada** en el formato actual.
+2. **Accionables durante el mes**, antes del cierre.
+3. **Exhibición frente a ventas.**
+4. **Confianza en la evidencia:** archivo original, fecha y ubicación.
+
+---
+
+## 9. Hoja de ruta
+
+| Fase | Entregable | Criterio para pasar | Depende de |
+|---|---|---|---|
+| **M0 · Protocolo y datos** | Protocolo de captura acordado y probado; campaña inicial (~200 fotos); galería de producto; esquema de etiquetas; 50 fotos anotadas; línea base de tiempo de liquidación | Se puede medir la coincidencia del dictamen **a mano** sobre las fotos nuevas | Acordar el protocolo con el equipo de campo |
+| **M1 · Ingesta y estructura** | HEIC, orientación, rostros, calidad; detector de rieles con OCR; zonas | Rieles ≥ 95 %; zona no encontrada ≥ 95 % | M0 |
+| **M2 · Conteo asistido (MVP)** | Caras más SKU y grupo con abstención; motor con Cuidado Oral y Today; revisión; liquidación prellenada | Coincidencia del dictamen ≥ 90 % en paralelo | M1 |
+| **M3 · Afinamiento** | Intrusos calibrados; desempate con el planograma; aprendizaje activo; avisos de calidad al subir | Abstención ≤ 15 % sin bajar la coincidencia | 2–3 meses de M2 |
+| **M4 · Escala** | Más droguerías; vigilancia de deriva; auditoría ciega periódica | Estable en meses nuevos | Decisión del programa |
+
+---
+
+## 10. Riesgos principales
+
+| Riesgo | Mitigación |
+|---|---|
+| El protocolo no se cumple en campo (fotos generales, enviadas como foto y no como documento) | Validación en lote al cargar; pedir de nuevo por el grupo; indicador de cumplimiento por usuario |
+| Fotos sin droguería asignada (WhatsApp no conserva el texto al descargar) | GPS del EXIF; mensaje con el código antes de cada droguería; selección manual al cargar |
+| Un solo modelo de teléfono en el entrenamiento | Incluir otros teléfonos en la campaña; aumentos de color y ruido |
+| Vidrio y reflejos | Protocolo (abrir la vitrina, inclinarse); aumentos; marcar "no visible" |
+| Campañas nuevas cambian rieles y empaques ("Nueva imagen" de Today) | Catálogo de textos y galería ampliables sin reentrenar; alerta de riel o empaque desconocido |
+| Sesgo de automatización | Auditoría ciega; las etiquetas aceptadas sin cambios no entran al reentrenamiento por defecto |
+| El planograma instalado difiere del plan, o el riel no coincide con el contenido | Mínimos por grupo como criterio; contenido clasificado de forma independiente |
+| Privacidad de clientes y empleados | Desenfoque de rostros al ingerir; fotos privadas (Storage con URLs firmadas) |
+
+---
+
+## 11. Preguntas para avanzar
+
+- [x] ~~¿Las 36 fotos son de droguerías del programa?~~ Algunas sí y otras no; las de fuera sirven para entrenar la detección de productos. Separadas en dos carpetas (§2.1). **Falta confirmar las 3 dudosas.**
+- [x] ~~¿Cómo llegan las fotos?~~ El equipo de campo las envía a un grupo de WhatsApp y el usuario las descarga. El protocolo pide enviarlas como documento (§2.5).
+- [x] ~~Scott y Centrum fuera de riel~~: aparecen sobre todo en droguerías fuera del programa. Regla: solo cuenta lo que está dentro del riel asignado.
+- [x] ~~¿Envío como documento?~~ **Acordado (2026-10-13):** el equipo de campo envía las fotos como documento y el usuario las descarga en calidad máxima.
+- [ ] Confirmar con el equipo de campo el resto del protocolo de §2.5: una foto por zona, ubicación activa, vitrina abierta y sin marca de agua.
+- [ ] Recibir las fotos definitivas, separadas en programa y fuera del programa. Este lote fue solo ilustrativo.
+- [ ] ¿Con **qué teléfonos** se capturará? Hoy es un solo Samsung A05.
+- [ ] ¿Cómo trata el plan el **exhibidor Haleon de piso** (cabezote Centrum, base Advil Max)? ¿Cuenta como entrepaños asignados?
+- [ ] Today: ¿"completa" son las 6 referencias? ¿La base exhibidora y la tira "Nueva imagen" son los únicos formatos?
+- [ ] ¿Quién anotaría (~25–30 horas iniciales) y cuánto tarda hoy liquidar una droguería?
+- [ ] Confirmaciones pendientes de Cuidado Oral (opción por ancho, D7).

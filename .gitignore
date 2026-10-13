@@ -4,3 +4,6 @@
 
 # Datos reales: fotos de PDV y registros de auditoría (no se versionan)
 datos/
+
+# Fotos reales de captura (mock): nunca se versionan
+mock de fotos/

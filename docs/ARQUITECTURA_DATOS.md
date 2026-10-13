@@ -572,6 +572,15 @@ A esta escala no hace falta un warehouse. Si algún día se necesita cruzar con 
 
 ## 10. Preguntas abiertas
 
+> **Cambios propuestos tras el primer registro real** (agosto de 2026), sin aplicar:
+> - códigos externos por PDV;
+> - sección y origen de cada foto;
+> - campos del sello;
+> - ventas para el KPI;
+> - importador del formato de liquidación.
+>
+> Detalle en [PLANTEAMIENTO.md](PLANTEAMIENTO.md) §2.9.7.
+
 - [ ] **¿Quién es el dueño de los datos?** ¿Haleon, Eficacia o ambos? Define el contrato con Supabase, quién firma el acuerdo de tratamiento de datos y qué pasa si termina la relación.
 - [ ] **Región:** ¿el área legal confirma us-east-1? ¿Hay alguna política de Haleon que exija otra región o proveedor?
 - [ ] **¿Quién firma el dictamen**: el supervisor de Eficacia o alguien de Haleon? ¿Hace falta doble firma?
