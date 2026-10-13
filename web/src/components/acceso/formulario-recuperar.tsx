@@ -26,7 +26,7 @@ export function FormularioRecuperar() {
           placeholder="nombre@eficacia.com.co"
           defaultValue={estado.correo}
           required
-          autoFocus
+          enfocarAlCargar
         />
         <div className="flex flex-col gap-3">
           {/* El mensaje y el botón van juntos para que un mensaje vacío no deje hueco */}

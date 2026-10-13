@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 import { Archivo, JetBrains_Mono } from "next/font/google"
 import { PantallaCarga, ScriptCarga } from "@/components/carga/pantalla-carga"
+import { ID_CONTENIDO } from "@/lib/carga"
 import "./globals.css"
 
 const archivo = Archivo({
@@ -29,7 +30,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <ScriptCarga />
         <PantallaCarga />
-        {children}
+        {/* Se vuelve inerte mientras la pantalla de carga está encima (lib/carga.ts) */}
+        <div id={ID_CONTENIDO} className="contents">
+          {children}
+        </div>
       </body>
     </html>
   )

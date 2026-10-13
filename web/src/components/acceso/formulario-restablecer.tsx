@@ -26,7 +26,7 @@ export function FormularioRestablecer() {
           value={contrasena}
           onChange={(e) => setContrasena(e.target.value)}
           required
-          autoFocus
+          enfocarAlCargar
           ayuda={<Medidor contrasena={contrasena} />}
         />
         <Campo etiqueta="Repite la contraseña" name="confirmacion" type="password" autoComplete="new-password" required />

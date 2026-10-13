@@ -27,7 +27,7 @@ export function FormularioIngreso({ siguiente, aviso }: { siguiente?: string; av
           placeholder="nombre@eficacia.com.co"
           defaultValue={estado.correo}
           required
-          autoFocus
+          enfocarAlCargar
         />
         <Campo
           etiqueta="Contraseña"

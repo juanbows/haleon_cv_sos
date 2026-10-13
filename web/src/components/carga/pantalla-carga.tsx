@@ -7,9 +7,8 @@ import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 
 import { LogoSlot } from "@/components/shell/logo-slot"
+import { CLAVE_CARGA, EVENTO_CARGA_LISTA, ID_CONTENIDO } from "@/lib/carga"
 import { cn } from "@/lib/utils"
-
-export const CLAVE_CARGA = "plan-victoria-carga"
 
 /** Duración mínima de la animación: lo justo para que se lea, sin hacer esperar. */
 const DURACION_MINIMA = 2400
@@ -75,6 +74,15 @@ export function PantallaCarga() {
       return () => cancelAnimationFrame(marco.current)
     }
 
+    // La página de abajo no recibe foco ni clics mientras dura la animación.
+    const contenido = document.getElementById(ID_CONTENIDO)
+    contenido?.setAttribute("inert", "")
+    const terminar = () => {
+      contenido?.removeAttribute("inert")
+      document.documentElement.dataset.cargaLista = "1"
+      window.dispatchEvent(new Event(EVENTO_CARGA_LISTA))
+    }
+
     let cargada = document.readyState === "complete"
     const alCargar = () => (cargada = true)
     window.addEventListener("load", alCargar)
@@ -91,7 +99,10 @@ export function PantallaCarga() {
         try {
           sessionStorage.setItem(CLAVE_CARGA, "1")
         } catch {}
-        setTimeout(() => setVisible(false), quieta ? 100 : 550)
+        setTimeout(() => {
+          setVisible(false)
+          terminar()
+        }, quieta ? 100 : 550)
         return
       }
       marco.current = requestAnimationFrame(avanzar)
@@ -100,6 +111,7 @@ export function PantallaCarga() {
     return () => {
       cancelAnimationFrame(marco.current)
       window.removeEventListener("load", alCargar)
+      contenido?.removeAttribute("inert")
     }
   }, [quieta])
 

@@ -36,7 +36,7 @@ export function FormularioRegistro() {
           placeholder="nombre@eficacia.com.co"
           defaultValue={estado.correo}
           required
-          autoFocus
+          enfocarAlCargar
         />
         <Campo
           etiqueta="Contraseña"

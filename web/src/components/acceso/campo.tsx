@@ -1,21 +1,33 @@
 "use client"
 
-import { useId, useState, type InputHTMLAttributes } from "react"
+import { useEffect, useId, useRef, useState, type InputHTMLAttributes } from "react"
 import { Eye, EyeOff } from "lucide-react"
 
+import { alTerminarCarga } from "@/lib/carga"
 import { cn } from "@/lib/utils"
 
-/** Campo del acceso: etiqueta de máquina, y un riel verde que se dibuja al enfocar. */
+/**
+ * Campo del acceso: etiqueta de máquina, y un riel verde que se dibuja al enfocar.
+ * `enfocarAlCargar` reemplaza a autoFocus: espera a que termine la pantalla de carga, para
+ * que el navegador no abra su lista de contraseñas guardadas encima de la animación.
+ */
 export function Campo({
   etiqueta,
   ayuda,
   className,
   type = "text",
+  enfocarAlCargar = false,
   ...props
-}: InputHTMLAttributes<HTMLInputElement> & { etiqueta: string; ayuda?: React.ReactNode }) {
+}: InputHTMLAttributes<HTMLInputElement> & { etiqueta: string; ayuda?: React.ReactNode; enfocarAlCargar?: boolean }) {
   const id = useId()
   const [visible, setVisible] = useState(false)
   const esClave = type === "password"
+  const campo = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    if (!enfocarAlCargar) return
+    return alTerminarCarga(() => campo.current?.focus())
+  }, [enfocarAlCargar])
 
   return (
     <div className={cn("flex flex-col gap-1.5", className)}>
@@ -24,6 +36,7 @@ export function Campo({
       </label>
       <div className="group relative">
         <input
+          ref={campo}
           id={id}
           type={esClave && visible ? "text" : type}
           className={cn(
