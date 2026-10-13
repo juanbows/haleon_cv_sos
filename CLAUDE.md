@@ -81,7 +81,12 @@ Al desplegar en un dominio real hay que cambiar la URL del sitio y las redirecci
   - Derecha, en papel: título "Plan Victoria" con letras que suben y un destello verde ocasional, la frase "Cada cara cuenta." en peso ligero, una línea gris y el formulario, alineados a la izquierda.
   - Logos en la esquina superior derecha.
 - **Lo que el usuario pidió quitar** (no volver a ponerlo): la línea verde junto al título, la etiqueta "Acceso · Haleon × Eficacia" y la línea "Vista máquina · ciclo N".
-- **Pantalla de carga** en `web/src/components/carga/`, inspirada en `docs/diseno/pantalla-carga-mock.jpeg`. Se muestra una vez por pestaña.
+- **Pantalla de carga** en `web/src/components/carga/`, inspirada en `docs/diseno/pantalla-carga-mock.jpeg`. Se muestra una vez por pestaña. Lleva:
+  - anillo doble con estelas de energía;
+  - logos en neón (`*-neon.png`, generados con `npm run logos:neon`);
+  - el texto en dos líneas "Cargando Plan Victoria / Espere un momento…".
+
+  El marco quedó sobrio a propósito: el usuario no pidió el borde de neón del mock.
 - **Logos:**
   - Originales en `logos/`; versiones recortadas y sin fondo en `web/public/brand/`.
   - Eficacia se dibuja 1,6 veces más alto que Haleon para equilibrarlos (`logo-slot.tsx`).

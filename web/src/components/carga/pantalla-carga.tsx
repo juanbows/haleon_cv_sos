@@ -14,16 +14,49 @@ export const CLAVE_CARGA = "plan-victoria-carga"
 /** Duración mínima de la animación: lo justo para que se lea, sin hacer esperar. */
 const DURACION_MINIMA = 2400
 
-const ESTADOS = ["Conectando con la base", "Calibrando rieles", "Leyendo planogramas", "Contando caras"]
+// Geometría del anillo (viewBox 240 × 240, centro 120)
+const C = 120
+const R_EXTERIOR = 92
+const R_INTERIOR = 70
 
-const RADIO = 84
+// Enteros: con decimales largos el HTML del servidor y el del navegador no coinciden al hidratar.
 const PARTICULAS = Array.from({ length: 22 }, (_, i) => {
   const angulo = (i / 22) * Math.PI * 2 + (i % 3) * 0.35
-  const distancia = 112 + ((i * 37) % 46)
-  // Enteros: con decimales largos el HTML del servidor y el del navegador no coinciden al hidratar.
+  const distancia = 118 + ((i * 37) % 44)
   return { x: Math.round(Math.cos(angulo) * distancia), y: Math.round(Math.sin(angulo) * distancia), retraso: ((i * 23) % 220) / 100, tam: 1 + (i % 3) }
 })
 const CHISPAS = Array.from({ length: 7 }, (_, i) => ({ desvio: (i - 3) * 9, largo: 14 + ((i * 7) % 18), retraso: i * 0.11 }))
+
+/** Punto sobre una circunferencia del anillo; grados desde las 12 en sentido horario. */
+function punto(radio: number, grados: number) {
+  const a = ((grados - 90) * Math.PI) / 180
+  return `${Math.round(C + radio * Math.cos(a))} ${Math.round(C + radio * Math.sin(a))}`
+}
+function arco(radio: number, desde: number, hasta: number) {
+  const grande = hasta - desde > 180 ? 1 : 0
+  return `M ${punto(radio, desde)} A ${radio} ${radio} 0 ${grande} 1 ${punto(radio, hasta)}`
+}
+
+/** Estelas de energía que corren por fuera del anillo. */
+const ESTELAS = [
+  { d: arco(106, 200, 330), duracion: 2.4, retraso: 0 },
+  { d: arco(112, 20, 150), duracion: 2.9, retraso: 0.6 },
+  { d: arco(100, 110, 240), duracion: 2.2, retraso: 1.1 },
+  { d: arco(116, 280, 400), duracion: 3.2, retraso: 0.3 },
+]
+/** Volutas de humo luminoso, como en el mock (a la izquierda y abajo del anillo). */
+const VOLUTAS = [
+  "M 30 150 C 10 120, 40 95, 25 70 S 45 30, 70 22",
+  "M 48 196 C 30 180, 58 160, 40 140",
+  "M 205 40 C 222 58, 214 76, 232 92",
+]
+/** Destellos fijos alrededor del anillo (grados). */
+const DESTELLOS = [
+  { angulo: 40, retraso: 0.2 },
+  { angulo: 135, retraso: 0.9 },
+  { angulo: 215, retraso: 0.5 },
+  { angulo: 300, retraso: 1.3 },
+]
 
 export function PantallaCarga() {
   const quieta = useReducedMotion()
@@ -71,7 +104,6 @@ export function PantallaCarga() {
   }, [quieta])
 
   const completo = progreso >= 100
-  const estado = ESTADOS[Math.min(ESTADOS.length - 1, Math.floor(progreso / 25))]
   const anguloPunta = (progreso / 100) * 360 - 90
 
   return (
@@ -103,7 +135,7 @@ export function PantallaCarga() {
 
           {/* Marco con corchetes de detección */}
           <motion.div
-            className="relative flex w-full max-w-[760px] flex-col items-center px-6 py-10 sm:px-12 sm:py-12"
+            className="relative flex w-full max-w-[780px] flex-col items-center px-6 py-10 sm:px-12 sm:py-12"
             initial={quieta ? false : { opacity: 0, scale: 0.97 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
@@ -125,181 +157,264 @@ export function PantallaCarga() {
             <span aria-hidden className="bg-efi-cyan/50 absolute top-1/2 -left-px h-16 w-[2px] -translate-y-1/2" />
             <span aria-hidden className="bg-efi-cyan/50 absolute top-1/2 -right-px h-16 w-[2px] -translate-y-1/2" />
 
-            {/* Haleon */}
+            {/* Haleon en neón: se enciende parpadeando, como un letrero */}
+            <Neon quieta={!!quieta} retraso={0.25} brillo="blanco">
+              <LogoSlot marca="haleon" alto={30} neon />
+            </Neon>
+
+            {/* Anillo doble + Eficacia */}
+            <div className="mt-6 flex flex-col items-center gap-6 sm:flex-row sm:gap-10">
+              <AnilloDoble progreso={progreso} completo={completo} anguloPunta={anguloPunta} quieta={!!quieta} />
+
+              <Neon quieta={!!quieta} retraso={0.55} brillo="azul">
+                <LogoSlot marca="eficacia" alto={46} neon />
+              </Neon>
+            </div>
+
+            {/* Texto en dos líneas */}
             <motion.div
-              className="[filter:drop-shadow(0_0_10px_rgb(255_255_255/0.25))]"
-              initial={quieta ? false : { opacity: 0, y: -8 }}
+              className="mt-7 flex flex-col items-center gap-1 text-center font-light tracking-[0.08em] text-[#cdeefa] uppercase [text-shadow:0_0_14px_rgb(19_184_236/0.55)]"
+              initial={quieta ? false : { opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.25, duration: 0.5 }}
+              transition={{ delay: 0.5, duration: 0.5 }}
             >
-              <LogoSlot marca="haleon" alto={26} negativo />
+              <p className="text-[17px] sm:text-[21px]">{completo ? "Plan Victoria listo" : "Cargando Plan Victoria"}</p>
+              <p className="text-[15px] sm:text-[18px]">
+                Espere un momento
+                <PuntosCarga quieta={!!quieta} />
+              </p>
             </motion.div>
-
-            {/* Anillo de progreso + Eficacia */}
-            <div className="mt-8 flex flex-col items-center gap-8 sm:flex-row sm:gap-12">
-              <div className="relative size-[220px] shrink-0">
-                {/* Partículas que titilan alrededor */}
-                {!quieta &&
-                  PARTICULAS.map((p, i) => (
-                    <motion.span
-                      key={i}
-                      aria-hidden
-                      className={cn("absolute rounded-full", i % 2 ? "bg-haleon" : "bg-efi-cyan")}
-                      style={{ left: 110 + p.x, top: 110 + p.y, width: p.tam, height: p.tam }}
-                      animate={{ opacity: [0, 1, 0], scale: [0.5, 1.4, 0.5] }}
-                      transition={{ duration: 2.2, repeat: Infinity, delay: p.retraso }}
-                    />
-                  ))}
-
-                <svg viewBox="0 0 220 220" className="absolute inset-0 size-full" aria-hidden>
-                  <defs>
-                    <linearGradient id="carga-degradado" x1="0" y1="1" x2="1" y2="0">
-                      <stop offset="0%" stopColor="#1e5da1" />
-                      <stop offset="45%" stopColor="#13b8ec" />
-                      <stop offset="100%" stopColor="#30ea03" />
-                    </linearGradient>
-                    <filter id="carga-brillo" x="-30%" y="-30%" width="160%" height="160%">
-                      <feGaussianBlur stdDeviation="4" result="difuso" />
-                      <feMerge>
-                        <feMergeNode in="difuso" />
-                        <feMergeNode in="SourceGraphic" />
-                      </feMerge>
-                    </filter>
-                  </defs>
-
-                  {/* Marcas exteriores que giran despacio */}
-                  <motion.g
-                    style={{ originX: "110px", originY: "110px" }}
-                    animate={quieta ? undefined : { rotate: -360 }}
-                    transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
-                  >
-                    {Array.from({ length: 60 }, (_, i) => (
-                      <line
-                        key={i}
-                        x1="110"
-                        y1="8"
-                        x2="110"
-                        y2={i % 5 === 0 ? 15 : 12}
-                        stroke="#13b8ec"
-                        strokeOpacity={i % 5 === 0 ? 0.5 : 0.2}
-                        strokeWidth="1"
-                        transform={`rotate(${i * 6} 110 110)`}
-                      />
-                    ))}
-                  </motion.g>
-
-                  {/* Pista y arco de progreso */}
-                  <circle cx="110" cy="110" r={RADIO} fill="none" stroke="#1c201c" strokeWidth="9" />
-                  <circle
-                    cx="110"
-                    cy="110"
-                    r={RADIO}
-                    fill="none"
-                    stroke="url(#carga-degradado)"
-                    strokeWidth="9"
-                    strokeLinecap="round"
-                    pathLength={100}
-                    strokeDasharray="100"
-                    strokeDashoffset={100 - progreso}
-                    transform="rotate(-90 110 110)"
-                    filter="url(#carga-brillo)"
-                  />
-
-                  {/* Anillo interior de escaneo */}
-                  <motion.circle
-                    cx="110"
-                    cy="110"
-                    r="66"
-                    fill="none"
-                    stroke="#13b8ec"
-                    strokeOpacity="0.35"
-                    strokeWidth="1.5"
-                    strokeDasharray="3 7"
-                    style={{ originX: "110px", originY: "110px" }}
-                    animate={quieta ? undefined : { rotate: 360 }}
-                    transition={{ duration: 8, repeat: Infinity, ease: "linear" }}
-                  />
-                </svg>
-
-                {/* Punta luminosa del arco, con chispas */}
-                {progreso > 1 && !completo && (
-                  <div aria-hidden className="absolute top-1/2 left-1/2 size-0" style={{ transform: `rotate(${anguloPunta}deg)` }}>
-                    <span
-                      className="absolute size-3 -translate-y-1/2 rounded-full bg-white shadow-[0_0_12px_4px_rgb(48_234_3/0.8)]"
-                      style={{ left: RADIO - 6 }}
-                    />
-                    {!quieta &&
-                      CHISPAS.map((c, i) => (
-                        <motion.span
-                          key={i}
-                          className="bg-haleon absolute h-px origin-left rounded-full"
-                          style={{ left: RADIO, width: c.largo, rotate: c.desvio }}
-                          animate={{ x: [0, 22], opacity: [0, 1, 0], scaleX: [0.4, 1, 0.2] }}
-                          transition={{ duration: 0.7, repeat: Infinity, delay: c.retraso, ease: "easeOut" }}
-                        />
-                      ))}
-                  </div>
-                )}
-
-                {/* Porcentaje */}
-                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <motion.p
-                    className="cifra text-[44px] leading-none font-medium tabular-nums"
-                    animate={completo ? { scale: [1, 1.12, 1], color: ["#ffffff", "#30ea03", "#ffffff"] } : undefined}
-                    transition={{ duration: 0.5 }}
-                  >
-                    {progreso}
-                    <span className="text-haleon text-[22px]">%</span>
-                  </motion.p>
-                  <p className="micro text-ink-300 mt-2">{completo ? "Listo" : "Cargando"}</p>
-                </div>
-
-                {/* Destello al completar */}
-                <AnimatePresence>
-                  {completo && !quieta && (
-                    <motion.span
-                      aria-hidden
-                      className="border-haleon absolute inset-[18px] rounded-full border-2"
-                      initial={{ opacity: 0.9, scale: 1 }}
-                      animate={{ opacity: 0, scale: 1.35 }}
-                      transition={{ duration: 0.6, ease: "easeOut" }}
-                    />
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* Eficacia */}
-              <motion.div
-                className="[filter:drop-shadow(0_0_12px_rgb(19_184_236/0.35))]"
-                initial={quieta ? false : { opacity: 0, x: 12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: 0.4, duration: 0.5 }}
-              >
-                <LogoSlot marca="eficacia" alto={44} negativo />
-              </motion.div>
-            </div>
-
-            {/* Texto */}
-            <div className="mt-9 flex flex-col items-center gap-2 text-center">
-              <p className="micro text-ink-100 text-[12px] tracking-[0.18em]">Cargando Plan Victoria</p>
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={estado}
-                  className="micro text-efi-cyan normal-case tracking-[0.06em]"
-                  initial={quieta ? false : { opacity: 0, y: 4 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -4 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  {estado}
-                  <PuntosCarga quieta={!!quieta} />
-                </motion.p>
-              </AnimatePresence>
-            </div>
           </motion.div>
         </motion.div>
       )}
     </AnimatePresence>
+  )
+}
+
+/** Envoltura que enciende un logo como tubo de neón: parpadeo al encender y halo. */
+function Neon({
+  children,
+  retraso,
+  brillo,
+  quieta,
+}: {
+  children: React.ReactNode
+  retraso: number
+  brillo: "blanco" | "azul"
+  quieta: boolean
+}) {
+  return (
+    <motion.div
+      className={
+        brillo === "blanco"
+          ? "[filter:drop-shadow(0_0_1px_#fff)_drop-shadow(0_0_6px_rgb(255_255_255/0.75))_drop-shadow(0_0_16px_rgb(48_234_3/0.35))]"
+          : "[filter:drop-shadow(0_0_1px_#9fd0ff)_drop-shadow(0_0_7px_rgb(79_156_245/0.85))_drop-shadow(0_0_18px_rgb(19_184_236/0.4))]"
+      }
+      initial={quieta ? false : { opacity: 0 }}
+      animate={{ opacity: quieta ? 1 : [0, 1, 0.15, 1, 0.45, 1] }}
+      transition={{ delay: retraso, duration: 0.9, times: [0, 0.15, 0.3, 0.5, 0.7, 1] }}
+    >
+      {children}
+    </motion.div>
+  )
+}
+
+function AnilloDoble({
+  progreso,
+  completo,
+  anguloPunta,
+  quieta,
+}: {
+  progreso: number
+  completo: boolean
+  anguloPunta: number
+  quieta: boolean
+}) {
+  return (
+    <div className="relative size-[240px] shrink-0">
+      {/* Partículas que titilan alrededor */}
+      {!quieta &&
+        PARTICULAS.map((p, i) => (
+          <motion.span
+            key={i}
+            aria-hidden
+            className={cn("absolute rounded-full", i % 2 ? "bg-haleon" : "bg-efi-cyan")}
+            style={{ left: C + p.x, top: C + p.y, width: p.tam, height: p.tam }}
+            animate={{ opacity: [0, 1, 0], scale: [0.5, 1.4, 0.5] }}
+            transition={{ duration: 2.2, repeat: Infinity, delay: p.retraso }}
+          />
+        ))}
+
+      <svg viewBox="0 0 240 240" className="absolute inset-0 size-full overflow-visible" aria-hidden>
+        <defs>
+          <linearGradient id="carga-exterior" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0%" stopColor="#1e5da1" />
+            <stop offset="45%" stopColor="#13b8ec" />
+            <stop offset="100%" stopColor="#30ea03" />
+          </linearGradient>
+          <linearGradient id="carga-interior" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#13b8ec" />
+            <stop offset="100%" stopColor="#1e5da1" />
+          </linearGradient>
+          <linearGradient id="carga-estela" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stopColor="#13b8ec" stopOpacity="0" />
+            <stop offset="50%" stopColor="#7df9ff" />
+            <stop offset="100%" stopColor="#30ea03" stopOpacity="0" />
+          </linearGradient>
+          <filter id="carga-brillo" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="4" result="difuso" />
+            <feMerge>
+              <feMergeNode in="difuso" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="carga-humo" x="-50%" y="-50%" width="200%" height="200%">
+            <feGaussianBlur stdDeviation="2.2" result="difuso" />
+            <feMerge>
+              <feMergeNode in="difuso" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+
+        {/* Volutas de humo luminoso */}
+        {!quieta &&
+          VOLUTAS.map((d, i) => (
+            <motion.path
+              key={i}
+              d={d}
+              fill="none"
+              stroke={i === 2 ? "#30ea03" : "#13b8ec"}
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              filter="url(#carga-humo)"
+              initial={{ pathLength: 0, opacity: 0 }}
+              animate={{ pathLength: [0, 1, 1], opacity: [0, 0.95, 0] }}
+              transition={{ duration: 2.6, repeat: Infinity, delay: i * 0.7, ease: "easeInOut" }}
+            />
+          ))}
+
+        {/* Halo fino exterior */}
+        <circle cx={C} cy={C} r="106" fill="none" stroke="#13b8ec" strokeOpacity="0.12" strokeWidth="1" />
+
+        {/* Arco exterior: el progreso */}
+        <circle cx={C} cy={C} r={R_EXTERIOR} fill="none" stroke="#151915" strokeWidth="11" />
+        <circle
+          cx={C}
+          cy={C}
+          r={R_EXTERIOR}
+          fill="none"
+          stroke="url(#carga-exterior)"
+          strokeWidth="11"
+          strokeLinecap="round"
+          pathLength={100}
+          strokeDasharray="100"
+          strokeDashoffset={100 - progreso}
+          transform={`rotate(-90 ${C} ${C})`}
+          filter="url(#carga-brillo)"
+        />
+
+        {/* Arco interior: arranca abajo y acompaña al exterior */}
+        <circle cx={C} cy={C} r={R_INTERIOR} fill="none" stroke="#121512" strokeWidth="7" />
+        <circle
+          cx={C}
+          cy={C}
+          r={R_INTERIOR}
+          fill="none"
+          stroke="url(#carga-interior)"
+          strokeWidth="7"
+          strokeLinecap="round"
+          pathLength={100}
+          strokeDasharray="100"
+          strokeDashoffset={100 - progreso * 0.78}
+          transform={`rotate(90 ${C} ${C})`}
+          filter="url(#carga-brillo)"
+        />
+
+        {/* Estelas de energía que corren por fuera */}
+        {!quieta &&
+          ESTELAS.map((e, i) => (
+            <motion.path
+              key={i}
+              d={e.d}
+              fill="none"
+              stroke="url(#carga-estela)"
+              strokeWidth="3"
+              strokeLinecap="round"
+              pathLength={100}
+              strokeDasharray="28 72"
+              filter="url(#carga-humo)"
+              animate={{ strokeDashoffset: [100, -28], opacity: [0, 1, 1, 0] }}
+              transition={{ duration: e.duracion, repeat: Infinity, delay: e.retraso, ease: "easeInOut", times: [0, 0.2, 0.8, 1] }}
+            />
+          ))}
+      </svg>
+
+      {/* Destellos alrededor del anillo */}
+      {!quieta &&
+        DESTELLOS.map((d, i) => (
+          <div key={i} aria-hidden className="absolute top-1/2 left-1/2 size-0" style={{ transform: `rotate(${d.angulo - 90}deg)` }}>
+            <motion.span
+              className="absolute top-0 h-px origin-left rounded-full bg-gradient-to-r from-white/80 via-[#7df9ff]/60 to-transparent"
+              style={{ left: 104, width: 30 }}
+              animate={{ opacity: [0, 1, 0], scaleX: [0.2, 1, 0.3] }}
+              transition={{ duration: 1.4, repeat: Infinity, delay: d.retraso, ease: "easeOut" }}
+            />
+          </div>
+        ))}
+
+      {/* Punta luminosa del arco exterior: destello en cruz y chispas */}
+      {progreso > 1 && !completo && (
+        <div aria-hidden className="absolute top-1/2 left-1/2 size-0" style={{ transform: `rotate(${anguloPunta}deg)` }}>
+          <span className="absolute size-3 -translate-y-1/2 rounded-full bg-white shadow-[0_0_14px_5px_rgb(48_234_3/0.85)]" style={{ left: R_EXTERIOR - 6 }} />
+          {!quieta && (
+            <motion.span
+              className="absolute -translate-x-1/2 -translate-y-1/2"
+              style={{ left: R_EXTERIOR }}
+              animate={{ rotate: [0, 90], scale: [0.8, 1.15, 0.8] }}
+              transition={{ duration: 0.9, repeat: Infinity, ease: "easeInOut" }}
+            >
+              <span className="absolute top-1/2 left-1/2 h-px w-9 -translate-x-1/2 -translate-y-1/2 bg-gradient-to-r from-transparent via-white to-transparent" />
+              <span className="absolute top-1/2 left-1/2 h-9 w-px -translate-x-1/2 -translate-y-1/2 bg-gradient-to-b from-transparent via-white to-transparent" />
+            </motion.span>
+          )}
+          {!quieta &&
+            CHISPAS.map((c, i) => (
+              <motion.span
+                key={i}
+                className="bg-haleon absolute h-px origin-left rounded-full"
+                style={{ left: R_EXTERIOR, width: c.largo, rotate: c.desvio }}
+                animate={{ x: [0, 22], opacity: [0, 1, 0], scaleX: [0.4, 1, 0.2] }}
+                transition={{ duration: 0.7, repeat: Infinity, delay: c.retraso, ease: "easeOut" }}
+              />
+            ))}
+        </div>
+      )}
+
+      {/* Porcentaje con el degradado cian → verde */}
+      <div className="absolute inset-0 flex items-center justify-center">
+        <motion.p
+          className="from-efi-cyan to-haleon bg-gradient-to-r bg-clip-text text-[46px] leading-none font-normal text-transparent tabular-nums [filter:drop-shadow(0_0_10px_rgb(19_184_236/0.45))]"
+          animate={completo ? { scale: [1, 1.12, 1] } : undefined}
+          transition={{ duration: 0.5 }}
+        >
+          {progreso}%
+        </motion.p>
+      </div>
+
+      {/* Destello al completar */}
+      <AnimatePresence>
+        {completo && !quieta && (
+          <motion.span
+            aria-hidden
+            className="border-haleon absolute inset-[22px] rounded-full border-2"
+            initial={{ opacity: 0.9, scale: 1 }}
+            animate={{ opacity: 0, scale: 1.35 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          />
+        )}
+      </AnimatePresence>
+    </div>
   )
 }
 

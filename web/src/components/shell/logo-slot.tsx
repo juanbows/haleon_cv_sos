@@ -18,15 +18,22 @@ export function LogoSlot({
   marca,
   alto = 16,
   negativo = false,
+  neon = false,
 }: {
   marca: keyof typeof LOGOS
   alto?: number
   negativo?: boolean
+  /** Contorno tipo letrero de neón (pantalla de carga). Generado con `npm run logos:neon`. */
+  neon?: boolean
 }) {
   const logo = LOGOS[marca]
   const [falta, setFalta] = useState(false)
   const ancho = Math.round(alto * logo.proporcion)
-  const archivo = negativo ? logo.archivo.replace(".png", "-negativo.png") : logo.archivo
+  const archivo = neon
+    ? logo.archivo.replace(".png", "-neon.png")
+    : negativo
+      ? logo.archivo.replace(".png", "-negativo.png")
+      : logo.archivo
 
   if (falta) {
     return (
@@ -34,7 +41,7 @@ export function LogoSlot({
         style={{ width: ancho, height: alto }}
         className={cn(
           "flex items-center justify-center rounded-[3px] border border-dashed",
-          negativo ? "border-ink-500 text-ink-300" : "border-ink-300 text-ink-500"
+          negativo || neon ? "border-ink-500 text-ink-300" : "border-ink-300 text-ink-500"
         )}
         title={`Coloca el archivo en public${archivo}`}
       >
