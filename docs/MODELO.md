@@ -291,6 +291,8 @@ Las fotos de agosto **no se usan para entrenar**.
 
 ### 5.3 Esquema de etiquetas
 
+Las etiquetas de producto salen de la lista cerrada de [CATALOGO_PRODUCTOS.md](CATALOGO_PRODUCTOS.md), que define 33 productos, 13 grupos y los confusores.
+
 Cada foto lleva:
 - **Orientación**, y las regiones de **marca de agua** y de **rostros**.
 - **Rieles**: polígono, si es Haleon, competencia o señalización, tipo de entrepaño y **texto leído**.
@@ -501,3 +503,23 @@ Pedida por el usuario para ver qué se logra **sin entrenar nada**, en este equi
 Todo eso se mide en M0 con las fotos definitivas anotadas.
 
 **Licencias:** los pesos del detector se publicaron con licencia "other", vienen de SKU-110K (uso académico) y de YOLO11 (AGPL-3.0). Sirven para probar. En producción va un detector entrenado con datos propios, o se revisan esas licencias.
+
+---
+
+## 13. Analista con la API de Claude: preparado, inactivo (2026-10-13)
+
+**Estado: inactivo.** El usuario prefirió no pagar la API. La lista de productos se analiza revisando las fotos directamente en el chat con Claude ([CATALOGO_PRODUCTOS.md](CATALOGO_PRODUCTOS.md) §10). El script queda listo por si más adelante se decide usarlo, por ejemplo para preanotar.
+
+| Aspecto | Decisión |
+|---|---|
+| Modelo | Claude Opus 5.5 (`claude-opus-5-5`), esfuerzo `high`, con salidas estructuradas validadas (pydantic) |
+| Entrada por foto | Vista completa reducida a 1.600 px y **4 mosaicos a resolución completa** (≤ 2.576 px, el límite de la API), más la lista de productos vigente como contexto |
+| Salida | Inventario por foto: productos Haleon con código, texto leído, color, empaque, apariencia y certeza; parecidos de la competencia; material del plan; evidencia para las preguntas abiertas |
+| Qué **no** hace | No cuenta caras ni dictamina: se mantiene la decisión de §4.1.2 del planteamiento (un VLM no es el contador) |
+| Rechazos | Se piden con `fallbacks: "default"`: si el modelo declina, la API reintenta con el modelo recomendado. Se registra en el resultado |
+| Costo | Unos **US$ 0,2 por foto** (≈ 22 mil tokens de entrada y hasta 6 mil de salida). Las 36 fotos, unos US$ 7–8. Cada resultado guarda tokens y costo aproximado. Una foto ya analizada no se vuelve a enviar |
+| Credenciales | `ANTHROPIC_API_KEY` en `ml/.env` (en `.gitignore`) o en el entorno. Nunca en el repositorio ni en el chat |
+| Datos | Las fotos salen a la API de Anthropic, el mismo proveedor con el que ya se trabaja el proyecto. El análisis no devuelve nombres de droguerías, direcciones ni personas. Las salidas quedan en `ml/.salidas/analisis_claude/`, que no se versiona |
+| Código | `ml/analisis_claude/analizar.py` (análisis) y `resumir.py` (evidencia por producto) |
+
+**Uso a futuro.** El mismo analizador puede **preanotar** las fotos de la campaña (proponer el código de cada producto) para que el anotador solo corrija. El modelo propio sigue siendo el objetivo: es determinista, mide su error y corre en CPU sin costo por foto.

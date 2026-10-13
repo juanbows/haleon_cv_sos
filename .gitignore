@@ -12,3 +12,8 @@ mock de fotos/
 ml/.venv/
 ml/.salidas/
 __pycache__/
+
+# Credenciales locales (nunca se versionan)
+.env
+*.env
+ml/.env

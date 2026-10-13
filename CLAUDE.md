@@ -103,7 +103,8 @@ docs/
                             decisiones, riesgos, preguntas abiertas y bitácora (§11)
   ARQUITECTURA_DATOS.md     almacenamiento y gestión de datos en Supabase (D0 implementada: §11)
   ACCESO_Y_SEGURIDAD.md     registro, inicio de sesión, sesión y protección contra filtraciones
-  MODELO.md                 construcción y analítica del modelo: pipeline v7, datos, evaluación, hoja de ruta M0–M4
+  MODELO.md                 construcción y analítica del modelo: pipeline, protocolo, datos, evaluación, prueba en CPU (§12)
+  CATALOGO_PRODUCTOS.md     lista cerrada de productos (33), apariencias, textos (es/en), confusores y registro de decisiones (DC-n)
   diseno/                   identidad visual, prompt y mockup inicial, mock de la pantalla de carga
 supabase/                   CLI de Supabase, vinculada a svpdgcollmmvyxfvtast
   migrations/               esquema de la base; la semilla del plan se genera desde web/src/domain
@@ -119,7 +120,8 @@ web/                        app Next.js 16 (ver web/README.md)
   src/lib/supabase/         clientes, cookies, tipos generados y chequeo de coherencia con el dominio
   src/proxy.ts              refresca la sesión, redirige al ingreso y cierra la sesión al abrir la web
   scripts/                  verificación del motor, semilla, pruebas de Supabase, fotos de prueba, capturas
-ml/                         código de visión: prueba_cpu/ (OCR + detector preentrenados), requirements-cpu.txt,
+ml/                         código de visión: prueba_cpu/ (OCR + detector preentrenados), analisis_claude/ (API de
+                            Claude, INACTIVO por costo: el análisis se hace en el chat), requirements-cpu.txt,
                             descargar_pesos.sh; ml/.venv/ y ml/.salidas/ (fotos anotadas) no se versionan
 datos/                      NO se versiona: PDF del plan (datos/referencia/), fotos, registros y pesos (datos/modelos/)
 mock de fotos/              NO se versiona: 36 fotos ilustrativas (octubre), separadas de forma provisional; no son el lote de entrenamiento

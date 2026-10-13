@@ -32,6 +32,17 @@ ml/.venv/bin/python ml/prueba_cpu/correr.py            # unos 13 min para 36 fot
 | `catalogo.py` | Frases de riel, palabras de marca y variante, y la referencia de rieles por foto anotada a ojo |
 | `correr.py` | Corre todo, mide tiempos y escribe el resumen |
 
+## Análisis con la API de Claude (inactivo)
+
+**No se usa por ahora: cobra por foto.** La lista de productos se analiza en el chat (docs/CATALOGO_PRODUCTOS.md §10). Queda listo por si se decide usarlo, por ejemplo para preanotar (docs/MODELO.md §13).
+
+```bash
+# 1. Crear ml/.env con una línea: ANTHROPIC_API_KEY=...   (está en .gitignore; nunca la pegues en el chat)
+ml/.venv/bin/python ml/analisis_claude/analizar.py --limite 1   # piloto: 1 foto, ≈ US$ 0,2
+ml/.venv/bin/python ml/analisis_claude/analizar.py              # el resto; salta las ya analizadas
+ml/.venv/bin/python ml/analisis_claude/resumir.py               # ml/.salidas/analisis_claude/evidencia.md
+```
+
 ## Licencias (revisar antes de producción)
 
 - **Detector:** los pesos se publicaron con licencia "other" y se entrenaron con SKU-110K, un conjunto de uso académico. YOLO11 (Ultralytics) es AGPL-3.0. Sirven para probar; para producción hay que entrenar el detector propio o revisar las licencias.
