@@ -1,7 +1,7 @@
 # Construcción y analítica del modelo — Riel · Plan Victoria
 
 **Estado:** Propuesta. Sin entrenar ni escribir código de ML.
-**Versión:** 2 (2026-10-13).
+**Versión:** 2.2 (2026-10-13). Cuidado Oral por caras, Today completa y cómputo decididos; primera prueba en CPU con modelos preentrenados (§12).
 
 **Qué cambió frente a la versión 1:**
 - Se rehízo después de revisar **36 fotos de captura propia**, tomadas con teléfono entre el 2 y el 10 de octubre de 2026.
@@ -48,6 +48,7 @@ Por eso la palanca más barata no es el modelo sino un **protocolo de captura**.
 | 7 | **Datos: una campaña de captura propia, diseñada**, más una galería de producto | No hay histórico utilizable para entrenar |
 | 8 | **Privacidad al ingerir:** desenfocar rostros y descartar la marca de agua | Hay personas en 3 de las 36 fotos |
 | 9 | **La métrica que decide** es la coincidencia del cumple / no cumple por grupo con el auditor, y el tiempo ahorrado | Igual que en el planteamiento (§8) |
+| 10 | **CPU para analizar e inferir en este equipo; GPU en otro equipo para entrenar** (decidido por el usuario) | Con este volumen la CPU alcanza; la GPU solo hace falta para entrenar (§6.1) |
 
 ---
 
@@ -236,7 +237,7 @@ Foto original (OTC | Cuidado Oral | Today), HEIC o JPEG
 | 7 · Motor | El de `web/src/domain`, ampliado con Cuidado Oral y Today | No | — |
 | 8 · Redacción | Plantillas deterministas | No | — |
 
-**Inferencia:** a 12 MP, con mosaicos, un detector y un clasificador pequeños, cada foto toma de 10 a 30 segundos en CPU. Con unas 36 fotos al mes no se justifica una GPU en producción. La GPU solo hace falta para entrenar.
+**Cómputo (decidido el 2026-10-13):** el análisis y la inferencia corren en **CPU**. En la prueba de §12, OCR y detector tomaron **~7 s por foto** en mediana (máximo ~18 s); con unas 36 fotos al mes alcanza de sobra. El **entrenamiento** corre en **otro equipo con GPU** que tiene el mismo repositorio (§6.1).
 
 ---
 
@@ -253,7 +254,7 @@ Foto original (OTC | Cuidado Oral | Today), HEIC o JPEG
 
 ### 4.2 Cuidado Oral
 
-1. Riel Sensodyne → zona. Su largo sugiere la opción del plan (§2.8.10).
+1. Riel Sensodyne → zona. Se evalúa **por caras** (decidido el 2026-10-13): Sensodyne y Corega contra el mínimo de su categoría (§2.8.10). Las opciones por ancho son órdenes distintos; el orden es informativo.
 2. Cada tubo visible es una cara, parado o acostado en pila.
 3. Grupos: Sensodyne (Rápido, Repara, Sensibilidad & Encías, Protección Completa, Econo Pack…) y Corega (Tabs y cremas).
 4. Colgate, Whole Fresh, Kin, Vitis y Oral-B cuentan como intrusos **solo dentro del tramo del riel**. En las fotos de prueba el riel Sensodyne casi siempre convive con Colgate en la misma repisa.
@@ -263,7 +264,7 @@ Foto original (OTC | Cuidado Oral | Today), HEIC o JPEG
 
 1. Se encuentra la base o la tira de Today: no hay riel.
 2. Se reconoce cada referencia por **nombre (OCR) y franja de color**.
-3. **Completa** = están las 6 referencias (interpretación por confirmar). Si falta alguna → alerta "novedad Today", con el nombre de la que falta.
+3. **Completa** (decidido el 2026-10-13) = todas las caras con todas las variedades: las 7 caras de las 6 referencias. Si falta alguna → alerta "novedad Today", con la referencia que falta.
 4. Today va dentro de vitrinas, junto a Piel, Dexex y KY, que son intrusos solo dentro de la zona. Los empaques apilados en profundidad muestran una sola cara.
 
 ---
@@ -327,6 +328,24 @@ Además, a nivel de **dictamen**: caras por grupo y cumple / no cumple. Así se 
 | Reconocimiento | DINOv2/v3 o SigLIP2, congelado al inicio, más una cabeza lineal | B + recortes de A | Color, escala, recorte parcial, reflejos |
 | OCR | PaddleOCR en español, sin entrenar | — | Solo un diccionario de variantes y textos de riel para corregir |
 | Rechazo de no Haleon | Distancia en el embedding | Recortes de la competencia de A (Colgate, Bayer, Genfar, MK…) | — |
+
+### 6.1 Dos equipos: análisis en CPU, entrenamiento en GPU
+
+| | Este equipo | Equipo de entrenamiento |
+|---|---|---|
+| Hardware | CPU (12 núcleos, 7 GB de RAM), sin GPU | Con GPU |
+| Uso | Analizar las fotos de ejemplo, probar el pipeline, inferencia | Entrenar y ajustar los modelos |
+| PyTorch | Versión para CPU | Versión con CUDA |
+
+**Reglas para que los dos equipos no se desfasen:**
+- **El código y la configuración viajan por git**, en el mismo repositorio.
+- **Las fotos, las etiquetas y los pesos no van en git** (confidencialidad y tamaño). Se copian a mano a `datos/` en el otro equipo, como el PDF del plan:
+  - `datos/fotos/`: las fotos;
+  - `datos/etiquetas/`: las anotaciones;
+  - `datos/modelos/`: los pesos, con nombre versionado.
+- **Un manifiesto versionado** (solo nombres y sha256 de pesos y conjuntos de datos) dice qué versión produjo cada resultado.
+- **Dependencias fijadas:** un archivo por equipo, que solo difiere en la variante de PyTorch (CPU o CUDA).
+- **Los pesos entrenados vuelven a este equipo** para la inferencia en CPU. Si hace falta velocidad, se exportan a ONNX.
 
 **Orden de entrega:**
 1. Ingesta y calidad.
@@ -428,6 +447,57 @@ Cada paso se mide antes de seguir.
 - [ ] Recibir las fotos definitivas, separadas en programa y fuera del programa. Este lote fue solo ilustrativo.
 - [ ] ¿Con **qué teléfonos** se capturará? Hoy es un solo Samsung A05.
 - [ ] ¿Cómo trata el plan el **exhibidor Haleon de piso** (cabezote Centrum, base Advil Max)? ¿Cuenta como entrepaños asignados?
-- [ ] Today: ¿"completa" son las 6 referencias? ¿La base exhibidora y la tira "Nueva imagen" son los únicos formatos?
+- [x] ~~Today "completa"~~: todas las caras con todas las variedades (7 caras de 6 referencias).
+- [ ] ¿La base exhibidora y la tira "Nueva imagen" son los únicos formatos de Today?
 - [ ] ¿Quién anotaría (~25–30 horas iniciales) y cuánto tarda hoy liquidar una droguería?
-- [ ] Confirmaciones pendientes de Cuidado Oral (opción por ancho, D7).
+- [x] ~~Cuidado Oral por ancho o por mínimo~~: **por caras**; las opciones por ancho son órdenes distintos.
+- [ ] D7 (Bronce: 4 o 5 Sensodyne) y si Diamante con 110 cm exige 16 Sensodyne.
+- [x] ~~CPU o GPU~~: CPU para analizar e inferir en este equipo; entrenamiento en otro equipo con GPU y el mismo repositorio (§6.1).
+
+---
+
+## 12. Prueba en CPU con modelos preentrenados (2026-10-13)
+
+Pedida por el usuario para ver qué se logra **sin entrenar nada**, en este equipo (12 núcleos, sin GPU).
+
+**Cómo se hizo:**
+- **Fotos:** las 36 de ejemplo; 34 son originales.
+- **Modelos:**
+  - **RapidOCR**: modelos PP-OCR en ONNX.
+  - **YOLO11s entrenado con SKU-110K**: detector genérico de productos de una clase, en ONNX.
+- **Código:** [ml/prueba_cpu/](../ml/prueba_cpu/), con instrucciones en [ml/README.md](../ml/README.md). Las salidas quedan en `ml/.salidas/`, que no se versiona porque contiene fotos reales.
+- **Referencia:** los rieles de cada foto se anotaron a ojo; no es verdad de campo.
+
+### 12.1 Resultados
+
+| Medida | Resultado |
+|---|---|
+| **Tiempo por foto** (mediana) | Abrir 0,1 s · OCR 5,7 s (máximo 16,6 s) · detector 0,2 s en imagen completa y 1,1 s por mosaicos. Las 36 fotos, en ~4,5 minutos |
+| **Rieles Haleon** (13 fotos del programa con riel, 29 rieles) | **29 de 29** leídos con el original, con **0 falsos** en las fotos del programa. Reducida a 765 px: **16 de 29 (55 %)** |
+| Falsos rieles | **2**, en fotos de fuera del programa: los **avisos de mostrador de AdviTabs**, que repiten la frase del riel. El ancho del texto no los separa: hay rieles reales leídos con apenas el 10 % del ancho de la foto |
+| Rieles de la competencia | 4 de 4: Colgate "sensibilidad 2X" (3) y Bayer "Te da más" (1) |
+| **Palabras de marca y variante** (34 originales) | Original: **633 lecturas, 32 palabras distintas**. A 765 px: **154 y 20** |
+| Variantes que se pierden a 765 px | Niños 24 → 0 · Avanzado 16 → 0 · ActivGel 11 → 0 · Garganta 8 → 0 · Espalda 8 → 0 · Gripa 19 → 1 · Max 15 → 2 · Children 14 → 2 · Sensodyne 55 → 2 · Corega 25 → 1. Solo la marca Advil, con logo grande, aguanta (104 → 67) |
+| **Today** | La base "Siente la seguridad del #1" se lee. Los nombres de referencia casi no: Lubricado 2, Punto G 0, Triple Pleasure 0. El texto es pequeño, va tras plástico y tiene el precio encima. El detector sí encuentra los empaques, los de Today y los de la competencia |
+| **Detector genérico** (sin ajustar) | En góndolas de frente encuentra casi todas las cajas, incluidas las apiladas. Por mosaicos encuentra **hasta el doble** en fotos de lejos o tras vidrio, pero **menos en primeros planos**, porque parte los productos grandes. Marca algunos reflejos del techo como productos |
+| Cajas con texto legible | Entre **39 % y 86 %** de las cajas de las góndolas del programa contienen una palabra de marca o variante. El resto se tiene que reconocer por apariencia |
+
+### 12.2 Qué confirma y qué cambia
+
+1. **La resolución sí importa, ahora con números.** Reducir a 765 px pierde 45 % de los rieles y casi todas las variantes. Enviar las fotos como documento no es un detalle: decide si se puede reconocer el SKU.
+2. **El tipo de riel por OCR funciona sin entrenar.** Leyó 29 de 29 contra el catálogo de frases de §2.4. Hubo que comparar sin espacios y con fragmentos cortos, porque el OCR lee los rieles pegados ("5XMASRAPIDO") o partidos ("ALIVIA DOLORES" / "FUERTES DE ESPAL").
+3. **El OCR no distingue un riel de un aviso con la misma frase.** Por eso se mantiene el detector de rieles: una franja larga en el borde del entrepaño, con los productos encima. La frase dice el tipo; la geometría dice si es un riel.
+4. **El detector de SKU-110K ya sirve como preanotador** para la fase M0 y ahorra tiempo de anotación. Pero los mosaicos deben **adaptarse al tamaño de los productos**: primero una pasada completa, se mide el alto típico de las cajas, y solo se divide en mosaicos si los productos salen pequeños.
+5. **OCR y apariencia se necesitan juntos.** El texto identifica una parte de las cajas y la apariencia (embeddings y galería) el resto. Se confirma la fusión del paso 5.
+6. **Today se reconoce por apariencia más que por OCR.** Los nombres casi no se leen, así que manda la franja de color de cada referencia y el texto queda como apoyo.
+7. **La CPU alcanza:** unos 7 s por foto. El OCR es lo que más tarda.
+
+### 12.3 Lo que esta prueba no mide
+
+- **El recall real del detector:** no hay cajas anotadas. Lo de arriba sale de revisar a ojo las fotos anotadas.
+- **La identificación del SKU** por apariencia: falta la galería.
+- **La asignación de cajas a cada zona de riel**, ni el dictamen.
+
+Todo eso se mide en M0 con las fotos definitivas anotadas.
+
+**Licencias:** los pesos del detector se publicaron con licencia "other", vienen de SKU-110K (uso académico) y de YOLO11 (AGPL-3.0). Sirven para probar. En producción va un detector entrenado con datos propios, o se revisan esas licencias.

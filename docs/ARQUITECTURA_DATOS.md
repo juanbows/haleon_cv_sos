@@ -26,7 +26,7 @@ Cualquier número que se muestre debe poder explicarse y reproducirse meses desp
 | 4 | **Nada se sobreescribe: todo resultado se versiona.** Reprocesar crea un análisis nuevo; corregir crea un registro nuevo | Reproducibilidad y auditoría |
 | 5 | **La propuesta del sistema y la decisión humana se guardan por separado** | Medir la concordancia y el sesgo de automatización, y distinguir etiquetas independientes de aceptaciones |
 | 6 | **Fichas y reglas versionadas por vigencia**; cada medición congela las versiones que usó | Una ficha o una edición del plan que cambie no altera mediciones pasadas |
-| 7 | **El modelo de visión corre fuera de Supabase**, en un trabajador con GPU; las reglas corren en TypeScript compartido | Las Edge Functions tienen 2 s de CPU y 256 MB: no sirven para inferencia de visión |
+| 7 | **El modelo de visión corre fuera de Supabase**, en un trabajador en Python que infiere en **CPU** (decidido el 2026-10-13; el entrenamiento corre aparte, en un equipo con GPU); las reglas corren en TypeScript compartido | Las Edge Functions tienen 2 s de CPU y 256 MB: no sirven para inferencia de visión |
 | 8 | **El PDF del Plan Victoria no se sube.** Solo viven en la base las reglas extraídas | Coherente con su prohibición de reproducción |
 
 ---
@@ -97,7 +97,7 @@ Cualquier número que se muestre debe poder explicarse y reproducirse meses desp
         │                              │ pgmq.read                    │ escribe detecciones
         │                              ▼                              │ (rol de servicio)
         │                     ┌──────────────────────────────────────┴─┐
-        │                     │  TRABAJADOR DE VISIÓN (GPU, externo)    │
+        │                     │  TRABAJADOR DE VISIÓN (CPU, externo)    │
         │                     │  Python: rieles, cajas, embeddings, OCR │
         │                     └─────────────────────────────────────────┘
 ```
@@ -114,7 +114,7 @@ Cualquier número que se muestre debe poder explicarse y reproducirse meses desp
 | **Realtime** | Estado del procesamiento en la interfaz | Reemplaza la isla dinámica simulada del prototipo |
 | **Edge Functions** | Validación de fotos, motor de reglas (TypeScript), importaciones | Lógica corta, con 2 s de CPU por petición |
 | **pgvector** | Galería de embeddings para el reconocimiento por vecinos | La galería es pequeña; tenerla en Postgres la hace consultable y versionable |
-| **Trabajador GPU** | Inferencia de visión | Las Edge Functions no tienen GPU ni la memoria necesaria |
+| **Trabajador de visión (CPU)** | Inferencia de visión | Las Edge Functions tienen 2 s de CPU y 256 MB. Con ~36 fotos al mes, una CPU común alcanza; la GPU solo se usa para entrenar, en otro equipo |
 
 ### 2.2 Dónde corre el motor de reglas
 
@@ -424,7 +424,7 @@ Las transiciones se hacen solo con funciones RPC (`api.analizar_medicion`, `api.
 ### 5.3 Análisis y evaluación
 
 1. `api.analizar_medicion` crea el `analisis` (en cola) y hace `pgmq.send('analisis', …)`.
-2. El **trabajador GPU** hace `pgmq.read` con un tiempo de visibilidad de 10 minutos, descarga las fotos con URLs firmadas, ejecuta el pipeline y escribe `entrepano_detectado`, `caja_detectada` y los recortes, todo con el rol de servicio. Al terminar, `pgmq.archive` y encola `evaluacion`.
+2. El **trabajador de visión** hace `pgmq.read` con un tiempo de visibilidad de 10 minutos, descarga las fotos con URLs firmadas, ejecuta el pipeline y escribe `entrepano_detectado`, `caja_detectada` y los recortes, todo con el rol de servicio. Al terminar, `pgmq.archive` y encola `evaluacion`.
 3. La Edge Function **`evaluar-medicion`** carga detecciones, planograma, reglas y ficha congelados, ejecuta el motor TypeScript compartido y escribe `evaluacion` y sus tablas hijas. Si hay intrusos, crea las `alerta`.
 4. El `analisis` pasa a `listo` y **Realtime** avisa a la interfaz.
 5. Si algo falla, el mensaje vuelve a ser visible y se reintenta; con 3 fallos va a error y queda visible para soporte.
@@ -539,7 +539,7 @@ A esta escala no hace falta un warehouse. Si algún día se necesita cruzar con 
 - **Tipos generados.** `supabase gen types` produce los tipos de TypeScript que usa la app. El dominio actual (`web/src/domain/tipos.ts`) se alinea con ellos.
 - **Semilla desde el dominio.** Un script convierte los planogramas y catálogos de `web/src/domain` en SQL. Hay una sola fuente al migrar; después, la base pasa a ser la fuente de verdad.
 - **Secretos.** La app solo usa la clave pública con la sesión del usuario. La clave de servicio vive únicamente en Edge Functions y en el trabajador.
-- **Costo.** El plan Pro cubre de sobra el volumen previsto (base y almacenamiento). La recuperación a un punto en el tiempo y las ramas tienen costo adicional. **El costo dominante será el de la GPU del trabajador de visión, no Supabase.**
+- **Costo.** El plan Pro cubre de sobra el volumen previsto (base y almacenamiento). La recuperación a un punto en el tiempo y las ramas tienen costo adicional. **Con inferencia en CPU, el trabajador de visión es barato; el entrenamiento corre en un equipo propio con GPU.**
 
 ### Del prototipo a la base
 
@@ -566,7 +566,7 @@ A esta escala no hace falta un warehouse. Si algún día se necesita cruzar con 
 | **D2 · Ingesta real** | Subida de fotos con URL firmada, validación en el servidor, cobertura de entrepaños | D1 + canal de fotos |
 | **D3 · Histórico** | Importación de los registros de auditoría manual y vista de concordancia | Formato de los registros |
 | **D4 · Revisión persistida** | Revisiones, alertas, correcciones, dictamen firmado y muestra ciega | D1 |
-| **D5 · Visión** | Colas, trabajador GPU, evaluación oficial en Edge Function, esquema `ml` | Existencia del modelo |
+| **D5 · Visión** | Colas, trabajador de visión (CPU), evaluación oficial en Edge Function, esquema `ml` | Existencia del modelo |
 
 ---
 
@@ -586,7 +586,8 @@ A esta escala no hace falta un warehouse. Si algún día se necesita cruzar con 
 - [ ] **¿Quién firma el dictamen**: el supervisor de Eficacia o alguien de Haleon? ¿Hace falta doble firma?
 - [ ] **¿Cuánto tiempo hay que conservar las fotos** como evidencia de pago?
 - [ ] **¿Qué formato tienen los registros de auditoría** que vas a compartir? Define el importador.
-- [ ] **¿Dónde se ejecuta la GPU?** Opciones: un servicio sin servidor con GPU, una nube que ya usen Eficacia o Haleon, o un equipo propio. Se decide cuando exista el modelo.
+- [x] ~~¿Dónde se ejecuta la GPU?~~ **Decidido (2026-10-13):** la inferencia corre en CPU; el entrenamiento, en un equipo propio con GPU que tiene el mismo repositorio.
+- [ ] ¿Dónde corre el trabajador de visión en producción? Basta un servidor con CPU.
 - [ ] **¿Inicio de sesión corporativo?** ¿Eficacia y Haleon usan Microsoft Entra o Google Workspace? Supabase Auth soporta SSO por SAML 2.0; hay que confirmar en qué plan.
 - [ ] **¿Qué porcentaje de auditoría ciega es operable?** El diseño asume 20 %.
 

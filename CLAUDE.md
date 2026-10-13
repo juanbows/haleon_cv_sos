@@ -19,14 +19,14 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
 
 | Frente | Estado | Documento |
 |---|---|---|
-| Modelo de visión | **En definición.** No se ha entrenado ni escrito código de ML. Plan de construcción y analítica en su versión 2, sobre 36 fotos de captura propia (originales de 9–12 MP). Las fotos de agosto son solo ejemplo del formato: no se entrena con ellas. Fase siguiente: M0, protocolo de captura y campaña de fotos | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 y §2.9), [docs/MODELO.md](docs/MODELO.md) |
+| Modelo de visión | **En definición.** No se ha entrenado ni escrito código de ML. Plan de construcción y analítica en su versión 2, sobre 36 fotos de captura propia (originales de 9–12 MP). Las fotos de agosto son solo ejemplo del formato: no se entrena con ellas. Cómputo: análisis e inferencia en CPU en este equipo; entrenamiento en otro equipo con GPU y el mismo repositorio. **Primera prueba en CPU** con modelos preentrenados, sin entrenar (`ml/prueba_cpu/`, resultado en MODELO §12): 29/29 rieles leídos por OCR, ~7 s por foto. Fase siguiente: M0, protocolo de captura y campaña de fotos | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 y §2.9), [docs/MODELO.md](docs/MODELO.md) |
 | App web | **Prototipo navegable** con datos de demostración y motor de reglas real, protegido con **registro e inicio de sesión reales** contra Supabase. Pantalla de carga animada al abrir. Las pantallas del panel todavía muestran datos de demostración | [web/README.md](web/README.md), [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md) §6–§8 |
 | Datos | **Fase D0 creada** en el proyecto Supabase `svpdgcollmmvyxfvtast` (us-east-1): 43 tablas en 8 esquemas, todas con RLS, 6 buckets privados, hook de token, registro directo y semilla del Plan Victoria SWAT 3. 54 pruebas de comportamiento pasan y el asesor de Supabase solo avisa de la protección de contraseñas filtradas (plan Pro; la app ya la hace por su cuenta). La app aún **no lee** datos de la base: no hay esquema `api` expuesto (fase D1) | [docs/ARQUITECTURA_DATOS.md](docs/ARQUITECTURA_DATOS.md) §11 |
 | Identidad visual | Haleon `#30EA03` sobre tinta `#0B0D0B`, Eficacia `#1E5DA1`→`#13B8EC`, Archivo + JetBrains Mono. Logos reales en `web/public/brand/` | [docs/diseno/IDENTIDAD_VISUAL.md](docs/diseno/IDENTIDAD_VISUAL.md) |
 
 ## Reglas de trabajo
 
-- **Modelo: documentar antes de desarrollar.** No entrenar, no montar baselines ni escribir código de ML hasta que el usuario lo pida. Las ideas y decisiones se agregan a `docs/PLANTEAMIENTO.md` y se registran en la bitácora (§11).
+- **Modelo: documentar antes de desarrollar.** No entrenar, no montar baselines ni escribir código de ML hasta que el usuario lo pida. El 2026-10-13 pidió la prueba en CPU con modelos preentrenados (`ml/prueba_cpu/`). El entrenamiento sigue esperando su pedido y se hará en el equipo con GPU. Las ideas y decisiones se agregan a `docs/PLANTEAMIENTO.md` y se registran en la bitácora (§11).
 - **App web: una pieza a la vez.** El usuario pide los apartados uno por uno; desarrollar lo pedido sin adelantar ni analizar los demás. Verificar en el navegador con capturas (`npm run captura`) antes de dar algo por terminado, al tamaño de pantalla del usuario (≈1342 × 600) y en teléfono (390 × 844).
 - **Acceso simple, datos protegidos.** El usuario descartó segundo factor, códigos, apps autenticadoras, ingreso con Google, confirmación de correo y lista de dominios. No volver a proponerlos como requisito. La seguridad va del lado de los datos: RLS por rol y programa, Storage privado con URLs firmadas cortas, trazabilidad, secretos fuera del navegador.
 - **Supabase:** la app se conecta por `web/.env.local` (nunca versionado). No aplicar migraciones ni cambiar ajustes del proyecto sin pedido explícito. Toda migración nueva sigue estos pasos:
@@ -119,7 +119,9 @@ web/                        app Next.js 16 (ver web/README.md)
   src/lib/supabase/         clientes, cookies, tipos generados y chequeo de coherencia con el dominio
   src/proxy.ts              refresca la sesión, redirige al ingreso y cierra la sesión al abrir la web
   scripts/                  verificación del motor, semilla, pruebas de Supabase, fotos de prueba, capturas
-datos/                      NO se versiona: PDF del plan (datos/referencia/), fotos y registros
+ml/                         código de visión: prueba_cpu/ (OCR + detector preentrenados), requirements-cpu.txt,
+                            descargar_pesos.sh; ml/.venv/ y ml/.salidas/ (fotos anotadas) no se versionan
+datos/                      NO se versiona: PDF del plan (datos/referencia/), fotos, registros y pesos (datos/modelos/)
 mock de fotos/              NO se versiona: 36 fotos ilustrativas (octubre), separadas de forma provisional; no son el lote de entrenamiento
 ```
 
@@ -141,6 +143,11 @@ npm run semilla           # regenera la migración de semilla del plan desde el 
 npm run lint
 npm run build
 
+# Visión, prueba en CPU: desde la RAÍZ del repositorio, no desde web/ (ver ml/README.md)
+python3 -m venv ml/.venv && ml/.venv/bin/pip install -r ml/requirements-cpu.txt
+ml/descargar_pesos.sh                       # detector SKU-110K a datos/modelos/, con sha256
+ml/.venv/bin/python ml/prueba_cpu/correr.py # ~5 min para 36 fotos; salidas en ml/.salidas/
+
 # SQL contra la base (desde web/; la CLI encuentra ../supabase)
 npx supabase db query --linked -o json "select …"
 npx supabase db push --linked        # aplica migraciones nuevas
@@ -157,6 +164,7 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 4. **Crear `web/.env.local`** a partir de `web/.env.example`. La clave publicable sale de `npx supabase projects api-keys --project-ref svpdgcollmmvyxfvtast` o del panel. Nunca usar la secreta.
 5. `npm run supabase:probar`, `npm run supabase:pruebas` y `npm run dev`.
 6. Copiar a mano el PDF del plan en `datos/referencia/`: no está en el repositorio.
+7. **En el equipo de entrenamiento (con GPU):** copiar también a `datos/` las fotos y las etiquetas, y traer de vuelta los pesos entrenados (`datos/modelos/`). Nada de eso va en git (`docs/MODELO.md` §6.1).
 
 ## Pendiente
 
@@ -164,7 +172,7 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 - [ ] **Registros de auditoría.** Llegó el de **agosto de 2026**: está en `datos/registros/` con sus fotos en `datos/fotos/2026-08/`, ninguno se versiona, y se analizó en `docs/PLANTEAMIENTO.md` §2.9.
   - Viene **sin llenar** (sin novedades ni KPI): todavía no sirve para medir la coincidencia con el auditor.
   - Falta la versión llenada y el segundo registro.
-  - Sus fotos son **solo ejemplo del formato**: no se entrena con ellas. Las de entrenamiento se capturarán con el protocolo de `docs/MODELO.md` §2.5; hay un primer lote de 36 en `mock de fotos/`. Today no tiene mínimos: si no está completo, solo genera alerta. Cuidado Oral se especifica con planogramas por ancho, con Sensodyne y Corega por categoría (§2.8.10); queda la inconsistencia D7 en Bronce.
+  - Sus fotos son **solo ejemplo del formato**: no se entrena con ellas. Las de entrenamiento se capturarán con el protocolo de `docs/MODELO.md` §2.5; hay un primer lote de 36 en `mock de fotos/`. Today no tiene mínimos: está completo si tiene todas las caras con todas las variedades (7 caras de 6 referencias); si no, solo genera alerta. Cuidado Oral se evalúa por caras de Sensodyne y Corega; las opciones por ancho del plan son órdenes distintos (§2.8.10). Queda la inconsistencia D7 en Bronce.
 - [ ] **Discrepancias del documento** (D1–D6, `docs/PLANTEAMIENTO.md` §2.8): sobre todo D4 (¿el exhibidor de Espalda y Cuello cuenta como cara?) y D6 (¿AdviTabs apilado sin cubo cuenta?). Los 16 planogramas solo cumplen sus propios mínimos asumiendo ambas.
 - [ ] **Fórmula del puntaje de exhibición** (§6.13) y si el **orden** puntúa (§6.15). Hoy el puntaje es provisional: grupos que cumplen / grupos totales × 50.
 - [ ] Resto de preguntas abiertas: `docs/PLANTEAMIENTO.md` §11 y `docs/ARQUITECTURA_DATOS.md` §10 (dueño de los datos, quién firma el dictamen, retención de fotos).

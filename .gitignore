@@ -7,3 +7,8 @@ datos/
 
 # Fotos reales de captura (mock): nunca se versionan
 mock de fotos/
+
+# Modelos: entorno local y salidas (las salidas contienen fotos reales)
+ml/.venv/
+ml/.salidas/
+__pycache__/
