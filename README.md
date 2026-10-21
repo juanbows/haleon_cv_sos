@@ -27,7 +27,7 @@ docs/
 logos/                      logos originales de Haleon y Eficacia
 supabase/                   migraciones, pruebas y semilla de la base (CLI de Supabase)
 web/                        app web (Next.js) — ver web/README.md
-datos/                      fotos, registros de auditoría y documentos internos (no se versiona)
+datos/                      fotos, registros de auditoría y documentos internos (versionado: el repositorio es privado)
 ```
 
 ## Empezar

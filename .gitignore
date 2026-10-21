@@ -1,19 +1,12 @@
-# Documentos internos de Haleon con prohibición de reproducción
-*.pdf
+# Repositorio PRIVADO: por decisión del usuario (2026-10-21) se versiona todo lo necesario para
+# trabajar desde otra máquina, incluidos datos/, las fotos, el PDF del plan y las credenciales
+# (web/.env.local). No hacer público el repositorio ni agregar colaboradores sin revisar esto.
+# Solo se excluye lo que se regenera con un comando.
+
+# Metadatos de Windows
 *:Zone.Identifier
 
-# Datos reales: fotos de PDV y registros de auditoría (no se versionan)
-datos/
-
-# Fotos reales de captura (mock): nunca se versionan
-mock de fotos/
-
-# Modelos: entorno local y salidas (las salidas contienen fotos reales)
+# Modelos: entorno local y salidas regenerables (ml/prueba_cpu/correr.py)
 ml/.venv/
 ml/.salidas/
 __pycache__/
-
-# Credenciales locales (nunca se versionan)
-.env
-*.env
-ml/.env

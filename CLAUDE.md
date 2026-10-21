@@ -2,7 +2,7 @@
 
 Este archivo resume lo necesario para continuar el proyecto en una sesión nueva o en otra máquina. El detalle vive en los documentos enlazados; aquí está el estado, las reglas de trabajo, las decisiones tomadas y lo pendiente.
 
-**Última actualización:** 2026-10-13
+**Última actualización:** 2026-10-21
 
 ## Qué es
 
@@ -41,7 +41,13 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
   - en variables `NEXT_PUBLIC_` solo va la clave publicable, jamás la secreta.
 - **Datos de prueba:** las cuentas temporales que se creen para probar (p. ej. `prueba-…@example.com`) se borran al terminar (`delete from auth.users where email = …`). Las capturas van a `web/.pruebas/` (ignorada).
 - **Confidencialidad:**
-  - El PDF del Plan Victoria es material interno con prohibición de reproducción. **Nunca se versiona** (`*.pdf` y `datos/` están en `.gitignore`). En el repositorio solo viven las reglas extraídas. Lo mismo vale para las fotos reales y los registros de auditoría.
+  - **El repositorio de GitHub es privado** y solo lo usa el usuario. Por su decisión (2026-10-21) se versiona todo lo necesario para trabajar desde otra máquina:
+    - el PDF del plan (material interno de Haleon con prohibición de reproducción);
+    - las fotos reales (`datos/`, `mock de fotos/`);
+    - los registros de auditoría;
+    - `web/.env.local`.
+  - **No hacer público el repositorio, no agregar colaboradores y no copiar estos archivos a otro lugar** sin revisar esta decisión con el usuario.
+  - En los **documentos** se siguen sin escribir nombres de droguerías, personas, direcciones ni correos.
   - El correo del administrador no se escribe en el repositorio.
 - **Commits y push** solo cuando el usuario los pida.
 - **Next.js 16** cambia varias APIs (por ejemplo, `middleware` ahora es `proxy.ts`): antes de tocar código de `web/`, leer `web/AGENTS.md` y la guía en `web/node_modules/next/dist/docs/`.
@@ -122,9 +128,9 @@ web/                        app Next.js 16 (ver web/README.md)
   scripts/                  verificación del motor, semilla, pruebas de Supabase, fotos de prueba, capturas
 ml/                         código de visión: prueba_cpu/ (OCR + detector preentrenados), analisis_claude/ (API de
                             Claude, INACTIVO por costo: el análisis se hace en el chat), requirements-cpu.txt,
-                            descargar_pesos.sh; ml/.venv/ y ml/.salidas/ (fotos anotadas) no se versionan
-datos/                      NO se versiona: PDF del plan (datos/referencia/), fotos, registros y pesos (datos/modelos/)
-mock de fotos/              NO se versiona: 36 fotos ilustrativas (octubre), separadas de forma provisional; no son el lote de entrenamiento
+                            descargar_pesos.sh; ml/.venv/ y ml/.salidas/ (se regeneran) no se versionan
+datos/                      PDF del plan (datos/referencia/), registros, fotos de agosto y pesos (datos/modelos/); versionado (repo privado)
+mock de fotos/              36 fotos ilustrativas (octubre), separadas de forma provisional; no son el lote de entrenamiento; versionado
 ```
 
 ## Cómo trabajar
@@ -163,15 +169,15 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 1. `cd web && npm install && npx playwright install chromium`. Se recomienda Node 22: `@supabase/supabase-js` dejará de soportar Node 20.
 2. **Iniciar sesión en la CLI de Supabase** con la cuenta dueña del proyecto: `npx supabase login`. Si no hay terminal interactiva (como al trabajar con un agente), correrlo con `--no-browser` dentro de una pseudoterminal (`script -qfec "…/supabase login --no-browser" log`). Luego abrir el enlace en el navegador y escribir el código de verificación.
 3. Vincular desde la raíz: `npx --prefix web supabase link --project-ref svpdgcollmmvyxfvtast`.
-4. **Crear `web/.env.local`** a partir de `web/.env.example`. La clave publicable sale de `npx supabase projects api-keys --project-ref svpdgcollmmvyxfvtast` o del panel. Nunca usar la secreta.
+4. `web/.env.local` ya viene en el repositorio (privado), con la URL y la clave publicable. Si hiciera falta rehacerlo: a partir de `web/.env.example`, con la clave de `npx supabase projects api-keys --project-ref svpdgcollmmvyxfvtast`. Nunca usar la secreta.
 5. `npm run supabase:probar`, `npm run supabase:pruebas` y `npm run dev`.
-6. Copiar a mano el PDF del plan en `datos/referencia/`: no está en el repositorio.
-7. **En el equipo de entrenamiento (con GPU):** copiar también a `datos/` las fotos y las etiquetas, y traer de vuelta los pesos entrenados (`datos/modelos/`). Nada de eso va en git (`docs/MODELO.md` §6.1).
+6. El PDF del plan, los registros, las fotos y los pesos del detector **ya vienen en el repositorio** (`datos/`, `mock de fotos/`). Para la prueba en CPU: `python3 -m venv ml/.venv && ml/.venv/bin/pip install -r ml/requirements-cpu.txt`.
+7. **En el equipo de entrenamiento (con GPU):** las fotos, etiquetas y pesos viajan por git. Un archivo de más de 100 MB (pesos grandes) necesita Git LFS o copia a mano (`docs/MODELO.md` §6.1).
 
 ## Pendiente
 
 **Esperando al usuario o a Haleon**
-- [ ] **Registros de auditoría.** Llegó el de **agosto de 2026**: está en `datos/registros/` con sus fotos en `datos/fotos/2026-08/`, ninguno se versiona, y se analizó en `docs/PLANTEAMIENTO.md` §2.9.
+- [ ] **Registros de auditoría.** Llegó el de **agosto de 2026**: está en `datos/registros/` con sus fotos en `datos/fotos/2026-08/` (versionados; repo privado), y se analizó en `docs/PLANTEAMIENTO.md` §2.9.
   - Viene **sin llenar** (sin novedades ni KPI): todavía no sirve para medir la coincidencia con el auditor.
   - Falta la versión llenada y el segundo registro.
   - Sus fotos son **solo ejemplo del formato**: no se entrena con ellas. Las de entrenamiento se capturarán con el protocolo de `docs/MODELO.md` §2.5; hay un primer lote de 36 en `mock de fotos/`. Today no tiene mínimos: está completo si tiene todas las caras con todas las variedades (7 caras de 6 referencias); si no, solo genera alerta. Cuidado Oral se evalúa por caras de Sensodyne y Corega; las opciones por ancho del plan son órdenes distintos (§2.8.10). Queda la inconsistencia D7 en Bronce.

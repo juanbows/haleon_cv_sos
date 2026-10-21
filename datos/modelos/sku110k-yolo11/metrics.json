@@ -1,0 +1,90 @@
+{
+  "dataset": {
+    "name": "SKU-110K",
+    "task": "object detection",
+    "class_mapping": {
+      "0": "object"
+    },
+    "prepared_split_sizes": {
+      "train": {
+        "images": 8219,
+        "boxes": 1208482
+      },
+      "val": {
+        "images": 588,
+        "boxes": 90968
+      },
+      "test": {
+        "images": 2936,
+        "boxes": 431546
+      }
+    }
+  },
+  "models": [
+    {
+      "name": "sku110k-yolo11-n640",
+      "architecture": "YOLO11n",
+      "image_size": 640,
+      "seed": 7,
+      "weights": {
+        "pytorch": "weights/sku110k-yolo11-n640.pt",
+        "onnx": "weights/sku110k-yolo11-n640.onnx"
+      },
+      "best_val": {
+        "epoch": 31,
+        "precision": 0.8962,
+        "recall": 0.8380,
+        "map50": 0.9023,
+        "map50_95": 0.5440
+      },
+      "test": {
+        "images": 2935,
+        "instances": 431419,
+        "precision": 0.896,
+        "recall": 0.838,
+        "map50": 0.906,
+        "map50_95": 0.550,
+        "speed_ms_per_image": {
+          "preprocess": 0.5,
+          "inference": 0.9,
+          "postprocess": 0.8
+        }
+      }
+    },
+    {
+      "name": "sku110k-yolo11-s640",
+      "architecture": "YOLO11s",
+      "image_size": 640,
+      "seed": 7,
+      "weights": {
+        "pytorch": "weights/sku110k-yolo11-s640.pt",
+        "onnx": "weights/sku110k-yolo11-s640.onnx"
+      },
+      "best_val": {
+        "epoch": 41,
+        "precision": 0.9142,
+        "recall": 0.8529,
+        "map50": 0.8969,
+        "map50_95": 0.5600
+      },
+      "test": {
+        "images": 2935,
+        "instances": 431419,
+        "precision": 0.913,
+        "recall": 0.867,
+        "map50": 0.927,
+        "map50_95": 0.577,
+        "speed_ms_per_image": {
+          "preprocess": 0.5,
+          "inference": 4.3,
+          "postprocess": 3.1
+        }
+      }
+    }
+  ],
+  "notes": [
+    "Test metrics were computed on 2935 images because Ultralytics skipped one corrupt SKU-110K test image.",
+    "These are generic SKU-110K object detectors, not category-specific or brand-specific detectors.",
+    "The included example image is for qualitative context only, not benchmark data."
+  ]
+}

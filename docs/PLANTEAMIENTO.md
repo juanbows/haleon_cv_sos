@@ -782,7 +782,7 @@ Queda por confirmar si, cuando está instalada la opción de 110 cm en Diamante,
 
 > **Nota (v7.2, 2026-10-13):** las fotos de agosto son **ejemplos del formato** con que llegan hoy las fotos; **no se usan para entrenar**. Las fotos de entrenamiento se capturarán con un protocolo propio. Un primer lote de 36 fotos originales (9–12 MP) cambia la premisa de resolución del punto 5 de §2.9.6; ver [MODELO.md](MODELO.md) §2.
 
-**Fuente.** Archivo "08. AGOSTO – FORMATO LIQUIDACION PLAN VICTORIA" (xlsx), en `datos/registros/`; no se versiona. Las fotos que enlaza se archivaron en `datos/fotos/2026-08/`. Esta sección solo resume hallazgos: **no incluye nombres de droguerías, personas, correos ni direcciones**. Las droguerías se identifican por categoría y región.
+**Fuente.** Archivo "08. AGOSTO – FORMATO LIQUIDACION PLAN VICTORIA" (xlsx), en `datos/registros/` (versionado desde el 2026-10-21; repositorio privado). Las fotos que enlaza se archivaron en `datos/fotos/2026-08/`. Esta sección solo resume hallazgos: **no incluye nombres de droguerías, personas, correos ni direcciones**. Las droguerías se identifican por categoría y región.
 
 ### 2.9.1 Qué es el archivo
 
@@ -1663,7 +1663,7 @@ El planograma prescribe secuencia y posición (§2.8.7). ¿Un entrepaño con el 
 
 ### 7.1.1 Organización de las fotos y los registros
 
-Las fotos reales y los registros de auditoría son **datos**, no documentación: no se versionan en Git (peso, y contienen información de PDV y de pagos). Viven en `datos/`, excluida por `.gitignore`.
+Las fotos reales y los registros de auditoría son **datos**, no documentación. Viven en `datos/`. *(Actualizado 2026-10-21: el repositorio es privado y, por decisión del usuario, `datos/` se versiona para poder trabajar desde otra máquina. Contiene información de PDV y de pagos: el repositorio no se hace público.)*
 
 ```
 datos/
@@ -1794,6 +1794,7 @@ Estado de la antigua Fase 0:
 |---|---|---|
 | 2026-09-22 | v1 | Planteamiento inicial: SoS de Haleon vs competencia sobre la categoría completa |
 | 2026-09-22 | **v2** | **Reencuadre:** la competencia es Haleon vs Haleon dentro de entrepaños asignados. La competencia externa solo genera alerta de intruso, no se clasifica ni se cuenta. Se elimina el requisito de presentación. Salida principal pasa a ser una categoría de cumplimiento contra un documento de participación objetivo |
+| 2026-10-21 | **v8.5** | **Todo al repositorio privado** (decisión del usuario): se versionan `datos/` (PDF del plan, registro de agosto, fotos, pesos), `mock de fotos/` y `web/.env.local`, para trabajar desde otra máquina. El repositorio no se hace público ni se comparte. Los documentos siguen sin nombres de droguerías ni personas |
 | 2026-10-13 | **v8.4** | El usuario descarta pagar la API de Claude: la lista de productos se cierra **revisando las fotos en el chat**. [CATALOGO_PRODUCTOS.md](CATALOGO_PRODUCTOS.md) pasa a la versión 2 con 10 decisiones provisionales (DC-4 a DC-13). Las principales: Rápida Acción y Avanzado se separan por el título y la banda azul, no por el tamaño; N2 es el jarabe de 90 mL y N2C las masticables; Sensodyne viene en español y en inglés; y como Dexex y Dolivium repiten los nombres de Today y de Advil, siempre se exige la marca |
 | 2026-10-13 | **v8.3** | **Analista provisional con la API de Claude** (decisión del usuario): Claude Opus 5.5 analiza las fotos de ejemplo (vista completa + 4 mosaicos a resolución completa, salida estructurada) para cerrar por partes la lista de productos. No cuenta caras. Registro de decisiones de la lista en CATALOGO_PRODUCTOS §11; detalle en MODELO §13 |
 | 2026-10-13 | **v8.2** | **Lista de productos propuesta** en [CATALOGO_PRODUCTOS.md](CATALOGO_PRODUCTOS.md): 33 productos (21 OTC con los códigos de la app, 6 de Cuidado Oral, 6 de Today), otro Haleon (Advil Teens, Caltrate), estructurales, los pares Haleon que cambian de grupo y los confusores de la competencia (por ejemplo, Dolivium usa "Max", "Fem" y "Forte"). Pendiente de revisar con el usuario |

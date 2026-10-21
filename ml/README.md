@@ -9,7 +9,7 @@ Código de visión del proyecto. Hoy solo contiene la **prueba de factibilidad e
 | Este (CPU) | Analizar fotos e inferir | `ml/.venv` con `requirements-cpu.txt` |
 | El de entrenamiento (GPU) | Entrenar y ajustar | Mismo repositorio; dependencias con PyTorch para CUDA |
 
-El código viaja por git. **Las fotos, las etiquetas, los pesos y las salidas no**: viven en `datos/` (fotos, etiquetas y `datos/modelos/`) y en `ml/.salidas/`, que están en `.gitignore`. Se copian a mano entre equipos (ver docs/MODELO.md §6.1).
+Todo viaja por git (el repositorio es privado): código, fotos, etiquetas y pesos en `datos/`. Solo `ml/.venv/` y `ml/.salidas/` quedan fuera, porque se regeneran. Un archivo de más de 100 MB necesita Git LFS (ver docs/MODELO.md §6.1).
 
 ## Prueba en CPU
 
@@ -20,9 +20,9 @@ ml/descargar_pesos.sh                                  # detector SKU-110K a dat
 ml/.venv/bin/python ml/prueba_cpu/correr.py            # unos 13 min para 36 fotos
 ```
 
-- Lee las fotos de `mock de fotos/` (`programa/` y `fuera-del-programa/`). Esa carpeta no se versiona.
+- Lee las fotos de `mock de fotos/` (`programa/` y `fuera-del-programa/`).
 - Escribe en `ml/.salidas/prueba_cpu/` lo siguiente: `resultados.json`, `resumen.md` y `anotadas/` (las cajas en verde y los rieles leídos en magenta).
-- **Nada de `ml/.salidas/` se copia al repositorio**: contiene fotos reales.
+- `ml/.salidas/` no se versiona porque se regenera con este mismo comando.
 
 | Archivo | Qué hace |
 |---|---|

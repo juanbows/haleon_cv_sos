@@ -14,7 +14,7 @@
 - §4 arquitectura;
 - §4.2 análisis de fallas.
 
-Las fotos están en `mock de fotos/`, separadas en `programa/` y `fuera-del-programa/` (§2.1), y no se versionan. Este documento no nombra droguerías, personas ni direcciones.
+Las fotos están en `mock de fotos/`, separadas en `programa/` y `fuera-del-programa/` (§2.1). Se versionan desde el 2026-10-21, porque el repositorio es privado. Este documento no nombra droguerías, personas ni direcciones.
 
 ---
 
@@ -341,7 +341,7 @@ Además, a nivel de **dictamen**: caras por grupo y cumple / no cumple. Así se 
 
 **Reglas para que los dos equipos no se desfasen:**
 - **El código y la configuración viajan por git**, en el mismo repositorio.
-- **Las fotos, las etiquetas y los pesos no van en git** (confidencialidad y tamaño). Se copian a mano a `datos/` en el otro equipo, como el PDF del plan:
+- **Las fotos, las etiquetas y los pesos también viajan por git** (repositorio privado, decisión del 2026-10-21), en `datos/`. Un archivo de más de 100 MB necesita Git LFS o copia a mano:
   - `datos/fotos/`: las fotos;
   - `datos/etiquetas/`: las anotaciones;
   - `datos/modelos/`: los pesos, con nombre versionado.
