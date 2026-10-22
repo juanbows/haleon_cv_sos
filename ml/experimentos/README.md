@@ -13,6 +13,8 @@ ml/.venv/bin/python ml/experimentos/candidatos.py --grupo programa   # cajas, te
 ml/.venv/bin/python ml/experimentos/etiquetar.py FOTO "1-3 NH; 4 GX; + x1,y1,x2,y2 RA (nota)" --estado
 ml/.venv/bin/python ml/experimentos/e1_identidad.py           # E1 (identidad) y E2 (texto), ~10 min en CPU
 ml/.venv/bin/python ml/experimentos/e6_conteo.py              # E6a (conteo con la cadena), ~2 min
+ml/.venv/bin/python ml/experimentos/zonas.py                  # zonas de verdad → datos/etiquetas/zonas.json
+ml/.venv/bin/python ml/experimentos/e6b_zona.py               # E6b (conteo dentro de la zona), ~2 min
 ```
 
 | Archivo | Qué hace |
@@ -22,6 +24,8 @@ ml/.venv/bin/python ml/experimentos/e6_conteo.py              # E6a (conteo con 
 | `reglas_texto.py` | Propone el producto a partir del texto leído en la caja (siempre exige la marca) |
 | `candidatos.py` | Detector en modo combinado + OCR + propuesta; mapa numerado y hojas de recortes en `ml/.salidas/experimentos/candidatos/` |
 | `etiquetar.py` | Guarda las etiquetas verificadas en `datos/etiquetas/cajas/<foto>.json`; admite cajas omitidas por el detector |
+| `zonas.py` | Zonas Haleon marcadas a mano (verdad de E6b) → `datos/etiquetas/zonas.json` |
+| `e6b_zona.py` | E6b: conteo e intrusos dentro de la zona; E6b-1 con zona a mano, E6b-2 con zona automática (OCR del riel + cajas) |
 | `e6_conteo.py` | E6a: cadena completa sin zona (detector → SigLIP2 → rechazo y duda calibrados en validación anidada); conteo por foto y grupo frente a la verdad |
 | `e1_identidad.py` | E1 y E2: embeddings congelados (SigLIP2, DINOv2), 1-NN y prototipo, una visita afuera, galerías de k = 1/3/5, abstención, rechazo de `NH`, fusión con texto |
 

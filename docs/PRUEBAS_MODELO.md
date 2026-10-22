@@ -229,7 +229,8 @@ Se revisaron uno por uno en una hoja de recortes (`ml/.salidas/experimentos/e1/e
 | E4 · rieles frente a avisos | ~100 fotos con rieles y avisos anotados |
 | E5 · dictamen de punta a punta | Fotos del programa con el conteo del auditor |
 | E6a · cadena sin zona | **Corrida** (§5): pasa 3 de 4 criterios |
-| **E6b · cadena con zona del riel** | Anotar la zona de cada riel en las 16 fotos (rectángulos sobre el mapa); el OCR del riel ya funciona |
+| E6b · cadena con zona del riel | **Corrida** (§6): con zona a mano pasa todo; con zona automática pasa 2 de 4 |
+| **E4 · detector de rieles** | Prioridad: anotar los rieles (polígono y tipo) y entrenar en el equipo con GPU |
 
 ---
 
@@ -337,3 +338,147 @@ Por eso el dictamen que sale de aquí es un **indicador aproximado** y no el dic
 | La revisión del auditor incluye los **rechazos cercanos al umbral**, no solo las cajas aceptadas en duda | 10 cajas Haleon rechazadas no se recuperan hoy |
 | El detector debe evitar **partir cajas** (doble conteo) y encontrar **cajas de lado** | Lo atiende E3, con ajuste fino en el equipo con GPU |
 | **Tamaño mínimo de caja** para identificar (por debajo, `UNK`) | Las cajas muy pequeñas se confunden con Centrum y Scott |
+
+---
+
+## 6. E6b · Conteo dentro de la zona del riel
+
+**Pregunta.** Si solo se cuenta dentro del tramo del riel, como manda el plan, ¿cuánto se acerca el conteo de la cadena al conteo verificado, y cuántos intrusos detecta?
+
+Dos partes:
+- **E6b-1**, con la zona marcada a mano: mide la cadena cuando la zona es correcta;
+- **E6b-2**, con la zona encontrada por la cadena: mide la cadena completa.
+
+### 6.1 Zonas de verdad
+
+- **Archivo:** `datos/etiquetas/zonas.json`, generado por `ml/experimentos/zonas.py`.
+- **Cantidad:** **27 zonas** en 13 fotos. Las 3 fotos sin riel Haleon no tienen zona.
+- **Criterio de marcado:**
+  - hacia los lados, hasta donde llega el riel;
+  - hacia arriba, hasta la zona de encima o el tope de los productos del frente;
+  - lo que se ve al fondo, detrás del entrepaño, queda fuera.
+
+  Today se marca por su exhibición.
+- **Cómo se marcaron:** a mano, sobre los mapas, y se verificaron dibujándolas encima.
+
+**Asignación:** una caja pertenece a una zona si su centro cae dentro de ella.
+
+### 6.2 E6b-1 · Procedimiento (fijado antes de correr)
+
+1. Se usa la misma cadena y los mismos umbrales calibrados de E6a: detector, SigLIP2 y validación anidada.
+2. **Verdad por foto y grupo:** cajas verificadas Haleon (incluidas las omitidas por el detector) cuyo centro cae en una zona. `UNK` es indiferente.
+3. **Predicción:** cajas del detector dentro de la zona, aceptadas como Haleon, con su grupo predicho.
+4. **Revisión (nueva respecto de E6a):** el auditor ve las cajas aceptadas en duda **y los rechazos cercanos al umbral**, es decir, los que tienen una similitud a menos de 0,03 del umbral de rechazo.
+5. **Intrusos:**
+   - **verdad:** cajas `NH` del detector dentro de la zona;
+   - **alerta:** cajas del detector dentro de la zona rechazadas como no Haleon.
+
+   Las `X` rechazadas dentro de la zona (avisos, reflejos) cuentan como **falsas alertas**.
+6. El indicador del dictamen se calcula como en E6a. Today se reporta aparte.
+
+### 6.3 E6b-1 · Criterios (fijados antes de correr)
+
+| Criterio | Umbral |
+|---|---|
+| Conteo exacto por foto y grupo dentro de la zona (automático) | ≥ 80 % |
+| Conteo exacto con revisión | ≥ 90 %, con carga ≤ 25 % de las cajas de la zona |
+| Error absoluto medio (automático) | ≤ 0,5 cajas |
+| Indicador del dictamen con revisión | ≥ 95 % |
+| Intrusos | Recall ≥ 80 % y precisión ≥ 60 % (MODELO §7.1) |
+
+### 6.4 E6b-2 · Zona automática: método (fijado antes de correr)
+
+1. **Rieles:** las líneas del OCR (prueba en CPU, foto original) que coinciden con una frase de riel Haleon del catálogo. Today cuenta por "Siente la seguridad" o "Nueva imagen".
+2. **Fila de riel:** líneas del mismo tipo cuyos centros verticales distan menos de 2 alturas de línea. La fila tiene un borde superior y uno inferior, y un tramo horizontal de texto [xa, xb].
+3. **Cajas de base:** cajas del detector cuyo borde inferior cae entre (arriba − 0,5·Hm) y (abajo + 0,2·Hm). Hm es la altura mediana de las cajas de la foto.
+4. **Tramo horizontal:**
+   - se parte de las cajas de base cuyo centro está dentro de [xa, xb];
+   - se extiende a izquierda y derecha con cajas de base que quedan a menos de 0,5·Wm del tramo (Wm, ancho mediano);
+   - la zona es la unión de esas cajas con [xa, xb].
+5. **Alto:**
+   - arriba, hasta el borde inferior de la fila de riel de encima que se cruce con el tramo;
+   - si no hay, 2,5 veces la altura mediana de las cajas de base;
+   - abajo, el borde inferior de la fila de riel.
+6. Se cuenta igual que en E6b-1, pero con las zonas automáticas. La verdad sigue siendo la de las zonas marcadas a mano.
+
+### 6.5 E6b-2 · Criterios (fijados antes de correr)
+
+| Criterio | Umbral |
+|---|---|
+| Zonas encontradas | ≥ 80 % de las zonas de verdad con una zona automática de IoU ≥ 0,5 |
+| Zonas falsas | ≤ 2 en total (sin zona de verdad con IoU ≥ 0,3) |
+| Conteo exacto automático | A lo más 10 puntos por debajo de E6b-1 |
+| Indicador del dictamen con revisión | ≥ 90 % |
+
+### 6.6 Resultados (corrida del 2026-10-22)
+
+**Comando:** `ml/.venv/bin/python ml/experimentos/e6b_zona.py`. Toma unos 2 minutos. Los resultados quedan en `ml/.salidas/experimentos/e6b/`, con un dibujo de las zonas por foto (`zonas_auto_<foto>.jpg`: magenta = verdad, celeste = automática).
+
+**Dos correcciones de implementación antes de la corrida válida.** Ninguna cambia el protocolo; las dos hacen que el código lo cumpla.
+1. En la primera versión, E6b-2 contaba la **verdad dentro de las zonas automáticas**. El protocolo dice que la verdad se cuenta siempre en las zonas marcadas a mano. Se corrigió. Esa primera versión daba cifras más altas, que se descartan.
+2. Al extender el tramo hacia los lados, el código **ignoraba las cajas que se superponen con el tramo**. El protocolo dice "a menos de 0,5·Wm", y una caja superpuesta está a distancia cero. Se corrigió.
+
+**E6b-1 · zona marcada a mano:**
+
+| Lectura | Celdas exactas | Error absoluto medio | Indicador del dictamen | Carga de revisión |
+|---|---|---|---|---|
+| Automática | **69 / 80 = 86,2 %** | **0,19 cajas** | 97,1 % | — |
+| Con revisión (dudas + rechazos cercanos) | **72 / 80 = 90,0 %** | 0,13 cajas | **96,7 %** | **20,0 %** de las 350 cajas de la zona |
+
+**Intrusos dentro de la zona:** 56 cajas de la competencia. La cadena levanta 60 alertas, 51 correctas.
+- **Recall 91,1 %, precisión 85,0 %.**
+- 4 alertas falsas vienen de cajas `X` (avisos y reflejos dentro de la zona).
+
+**E6b-2 · zona automática:**
+
+| Medida | Resultado |
+|---|---|
+| Zonas de verdad encontradas (IoU ≥ 0,5) | **20 / 27 = 74,1 %** |
+| Zonas automáticas falsas | **3**: el cabezote de Advil Max, el aviso "22 vitaminas" en el borde superior de una foto y una de Today |
+| Conteo exacto automático | **80,7 %** (−5,5 puntos frente a E6b-1), error medio 0,27 |
+| Conteo exacto con revisión | 85,2 %, con carga del 20,0 % |
+| Indicador del dictamen con revisión | **96,5 %** |
+| Intrusos | Recall 91,1 %, pero **precisión 35,4 %**: las zonas automáticas son más altas o más anchas y meten cajas de la competencia que no están en el tramo |
+
+**IoU por zona:**
+- Las zonas de **OTC** salen bien: 0,62–0,97, salvo dos garganta de 0,44 y 0,49.
+- Las débiles son **Sensodyne** (0,36, 0,46 y 0,48) y **Today** (0,25 y 0,34).
+
+**Today** (aparte, zona a mano): la cadena cuenta 2 de 3 y 4 de 5. Pierde una tarjeta tapada y una referencia rechazada.
+
+### 6.7 Veredicto contra los criterios
+
+| Prueba | Criterio | Resultado | Veredicto |
+|---|---|---|---|
+| **E6b-1** | Exacto automático ≥ 80 % | 86,2 % | **Pasa** |
+| | Exacto con revisión ≥ 90 % y carga ≤ 25 % | 90,0 % y 20,0 % | **Pasa** (justo) |
+| | Error medio ≤ 0,5 | 0,19 | **Pasa** |
+| | Dictamen con revisión ≥ 95 % | 96,7 % | **Pasa** |
+| | Intrusos: recall ≥ 80 % y precisión ≥ 60 % | 91,1 % y 85,0 % | **Pasa** |
+| **E6b-2** | Zonas encontradas ≥ 80 % | 74,1 % | **No pasa** |
+| | Zonas falsas ≤ 2 | 3 | **No pasa** |
+| | Exacto automático a ≤ 10 puntos de E6b-1 | −5,5 | **Pasa** |
+| | Dictamen con revisión ≥ 90 % | 96,5 % | **Pasa** |
+
+### 6.8 Análisis
+
+1. **Con la zona correcta, la cadena sin entrenar ya cumple todos los criterios.** El dictamen coincide en el 96,7 % de los casos, los intrusos se detectan con recall de 91 % y precisión de 85 %, y la revisión toca el 20 % de las cajas. Es la evidencia más fuerte de que el planteamiento funciona.
+2. **Lo que falta es encontrar bien la zona** (E6b-2):
+   - **Altura:** "2,5 cajas por encima del riel" sirve en OTC, pero en **Sensodyne** (tubos bajos, a veces parados) y en **Today** (tarjetas colgadas) la zona sale de otro alto.
+   - **Encabezados:** el **cabezote** de Advil Max y el aviso "22 vitaminas" del borde superior llevan frases del catálogo, pero no son el borde de un entrepaño. El OCR no los distingue: hace falta el **detector de rieles** (E4), que ve la forma de franja en el borde de la repisa.
+   - **Intrusos:** con zonas más grandes de lo debido, la precisión cae a 35 %. La alerta de intruso depende mucho de que la zona sea exacta.
+3. **Errores de conteo que quedan con la zona correcta:**
+   - omisiones del detector: las 2 antigripales de `20261005_130337`, cajas de lado;
+   - cajas de la **fila de atrás** que solo se ven en parte: Gripa Max 7 → 5;
+   - doble conteo de Centrum por cajas apiladas en una sola caja detectada o por mitades.
+
+   Todos apuntan al **ajuste fino del detector** (E3) y a reglas de geometría (fondo, apilados).
+
+### 6.9 Qué cambia
+
+| Cambio | Detalle |
+|---|---|
+| **E4 · detector de rieles** pasa a ser la prioridad del entrenamiento | La zona es el punto débil; el OCR sirve para el tipo de riel, no para su forma |
+| Alto de la zona **por tipo de sección** | OTC: entrepaño completo. Sensodyne: altura de un tubo parado. Today: la exhibición |
+| El catálogo de frases separa **rieles** de **cabezotes y avisos** | El cabezote de Advil Max y "22 vitaminas" no marcan zona por sí solos |
+| Revisión del auditor | Dudas **más** rechazos cercanos al umbral, como en E6b-1 (carga del 20 %) |

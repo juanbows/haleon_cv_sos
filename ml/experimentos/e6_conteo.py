@@ -122,6 +122,7 @@ def correr(cajas, vecs) -> list[dict]:
                                "aceptada": bool(aceptada), "pred": p if aceptada else None,
                                "grupo_pred": GRUPO[p] if aceptada else None,
                                "duda": bool(aceptada and ma < umbral_margen),
+                               "similitud": round(float(si), 4), "margen": round(float(ma), 4),
                                "umbral_sim": round(umbral_sim, 4), "umbral_margen": round(umbral_margen, 4)})
     return decisiones
 
