@@ -1,7 +1,9 @@
 # Construcción y analítica del modelo — Riel · Plan Victoria
 
 **Estado:** Propuesta. Sin entrenar ni escribir código de ML.
-**Versión:** 2.2 (2026-10-13). Cuidado Oral por caras, Today completa y cómputo decididos; primera prueba en CPU con modelos preentrenados (§12).
+**Versión:** 3 (2026-10-22).
+- **Novedad de esta versión:** recapitulación, revisión del estado del arte 2025–2026 y **solución recomendada** (§14).
+- **Versiones anteriores:** Cuidado Oral por caras, Today completa y cómputo decididos; primera prueba en CPU con modelos preentrenados (§12).
 
 **Qué cambió frente a la versión 1:**
 - Se rehízo después de revisar **36 fotos de captura propia**, tomadas con teléfono entre el 2 y el 10 de octubre de 2026.
@@ -523,3 +525,95 @@ Todo eso se mide en M0 con las fotos definitivas anotadas.
 | Código | `ml/analisis_claude/analizar.py` (análisis) y `resumir.py` (evidencia por producto) |
 
 **Uso a futuro.** El mismo analizador puede **preanotar** las fotos de la campaña (proponer el código de cada producto) para que el anotador solo corrija. El modelo propio sigue siendo el objetivo: es determinista, mide su error y corre en CPU sin costo por foto.
+
+---
+
+## 14. Recapitulación y solución recomendada (2026-10-22)
+
+> **Pruebas (2026-10-22):** E1 pasa con SigLIP2 (grupo 98,5 %, sin entrenar). E2 no pasa. Detalle en [PRUEBAS_MODELO.md](PRUEBAS_MODELO.md).
+>
+> Esta sección es el resumen. **La investigación completa, con todas las cifras, la metodología, el grado de verificación de cada fuente y las referencias, está en [INVESTIGACION_MODELO.md](INVESTIGACION_MODELO.md).**
+
+### 14.1 Dónde estamos
+
+**El problema, en una frase:** por cada droguería y mes, decir cuántas **caras por grupo** hay en cada zona Haleon y si cumplen el mínimo de su categoría. Las zonas son:
+- los entrepaños con riel de OTC;
+- el riel de Sensodyne;
+- la exhibición de Today.
+
+Además, detectar intrusos y redactar novedades y accionables para la liquidación. El sistema propone y el auditor decide. **La métrica es la coincidencia del cumple / no cumple con el auditor y el tiempo ahorrado.**
+
+| Tema | Lo decidido o medido | Dónde |
+|---|---|---|
+| Entrada | Fotos originales de 9–12 MP, enviadas por WhatsApp **como documento**; ~36 al mes de 11 PDV, más droguerías fuera del programa para entrenar | §2, PLANTEAMIENTO §0.1 |
+| Dificultad real | **La escena**, no los píxeles: encontrar la zona, vidrio y reflejos, rieles con productos de otro grupo, oclusiones, apilados, perspectiva | §2.3 |
+| Alcance | OTC (11 grupos), Cuidado Oral **por caras** (Sensodyne, Corega), Today **completa = 7 caras de 6 referencias**, solo alerta | §4, PLANTEAMIENTO §2.8.10 |
+| Granularidad | **33 productos** (SKU sin presentación) con apariencias; el grupo sale del producto | [CATALOGO_PRODUCTOS.md](CATALOGO_PRODUCTOS.md) |
+| Regla de lectura | Una palabra de variante nunca identifica sola: "MAX", "AVANZADO", "PUNTO G", "FEM" se repiten entre productos y marcas | CATALOGO DC-6 |
+| Lo medido sin entrenar (CPU) | OCR: **29/29 rieles** por su frase (16/29 a 765 px). Detector SKU-110K: casi todas las cajas de frente. ~7 s por foto | §12 |
+| Cómputo | Inferencia en CPU; entrenamiento en el equipo con GPU, mismo repositorio | §6.1 |
+| Lo que no se usa | Un VLM como contador; la API de Claude (costo) | PLANTEAMIENTO §4.1.2, §13 |
+
+### 14.2 Qué dice el estado del arte (búsqueda del 2026-10-22)
+
+| Fuente | Qué hace | Qué nos enseña |
+|---|---|---|
+| **Sistema de cumplimiento de planograma en más de 7.000 tiendas 7-Eleven** (Ou et al., *Scientific Reports*, dic. 2025) | Filas con YOLOv8 (mAP50 99,4) → productos con YOLOv8 de una clase (mAP50 95,7) → reconocimiento con clasificador y embeddings → **Needleman–Wunsch por fila** contra el planograma; apilados del mismo producto = una columna; "desconocido" por umbral; une varias fotos en una "góndola virtual" | **Es nuestra arquitectura**, validada en producción. Con 471 productos lograron **98,4 % sin ajuste (embeddings) y 98,3 % con 5 ejemplos por producto**. Deformable DETR rindió mucho peor que YOLO sin ajuste fino. Límites que declaran: oclusión, productos de lado y pocas tiendas: justo nuestros casos difíciles |
+| **DINOv3 congelado + kNN o cabeza lineal** (Lindermayr et al., ICRA 2026, identificación fina de productos) | Embeddings congelados: el índice se actualiza en minutos. Una cabeza lineal ligera gana ~11 puntos sobre kNN y queda a 2–5 puntos de un modelo entrenado completo | Empezar con galería + kNN y pasar a cabeza lineal cuando haya recortes. **Los casi duplicados siguen siendo el caso difícil**: proponen una señal de "riesgo de confusión" y umbrales para mandar esos casos a revisión |
+| Embeddings genéricos frente a ajustados (guía de proveedor, 2026) | CLIP sin ajuste acierta ~41 % en góndolas; ajustado al dominio, ~89 % | Cifra de proveedor, a tomar con cuidado. Coincide en que **ajustar los embeddings con nuestros recortes** paga |
+| Conteo con VLM (HoloCount; "VLMs can't count to 20", 2025) | Los modelos de lenguaje con visión fallan el conteo exacto en escenas densas | Se mantiene: **el VLM no cuenta** |
+| SAM 3 (Meta, nov. 2025), YOLOE (2025) | Segmentación por concepto o ejemplo; detección "one-shot" con prompt visual | No hay pruebas en góndolas densas. Sirven para **preanotar** y como línea base, no como núcleo |
+| RF-DETR (Roboflow) | Detector en tiempo real **Apache-2.0** (tamaños N a L), sin NMS | Alternativa **con licencia limpia** al YOLO de Ultralytics (AGPL) y a los pesos de SKU-110K (uso académico) para producción |
+
+### 14.3 La solución recomendada
+
+**Detectar → identificar → alinear → aplicar reglas**, con cinco piezas que se miden por separado. Es la arquitectura que ya se planteaba (§3). La investigación la confirma y la precisa:
+
+| # | Pieza | Recomendación | Por qué |
+|---|---|---|---|
+| 1 | **Zona** | Detector pequeño de rieles con 3 clases (Haleon, competencia, señalización) **+ OCR de la frase del riel** para el tipo. Today por su base o tira. Sin riel → "zona no encontrada" | El OCR ya leyó 29/29. El detector separa el riel de un aviso con la misma frase (DC-13) |
+| 2 | **Caras** | Detector de **una clase** ajustado con nuestras cajas, con **mosaicos adaptativos** según el tamaño de las cajas. Hoy: SKU-110K para preanotar. Producción: **RF-DETR (Apache) o YOLO entrenado por nosotros**, lo que gane en recall en nuestras fotos | 7-Eleven: 95,7 mAP50 con una clase. Licencia limpia para producción |
+| 3 | **Identidad** | **Galería de apariencias + embeddings congelados** (DINOv3; si su licencia no sirve, DINOv2 o SigLIP2, Apache-2.0) con kNN. Después, **cabeza lineal** cuando haya ~20 recortes por producto. **Fusión con OCR** (marca + variante, español e inglés) que decide en los pares casi duplicados. **Umbral** → "desconocido", "otro Haleon" o "no Haleon" | 98 % con 5 ejemplos por producto en 7-Eleven, con 471 productos; nosotros tenemos 33. Los casi duplicados (Max / Gripa Max, Rápida Acción / Avanzado, N2 / N2C) los resuelve el texto, no la apariencia |
+| 4 | **Estructura y orden** | Geometría para columnas, apilados y parados. **Needleman–Wunsch por entrepaño** contra el planograma, solo para orden, diferencias y desempate (§4.1.3 del planteamiento) | 7-Eleven usa lo mismo; trata un apilado del mismo producto como una columna |
+| 5 | **Reglas y revisión** | El motor que ya existe, más Cuidado Oral y Today. Revisión del auditor, con **triaje por riesgo de confusión** | El auditor mira primero lo dudoso |
+
+**Por qué no un detector multiclase de punta a punta** (un YOLO con 33 clases):
+- Sirve como **línea base**.
+- Pero obliga a reentrenar cada vez que cambia un empaque.
+- No rechaza bien lo desconocido.
+- Necesita muchas cajas de los productos raros.
+
+La galería de embeddings se actualiza agregando fotos.
+
+### 14.4 Experimentos, en orden (cada uno con criterio para seguir)
+
+| ID | Experimento | Dónde corre | Criterio |
+|---|---|---|---|
+| **E1** | **Identidad sin entrenar**: recortes de las 36 fotos, con galería de 5 por apariencia. Comparar DINOv3, DINOv2 y SigLIP2 con kNN, con y sin OCR | **CPU, ya** (con recortes etiquetados) | Exactitud de producto y de grupo; errores en los pares casi duplicados; tiempo por recorte |
+| E2 | Fusión con OCR en los pares de CATALOGO §6 | CPU | La fusión arregla la mayoría de los errores de E1 en esos pares |
+| E3 | Detector: SKU-110K sin ajuste, frente a RF-DETR y YOLO ajustados con ~50 fotos anotadas; política de mosaicos | GPU | Recall ≥ 92 % con IoU 0,5 por tipo de mueble |
+| E4 | Detector de rieles (3 clases) con ~100 fotos | GPU | Recall ≥ 95 %; 0 avisos de mostrador tomados por riel |
+| E5 | Cadena completa en fotos del programa contra el conteo manual | CPU | Coincidencia del dictamen ≥ 90 % (MVP) |
+
+**E1 se puede hacer ya, sin fotos nuevas ni GPU.** Falta un conjunto de recortes etiquetados por producto:
+1. el detector de §12 propone las cajas de las 36 fotos;
+2. se etiqueta cada recorte con los códigos de la lista;
+3. se separa en galería y prueba **por droguería**.
+
+### 14.5 Lo que cambia frente a la versión anterior del plan
+
+- **Detector de producción con licencia limpia.** Los pesos de SKU-110K quedan solo para preanotar.
+- **Identidad:** DINOv3 congelado + kNN y luego cabeza lineal, comparado con SigLIP2. El **OCR decide en los casi duplicados** y siempre exige la marca.
+- **Triaje por riesgo de confusión** en la revisión del auditor.
+- **Needleman–Wunsch confirmado** para el orden.
+- **"Góndola virtual"** (unir fotos) solo si el protocolo exige 2 fotos por góndola.
+- **E1 adelanta la medición de la identidad** con las fotos que ya hay.
+
+### 14.6 Fuentes
+
+- Ou et al., *Real-time retail planogram compliance application using computer vision and virtual shelves*, Scientific Reports, 2025. DOI 10.1038/s41598-025-27773-5 ([preprint](https://assets-eu.researchsquare.com/files/rs-7463367/v1/b6b8ee24864039ffd9bffdd1.html)).
+- Lindermayr et al., *Efficient Real-World Benchmarking for Practical Fine-Grained Product Identification in Retail Robotics*, ICRA 2026 ([ficha](https://paperswithcode.co/paper/95338)).
+- [Guía de modelos de embeddings de imagen (Width.ai)](https://www.width.ai/post/image-embedding-models).
+- [SAM 3: Segment Anything with Concepts](https://arxiv.org/pdf/2511.16719) · [YOLOE](https://arxiv.org/html/2503.07465v1) · [VLMs y conteo composicional](https://arxiv.org/html/2510.04401v1).
+- [RF-DETR, documentación y licencia](https://rfdetr.roboflow.com/latest/).
+- Pietrini et al., *Shelf Management: A deep learning-based system for shelf visual monitoring*, Expert Systems with Applications, 2024 ([PDF](https://iris.univpm.it/retrieve/82ff3f72-911d-492f-9726-bac1fe1b9c41/1-s2.0-S0957417424015021-main.pdf)).

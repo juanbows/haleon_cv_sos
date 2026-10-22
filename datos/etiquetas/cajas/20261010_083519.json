@@ -1,0 +1,407 @@
+{
+ "foto": "20261010_083519",
+ "visita": "V24",
+ "ancho": 4080,
+ "alto": 3060,
+ "detector": "YOLO11s SKU-110K, modo combinado",
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    216.3,
+    139.3,
+    570.5,
+    986.2
+   ],
+   "propuesta": "SC",
+   "etiqueta": "SC",
+   "nota": ""
+  },
+  {
+   "n": 2,
+   "caja": [
+    592.0,
+    148.5,
+    917.5,
+    990.1
+   ],
+   "propuesta": "SC",
+   "etiqueta": "SC",
+   "nota": ""
+  },
+  {
+   "n": 3,
+   "caja": [
+    934.1,
+    161.2,
+    1232.7,
+    994.2
+   ],
+   "propuesta": "SC",
+   "etiqueta": "SC",
+   "nota": ""
+  },
+  {
+   "n": 4,
+   "caja": [
+    1246.3,
+    251.2,
+    1492.3,
+    1004.0
+   ],
+   "propuesta": "SC",
+   "etiqueta": "SC",
+   "nota": ""
+  },
+  {
+   "n": 5,
+   "caja": [
+    1503.6,
+    261.6,
+    1752.3,
+    1011.1
+   ],
+   "propuesta": "SC",
+   "etiqueta": "SC",
+   "nota": ""
+  },
+  {
+   "n": 6,
+   "caja": [
+    1765.2,
+    283.8,
+    2010.1,
+    1016.2
+   ],
+   "propuesta": "SC",
+   "etiqueta": "SC",
+   "nota": ""
+  },
+  {
+   "n": 7,
+   "caja": [
+    2025.1,
+    286.7,
+    2267.2,
+    1022.5
+   ],
+   "propuesta": "SC",
+   "etiqueta": "SC",
+   "nota": ""
+  },
+  {
+   "n": 8,
+   "caja": [
+    2278.6,
+    552.5,
+    2448.5,
+    1027.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 9,
+   "caja": [
+    2457.5,
+    561.7,
+    2677.9,
+    1033.2
+   ],
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 10,
+   "caja": [
+    2718.3,
+    569.4,
+    2842.6,
+    802.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": "atomizador"
+  },
+  {
+   "n": 11,
+   "caja": [
+    2687.7,
+    561.3,
+    2895.4,
+    1038.1
+   ],
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 12,
+   "caja": [
+    2938.2,
+    544.5,
+    3051.6,
+    672.8
+   ],
+   "propuesta": null,
+   "etiqueta": "X",
+   "nota": "tapa sola"
+  },
+  {
+   "n": 13,
+   "caja": [
+    2909.5,
+    537.2,
+    3098.8,
+    1045.4
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 14,
+   "caja": [
+    3107.3,
+    558.4,
+    3303.7,
+    1053.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 15,
+   "caja": [
+    3423.1,
+    628.2,
+    3612.0,
+    803.7
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 16,
+   "caja": [
+    3410.2,
+    624.3,
+    3626.8,
+    1064.3
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 17,
+   "caja": [
+    3713.5,
+    704.5,
+    4080.0,
+    1077.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 18,
+   "caja": [
+    139.1,
+    1249.7,
+    625.1,
+    2140.8
+   ],
+   "propuesta": "G:antigripales",
+   "etiqueta": "GM",
+   "nota": ""
+  },
+  {
+   "n": 19,
+   "caja": [
+    708.6,
+    1614.5,
+    1224.5,
+    1861.8
+   ],
+   "propuesta": "GX",
+   "etiqueta": "GX",
+   "nota": ""
+  },
+  {
+   "n": 20,
+   "caja": [
+    1148.9,
+    1895.7,
+    1590.9,
+    2158.9
+   ],
+   "propuesta": "EC",
+   "etiqueta": "EC",
+   "nota": ""
+  },
+  {
+   "n": 21,
+   "caja": [
+    1607.4,
+    1862.0,
+    2198.7,
+    2163.2
+   ],
+   "propuesta": "UL",
+   "etiqueta": "UL",
+   "nota": ""
+  },
+  {
+   "n": 22,
+   "caja": [
+    2216.8,
+    1882.7,
+    2808.8,
+    2169.9
+   ],
+   "propuesta": "MX",
+   "etiqueta": "MX",
+   "nota": ""
+  },
+  {
+   "n": 23,
+   "caja": [
+    2814.5,
+    1527.8,
+    3284.2,
+    2191.8
+   ],
+   "propuesta": "RA",
+   "etiqueta": "RA",
+   "nota": ""
+  },
+  {
+   "n": 24,
+   "caja": [
+    3280.9,
+    1267.8,
+    3529.2,
+    1764.9
+   ],
+   "propuesta": null,
+   "etiqueta": "BB",
+   "nota": ""
+  },
+  {
+   "n": 25,
+   "caja": [
+    3303.8,
+    1775.7,
+    3544.8,
+    2203.0
+   ],
+   "propuesta": "N2",
+   "etiqueta": "N2",
+   "nota": ""
+  },
+  {
+   "n": 26,
+   "caja": [
+    3560.0,
+    1633.1,
+    3808.1,
+    2206.0
+   ],
+   "propuesta": null,
+   "etiqueta": "N7",
+   "nota": ""
+  },
+  {
+   "n": 27,
+   "caja": [
+    3819.8,
+    1702.1,
+    4080.0,
+    2207.6
+   ],
+   "propuesta": "CH",
+   "etiqueta": "CH",
+   "nota": ""
+  },
+  {
+   "n": 28,
+   "caja": [
+    1172.8,
+    2479.9,
+    1639.8,
+    2573.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 29,
+   "caja": [
+    299.0,
+    2749.9,
+    497.8,
+    3057.2
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 30,
+   "caja": [
+    1649.3,
+    2677.9,
+    1785.9,
+    2942.2
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 31,
+   "caja": [
+    2444.2,
+    2495.1,
+    2705.2,
+    3060.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 32,
+   "caja": [
+    2714.5,
+    2578.9,
+    2947.5,
+    3059.4
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 33,
+   "caja": [
+    520.2,
+    1846.2,
+    1142.4,
+    2142.0
+   ],
+   "propuesta": null,
+   "etiqueta": "GR",
+   "nota": "omitida por el detector, frente",
+   "origen": "manual"
+  }
+ ],
+ "revisado": "2026-10-22"
+}

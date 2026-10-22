@@ -1,5 +1,6 @@
-# Prueba en CPU (este equipo). Python 3.12.
+# Prueba en CPU y banco de pruebas (este equipo). Python 3.12.
 # El equipo de entrenamiento usará otro archivo con PyTorch para CUDA; el resto debe coincidir.
+--extra-index-url https://download.pytorch.org/whl/cpu
 numpy==2.2.6
 onnxruntime==1.31.0
 opencv-python-headless==5.0.0.93
@@ -7,6 +8,10 @@ pillow==12.3.0
 pillow-heif==1.8.1
 RapidFuzz==3.14.6
 rapidocr-onnxruntime==1.4.4
-# Análisis con la API de Claude
+# Banco de pruebas: embeddings (SigLIP2, DINOv2) y métricas
+torch==2.14.1+cpu
+transformers==5.20.2
+scikit-learn==1.9.1
+# Análisis con la API de Claude (inactivo)
 anthropic==1.13.0
 pydantic==2.14.1

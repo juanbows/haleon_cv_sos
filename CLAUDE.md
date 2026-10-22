@@ -2,7 +2,7 @@
 
 Este archivo resume lo necesario para continuar el proyecto en una sesión nueva o en otra máquina. El detalle vive en los documentos enlazados; aquí está el estado, las reglas de trabajo, las decisiones tomadas y lo pendiente.
 
-**Última actualización:** 2026-10-21
+**Última actualización:** 2026-10-22
 
 ## Qué es
 
@@ -19,7 +19,12 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
 
 | Frente | Estado | Documento |
 |---|---|---|
-| Modelo de visión | **En definición.** No se ha entrenado ni escrito código de ML. Plan de construcción y analítica en su versión 2, sobre 36 fotos de captura propia (originales de 9–12 MP). Las fotos de agosto son solo ejemplo del formato: no se entrena con ellas. Cómputo: análisis e inferencia en CPU en este equipo; entrenamiento en otro equipo con GPU y el mismo repositorio. **Primera prueba en CPU** con modelos preentrenados, sin entrenar (`ml/prueba_cpu/`, resultado en MODELO §12): 29/29 rieles leídos por OCR, ~7 s por foto. Fase siguiente: M0, protocolo de captura y campaña de fotos | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 y §2.9), [docs/MODELO.md](docs/MODELO.md) |
+| Modelo de visión | **En definición.** No se ha entrenado ni escrito código de ML. Plan de construcción y analítica en su versión 3, sobre 36 fotos de captura propia (originales de 9–12 MP), con **solución recomendada tras revisar el estado del arte** (MODELO §14 y docs/INVESTIGACION_MODELO.md). **Primeras pruebas** (docs/PRUEBAS_MODELO.md):
+  - banco de 16 fotos y 1.551 cajas verificadas;
+  - **E1 pasa con SigLIP2:** grupo 98,5 % sin entrenar;
+  - E2 (texto) no pasa;
+  - el detector encuentra el 97,4 % de las cajas Haleon;
+  - **E6a** (conteo con la cadena completa, sin zona): indicador del dictamen 96 % con revisión, pasa 3 de 4 criterios. Siguiente: E6b con la zona del riel. Las fotos de agosto son solo ejemplo del formato: no se entrena con ellas. Cómputo: análisis e inferencia en CPU en este equipo; entrenamiento en otro equipo con GPU y el mismo repositorio. **Primera prueba en CPU** con modelos preentrenados, sin entrenar (`ml/prueba_cpu/`, resultado en MODELO §12): 29/29 rieles leídos por OCR, ~7 s por foto. Fase siguiente: M0, protocolo de captura y campaña de fotos | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 y §2.9), [docs/MODELO.md](docs/MODELO.md) |
 | App web | **Prototipo navegable** con datos de demostración y motor de reglas real, protegido con **registro e inicio de sesión reales** contra Supabase. Pantalla de carga animada al abrir. Las pantallas del panel todavía muestran datos de demostración | [web/README.md](web/README.md), [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md) §6–§8 |
 | Datos | **Fase D0 creada** en el proyecto Supabase `svpdgcollmmvyxfvtast` (us-east-1): 43 tablas en 8 esquemas, todas con RLS, 6 buckets privados, hook de token, registro directo y semilla del Plan Victoria SWAT 3. 54 pruebas de comportamiento pasan y el asesor de Supabase solo avisa de la protección de contraseñas filtradas (plan Pro; la app ya la hace por su cuenta). La app aún **no lee** datos de la base: no hay esquema `api` expuesto (fase D1) | [docs/ARQUITECTURA_DATOS.md](docs/ARQUITECTURA_DATOS.md) §11 |
 | Identidad visual | Haleon `#30EA03` sobre tinta `#0B0D0B`, Eficacia `#1E5DA1`→`#13B8EC`, Archivo + JetBrains Mono. Logos reales en `web/public/brand/` | [docs/diseno/IDENTIDAD_VISUAL.md](docs/diseno/IDENTIDAD_VISUAL.md) |
@@ -110,6 +115,9 @@ docs/
   ARQUITECTURA_DATOS.md     almacenamiento y gestión de datos en Supabase (D0 implementada: §11)
   ACCESO_Y_SEGURIDAD.md     registro, inicio de sesión, sesión y protección contra filtraciones
   MODELO.md                 construcción y analítica del modelo: pipeline, protocolo, datos, evaluación, prueba en CPU (§12)
+  INVESTIGACION_MODELO.md   investigación completa del modelo: contexto, estado del arte 2024–2026 con cifras y
+                            verificación, solución por piezas, experimentos E1–E5, licencias y 36 referencias
+  PRUEBAS_MODELO.md         pruebas del planteamiento: banco, protocolo con criterios previos, resultados E1/E2/E3
   CATALOGO_PRODUCTOS.md     lista cerrada de productos (33), apariencias, textos (es/en), confusores y registro de decisiones (DC-n)
   diseno/                   identidad visual, prompt y mockup inicial, mock de la pantalla de carga
 supabase/                   CLI de Supabase, vinculada a svpdgcollmmvyxfvtast
@@ -126,10 +134,12 @@ web/                        app Next.js 16 (ver web/README.md)
   src/lib/supabase/         clientes, cookies, tipos generados y chequeo de coherencia con el dominio
   src/proxy.ts              refresca la sesión, redirige al ingreso y cierra la sesión al abrir la web
   scripts/                  verificación del motor, semilla, pruebas de Supabase, fotos de prueba, capturas
-ml/                         código de visión: prueba_cpu/ (OCR + detector preentrenados), analisis_claude/ (API de
+ml/                         código de visión: prueba_cpu/ (OCR + detector preentrenados), experimentos/ (banco de
+                            pruebas: visitas, candidatos, etiquetado, E1), analisis_claude/ (API de
                             Claude, INACTIVO por costo: el análisis se hace en el chat), requirements-cpu.txt,
                             descargar_pesos.sh; ml/.venv/ y ml/.salidas/ (se regeneran) no se versionan
-datos/                      PDF del plan (datos/referencia/), registros, fotos de agosto y pesos (datos/modelos/); versionado (repo privado)
+datos/                      PDF del plan (datos/referencia/), registros, fotos de agosto, pesos (datos/modelos/) y
+                            etiquetas verificadas (datos/etiquetas/); versionado (repo privado)
 mock de fotos/              36 fotos ilustrativas (octubre), separadas de forma provisional; no son el lote de entrenamiento; versionado
 ```
 
@@ -155,6 +165,8 @@ npm run build
 python3 -m venv ml/.venv && ml/.venv/bin/pip install -r ml/requirements-cpu.txt
 ml/descargar_pesos.sh                       # detector SKU-110K a datos/modelos/, con sha256
 ml/.venv/bin/python ml/prueba_cpu/correr.py # ~5 min para 36 fotos; salidas en ml/.salidas/
+ml/.venv/bin/python ml/experimentos/e1_identidad.py   # prueba E1/E2 (~10 min); ver ml/experimentos/README.md
+ml/.venv/bin/python ml/experimentos/e6_conteo.py      # prueba E6a, conteo con la cadena (~2 min, usa los embeddings de E1)
 
 # SQL contra la base (desde web/; la CLI encuentra ../supabase)
 npx supabase db query --linked -o json "select …"

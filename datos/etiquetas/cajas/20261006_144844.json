@@ -1,0 +1,118 @@
+{
+ "foto": "20261006_144844",
+ "visita": "V14",
+ "ancho": 3060,
+ "alto": 4080,
+ "detector": "YOLO11s SKU-110K, modo combinado",
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    1766.3,
+    0.7,
+    2248.8,
+    252.5
+   ],
+   "propuesta": null,
+   "etiqueta": "X",
+   "nota": "aviso y reflejo"
+  },
+  {
+   "n": 2,
+   "caja": [
+    2274.0,
+    0.5,
+    2522.4,
+    233.5
+   ],
+   "propuesta": null,
+   "etiqueta": "X",
+   "nota": "aviso y reflejo"
+  },
+  {
+   "n": 3,
+   "caja": [
+    321.1,
+    1251.7,
+    424.7,
+    1555.9
+   ],
+   "propuesta": null,
+   "etiqueta": "UNK",
+   "nota": "frasco tras el vidrio, parcial"
+  },
+  {
+   "n": 4,
+   "caja": [
+    1627.0,
+    1460.4,
+    1999.8,
+    1998.7
+   ],
+   "propuesta": null,
+   "etiqueta": "TD_TP",
+   "nota": "tarjeta blanca"
+  },
+  {
+   "n": 5,
+   "caja": [
+    2029.3,
+    1467.0,
+    2402.9,
+    1994.4
+   ],
+   "propuesta": "G:today",
+   "etiqueta": "TD_LU",
+   "nota": ""
+  },
+  {
+   "n": 6,
+   "caja": [
+    2431.6,
+    1476.3,
+    2804.7,
+    1981.0
+   ],
+   "propuesta": "TD_PG",
+   "etiqueta": "TD_PG",
+   "nota": ""
+  },
+  {
+   "n": 7,
+   "caja": [
+    428.0,
+    1775.6,
+    821.2,
+    2124.9
+   ],
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 8,
+   "caja": [
+    875.9,
+    1673.5,
+    1195.6,
+    2181.0
+   ],
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 9,
+   "caja": [
+    1208.9,
+    1921.0,
+    1526.1,
+    2181.4
+   ],
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "nota": ""
+  }
+ ],
+ "revisado": "2026-10-22"
+}

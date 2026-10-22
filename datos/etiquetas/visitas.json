@@ -1,0 +1,221 @@
+{
+ "regla": "mismo día y menos de 15 minutos entre fotos consecutivas = misma visita",
+ "fotos": {
+  "20261002_114600": {
+   "visita": "V01",
+   "hora": "2026-10-02T11:46",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261002_123940": {
+   "visita": "V02",
+   "hora": "2026-10-02T12:39",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261005_081201": {
+   "visita": "V03",
+   "hora": "2026-10-05T08:12",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261005_085525": {
+   "visita": "V04",
+   "hora": "2026-10-05T08:55",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261005_105753": {
+   "visita": "V05",
+   "hora": "2026-10-05T10:57",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261005_111031": {
+   "visita": "V05",
+   "hora": "2026-10-05T11:10",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261005_113054": {
+   "visita": "V06",
+   "hora": "2026-10-05T11:30",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261005_114224": {
+   "visita": "V06",
+   "hora": "2026-10-05T11:42",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "Screenshot_20261005_130110_Gallery": {
+   "visita": "V06",
+   "hora": "2026-10-05T11:56",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "captura de pantalla de una foto tomada a las 11:56"
+  },
+  "20261005_121353": {
+   "visita": "V07",
+   "hora": "2026-10-05T12:13",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261005_130337": {
+   "visita": "V08",
+   "hora": "2026-10-05T13:03",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261005_161715": {
+   "visita": "V09",
+   "hora": "2026-10-05T16:17",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261006_082335": {
+   "visita": "V10",
+   "hora": "2026-10-06T08:23",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261006_082435": {
+   "visita": "V10",
+   "hora": "2026-10-06T08:24",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261006_091239": {
+   "visita": "V11",
+   "hora": "2026-10-06T09:12",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261006_091249": {
+   "visita": "V11",
+   "hora": "2026-10-06T09:12",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261006_100149": {
+   "visita": "V12",
+   "hora": "2026-10-06T10:01",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261006_114517": {
+   "visita": "V13",
+   "hora": "2026-10-06T11:45",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261006_114626": {
+   "visita": "V13",
+   "hora": "2026-10-06T11:46",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261006_144514": {
+   "visita": "V14",
+   "hora": "2026-10-06T14:45",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261006_144844": {
+   "visita": "V14",
+   "hora": "2026-10-06T14:48",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261006_145815": {
+   "visita": "V14",
+   "hora": "2026-10-06T14:58",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261007_102849": {
+   "visita": "V15",
+   "hora": "2026-10-07T10:28",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261007_103343": {
+   "visita": "V15",
+   "hora": "2026-10-07T10:33",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261007_110623": {
+   "visita": "V16",
+   "hora": "2026-10-07T11:06",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261007_111720": {
+   "visita": "V16",
+   "hora": "2026-10-07T11:17",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261008_092038": {
+   "visita": "V17",
+   "hora": "2026-10-08T09:20",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261008_144049": {
+   "visita": "V18",
+   "hora": "2026-10-08T14:40",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261009_095609": {
+   "visita": "V19",
+   "hora": "2026-10-09T09:56",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261009_103928": {
+   "visita": "V20",
+   "hora": "2026-10-09T10:39",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "43f9d41a-e89f-460a-bd41-c37bd89f332f": {
+   "visita": "V21",
+   "hora": "2026-10-09T11:01",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora leída del sello impreso en la foto"
+  },
+  "20261009_113005": {
+   "visita": "V22",
+   "hora": "2026-10-09T11:30",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261009_124636": {
+   "visita": "V23",
+   "hora": "2026-10-09T12:46",
+   "grupo": "fuera-del-programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261010_083519": {
+   "visita": "V24",
+   "hora": "2026-10-10T08:35",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261010_092330": {
+   "visita": "V25",
+   "hora": "2026-10-10T09:23",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  },
+  "20261010_092351": {
+   "visita": "V25",
+   "hora": "2026-10-10T09:23",
+   "grupo": "programa",
+   "fuente_hora": "hora del nombre del archivo"
+  }
+ }
+}

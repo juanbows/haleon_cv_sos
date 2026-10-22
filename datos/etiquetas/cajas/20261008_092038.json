@@ -1,0 +1,1342 @@
+{
+ "foto": "20261008_092038",
+ "visita": "V17",
+ "ancho": 4080,
+ "alto": 3060,
+ "detector": "YOLO11s SKU-110K, modo combinado",
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    415.0,
+    249.5,
+    601.3,
+    523.9
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 2,
+   "caja": [
+    3294.6,
+    205.7,
+    3535.4,
+    485.3
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 3,
+   "caja": [
+    0.0,
+    720.8,
+    26.2,
+    1020.6
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 4,
+   "caja": [
+    30.8,
+    718.6,
+    133.7,
+    1020.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 5,
+   "caja": [
+    138.1,
+    721.2,
+    220.7,
+    1022.3
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 6,
+   "caja": [
+    226.9,
+    769.6,
+    317.3,
+    1023.3
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 7,
+   "caja": [
+    325.6,
+    704.2,
+    408.2,
+    1024.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 8,
+   "caja": [
+    403.5,
+    576.5,
+    557.3,
+    620.7
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 9,
+   "caja": [
+    404.2,
+    623.2,
+    562.3,
+    666.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 10,
+   "caja": [
+    410.1,
+    534.1,
+    589.8,
+    677.6
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 11,
+   "caja": [
+    673.4,
+    446.5,
+    894.6,
+    1033.9
+   ],
+   "propuesta": null,
+   "etiqueta": "GM",
+   "nota": ""
+  },
+  {
+   "n": 12,
+   "caja": [
+    904.3,
+    810.5,
+    1244.7,
+    1034.8
+   ],
+   "propuesta": "GR",
+   "etiqueta": "GR",
+   "nota": ""
+  },
+  {
+   "n": 13,
+   "caja": [
+    905.2,
+    568.7,
+    1245.5,
+    797.8
+   ],
+   "propuesta": null,
+   "etiqueta": "GR",
+   "nota": ""
+  },
+  {
+   "n": 14,
+   "caja": [
+    1262.0,
+    859.9,
+    1576.6,
+    1043.2
+   ],
+   "propuesta": "GX",
+   "etiqueta": "GX",
+   "nota": ""
+  },
+  {
+   "n": 15,
+   "caja": [
+    1261.3,
+    662.3,
+    1592.0,
+    847.7
+   ],
+   "propuesta": "GX",
+   "etiqueta": "GX",
+   "nota": ""
+  },
+  {
+   "n": 16,
+   "caja": [
+    1584.2,
+    866.7,
+    1823.8,
+    1044.2
+   ],
+   "propuesta": "AT",
+   "etiqueta": "AT",
+   "nota": ""
+  },
+  {
+   "n": 17,
+   "caja": [
+    1833.5,
+    871.9,
+    2074.7,
+    1047.7
+   ],
+   "propuesta": "AT",
+   "etiqueta": "AT",
+   "nota": ""
+  },
+  {
+   "n": 18,
+   "caja": [
+    2086.1,
+    748.1,
+    2363.3,
+    888.2
+   ],
+   "propuesta": "CE",
+   "etiqueta": "CE",
+   "nota": ""
+  },
+  {
+   "n": 19,
+   "caja": [
+    2087.2,
+    898.5,
+    2365.3,
+    1052.2
+   ],
+   "propuesta": "CE",
+   "etiqueta": "CE",
+   "nota": ""
+  },
+  {
+   "n": 20,
+   "caja": [
+    2108.1,
+    642.4,
+    2373.7,
+    740.2
+   ],
+   "propuesta": null,
+   "etiqueta": "CE",
+   "nota": "parte superior de una caja"
+  },
+  {
+   "n": 21,
+   "caja": [
+    2378.0,
+    903.3,
+    2667.6,
+    1055.0
+   ],
+   "propuesta": "CE",
+   "etiqueta": "CE",
+   "nota": ""
+  },
+  {
+   "n": 22,
+   "caja": [
+    2380.0,
+    735.7,
+    2672.4,
+    893.4
+   ],
+   "propuesta": "CE",
+   "etiqueta": "CE",
+   "nota": ""
+  },
+  {
+   "n": 23,
+   "caja": [
+    2687.3,
+    381.3,
+    2883.0,
+    1055.8
+   ],
+   "propuesta": null,
+   "etiqueta": "SC",
+   "nota": ""
+  },
+  {
+   "n": 24,
+   "caja": [
+    2897.4,
+    374.6,
+    3104.6,
+    1056.6
+   ],
+   "propuesta": null,
+   "etiqueta": "SC",
+   "nota": ""
+  },
+  {
+   "n": 25,
+   "caja": [
+    3116.0,
+    439.7,
+    3285.5,
+    1057.8
+   ],
+   "propuesta": null,
+   "etiqueta": "SC",
+   "nota": ""
+  },
+  {
+   "n": 26,
+   "caja": [
+    3312.7,
+    496.4,
+    3543.8,
+    592.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 27,
+   "caja": [
+    3316.9,
+    600.7,
+    3552.6,
+    702.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 28,
+   "caja": [
+    3318.4,
+    712.4,
+    3560.1,
+    831.7
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 29,
+   "caja": [
+    0.0,
+    1397.2,
+    65.2,
+    1544.5
+   ],
+   "propuesta": null,
+   "etiqueta": "UNK",
+   "nota": "pequeñas, parciales"
+  },
+  {
+   "n": 30,
+   "caja": [
+    0.0,
+    1470.3,
+    66.0,
+    1546.8
+   ],
+   "propuesta": null,
+   "etiqueta": "UNK",
+   "nota": "pequeñas, parciales"
+  },
+  {
+   "n": 31,
+   "caja": [
+    0.0,
+    1589.3,
+    67.0,
+    1721.2
+   ],
+   "propuesta": null,
+   "etiqueta": "UNK",
+   "nota": "pequeñas, parciales"
+  },
+  {
+   "n": 32,
+   "caja": [
+    0.0,
+    1383.7,
+    66.5,
+    1475.3
+   ],
+   "propuesta": null,
+   "etiqueta": "UNK",
+   "nota": "pequeñas, parciales"
+  },
+  {
+   "n": 33,
+   "caja": [
+    0.1,
+    1560.3,
+    67.8,
+    1634.4
+   ],
+   "propuesta": null,
+   "etiqueta": "UNK",
+   "nota": "pequeñas, parciales"
+  },
+  {
+   "n": 34,
+   "caja": [
+    76.0,
+    1561.3,
+    203.8,
+    1729.4
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 35,
+   "caja": [
+    105.4,
+    1239.2,
+    250.0,
+    1392.9
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 36,
+   "caja": [
+    216.4,
+    1450.5,
+    312.1,
+    1734.3
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 37,
+   "caja": [
+    319.4,
+    1268.9,
+    414.2,
+    1735.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 38,
+   "caja": [
+    320.2,
+    1525.1,
+    415.1,
+    1736.3
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 39,
+   "caja": [
+    424.8,
+    1325.5,
+    625.5,
+    1563.9
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 40,
+   "caja": [
+    667.7,
+    1213.3,
+    953.0,
+    1669.2
+   ],
+   "propuesta": "RA",
+   "etiqueta": "RA",
+   "nota": ""
+  },
+  {
+   "n": 41,
+   "caja": [
+    963.8,
+    1213.9,
+    1248.6,
+    1673.0
+   ],
+   "propuesta": "RA",
+   "etiqueta": "RA",
+   "nota": ""
+  },
+  {
+   "n": 42,
+   "caja": [
+    1262.2,
+    1246.0,
+    1520.2,
+    1447.3
+   ],
+   "propuesta": "AV",
+   "etiqueta": "AV",
+   "nota": ""
+  },
+  {
+   "n": 43,
+   "caja": [
+    1257.6,
+    1458.7,
+    1540.0,
+    1679.4
+   ],
+   "propuesta": "AG",
+   "etiqueta": "AG",
+   "nota": ""
+  },
+  {
+   "n": 44,
+   "caja": [
+    1551.9,
+    1431.7,
+    1747.6,
+    1693.3
+   ],
+   "propuesta": "FO",
+   "etiqueta": "FO",
+   "nota": ""
+  },
+  {
+   "n": 45,
+   "caja": [
+    1755.6,
+    1435.7,
+    1950.0,
+    1697.7
+   ],
+   "propuesta": "FO",
+   "etiqueta": "FO",
+   "nota": ""
+  },
+  {
+   "n": 46,
+   "caja": [
+    1958.4,
+    1383.6,
+    2105.6,
+    1698.6
+   ],
+   "propuesta": null,
+   "etiqueta": "BB",
+   "nota": ""
+  },
+  {
+   "n": 47,
+   "caja": [
+    2110.4,
+    1386.6,
+    2260.0,
+    1704.9
+   ],
+   "propuesta": null,
+   "etiqueta": "N2",
+   "nota": ""
+  },
+  {
+   "n": 48,
+   "caja": [
+    2264.9,
+    1390.3,
+    2419.3,
+    1710.0
+   ],
+   "propuesta": "N2",
+   "etiqueta": "N2",
+   "nota": ""
+  },
+  {
+   "n": 49,
+   "caja": [
+    2431.8,
+    1263.2,
+    2644.3,
+    1717.3
+   ],
+   "propuesta": "N2",
+   "etiqueta": "N2C",
+   "nota": "100 tabletas masticables, el texto lo propuso N2"
+  },
+  {
+   "n": 50,
+   "caja": [
+    2652.0,
+    1312.3,
+    2819.3,
+    1726.3
+   ],
+   "propuesta": "N7",
+   "etiqueta": "N7",
+   "nota": ""
+  },
+  {
+   "n": 51,
+   "caja": [
+    2827.2,
+    1353.2,
+    3016.7,
+    1732.3
+   ],
+   "propuesta": "CH",
+   "etiqueta": "CH",
+   "nota": ""
+  },
+  {
+   "n": 52,
+   "caja": [
+    3024.3,
+    1353.6,
+    3225.6,
+    1738.9
+   ],
+   "propuesta": "CH",
+   "etiqueta": "CH",
+   "nota": ""
+  },
+  {
+   "n": 53,
+   "caja": [
+    3526.9,
+    1246.5,
+    3623.7,
+    1464.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 54,
+   "caja": [
+    3661.8,
+    1260.6,
+    3740.0,
+    1468.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 55,
+   "caja": [
+    3749.5,
+    1251.0,
+    3839.8,
+    1470.3
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 56,
+   "caja": [
+    3821.8,
+    1210.4,
+    4079.4,
+    1272.2
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 57,
+   "caja": [
+    3835.6,
+    1279.1,
+    4079.5,
+    1340.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 58,
+   "caja": [
+    3840.8,
+    1413.8,
+    4080.0,
+    1476.3
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 59,
+   "caja": [
+    3847.9,
+    1343.9,
+    4079.4,
+    1407.6
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 60,
+   "caja": [
+    3485.0,
+    1660.3,
+    3675.4,
+    1962.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 61,
+   "caja": [
+    3687.5,
+    1619.4,
+    3933.8,
+    1970.4
+   ],
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 62,
+   "caja": [
+    3941.2,
+    1652.9,
+    4080.0,
+    1981.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 63,
+   "caja": [
+    227.3,
+    1961.5,
+    454.7,
+    2079.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 64,
+   "caja": [
+    673.0,
+    1847.2,
+    1017.4,
+    2071.8
+   ],
+   "propuesta": "UL",
+   "etiqueta": "UL",
+   "nota": ""
+  },
+  {
+   "n": 65,
+   "caja": [
+    1027.1,
+    1854.4,
+    1370.2,
+    2080.9
+   ],
+   "propuesta": "UL",
+   "etiqueta": "UL",
+   "nota": ""
+  },
+  {
+   "n": 66,
+   "caja": [
+    1384.8,
+    1907.4,
+    1642.9,
+    2110.7
+   ],
+   "propuesta": null,
+   "etiqueta": "EC",
+   "nota": ""
+  },
+  {
+   "n": 67,
+   "caja": [
+    2228.9,
+    1893.6,
+    2601.4,
+    2134.5
+   ],
+   "propuesta": null,
+   "etiqueta": "MX",
+   "nota": ""
+  },
+  {
+   "n": 68,
+   "caja": [
+    0.3,
+    2065.7,
+    181.5,
+    2408.4
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 69,
+   "caja": [
+    227.7,
+    1959.3,
+    455.4,
+    2419.9
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 70,
+   "caja": [
+    676.8,
+    2079.9,
+    1016.4,
+    2288.3
+   ],
+   "propuesta": "UL",
+   "etiqueta": "UL",
+   "nota": ""
+  },
+  {
+   "n": 71,
+   "caja": [
+    1028.6,
+    2092.5,
+    1367.6,
+    2307.5
+   ],
+   "propuesta": "UL",
+   "etiqueta": "UL",
+   "nota": ""
+  },
+  {
+   "n": 72,
+   "caja": [
+    1380.9,
+    2122.2,
+    1642.3,
+    2321.2
+   ],
+   "propuesta": null,
+   "etiqueta": "EC",
+   "nota": ""
+  },
+  {
+   "n": 73,
+   "caja": [
+    1659.9,
+    2129.4,
+    1921.6,
+    2333.5
+   ],
+   "propuesta": null,
+   "etiqueta": "EC",
+   "nota": ""
+  },
+  {
+   "n": 74,
+   "caja": [
+    1938.1,
+    2140.3,
+    2204.2,
+    2350.4
+   ],
+   "propuesta": null,
+   "etiqueta": "EC",
+   "nota": ""
+  },
+  {
+   "n": 75,
+   "caja": [
+    2228.0,
+    2142.3,
+    2598.7,
+    2368.0
+   ],
+   "propuesta": null,
+   "etiqueta": "MX",
+   "nota": ""
+  },
+  {
+   "n": 76,
+   "caja": [
+    2612.5,
+    2149.0,
+    2907.6,
+    2389.5
+   ],
+   "propuesta": "FE",
+   "etiqueta": "FE",
+   "nota": ""
+  },
+  {
+   "n": 77,
+   "caja": [
+    2919.1,
+    2001.3,
+    3043.5,
+    2405.6
+   ],
+   "propuesta": "VO",
+   "etiqueta": "VO",
+   "nota": ""
+  },
+  {
+   "n": 78,
+   "caja": [
+    3054.3,
+    1904.1,
+    3220.5,
+    2412.7
+   ],
+   "propuesta": "VO",
+   "etiqueta": "VO",
+   "nota": ""
+  },
+  {
+   "n": 79,
+   "caja": [
+    3462.5,
+    2048.7,
+    3680.1,
+    2541.5
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 80,
+   "caja": [
+    3692.8,
+    2206.8,
+    3864.3,
+    2560.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 81,
+   "caja": [
+    3882.3,
+    2071.6,
+    4079.4,
+    2570.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 82,
+   "caja": [
+    0.0,
+    2781.0,
+    174.9,
+    3060.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 83,
+   "caja": [
+    182.0,
+    2784.3,
+    426.2,
+    3059.5
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 84,
+   "caja": [
+    673.5,
+    2542.0,
+    816.9,
+    3055.4
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 85,
+   "caja": [
+    824.7,
+    2551.1,
+    967.9,
+    3056.4
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 86,
+   "caja": [
+    978.6,
+    2539.4,
+    1111.5,
+    3058.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 87,
+   "caja": [
+    1119.7,
+    2531.8,
+    1256.1,
+    3060.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 88,
+   "caja": [
+    1261.4,
+    2879.8,
+    1406.9,
+    3060.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 89,
+   "caja": [
+    1263.8,
+    2547.0,
+    1406.6,
+    2880.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 90,
+   "caja": [
+    1413.3,
+    2898.9,
+    1559.6,
+    3060.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 91,
+   "caja": [
+    1418.6,
+    2569.0,
+    1563.5,
+    2896.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 92,
+   "caja": [
+    1565.5,
+    2901.8,
+    1713.1,
+    3059.9
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 93,
+   "caja": [
+    1573.0,
+    2561.8,
+    1715.4,
+    2892.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 94,
+   "caja": [
+    1719.2,
+    2919.3,
+    1872.1,
+    3059.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 95,
+   "caja": [
+    1725.1,
+    2557.4,
+    1879.0,
+    2906.2
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 96,
+   "caja": [
+    1880.4,
+    2893.6,
+    2049.0,
+    3060.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 97,
+   "caja": [
+    1887.4,
+    2556.3,
+    2052.1,
+    2884.7
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 98,
+   "caja": [
+    2058.7,
+    2837.5,
+    2232.7,
+    3059.9
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 99,
+   "caja": [
+    2236.2,
+    2961.2,
+    2386.0,
+    3060.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 100,
+   "caja": [
+    2242.2,
+    2630.2,
+    2392.0,
+    3054.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 101,
+   "caja": [
+    2394.3,
+    2962.3,
+    2541.1,
+    3060.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 102,
+   "caja": [
+    2400.7,
+    2589.4,
+    2540.3,
+    3052.2
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 103,
+   "caja": [
+    2551.7,
+    2791.9,
+    2670.1,
+    3056.7
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 104,
+   "caja": [
+    2834.0,
+    2818.9,
+    2917.1,
+    2890.7
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 105,
+   "caja": [
+    2857.1,
+    2959.6,
+    2969.1,
+    3057.9
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 106,
+   "caja": [
+    2993.3,
+    2970.8,
+    3106.2,
+    3059.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 107,
+   "caja": [
+    3408.0,
+    2736.8,
+    3562.7,
+    3057.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 108,
+   "caja": [
+    3571.2,
+    2861.1,
+    3678.8,
+    3059.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 109,
+   "caja": [
+    3683.0,
+    2823.3,
+    3800.4,
+    3059.7
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 110,
+   "caja": [
+    3805.2,
+    2814.4,
+    3957.7,
+    3060.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 111,
+   "caja": [
+    3967.2,
+    2951.6,
+    4079.2,
+    3060.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  }
+ ],
+ "revisado": "2026-10-22"
+}

@@ -1,0 +1,503 @@
+{
+ "foto": "20261006_145815",
+ "visita": "V14",
+ "ancho": 3060,
+ "alto": 4080,
+ "detector": "YOLO11s SKU-110K, modo combinado",
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    1837.6,
+    0.1,
+    2036.9,
+    287.5
+   ],
+   "propuesta": null,
+   "etiqueta": "X",
+   "nota": "oscuro, parcial"
+  },
+  {
+   "n": 2,
+   "caja": [
+    2257.0,
+    0.0,
+    2772.3,
+    357.3
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 3,
+   "caja": [
+    186.3,
+    615.2,
+    358.5,
+    1193.3
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 4,
+   "caja": [
+    371.6,
+    707.9,
+    640.9,
+    1220.3
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 5,
+   "caja": [
+    653.2,
+    718.7,
+    811.1,
+    1244.4
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 6,
+   "caja": [
+    820.4,
+    738.0,
+    976.9,
+    1256.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 7,
+   "caja": [
+    984.3,
+    778.1,
+    1091.7,
+    1269.6
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 8,
+   "caja": [
+    1098.5,
+    788.7,
+    1209.2,
+    1279.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 9,
+   "caja": [
+    1219.4,
+    814.4,
+    1435.1,
+    1302.6
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 10,
+   "caja": [
+    1445.7,
+    824.2,
+    1658.4,
+    1314.7
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 11,
+   "caja": [
+    1675.0,
+    886.0,
+    1930.9,
+    1343.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 12,
+   "caja": [
+    1943.7,
+    901.1,
+    2219.4,
+    1359.0
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 13,
+   "caja": [
+    2693.7,
+    786.7,
+    2948.7,
+    1347.5
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 14,
+   "caja": [
+    1255.5,
+    1349.1,
+    1320.7,
+    1588.7
+   ],
+   "propuesta": null,
+   "etiqueta": "X",
+   "nota": "reflejo en el vidrio"
+  },
+  {
+   "n": 15,
+   "caja": [
+    1322.7,
+    1369.8,
+    1377.4,
+    1610.6
+   ],
+   "propuesta": null,
+   "etiqueta": "X",
+   "nota": "reflejo en el vidrio"
+  },
+  {
+   "n": 16,
+   "caja": [
+    172.2,
+    1568.9,
+    370.1,
+    2199.6
+   ],
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 17,
+   "caja": [
+    382.9,
+    1719.2,
+    519.2,
+    2207.8
+   ],
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 18,
+   "caja": [
+    894.3,
+    1607.7,
+    1129.2,
+    2211.4
+   ],
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 19,
+   "caja": [
+    1151.7,
+    1652.2,
+    1402.5,
+    2248.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 20,
+   "caja": [
+    1403.5,
+    1963.3,
+    1666.6,
+    2279.8
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 21,
+   "caja": [
+    1676.4,
+    1962.7,
+    1823.6,
+    2259.5
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 22,
+   "caja": [
+    1843.6,
+    2020.5,
+    1993.3,
+    2257.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 23,
+   "caja": [
+    2497.3,
+    1904.7,
+    2848.6,
+    2259.1
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 24,
+   "caja": [
+    1338.1,
+    2771.2,
+    1528.7,
+    3048.6
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 25,
+   "caja": [
+    1717.7,
+    2447.8,
+    2003.5,
+    3142.3
+   ],
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 26,
+   "caja": [
+    2007.4,
+    2662.9,
+    2162.3,
+    3136.7
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 27,
+   "caja": [
+    2173.3,
+    2666.2,
+    2370.0,
+    3134.3
+   ],
+   "propuesta": null,
+   "etiqueta": "NH",
+   "nota": ""
+  },
+  {
+   "n": 28,
+   "caja": [
+    178.7,
+    3499.9,
+    296.1,
+    3979.9
+   ],
+   "propuesta": null,
+   "etiqueta": "SD_PC",
+   "nota": "marca de agua encima"
+  },
+  {
+   "n": 29,
+   "caja": [
+    307.7,
+    3338.0,
+    491.6,
+    3965.9
+   ],
+   "propuesta": "G:sensodyne",
+   "etiqueta": "SD_PC",
+   "nota": "extra-blanqueador"
+  },
+  {
+   "n": 30,
+   "caja": [
+    505.4,
+    3335.6,
+    859.4,
+    3964.3
+   ],
+   "propuesta": "SD_PC",
+   "etiqueta": "SD_PC",
+   "nota": "Econo Pack 180 g"
+  },
+  {
+   "n": 31,
+   "caja": [
+    874.5,
+    3353.1,
+    1048.9,
+    3938.6
+   ],
+   "propuesta": null,
+   "etiqueta": "SD_RP",
+   "nota": ""
+  },
+  {
+   "n": 32,
+   "caja": [
+    1059.2,
+    3364.0,
+    1222.8,
+    3944.9
+   ],
+   "propuesta": null,
+   "etiqueta": "SD_RP",
+   "nota": ""
+  },
+  {
+   "n": 33,
+   "caja": [
+    1235.9,
+    3382.5,
+    1400.4,
+    3952.7
+   ],
+   "propuesta": null,
+   "etiqueta": "SD_RA",
+   "nota": "Rapid Relief, inglés"
+  },
+  {
+   "n": 34,
+   "caja": [
+    1411.7,
+    3398.9,
+    1570.7,
+    3944.6
+   ],
+   "propuesta": "SD_RA",
+   "etiqueta": "SD_RA",
+   "nota": "Rápido Alivio"
+  },
+  {
+   "n": 35,
+   "caja": [
+    1582.9,
+    3403.3,
+    1742.7,
+    3936.4
+   ],
+   "propuesta": null,
+   "etiqueta": "SD_SE",
+   "nota": ""
+  },
+  {
+   "n": 36,
+   "caja": [
+    1754.0,
+    3507.6,
+    1886.3,
+    3899.3
+   ],
+   "propuesta": null,
+   "etiqueta": "CG_CR",
+   "nota": "sabor menta"
+  },
+  {
+   "n": 37,
+   "caja": [
+    1902.5,
+    3507.9,
+    2035.4,
+    3898.6
+   ],
+   "propuesta": null,
+   "etiqueta": "CG_CR",
+   "nota": "sin sabor"
+  },
+  {
+   "n": 38,
+   "caja": [
+    2045.3,
+    3634.6,
+    2160.5,
+    3916.9
+   ],
+   "propuesta": null,
+   "etiqueta": "CG_CR",
+   "nota": "sin sabor, tubo pequeño"
+  },
+  {
+   "n": 39,
+   "caja": [
+    2170.6,
+    3627.9,
+    2292.8,
+    3914.5
+   ],
+   "propuesta": null,
+   "etiqueta": "CG_CR",
+   "nota": "sabor menta, tubo pequeño"
+  },
+  {
+   "n": 40,
+   "caja": [
+    2312.1,
+    3415.0,
+    2649.0,
+    3898.8
+   ],
+   "propuesta": "CG_TB",
+   "etiqueta": "CG_TB",
+   "nota": ""
+  },
+  {
+   "n": 41,
+   "caja": [
+    2529.6,
+    2448.0,
+    2784.6,
+    2958.0
+   ],
+   "propuesta": null,
+   "etiqueta": "G:corega",
+   "nota": "caja de lado tras el vidrio, omitida por el detector",
+   "origen": "manual"
+  }
+ ],
+ "revisado": "2026-10-22"
+}
