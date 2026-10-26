@@ -1,0 +1,169 @@
+{
+ "protocolo": "docs/PRUEBAS_MODELO.md §6",
+ "e6b1_zona_manual": {
+  "automatico": {
+   "celdas": 80,
+   "exactas": 69,
+   "pct_exactas": 0.8625,
+   "error_absoluto_medio": 0.188,
+   "dictamen_coincide": 0.9706,
+   "dictamen_comparaciones": 306,
+   "peores": [
+    "20261006_144514 gripa-max: verdad 7, cadena 5",
+    "20261008_144049 gripa-max: verdad 4, cadena 6",
+    "20261005_130337 antigripales: verdad 2, cadena 0",
+    "20261008_144049 centrum: verdad 7, cadena 9",
+    "20261006_144514 dolex-rojos: verdad 4, cadena 5",
+    "20261008_144049 scott: verdad 6, cadena 7",
+    "20261008_092038 centrum: verdad 5, cadena 4",
+    "20261010_083519 antigripales: verdad 2, cadena 1",
+    "20261006_082335 sensodyne: verdad 6, cadena 5",
+    "20261005_113054 ninos: verdad 7, cadena 6"
+   ]
+  },
+  "con_revision": {
+   "celdas": 80,
+   "exactas": 72,
+   "pct_exactas": 0.9,
+   "error_absoluto_medio": 0.125,
+   "dictamen_coincide": 0.9673,
+   "dictamen_comparaciones": 306,
+   "peores": [
+    "20261006_144514 gripa-max: verdad 7, cadena 5",
+    "20261005_130337 antigripales: verdad 2, cadena 0",
+    "20261008_092038 centrum: verdad 5, cadena 4",
+    "20261010_083519 antigripales: verdad 2, cadena 1",
+    "20261006_082335 sensodyne: verdad 6, cadena 5",
+    "20261006_144514 centrum: verdad 5, cadena 6",
+    "20261005_113054 ninos: verdad 7, cadena 6",
+    "20261006_144514 voltaren: verdad 1, cadena 0",
+    "20261005_113054 dolex-rojos: verdad 1, cadena 1",
+    "20261006_091239 antigripales: verdad 1, cadena 1"
+   ]
+  },
+  "today_automatico": {
+   "celdas": 2,
+   "exactas": 0,
+   "pct_exactas": 0.0,
+   "error_absoluto_medio": 1.0,
+   "dictamen_coincide": NaN,
+   "dictamen_comparaciones": 0,
+   "peores": [
+    "20261010_092351 today: verdad 5, cadena 4",
+    "20261006_144844 today: verdad 3, cadena 2"
+   ]
+  },
+  "carga_revision": 0.2,
+  "cajas_en_zona": 350,
+  "intrusos": {
+   "verdaderos": 56,
+   "alertas": 60,
+   "alertas_correctas": 51,
+   "alertas_por_x": 4,
+   "recall": 0.9107,
+   "precision": 0.85
+  }
+ },
+ "e6b2_zona_automatica": {
+  "automatico": {
+   "celdas": 83,
+   "exactas": 67,
+   "pct_exactas": 0.8072,
+   "error_absoluto_medio": 0.265,
+   "dictamen_coincide": 0.9716,
+   "dictamen_comparaciones": 317,
+   "peores": [
+    "20261008_144049 centrum: verdad 7, cadena 10",
+    "20261002_123940 centrum: verdad 0, cadena 2",
+    "20261006_144514 gripa-max: verdad 7, cadena 5",
+    "20261008_144049 gripa-max: verdad 4, cadena 6",
+    "20261005_130337 antigripales: verdad 2, cadena 0",
+    "20261006_144514 dolex-rojos: verdad 4, cadena 5",
+    "20261008_144049 scott: verdad 6, cadena 7",
+    "20261008_092038 centrum: verdad 5, cadena 4",
+    "20261008_144049 advil-adultos: verdad 5, cadena 6",
+    "20261010_083519 antigripales: verdad 2, cadena 1"
+   ]
+  },
+  "con_revision": {
+   "celdas": 81,
+   "exactas": 69,
+   "pct_exactas": 0.8519,
+   "error_absoluto_medio": 0.173,
+   "dictamen_coincide": 0.9645,
+   "dictamen_comparaciones": 310,
+   "peores": [
+    "20261006_144514 gripa-max: verdad 7, cadena 5",
+    "20261005_130337 antigripales: verdad 2, cadena 0",
+    "20261002_123940 centrum: verdad 0, cadena 1",
+    "20261008_092038 centrum: verdad 5, cadena 4",
+    "20261008_144049 advil-adultos: verdad 5, cadena 6",
+    "20261010_083519 antigripales: verdad 2, cadena 1",
+    "20261006_082335 sensodyne: verdad 6, cadena 5",
+    "20261006_144514 centrum: verdad 5, cadena 6",
+    "20261005_113054 ninos: verdad 7, cadena 6",
+    "20261006_144514 dolex-verdes: verdad 6, cadena 5"
+   ]
+  },
+  "today_automatico": {
+   "celdas": 2,
+   "exactas": 0,
+   "pct_exactas": 0.0,
+   "error_absoluto_medio": 1.0,
+   "dictamen_coincide": NaN,
+   "dictamen_comparaciones": 0,
+   "peores": [
+    "20261010_092351 today: verdad 5, cadena 4",
+    "20261006_144844 today: verdad 3, cadena 2"
+   ]
+  },
+  "carga_revision": 0.1995,
+  "cajas_en_zona": 441,
+  "intrusos": {
+   "verdaderos": 56,
+   "alertas": 144,
+   "alertas_correctas": 51,
+   "alertas_por_x": 7,
+   "recall": 0.9107,
+   "precision": 0.3542
+  },
+  "zonas": {
+   "verdad": 27,
+   "encontradas_iou50": 20,
+   "falsas": 3,
+   "pct_encontradas": 0.7407,
+   "detalle": [
+    "20261008_144049: zona de verdad, mejor IoU 0.97",
+    "20261008_144049: zona de verdad, mejor IoU 0.88",
+    "20261008_144049: zona de verdad, mejor IoU 0.67",
+    "20261008_144049: zona de verdad, mejor IoU 0.76",
+    "20261008_144049: zona de verdad, mejor IoU 0.76",
+    "20261010_083519: zona de verdad, mejor IoU 0.84",
+    "20261010_083519: zona de verdad, mejor IoU 0.84",
+    "20261010_083519: zona automática falsa (centrum)",
+    "20261005_130337: zona de verdad, mejor IoU 0.62",
+    "20261006_144514: zona de verdad, mejor IoU 0.49",
+    "20261006_144514: zona de verdad, mejor IoU 0.82",
+    "20261006_144514: zona de verdad, mejor IoU 0.83",
+    "20261006_144514: zona de verdad, mejor IoU 0.91",
+    "20261005_121353: zona de verdad, mejor IoU 0.87",
+    "20261005_121353: zona de verdad, mejor IoU 0.89",
+    "20261005_121353: zona de verdad, mejor IoU 0.88",
+    "20261005_121353: zona automática falsa (advil_max_cabezote)",
+    "20261008_092038: zona de verdad, mejor IoU 0.90",
+    "20261008_092038: zona de verdad, mejor IoU 0.86",
+    "20261008_092038: zona de verdad, mejor IoU 0.94",
+    "20261005_113054: zona de verdad, mejor IoU 0.69",
+    "20261005_113054: zona de verdad, mejor IoU 0.44",
+    "20261006_091239: zona de verdad, mejor IoU 0.75",
+    "20261006_091239: zona de verdad, mejor IoU 0.87",
+    "20261002_123940: zona de verdad, mejor IoU 0.36",
+    "20261006_082335: zona de verdad, mejor IoU 0.46",
+    "20261006_145815: zona de verdad, mejor IoU 0.48",
+    "20261006_144844: zona de verdad, mejor IoU 0.25",
+    "20261006_144844: zona automática falsa (today)",
+    "20261010_092351: zona de verdad, mejor IoU 0.34"
+   ]
+  }
+ }
+}

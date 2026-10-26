@@ -2,7 +2,7 @@
 
 Este archivo resume lo necesario para continuar el proyecto en una sesión nueva o en otra máquina. El detalle vive en los documentos enlazados; aquí está el estado, las reglas de trabajo, las decisiones tomadas y lo pendiente.
 
-**Última actualización:** 2026-10-22
+**Última actualización:** 2026-10-26
 
 ## Qué es
 
@@ -25,7 +25,13 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
   - E2 (texto) no pasa;
   - el detector encuentra el 97,4 % de las cajas Haleon;
   - **E6a** (conteo con la cadena completa, sin zona): indicador del dictamen 96 % con revisión, pasa 3 de 4 criterios;
-  - **E6b** (dentro de la zona del riel): con zona marcada a mano pasa todo (dictamen 96,7 %, intrusos 91 % y 85 %); con zona automática por OCR no pasa (74 % de zonas). Prioridad siguiente: E4, el detector de rieles. Las fotos de agosto son solo ejemplo del formato: no se entrena con ellas. Cómputo: análisis e inferencia en CPU en este equipo; entrenamiento en otro equipo con GPU y el mismo repositorio. **Primera prueba en CPU** con modelos preentrenados, sin entrenar (`ml/prueba_cpu/`, resultado en MODELO §12): 29/29 rieles leídos por OCR, ~7 s por foto. Fase siguiente: M0, protocolo de captura y campaña de fotos | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 y §2.9), [docs/MODELO.md](docs/MODELO.md) |
+  - **E6b** (dentro de la zona del riel): con zona marcada a mano pasa todo (dictamen 96,7 %, intrusos 91 % y 85 %); con zona automática por OCR no pasa (74 % de zonas).
+  - **Hoja de ruta de mejoras** (PRUEBAS_MODELO §7):
+    1. zona del riel (detector de rieles E4, separar cabezotes y avisos, alto por sección);
+    2. caras válidas (E7: apilados, parados, cubos, fila de atrás; conectar el motor);
+    3. ajuste del detector (E3);
+    4. galería y calidad;
+    5. validez de la medición (campaña de fotos, segundo etiquetador, conteo del auditor). Las fotos de agosto son solo ejemplo del formato: no se entrena con ellas. Cómputo: análisis e inferencia en CPU en este equipo; entrenamiento en otro equipo con GPU y el mismo repositorio. **Primera prueba en CPU** con modelos preentrenados, sin entrenar (`ml/prueba_cpu/`, resultado en MODELO §12): 29/29 rieles leídos por OCR, ~7 s por foto. Fase siguiente: M0, protocolo de captura y campaña de fotos | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 y §2.9), [docs/MODELO.md](docs/MODELO.md) |
 | App web | **Prototipo navegable** con datos de demostración y motor de reglas real, protegido con **registro e inicio de sesión reales** contra Supabase. Pantalla de carga animada al abrir. Las pantallas del panel todavía muestran datos de demostración | [web/README.md](web/README.md), [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md) §6–§8 |
 | Datos | **Fase D0 creada** en el proyecto Supabase `svpdgcollmmvyxfvtast` (us-east-1): 43 tablas en 8 esquemas, todas con RLS, 6 buckets privados, hook de token, registro directo y semilla del Plan Victoria SWAT 3. 54 pruebas de comportamiento pasan y el asesor de Supabase solo avisa de la protección de contraseñas filtradas (plan Pro; la app ya la hace por su cuenta). La app aún **no lee** datos de la base: no hay esquema `api` expuesto (fase D1) | [docs/ARQUITECTURA_DATOS.md](docs/ARQUITECTURA_DATOS.md) §11 |
 | Identidad visual | Haleon `#30EA03` sobre tinta `#0B0D0B`, Eficacia `#1E5DA1`→`#13B8EC`, Archivo + JetBrains Mono. Logos reales en `web/public/brand/` | [docs/diseno/IDENTIDAD_VISUAL.md](docs/diseno/IDENTIDAD_VISUAL.md) |
@@ -51,7 +57,9 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
     - el PDF del plan (material interno de Haleon con prohibición de reproducción);
     - las fotos reales (`datos/`, `mock de fotos/`);
     - los registros de auditoría;
-    - `web/.env.local`.
+    - `web/.env.local`;
+    - desde el 2026-10-26, también las salidas de las pruebas (`ml/.salidas/`), las capturas (`web/.pruebas/`) y `supabase/.temp/`.
+  - **Solo se excluye lo que se regenera con un comando y supera los límites de GitHub:** `ml/.venv/` (≈ 1,8 GB), `web/.next/` (≈ 0,9 GB), `node_modules/`, `__pycache__/` y los `Zone.Identifier` de Windows.
   - **No hacer público el repositorio, no agregar colaboradores y no copiar estos archivos a otro lugar** sin revisar esta decisión con el usuario.
   - En los **documentos** se siguen sin escribir nombres de droguerías, personas, direcciones ni correos.
   - El correo del administrador no se escribe en el repositorio.
@@ -118,7 +126,8 @@ docs/
   MODELO.md                 construcción y analítica del modelo: pipeline, protocolo, datos, evaluación, prueba en CPU (§12)
   INVESTIGACION_MODELO.md   investigación completa del modelo: contexto, estado del arte 2024–2026 con cifras y
                             verificación, solución por piezas, experimentos E1–E5, licencias y 36 referencias
-  PRUEBAS_MODELO.md         pruebas del planteamiento: banco, protocolo con criterios previos, resultados E1/E2/E3
+  PRUEBAS_MODELO.md         pruebas del planteamiento: banco, protocolo con criterios previos, resultados E1/E2/E3/E6a/E6b,
+                            y la hoja de ruta de mejoras del modelo (§7)
   CATALOGO_PRODUCTOS.md     lista cerrada de productos (33), apariencias, textos (es/en), confusores y registro de decisiones (DC-n)
   diseno/                   identidad visual, prompt y mockup inicial, mock de la pantalla de carga
 supabase/                   CLI de Supabase, vinculada a svpdgcollmmvyxfvtast
@@ -138,7 +147,8 @@ web/                        app Next.js 16 (ver web/README.md)
 ml/                         código de visión: prueba_cpu/ (OCR + detector preentrenados), experimentos/ (banco de
                             pruebas: visitas, candidatos, etiquetado, E1), analisis_claude/ (API de
                             Claude, INACTIVO por costo: el análisis se hace en el chat), requirements-cpu.txt,
-                            descargar_pesos.sh; ml/.venv/ y ml/.salidas/ (se regeneran) no se versionan
+                            descargar_pesos.sh; ml/.salidas/ (resultados, embeddings, hojas, mapas; índice en LEEME.md) SÍ se
+                            versiona; ml/.venv/ (1,8 GB) no
 datos/                      PDF del plan (datos/referencia/), registros, fotos de agosto, pesos (datos/modelos/) y
                             etiquetas verificadas (datos/etiquetas/); versionado (repo privado)
 mock de fotos/              36 fotos ilustrativas (octubre), separadas de forma provisional; no son el lote de entrenamiento; versionado
@@ -199,6 +209,14 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 - [ ] **Fórmula del puntaje de exhibición** (§6.13) y si el **orden** puntúa (§6.15). Hoy el puntaje es provisional: grupos que cumplen / grupos totales × 50.
 - [ ] Resto de preguntas abiertas: `docs/PLANTEAMIENTO.md` §11 y `docs/ARQUITECTURA_DATOS.md` §10 (dueño de los datos, quién firma el dictamen, retención de fotos).
 - [ ] **Cargar los 11 PDV reales** con sus fichas: la base solo tiene las reglas del plan y la cuenta del administrador.
+- [ ] **Modelo, hoja de ruta tras las pruebas** (PRUEBAS_MODELO §7; detalle y criterios allí):
+  1. **Campaña de fotos con el protocolo** (programa y fuera de él, 2–3 teléfonos, Today). Desbloquea casi todo.
+  2. **E7 · caras válidas** (columnas, niveles, fondo, parados; conectar el motor de `web/src/domain`), y los exploratorios de zona Z2–Z4. Se pueden hacer ya en CPU.
+  3. Anotar la campaña: cajas, rieles, productos, zonas y caras.
+  4. **E4 detector de rieles** y **E3 ajuste del detector** en el equipo con GPU; detector con licencia comercial (RF-DETR Apache).
+  5. Repetir E1, E6b y E7 con las fotos de la campaña.
+  6. **E5 · dictamen contra el auditor**: liquidación llenada o conteo a ciegas, más la línea base de tiempo.
+  7. Integración en la app: carga de fotos, revisión por riesgo, liquidación prellenada.
 - [ ] **Logos vectoriales (SVG) oficiales**, si se consiguen: reemplazan a los PNG generados.
 - [ ] **Token de la CLI de la cuenta anterior** (otra cuenta del usuario, con proyectos de otros clientes) guardado en `~/.supabase/access-token.cuenta-anterior` de la máquina original: borrarlo o revocarlo cuando el usuario confirme que no lo necesita. No mezclar esa cuenta con este proyecto.
 

@@ -6,7 +6,8 @@
 # Metadatos de Windows
 *:Zone.Identifier
 
-# Modelos: entorno local y salidas regenerables (ml/prueba_cpu/correr.py)
+# Entornos y compilados: se regeneran con un comando y superan los límites de GitHub
+# (ml/.venv ≈ 1,8 GB, web/.next ≈ 0,9 GB). Las salidas de las pruebas (ml/.salidas/) SÍ se versionan
+# desde el 2026-10-26, por pedido del usuario.
 ml/.venv/
-ml/.salidas/
 __pycache__/

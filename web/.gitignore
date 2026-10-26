@@ -44,4 +44,4 @@ yarn-error.log*
 next-env.d.ts
 
 # fotos y capturas de prueba (scripts/)
-/.pruebas/
+# /.pruebas/ (capturas de prueba) se versiona desde el 2026-10-26 por pedido del usuario

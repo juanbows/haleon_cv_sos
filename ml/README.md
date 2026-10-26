@@ -9,7 +9,7 @@ Código de visión del proyecto. Hoy solo contiene la **prueba de factibilidad e
 | Este (CPU) | Analizar fotos e inferir | `ml/.venv` con `requirements-cpu.txt` |
 | El de entrenamiento (GPU) | Entrenar y ajustar | Mismo repositorio; dependencias con PyTorch para CUDA |
 
-Todo viaja por git (el repositorio es privado): código, fotos, etiquetas y pesos en `datos/`. Solo `ml/.venv/` y `ml/.salidas/` quedan fuera, porque se regeneran. Un archivo de más de 100 MB necesita Git LFS (ver docs/MODELO.md §6.1).
+Todo viaja por git (el repositorio es privado): código, fotos, etiquetas y pesos en `datos/`, y desde el 2026-10-26 también las salidas de las pruebas en `ml/.salidas/` (índice en `ml/.salidas/LEEME.md`). Solo `ml/.venv/` queda fuera (≈ 1,8 GB, se reinstala con `pip install -r ml/requirements-cpu.txt`). Un archivo de más de 100 MB necesita Git LFS (ver docs/MODELO.md §6.1).
 
 ## Prueba en CPU
 
@@ -22,7 +22,7 @@ ml/.venv/bin/python ml/prueba_cpu/correr.py            # unos 13 min para 36 fot
 
 - Lee las fotos de `mock de fotos/` (`programa/` y `fuera-del-programa/`).
 - Escribe en `ml/.salidas/prueba_cpu/` lo siguiente: `resultados.json`, `resumen.md` y `anotadas/` (las cajas en verde y los rieles leídos en magenta).
-- `ml/.salidas/` no se versiona porque se regenera con este mismo comando.
+- `ml/.salidas/` se versiona (repositorio privado). También se regenera con este mismo comando.
 
 | Archivo | Qué hace |
 |---|---|

@@ -416,6 +416,15 @@ Cada paso se mide antes de seguir.
 
 ## 9. Hoja de ruta
 
+> **Actualización (2026-10-26):** tras las primeras pruebas (E1, E2, E3 preliminar, E6a y E6b), la hoja de ruta detallada de mejoras está en [PRUEBAS_MODELO.md](PRUEBAS_MODELO.md) §7. Allí se priorizan:
+> 1. la zona del riel (detector de rieles);
+> 2. las caras válidas (E7);
+> 3. el ajuste del detector de cajas;
+> 4. la galería y la calidad;
+> 5. la validez de la medición.
+>
+> La tabla de abajo es la de la versión 2.
+
 | Fase | Entregable | Criterio para pasar | Depende de |
 |---|---|---|---|
 | **M0 · Protocolo y datos** | Protocolo de captura acordado y probado; campaña inicial (~200 fotos); galería de producto; esquema de etiquetas; 50 fotos anotadas; línea base de tiempo de liquidación | Se puede medir la coincidencia del dictamen **a mano** sobre las fotos nuevas | Acordar el protocolo con el equipo de campo |

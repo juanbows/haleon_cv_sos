@@ -482,3 +482,153 @@ Dos partes:
 | Alto de la zona **por tipo de sección** | OTC: entrepaño completo. Sensodyne: altura de un tubo parado. Today: la exhibición |
 | El catálogo de frases separa **rieles** de **cabezotes y avisos** | El cabezote de Advil Max y "22 vitaminas" no marcan zona por sí solos |
 | Revisión del auditor | Dudas **más** rechazos cercanos al umbral, como en E6b-1 (carga del 20 %) |
+
+---
+
+## 7. Qué falta para mejorar el modelo (hoja de ruta tras las pruebas)
+
+**Fecha:** 2026-10-26. Es la síntesis de E1, E2, E3 preliminar, E6a y E6b.
+
+### 7.0 Estado actual de la cadena
+
+```
+Foto original (9–12 MP)
+ → 1. Zona del riel     OCR de la frase del riel + geometría de las cajas      ← PUNTO DÉBIL (74 % de zonas)
+ → 2. Detector de cajas YOLO11s SKU-110K, una clase, modo combinado             97,4 % (techo); parte cajas; omite cajas de lado
+ → 3. Identidad         SigLIP2 congelado + galería + 1-NN                      grupo 98,5 %, producto 95,2 %
+ → 4. Rechazo y duda    umbrales por validación anidada                         AUROC 0,992; carga de revisión 20 %
+ → 5. Conteo por grupo  cajas visibles dentro de la zona                        con zona a mano: dictamen 96,7 %
+ ✗ 6. Caras válidas     apilados, parados, cubos, fila de atrás                 NO IMPLEMENTADO NI PROBADO
+```
+
+**Resumen:**
+- **Con la zona correcta**, la cadena sin entrenar acierta el cumple / no cumple en el **96,7 %**:
+  - 86,2 % de celdas foto×grupo exactas, 90,0 % con revisión;
+  - intrusos con recall de 91 % y precisión de 85 %;
+  - unos 25 s por foto en CPU.
+- **Lo que limita:**
+  - encontrar la zona sola;
+  - contar caras válidas en vez de cajas visibles;
+  - algunos fallos del detector;
+  - la validez de la medición: 16 fotos, un teléfono y un solo etiquetador.
+
+### 7.1 Zona del riel (prioridad 1)
+
+**Evidencia** (E6b-2): 74,1 % de zonas encontradas (IoU ≥ 0,5) y 3 zonas falsas.
+- OTC sale bien: IoU de 0,62 a 0,97.
+- Falla en **Sensodyne** (0,36, 0,46 y 0,48), **Today** (0,25 y 0,34) y en dos garganta (0,44 y 0,49).
+- Las falsas son el **cabezote de Advil Max** ("Potente y efectivo alivio"), el aviso **"22 vitaminas"** en el borde superior de una foto y una zona de Today.
+- Con zonas automáticas, la **precisión de los intrusos cae de 85 % a 35 %**.
+
+| # | Mejora | Qué resuelve | Cómo se hace | Necesita | Cómo se mide |
+|---|---|---|---|---|---|
+| Z1 | **Detector de rieles (E4)** con 3 clases: riel Haleon, riel de la competencia, señalización o cabezote | Distingue la franja del borde de la repisa de los cabezotes y avisos con la misma frase | YOLO pequeño o RF-DETR (Apache) con cajas orientadas, entrenado con unas 100 fotos con rieles anotados (polígono y tipo), incluidos los negativos | Fotos de campaña, anotación de rieles, equipo con GPU | Recall de rieles ≥ 95 %; 0 cabezotes o avisos tomados por riel; zonas encontradas ≥ 90 % |
+| Z2 | **El catálogo separa rieles de cabezotes y avisos** | Las 2 zonas falsas de cabezote y aviso | En `ml/prueba_cpu/catalogo.py`: tipo `cabezote` (Advil Max, Centrum) y `aviso` (AdviTabs de mostrador, "22 vitaminas" fuera de la repisa), que no generan zona | Nada | E6b-2 sin zonas falsas de ese tipo |
+| Z3 | **Alto de la zona por sección** | Sensodyne y Today | OTC: hasta la fila de riel de encima o el tope de los productos. Sensodyne: altura de un tubo parado (≈ 1,2× el alto mediano de las cajas de base). Today: la base o tira más la tarjeta colgada | Nada (exploratorio con estas fotos) | IoU de Sensodyne y Today ≥ 0,6 |
+| Z4 | **Bordes del mueble** para el tramo horizontal | Zonas que se cortan o se pasan de los lados | Líneas verticales del mueble (transformada de Hough o el detector de rieles) en vez de "cajas a menos de 0,5·Wm" | Nada | IoU medio de OTC ≥ 0,8 |
+| Z5 | **Rectificación por entrepaño** a partir del riel | Perspectiva fuerte y góndolas en esquina | Homografía con las 4 esquinas de la franja del riel | Z1 | Mejora del conteo en fotos con ángulo |
+
+**Advertencia:** Z2, Z3 y Z4 se pueden probar ya, pero **solo de forma exploratoria**. Se diseñarían mirando estas mismas 16 fotos, así que hay que confirmarlas con las fotos de la campaña.
+
+### 7.2 Caras válidas en vez de cajas visibles (prioridad 2, pieza que falta)
+
+**Evidencia:** las pruebas contaron **cajas visibles**, pero el plan cuenta **caras válidas** (PLANTEAMIENTO §2.8.5). En E6b-1 aparecen errores que vienen de aquí:
+- la **fila de atrás**: Gripa Max 7 → 5 en `20261006_144514`;
+- cajas **apiladas** dentro de una sola caja detectada (Centrum);
+- **mitades** de caja que cuentan doble.
+
+| # | Regla del plan | Qué tiene que ver el modelo | Cómo |
+|---|---|---|---|
+| C1 | **Apilado válido** siempre para Centrum, Dolex ActivGel, Dolex Avanzado x10, Advil Fem y Advil Gripa Max; para Advil Adultos, Gripa Max y AdviTabs solo con cubo; en pediátricos es una regla de criterio | Si una caja está sobre otra en la misma columna | Geometría sobre la zona rectificada: agrupar cajas en **columnas** (solape horizontal) y **niveles** (orden vertical). El nivel 0 apoya en la repisa |
+| C2 | **Parados:** solo Sensodyne y Voltaren | Orientación de la caja | Relación alto/ancho frente a la del producto en la galería; el texto girado |
+| C3 | **Cubos y exhibidores** valen como caras | Clases estructurales (CUBO_AT, CUBO_GX, EXH_EC) | Agregarlas a la galería y al detector; el motor ya las conoce |
+| C4 | **Fila de atrás o fondo** no cuenta | Si la caja está detrás de otra | Una caja cuyo borde inferior queda por encima de la repisa de la zona y que está tapada o es más pequeña de lo esperado → `fondo`. Hoy se pierde y a veces se confunde |
+| C5 | **Cajas partidas en dos** | No contar doble | Unir cajas contiguas del mismo producto cuyo ancho sumado ≈ el ancho típico de ese producto; mejor si lo corrige el detector ajustado (E3) |
+| C6 | **Conectar el motor de reglas** | Mínimos, apilados, cubos, orden, novedades, accionables | El motor ya existe en TypeScript (`web/src/domain/reglas.ts`). Decidir entre un puerto a Python para el banco o exportar las columnas observadas al formato del motor (`EntrepanoObservado`) y evaluarlas con `npm run verificar` |
+
+**Prueba propuesta: E7 · caras válidas por grupo.**
+- **Anotación adicional** sobre las cajas Haleon del banco (341):
+  - `columna`;
+  - `nivel`;
+  - `fondo` (sí o no);
+  - `parado` (sí o no).
+
+  Se hace con una herramienta parecida a `etiquetar.py`, unas 2–3 horas.
+- **Comparación:** caras válidas por foto y grupo contra el mínimo de cada categoría.
+- **Criterio sugerido:** dictamen ≥ 95 % con la zona a mano.
+
+### 7.3 Detector de cajas (prioridad 3)
+
+**Evidencia** (E3 preliminar y E6):
+- 9 omisiones de 341 (techo de 97,4 %), sobre todo **cajas de lado** (Voltaren, Corega Tabs), cajas tras el vidrio y una tarjeta Today detrás de otra;
+- **cajas partidas** (Dolex Rápida Acción grande, que contó doble);
+- 51 cajas `X` (3,3 %): avisos de repisa, etiquetas de precio y reflejos.
+
+| # | Mejora | Cómo | Necesita | Medida |
+|---|---|---|---|---|
+| D1 | **Ajuste fino con nuestras cajas** (E3 completa) | ~50 fotos con **todas** las cajas anotadas, preanotadas con el detector actual y corregidas | Fotos de campaña, equipo con GPU | Recall con IoU 0,5 ≥ 92 % por tipo de mueble; cajas partidas = 0 |
+| D2 | **Detector con licencia comercial** | RF-DETR N–L (Apache-2.0) o un YOLO entrenado por nosotros. Los pesos actuales son de licencia "other" sobre SKU-110K (académico) y Ultralytics es AGPL-3.0 | D1 | El de mejor recall entre los de licencia permitida |
+| D3 | **Mosaicos adaptativos** | Ya existe el modo combinado (completa + cajas pequeñas de mosaicos). Ajustar el tamaño del mosaico al alto típico de las cajas | Nada | Recall en fotos de lejos sin perder primeros planos |
+| D4 | **Clase "no producto"** en el entrenamiento | Avisos de repisa, etiquetas de precio, reflejos y afiches como negativos | D1 | `X` aceptadas = 0 |
+
+### 7.4 Identidad del producto (prioridad 4, ya está bien)
+
+**Evidencia** (E1): grupo 98,5 % y producto 95,2 % con SigLIP2. Los 5 errores de grupo vienen de **recortes malos**: foto movida, cajas lejanas, fila de atrás. Los 11 errores dentro del grupo son N2↔N2C (5), DG→GM (2), variantes de Sensodyne (3) y Today TP→LU (1).
+
+| # | Mejora | Cómo | Necesita | Medida |
+|---|---|---|---|---|
+| I1 | **Galería curada** | ≥ 5 recortes por **apariencia** de producto (sabores, tamaños, idiomas de Sensodyne, empaques de Today), de visitas distintas; más fotos de producto limpias (packshots) | Fotos de campaña; opcional, comprar el portafolio para fotografiarlo | E1 con k = 5 ≥ 98 % del grupo en droguerías nuevas |
+| I2 | **Galería de Today** | Las 6 referencias en sus 2 empaques (tarjeta negra "Nueva imagen" y tarjeta blanca o anterior) | Fotos de Today o compra | Referencias bien identificadas ≥ 95 %; completitud de Today |
+| I3 | **E2b · texto solo dentro del grupo** | Reglas corregidas ("GRIPAMRX", "100" + Niños → N2C) y la política de que el texto solo decide entre productos del mismo grupo | Fotos de campaña (no estas: las reglas se corrigieron mirándolas) | Errores N2↔N2C y de Sensodyne −50 % sin errores nuevos |
+| I4 | **Filtro de calidad** | Varianza del laplaciano por foto (pedir otra toma); tamaño mínimo de caja (por debajo → `UNK`); caja cortada en el borde → `UNK` | Calibrar con las fotos de campaña | 0 errores de grupo por recortes malos |
+| I5 | **Probar DINOv3** | Aceptar sus términos en Hugging Face y revisar su licencia (propia de Meta) | Decisión del usuario | Solo si supera a SigLIP2 en E1 |
+| I6 | **Cabeza lineal sobre SigLIP2** | Cuando haya ~20 recortes por producto: una capa lineal (ICRA 2026: +11 puntos sobre kNN) | Fotos de campaña, equipo con GPU (o CPU: es pequeña) | E1 de producto ≥ 97 % |
+| I7 | **Revisión del auditor por riesgo** | Ordenar las dudas por riesgo de confusión (pares de CATALOGO §6) | Pantalla de revisión en la app | Tiempo de revisión por foto |
+
+### 7.5 Rechazo y alertas (prioridad 5)
+
+**Evidencia:**
+- E6a: 37 cajas de la competencia aceptadas como Haleon, casi todas fuera del riel. Las clases de "caja blanca" (Centrum) y frasco (Scott) se llevan cosas lejanas.
+- E6b-1: intrusos con recall de 91 % y precisión de 85 %; 4 alertas falsas por avisos dentro de la zona.
+
+| # | Mejora | Cómo |
+|---|---|---|
+| R1 | Calibrar los umbrales con fotos de campaña | Validación anidada por visita, como ahora, con más visitas |
+| R2 | **Negativos curados** para el rechazo | Galería de confusores de CATALOGO §7 (Dolivium, Dexex, Colgate Sensitive, Genfar Kids, Whole Fresh…) para medir y ajustar la distancia de rechazo |
+| R3 | La revisión incluye **rechazos cercanos al umbral** | Ya se aplica en E6b (similitud a < 0,03 del umbral); llevarlo a la app |
+| R4 | Las alertas de intruso **excluyen** avisos de repisa y etiquetas | Depende de D4 (clase "no producto") |
+
+### 7.6 Validez de la medición (transversal, imprescindible)
+
+Las cifras actuales **probablemente son optimistas**:
+
+| Limitación | Efecto | Qué hacer |
+|---|---|---|
+| Solo **16 fotos del programa** (12 visitas), de octubre | Poca variedad; varios productos con 1–2 visitas | **Campaña de captura con el protocolo** (MODELO §2.5): ~200 fotos de zona en ≥ 20 droguerías |
+| **Un solo teléfono** (Samsung A05) | No se sabe cómo rinde con otras cámaras | Pedir fotos de 2–3 teléfonos distintos en la campaña |
+| **Un solo etiquetador** (Claude, en el chat) | No se conoce el acuerdo entre humanos, que es el techo realista | Una segunda persona etiqueta el 10–20 % del banco |
+| **Zonas marcadas por la misma persona** | Posible sesgo a favor del método | Segunda marcación de zonas en una parte de las fotos |
+| No hay **conteo del auditor real** | Se mide contra nuestras etiquetas, no contra el dictamen | La **liquidación llenada** o un auditor que cuente las fotos de prueba a ciegas |
+| No hay **línea base de tiempo** | No se puede decir cuánto tiempo ahorra | Medir cuánto tarda hoy liquidar una droguería |
+| Today con 2 fotos | No hay evaluación de Today | Fotos de Today en la campaña |
+
+### 7.7 Orden recomendado
+
+| Paso | Qué | Bloqueo | Dónde |
+|---|---|---|---|
+| 1 | **Campaña de fotos con el protocolo** (programa y fuera de él, 2–3 teléfonos, Today) | Equipo de campo | Campo |
+| 2 | Mientras llega: **E7 caras válidas** (anotación de columnas y fondo, geometría, motor) y exploratorios **Z2–Z4** | Ninguno | Este equipo (CPU) |
+| 3 | Anotar la campaña: cajas (con preanotación), rieles (polígono y tipo), producto (con la galería), zonas y caras | Paso 1 | Este equipo |
+| 4 | **E4 detector de rieles** y **E3 ajuste del detector de cajas** | Paso 3 | Equipo con GPU |
+| 5 | Repetir **E1, E6b y E7 con las fotos de la campaña** (las que cuentan) | Pasos 3–4 | CPU |
+| 6 | **E5 · dictamen contra el auditor**, con la liquidación llenada o un conteo a ciegas, más la medición de tiempo | Auditor o Haleon | Ambos |
+| 7 | Integración en la app: carga de fotos, revisión por riesgo, liquidación prellenada (fase D1 de datos) | Pasos 5–6 | App |
+
+### 7.8 Lo que depende del usuario o de Haleon
+
+- **D4** (¿el exhibidor de Espalda y Cuello cuenta como cara?), **D6** (¿AdviTabs apilado sin cubo cuenta?) y **D7** (Sensodyne en Bronce): cambian el conteo de caras válidas (E7).
+- **El exhibidor Haleon de piso**: ¿sus rieles son entrepaños asignados? Una foto del banco (`20261006_144514`) es de ese tipo.
+- **La fórmula del puntaje** y si el orden puntúa.
+- **La liquidación de agosto llenada**, para medir contra el auditor.
+- **La licencia de DINOv3**, si se quiere probar.
+- **Cuándo empieza la campaña de fotos**, y con qué teléfonos.

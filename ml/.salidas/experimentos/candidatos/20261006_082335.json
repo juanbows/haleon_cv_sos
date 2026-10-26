@@ -1,0 +1,1219 @@
+{
+ "foto": "20261006_082335",
+ "visita": "V10",
+ "ancho": 2296,
+ "alto": 4080,
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    348.1,
+    942.0,
+    444.2,
+    1010.7
+   ],
+   "puntaje": 0.424,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 2,
+   "caja": [
+    354.0,
+    1015.1,
+    449.1,
+    1082.8
+   ],
+   "puntaje": 0.426,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 3,
+   "caja": [
+    373.0,
+    1202.4,
+    410.8,
+    1282.1
+   ],
+   "puntaje": 0.451,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 4,
+   "caja": [
+    413.3,
+    1202.7,
+    450.1,
+    1282.7
+   ],
+   "puntaje": 0.362,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 5,
+   "caja": [
+    378.7,
+    1402.0,
+    414.0,
+    1478.5
+   ],
+   "puntaje": 0.376,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 6,
+   "caja": [
+    416.4,
+    1401.9,
+    452.9,
+    1479.2
+   ],
+   "puntaje": 0.338,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 7,
+   "caja": [
+    581.5,
+    1421.1,
+    692.2,
+    1639.1
+   ],
+   "puntaje": 0.373,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 8,
+   "caja": [
+    823.3,
+    1422.1,
+    914.2,
+    1636.1
+   ],
+   "puntaje": 0.653,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 9,
+   "caja": [
+    923.2,
+    1424.7,
+    1001.0,
+    1635.7
+   ],
+   "puntaje": 0.476,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 10,
+   "caja": [
+    1069.3,
+    1423.8,
+    1135.6,
+    1633.4
+   ],
+   "puntaje": 0.52,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 11,
+   "caja": [
+    1143.9,
+    1424.8,
+    1214.0,
+    1636.8
+   ],
+   "puntaje": 0.536,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 12,
+   "caja": [
+    1219.4,
+    1421.3,
+    1277.7,
+    1630.4
+   ],
+   "puntaje": 0.439,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 13,
+   "caja": [
+    373.9,
+    1681.7,
+    428.3,
+    1879.9
+   ],
+   "puntaje": 0.304,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 14,
+   "caja": [
+    436.6,
+    1683.0,
+    491.8,
+    1884.6
+   ],
+   "puntaje": 0.343,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 15,
+   "caja": [
+    537.9,
+    1694.7,
+    579.8,
+    1888.3
+   ],
+   "puntaje": 0.404,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 16,
+   "caja": [
+    585.3,
+    1677.6,
+    675.3,
+    1900.9
+   ],
+   "puntaje": 0.491,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 17,
+   "caja": [
+    680.3,
+    1677.3,
+    757.8,
+    1897.0
+   ],
+   "puntaje": 0.501,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 18,
+   "caja": [
+    825.8,
+    1681.3,
+    893.2,
+    1917.8
+   ],
+   "puntaje": 0.451,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 19,
+   "caja": [
+    899.2,
+    1692.8,
+    961.5,
+    1911.4
+   ],
+   "puntaje": 0.449,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 20,
+   "caja": [
+    967.5,
+    1681.7,
+    1021.4,
+    1918.8
+   ],
+   "puntaje": 0.432,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 21,
+   "caja": [
+    1054.2,
+    1712.2,
+    1092.9,
+    1892.0
+   ],
+   "puntaje": 0.465,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 22,
+   "caja": [
+    1095.2,
+    1750.6,
+    1144.2,
+    1903.5
+   ],
+   "puntaje": 0.321,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 23,
+   "caja": [
+    1148.5,
+    1642.8,
+    1207.3,
+    1903.5
+   ],
+   "puntaje": 0.392,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 24,
+   "caja": [
+    1214.1,
+    1641.0,
+    1272.8,
+    1902.2
+   ],
+   "puntaje": 0.475,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 25,
+   "caja": [
+    1435.3,
+    1789.4,
+    1535.1,
+    1920.8
+   ],
+   "puntaje": 0.341,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 26,
+   "caja": [
+    1996.5,
+    1626.3,
+    2057.0,
+    1818.7
+   ],
+   "puntaje": 0.307,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 27,
+   "caja": [
+    1690.8,
+    2099.9,
+    1835.1,
+    2159.7
+   ],
+   "puntaje": 0.342,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 28,
+   "caja": [
+    1848.0,
+    2100.8,
+    1988.3,
+    2158.1
+   ],
+   "puntaje": 0.401,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 29,
+   "caja": [
+    2002.7,
+    2099.0,
+    2140.3,
+    2159.7
+   ],
+   "puntaje": 0.362,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 30,
+   "caja": [
+    281.2,
+    2297.6,
+    565.5,
+    2361.7
+   ],
+   "puntaje": 0.397,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 31,
+   "caja": [
+    576.2,
+    2301.5,
+    734.1,
+    2359.1
+   ],
+   "puntaje": 0.643,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 32,
+   "caja": [
+    757.2,
+    2145.9,
+    843.1,
+    2356.0
+   ],
+   "puntaje": 0.733,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 33,
+   "caja": [
+    848.6,
+    2147.2,
+    930.7,
+    2356.9
+   ],
+   "puntaje": 0.74,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 34,
+   "caja": [
+    936.7,
+    2144.3,
+    1022.1,
+    2356.1
+   ],
+   "puntaje": 0.744,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 35,
+   "caja": [
+    1028.4,
+    2157.1,
+    1096.4,
+    2351.6
+   ],
+   "puntaje": 0.363,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 36,
+   "caja": [
+    1109.6,
+    2113.9,
+    1210.1,
+    2356.9
+   ],
+   "puntaje": 0.407,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 37,
+   "caja": [
+    1216.0,
+    2103.3,
+    1315.4,
+    2358.0
+   ],
+   "puntaje": 0.508,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 38,
+   "caja": [
+    1321.8,
+    2106.1,
+    1434.2,
+    2361.5
+   ],
+   "puntaje": 0.681,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 39,
+   "caja": [
+    1441.4,
+    2099.4,
+    1545.8,
+    2366.6
+   ],
+   "puntaje": 0.744,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 40,
+   "caja": [
+    1553.4,
+    2099.2,
+    1665.6,
+    2366.8
+   ],
+   "puntaje": 0.741,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 41,
+   "caja": [
+    1688.2,
+    2094.2,
+    1830.2,
+    2363.3
+   ],
+   "puntaje": 0.551,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 42,
+   "caja": [
+    1845.4,
+    2100.0,
+    1985.2,
+    2357.1
+   ],
+   "puntaje": 0.639,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 43,
+   "caja": [
+    1999.8,
+    2099.4,
+    2139.2,
+    2350.3
+   ],
+   "puntaje": 0.428,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 44,
+   "caja": [
+    144.4,
+    2463.9,
+    454.0,
+    2572.0
+   ],
+   "puntaje": 0.702,
+   "textos": [
+    "SENSODYNE",
+    "ECONO",
+    "PACK"
+   ],
+   "propuesta": "SD_PC",
+   "razon": "Sensodyne + Protección completa o Econo Pack"
+  },
+  {
+   "n": 45,
+   "caja": [
+    146.7,
+    2379.5,
+    468.2,
+    2453.5
+   ],
+   "puntaje": 0.615,
+   "textos": [
+    "SENSOD",
+    "YNE"
+   ],
+   "propuesta": "G:sensodyne",
+   "razon": "Sensodyne sin variante legible"
+  },
+  {
+   "n": 46,
+   "caja": [
+    465.2,
+    2486.4,
+    733.2,
+    2559.9
+   ],
+   "puntaje": 0.661,
+   "textos": [
+    "SENSODYNE"
+   ],
+   "propuesta": "G:sensodyne",
+   "razon": "Sensodyne sin variante legible"
+  },
+  {
+   "n": 47,
+   "caja": [
+    736.9,
+    2465.8,
+    999.0,
+    2530.1
+   ],
+   "puntaje": 0.705,
+   "textos": [
+    "SENSODYNE"
+   ],
+   "propuesta": "G:sensodyne",
+   "razon": "Sensodyne sin variante legible"
+  },
+  {
+   "n": 48,
+   "caja": [
+    743.1,
+    2533.8,
+    998.3,
+    2579.5
+   ],
+   "puntaje": 0.545,
+   "textos": [
+    "RAPIDO"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 49,
+   "caja": [
+    748.1,
+    2420.0,
+    998.3,
+    2463.2
+   ],
+   "puntaje": 0.305,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 50,
+   "caja": [
+    1005.0,
+    2382.5,
+    1059.9,
+    2582.9
+   ],
+   "puntaje": 0.714,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 51,
+   "caja": [
+    1064.6,
+    2383.8,
+    1117.9,
+    2584.5
+   ],
+   "puntaje": 0.661,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 52,
+   "caja": [
+    1123.8,
+    2387.5,
+    1183.3,
+    2593.4
+   ],
+   "puntaje": 0.683,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 53,
+   "caja": [
+    1187.0,
+    2430.7,
+    1237.3,
+    2601.9
+   ],
+   "puntaje": 0.529,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 54,
+   "caja": [
+    1244.9,
+    2425.7,
+    1302.0,
+    2601.5
+   ],
+   "puntaje": 0.599,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 55,
+   "caja": [
+    1304.4,
+    2479.6,
+    1377.1,
+    2608.9
+   ],
+   "puntaje": 0.686,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 56,
+   "caja": [
+    1334.5,
+    2419.5,
+    1436.6,
+    2605.9
+   ],
+   "puntaje": 0.309,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 57,
+   "caja": [
+    1382.1,
+    2499.6,
+    1439.9,
+    2608.5
+   ],
+   "puntaje": 0.34,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 58,
+   "caja": [
+    1440.3,
+    2444.1,
+    1716.4,
+    2522.8
+   ],
+   "puntaje": 0.734,
+   "textos": [
+    "SENSITIVE",
+    "DRIGINAL"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 59,
+   "caja": [
+    1447.1,
+    2529.2,
+    1716.6,
+    2601.1
+   ],
+   "puntaje": 0.72,
+   "textos": [
+    "Colgate",
+    "SENSITIVE",
+    "ORIGINALO"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 60,
+   "caja": [
+    1719.5,
+    2531.7,
+    2025.0,
+    2601.4
+   ],
+   "puntaje": 0.727,
+   "textos": [
+    "Colgate",
+    "SENSITIVE"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 61,
+   "caja": [
+    1723.6,
+    2456.5,
+    2028.9,
+    2528.4
+   ],
+   "puntaje": 0.773,
+   "textos": [
+    "Colgate'",
+    "SENSITIVE"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 62,
+   "caja": [
+    99.7,
+    2634.8,
+    159.4,
+    2799.2
+   ],
+   "puntaje": 0.305,
+   "textos": [
+    "Colgate"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 63,
+   "caja": [
+    162.5,
+    2802.9,
+    408.5,
+    2857.5
+   ],
+   "puntaje": 0.655,
+   "textos": [
+    "Colgate'"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 64,
+   "caja": [
+    162.5,
+    2743.2,
+    409.4,
+    2800.9
+   ],
+   "puntaje": 0.684,
+   "textos": [
+    "Colgate"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 65,
+   "caja": [
+    415.4,
+    2733.7,
+    718.5,
+    2795.2
+   ],
+   "puntaje": 0.76,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 66,
+   "caja": [
+    416.9,
+    2798.6,
+    720.0,
+    2857.9
+   ],
+   "puntaje": 0.611,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 67,
+   "caja": [
+    415.1,
+    2660.7,
+    723.5,
+    2729.2
+   ],
+   "puntaje": 0.746,
+   "textos": [
+    "ALDENT"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 68,
+   "caja": [
+    711.7,
+    2802.9,
+    777.9,
+    2860.9
+   ],
+   "puntaje": 0.437,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 69,
+   "caja": [
+    777.7,
+    2723.2,
+    955.7,
+    2765.8
+   ],
+   "puntaje": 0.631,
+   "textos": [
+    "Colgate"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 70,
+   "caja": [
+    780.9,
+    2815.4,
+    955.8,
+    2862.7
+   ],
+   "puntaje": 0.623,
+   "textos": [
+    "Colgate"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 71,
+   "caja": [
+    783.4,
+    2771.3,
+    955.6,
+    2813.8
+   ],
+   "puntaje": 0.574,
+   "textos": [
+    "Colgate"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 72,
+   "caja": [
+    961.7,
+    2811.7,
+    1246.2,
+    2863.0
+   ],
+   "puntaje": 0.619,
+   "textos": [
+    "Colgate",
+    "25"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 73,
+   "caja": [
+    962.8,
+    2710.2,
+    1251.2,
+    2760.1
+   ],
+   "puntaje": 0.647,
+   "textos": [
+    "Colgate'"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 74,
+   "caja": [
+    962.1,
+    2762.9,
+    1252.4,
+    2809.5
+   ],
+   "puntaje": 0.641,
+   "textos": [
+    "Colgate'"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 75,
+   "caja": [
+    1256.6,
+    2792.7,
+    1531.3,
+    2853.3
+   ],
+   "puntaje": 0.606,
+   "textos": [
+    "Colgate'"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 76,
+   "caja": [
+    1539.8,
+    2703.0,
+    1875.0,
+    2780.7
+   ],
+   "puntaje": 0.793,
+   "textos": [
+    "Colgate'"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 77,
+   "caja": [
+    1546.5,
+    2785.7,
+    1874.8,
+    2857.0
+   ],
+   "puntaje": 0.753,
+   "textos": [
+    "Colgate'"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 78,
+   "caja": [
+    1877.8,
+    2785.7,
+    2202.5,
+    2860.1
+   ],
+   "puntaje": 0.728,
+   "textos": [
+    "Colgate'"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 79,
+   "caja": [
+    1882.3,
+    2704.7,
+    2203.9,
+    2780.7
+   ],
+   "puntaje": 0.781,
+   "textos": [
+    "Colgate"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 80,
+   "caja": [
+    96.1,
+    2877.8,
+    374.4,
+    3154.4
+   ],
+   "puntaje": 0.705,
+   "textos": [
+    "AUXI",
+    "F"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 81,
+   "caja": [
+    387.0,
+    2932.6,
+    857.1,
+    3164.0
+   ],
+   "puntaje": 0.656,
+   "textos": [
+    "Advane",
+    "山"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 82,
+   "caja": [
+    860.5,
+    2896.8,
+    1044.4,
+    3169.6
+   ],
+   "puntaje": 0.704,
+   "textos": [
+    "Advane",
+    "TOHRLAIA"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 83,
+   "caja": [
+    1052.6,
+    2972.0,
+    1217.8,
+    3168.6
+   ],
+   "puntaje": 0.661,
+   "textos": [
+    "CABESTRILLO",
+    "XS)"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 84,
+   "caja": [
+    1228.0,
+    2969.5,
+    1399.0,
+    3166.7
+   ],
+   "puntaje": 0.712,
+   "textos": [
+    "CABESTRILLO",
+    "M"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 85,
+   "caja": [
+    1408.9,
+    2974.7,
+    1583.7,
+    3172.8
+   ],
+   "puntaje": 0.684,
+   "textos": [
+    "CABESTRILLO"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 86,
+   "caja": [
+    1598.2,
+    3050.5,
+    1917.9,
+    3174.8
+   ],
+   "puntaje": 0.796,
+   "textos": [
+    "InhaloCamara",
+    "PEDLATIL"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 87,
+   "caja": [
+    1926.1,
+    3049.4,
+    2210.0,
+    3176.4
+   ],
+   "puntaje": 0.784,
+   "textos": [
+    "AeroCama",
+    "ADULTOS"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  }
+ ]
+}

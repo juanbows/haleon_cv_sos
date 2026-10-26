@@ -1,6 +1,6 @@
 # Supabase
 .branches
-.temp
+# .temp se versiona desde el 2026-10-26 (sin secretos: referencia del proyecto, versiones, pooler sin contraseña)
 
 # dotenvx
 .env.keys

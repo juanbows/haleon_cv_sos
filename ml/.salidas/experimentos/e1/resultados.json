@@ -1,0 +1,452 @@
+{
+ "protocolo": "docs/PRUEBAS_MODELO.md §2",
+ "solo_texto": {
+  "cajas_haleon": 341,
+  "con_producto": 164,
+  "producto_correcto": 160,
+  "con_grupo": 25,
+  "grupo_correcto_total": 187,
+  "nh_con_texto_nh": 102,
+  "nh_tomadas_por_haleon": 0,
+  "errores": [
+   "GX→GR",
+   "GX→GR",
+   "N2C→N2",
+   "N2C→N2"
+  ]
+ },
+ "modelos": {
+  "dinov2-s": {
+   "1nn": {
+    "consultas": 338,
+    "sin_galeria": 3,
+    "exactitud_grupo": 0.9231,
+    "exactitud_producto": 0.8746,
+    "exactitud_grupo_cobertura80": 0.9704,
+    "auroc_haleon_vs_nh": 0.9634,
+    "nh_aceptadas_al_95": 0.2254,
+    "errores_pares": 17,
+    "errores_otros": 25,
+    "confusiones": [
+     [
+      "N2C→N2",
+      3
+     ],
+     [
+      "GR→UL",
+      3
+     ],
+     [
+      "SD_SE→SD_RP",
+      2
+     ],
+     [
+      "BB→N2",
+      2
+     ],
+     [
+      "SD_PC→CE",
+      2
+     ],
+     [
+      "SD_RA→GR",
+      2
+     ],
+     [
+      "SD_RP→SD_SE",
+      2
+     ],
+     [
+      "GX→MX",
+      2
+     ],
+     [
+      "GX→GR",
+      2
+     ],
+     [
+      "N2C→FE",
+      1
+     ],
+     [
+      "CE→CA",
+      1
+     ],
+     [
+      "MX→UL",
+      1
+     ],
+     [
+      "SD_PC→GR",
+      1
+     ],
+     [
+      "SD_RP→CE",
+      1
+     ],
+     [
+      "SD_RA→SD_SE",
+      1
+     ]
+    ]
+   },
+   "prototipo": {
+    "consultas": 338,
+    "sin_galeria": 3,
+    "exactitud_grupo": 0.9172,
+    "exactitud_producto": 0.8567,
+    "exactitud_grupo_cobertura80": 0.9667,
+    "auroc_haleon_vs_nh": 0.9634,
+    "nh_aceptadas_al_95": 0.2254,
+    "errores_pares": 20,
+    "errores_otros": 28,
+    "confusiones": [
+     [
+      "SD_RA→SD_RP",
+      3
+     ],
+     [
+      "GX→GR",
+      3
+     ],
+     [
+      "SD_SE→SD_RP",
+      2
+     ],
+     [
+      "CE→CA",
+      2
+     ],
+     [
+      "N2C→N2",
+      2
+     ],
+     [
+      "N2→N2C",
+      2
+     ],
+     [
+      "SD_RA→SD_SE",
+      2
+     ],
+     [
+      "SD_RP→SD_SE",
+      2
+     ],
+     [
+      "CE→AG",
+      2
+     ],
+     [
+      "BB→N2",
+      1
+     ],
+     [
+      "N2C→FE",
+      1
+     ],
+     [
+      "DG→AV",
+      1
+     ],
+     [
+      "RA→AG",
+      1
+     ],
+     [
+      "SD_PC→AT",
+      1
+     ],
+     [
+      "SD_PC→GX",
+      1
+     ]
+    ]
+   },
+   "1nn_texto": {
+    "consultas": 338,
+    "sin_galeria": 3,
+    "exactitud_grupo": 0.9615,
+    "exactitud_producto": 0.9134,
+    "exactitud_grupo_cobertura80": 0.9889,
+    "auroc_haleon_vs_nh": 0.9708,
+    "nh_aceptadas_al_95": 0.1768,
+    "errores_pares": 19,
+    "errores_otros": 10,
+    "confusiones": [
+     [
+      "GX→GR",
+      3
+     ],
+     [
+      "N2C→N2",
+      3
+     ],
+     [
+      "SD_SE→SD_RP",
+      2
+     ],
+     [
+      "BB→N2",
+      2
+     ],
+     [
+      "SD_PC→SD_RP",
+      2
+     ],
+     [
+      "SD_RP→SD_SE",
+      2
+     ],
+     [
+      "N2C→FE",
+      1
+     ],
+     [
+      "MX→UL",
+      1
+     ],
+     [
+      "SD_RA→SD_RP",
+      1
+     ],
+     [
+      "SD_RA→GR",
+      1
+     ],
+     [
+      "SD_RA→SD_SE",
+      1
+     ],
+     [
+      "SD_PC→CE",
+      1
+     ],
+     [
+      "GR→UL",
+      1
+     ],
+     [
+      "GX→AT",
+      1
+     ],
+     [
+      "GX→MX",
+      1
+     ]
+    ]
+   },
+   "1nn_k1": {
+    "exactitud_grupo": 0.755,
+    "exactitud_producto": 0.6078,
+    "exactitud_grupo_cobertura80": 0.8156
+   },
+   "1nn_k3": {
+    "exactitud_grupo": 0.8509,
+    "exactitud_producto": 0.7534,
+    "exactitud_grupo_cobertura80": 0.9074
+   },
+   "1nn_k5": {
+    "exactitud_grupo": 0.8728,
+    "exactitud_producto": 0.7958,
+    "exactitud_grupo_cobertura80": 0.9244
+   }
+  },
+  "siglip2-b": {
+   "1nn": {
+    "consultas": 338,
+    "sin_galeria": 3,
+    "exactitud_grupo": 0.9852,
+    "exactitud_producto": 0.9522,
+    "exactitud_grupo_cobertura80": 0.9963,
+    "auroc_haleon_vs_nh": 0.992,
+    "nh_aceptadas_al_95": 0.0234,
+    "errores_pares": 10,
+    "errores_otros": 6,
+    "confusiones": [
+     [
+      "N2C→N2",
+      3
+     ],
+     [
+      "DG→GM",
+      2
+     ],
+     [
+      "CE→GX",
+      2
+     ],
+     [
+      "GX→UL",
+      1
+     ],
+     [
+      "EC→GX",
+      1
+     ],
+     [
+      "N2→N7",
+      1
+     ],
+     [
+      "SD_PC→SD_RP",
+      1
+     ],
+     [
+      "GX→CE",
+      1
+     ],
+     [
+      "SD_PC→SD_RA",
+      1
+     ],
+     [
+      "SD_RP→SD_RA",
+      1
+     ],
+     [
+      "N2→N2C",
+      1
+     ],
+     [
+      "TD_TP→TD_LU",
+      1
+     ]
+    ]
+   },
+   "prototipo": {
+    "consultas": 338,
+    "sin_galeria": 3,
+    "exactitud_grupo": 0.9852,
+    "exactitud_producto": 0.9493,
+    "exactitud_grupo_cobertura80": 1.0,
+    "auroc_haleon_vs_nh": 0.992,
+    "nh_aceptadas_al_95": 0.0234,
+    "errores_pares": 11,
+    "errores_otros": 6,
+    "confusiones": [
+     [
+      "N2→N2C",
+      4
+     ],
+     [
+      "N2C→N2",
+      2
+     ],
+     [
+      "DG→GM",
+      2
+     ],
+     [
+      "CE→CG_CR",
+      2
+     ],
+     [
+      "EC→GX",
+      1
+     ],
+     [
+      "SD_PC→SD_RP",
+      1
+     ],
+     [
+      "GX→CE",
+      1
+     ],
+     [
+      "SD_PC→SD_RA",
+      1
+     ],
+     [
+      "SD_RP→SD_RA",
+      1
+     ],
+     [
+      "BB→CG_CR",
+      1
+     ],
+     [
+      "TD_TP→TD_LU",
+      1
+     ]
+    ]
+   },
+   "1nn_texto": {
+    "consultas": 338,
+    "sin_galeria": 3,
+    "exactitud_grupo": 0.9793,
+    "exactitud_producto": 0.9463,
+    "exactitud_grupo_cobertura80": 0.9889,
+    "auroc_haleon_vs_nh": 0.9928,
+    "nh_aceptadas_al_95": 0.0206,
+    "errores_pares": 12,
+    "errores_otros": 6,
+    "confusiones": [
+     [
+      "N2C→N2",
+      4
+     ],
+     [
+      "DG→GM",
+      2
+     ],
+     [
+      "GX→GR",
+      2
+     ],
+     [
+      "CE→GX",
+      2
+     ],
+     [
+      "GX→UL",
+      1
+     ],
+     [
+      "EC→GX",
+      1
+     ],
+     [
+      "N2→N7",
+      1
+     ],
+     [
+      "SD_PC→SD_RP",
+      1
+     ],
+     [
+      "GX→CE",
+      1
+     ],
+     [
+      "SD_PC→SD_RA",
+      1
+     ],
+     [
+      "SD_RP→SD_RA",
+      1
+     ],
+     [
+      "TD_TP→TD_LU",
+      1
+     ]
+    ]
+   },
+   "1nn_k1": {
+    "exactitud_grupo": 0.9479,
+    "exactitud_producto": 0.8388,
+    "exactitud_grupo_cobertura80": 0.9904
+   },
+   "1nn_k3": {
+    "exactitud_grupo": 0.9804,
+    "exactitud_producto": 0.9146,
+    "exactitud_grupo_cobertura80": 0.9956
+   },
+   "1nn_k5": {
+    "exactitud_grupo": 0.984,
+    "exactitud_producto": 0.9325,
+    "exactitud_grupo_cobertura80": 0.9978
+   }
+  }
+ }
+}

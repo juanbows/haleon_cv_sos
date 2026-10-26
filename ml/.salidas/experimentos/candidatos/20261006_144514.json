@@ -1,0 +1,1306 @@
+{
+ "foto": "20261006_144514",
+ "visita": "V14",
+ "ancho": 3060,
+ "alto": 4080,
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    2983.8,
+    15.0,
+    3058.4,
+    227.8
+   ],
+   "puntaje": 0.381,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 2,
+   "caja": [
+    66.6,
+    275.9,
+    264.6,
+    786.8
+   ],
+   "puntaje": 0.323,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 3,
+   "caja": [
+    2737.8,
+    466.7,
+    2822.7,
+    648.9
+   ],
+   "puntaje": 0.607,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 4,
+   "caja": [
+    2823.8,
+    470.4,
+    2907.1,
+    656.3
+   ],
+   "puntaje": 0.659,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 5,
+   "caja": [
+    2909.0,
+    476.5,
+    2987.8,
+    659.8
+   ],
+   "puntaje": 0.615,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 6,
+   "caja": [
+    2992.0,
+    486.5,
+    3059.7,
+    664.2
+   ],
+   "puntaje": 0.622,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 7,
+   "caja": [
+    1006.1,
+    628.2,
+    1313.9,
+    1147.6
+   ],
+   "puntaje": 0.7,
+   "textos": [
+    "Rapida",
+    "accion",
+    "Avanzado"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 8,
+   "caja": [
+    2600.9,
+    758.6,
+    2644.8,
+    830.2
+   ],
+   "puntaje": 0.367,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 9,
+   "caja": [
+    2647.9,
+    762.1,
+    2674.9,
+    834.1
+   ],
+   "puntaje": 0.338,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 10,
+   "caja": [
+    2676.6,
+    765.4,
+    2702.9,
+    835.9
+   ],
+   "puntaje": 0.314,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 11,
+   "caja": [
+    2712.7,
+    779.5,
+    2743.1,
+    838.0
+   ],
+   "puntaje": 0.385,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 12,
+   "caja": [
+    2748.2,
+    754.8,
+    2779.0,
+    839.9
+   ],
+   "puntaje": 0.441,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 13,
+   "caja": [
+    2780.6,
+    769.0,
+    2808.6,
+    841.9
+   ],
+   "puntaje": 0.422,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 14,
+   "caja": [
+    2873.1,
+    821.2,
+    2898.1,
+    846.9
+   ],
+   "puntaje": 0.379,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 15,
+   "caja": [
+    2874.7,
+    792.6,
+    2900.2,
+    819.7
+   ],
+   "puntaje": 0.388,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 16,
+   "caja": [
+    2899.5,
+    822.6,
+    2927.0,
+    848.3
+   ],
+   "puntaje": 0.386,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 17,
+   "caja": [
+    2902.2,
+    793.6,
+    2929.2,
+    820.4
+   ],
+   "puntaje": 0.411,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 18,
+   "caja": [
+    2606.1,
+    939.1,
+    2643.3,
+    1014.4
+   ],
+   "puntaje": 0.303,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 19,
+   "caja": [
+    2609.4,
+    1051.5,
+    2651.9,
+    1101.6
+   ],
+   "puntaje": 0.363,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 20,
+   "caja": [
+    2647.3,
+    940.6,
+    2694.7,
+    1019.3
+   ],
+   "puntaje": 0.487,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 21,
+   "caja": [
+    2697.8,
+    936.0,
+    2733.2,
+    1023.4
+   ],
+   "puntaje": 0.439,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 22,
+   "caja": [
+    2737.5,
+    946.6,
+    2790.1,
+    1026.8
+   ],
+   "puntaje": 0.396,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 23,
+   "caja": [
+    2794.4,
+    947.9,
+    2845.6,
+    1031.5
+   ],
+   "puntaje": 0.415,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 24,
+   "caja": [
+    2894.9,
+    952.2,
+    2932.2,
+    1038.9
+   ],
+   "puntaje": 0.383,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 25,
+   "caja": [
+    2937.1,
+    970.9,
+    2965.9,
+    1042.7
+   ],
+   "puntaje": 0.464,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 26,
+   "caja": [
+    2969.4,
+    973.6,
+    3002.3,
+    1045.2
+   ],
+   "puntaje": 0.318,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 27,
+   "caja": [
+    2544.1,
+    1112.0,
+    2578.8,
+    1191.8
+   ],
+   "puntaje": 0.433,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 28,
+   "caja": [
+    2582.2,
+    1114.6,
+    2617.3,
+    1193.5
+   ],
+   "puntaje": 0.463,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 29,
+   "caja": [
+    2624.4,
+    1126.0,
+    2670.8,
+    1198.6
+   ],
+   "puntaje": 0.614,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 30,
+   "caja": [
+    2675.4,
+    1121.2,
+    2708.4,
+    1202.6
+   ],
+   "puntaje": 0.585,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 31,
+   "caja": [
+    2712.2,
+    1123.1,
+    2742.3,
+    1204.9
+   ],
+   "puntaje": 0.584,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 32,
+   "caja": [
+    2746.2,
+    1139.1,
+    2771.4,
+    1207.3
+   ],
+   "puntaje": 0.47,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 33,
+   "caja": [
+    2774.0,
+    1140.2,
+    2801.3,
+    1210.0
+   ],
+   "puntaje": 0.43,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 34,
+   "caja": [
+    1006.3,
+    1153.9,
+    1296.2,
+    1618.2
+   ],
+   "puntaje": 0.823,
+   "textos": [
+    "Rapida",
+    "accion",
+    "opezueny"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 35,
+   "caja": [
+    1308.2,
+    1156.9,
+    1589.5,
+    1626.0
+   ],
+   "puntaje": 0.67,
+   "textos": [
+    "dolex",
+    "Rapida",
+    "accion",
+    "Avanzado",
+    "200"
+   ],
+   "propuesta": "RA",
+   "razon": "Dolex + Rápida acción (también puede decir Avanzado)"
+  },
+  {
+   "n": 36,
+   "caja": [
+    1312.4,
+    1157.0,
+    1596.7,
+    1395.6
+   ],
+   "puntaje": 0.421,
+   "textos": [
+    "dolex"
+   ],
+   "propuesta": null,
+   "razon": "Dolex sin variante legible"
+  },
+  {
+   "n": 37,
+   "caja": [
+    1604.7,
+    1204.7,
+    1849.8,
+    1407.2
+   ],
+   "puntaje": 0.848,
+   "textos": [
+    "dolex",
+    "15o",
+    "Avanzado"
+   ],
+   "propuesta": "AV",
+   "razon": "Dolex + Avanzado sin Rápida acción"
+  },
+  {
+   "n": 38,
+   "caja": [
+    1870.6,
+    1138.9,
+    2087.8,
+    1406.7
+   ],
+   "puntaje": 0.843,
+   "textos": [
+    "dolex",
+    "Forte'"
+   ],
+   "propuesta": "FO",
+   "razon": "Dolex + Forte"
+  },
+  {
+   "n": 39,
+   "caja": [
+    2093.9,
+    1155.1,
+    2294.0,
+    1410.4
+   ],
+   "puntaje": 0.762,
+   "textos": [
+    "dolex",
+    "Forte'"
+   ],
+   "propuesta": "FO",
+   "razon": "Dolex + Forte"
+  },
+  {
+   "n": 40,
+   "caja": [
+    2575.3,
+    1305.0,
+    2598.4,
+    1370.5
+   ],
+   "puntaje": 0.302,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 41,
+   "caja": [
+    2600.0,
+    1306.1,
+    2623.1,
+    1372.4
+   ],
+   "puntaje": 0.326,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 42,
+   "caja": [
+    1306.5,
+    1407.2,
+    1578.8,
+    1629.4
+   ],
+   "puntaje": 0.587,
+   "textos": [
+    "Rapida",
+    "accion",
+    "Avanzado",
+    "200"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 43,
+   "caja": [
+    1590.7,
+    1418.1,
+    1856.3,
+    1641.9
+   ],
+   "puntaje": 0.827,
+   "textos": [
+    "dolex",
+    "ActivGEL"
+   ],
+   "propuesta": "AG",
+   "razon": "Dolex + ActivGel"
+  },
+  {
+   "n": 44,
+   "caja": [
+    1869.1,
+    1419.3,
+    2063.4,
+    1659.9
+   ],
+   "puntaje": 0.812,
+   "textos": [
+    "dolex",
+    "Forte'"
+   ],
+   "propuesta": "FO",
+   "razon": "Dolex + Forte"
+  },
+  {
+   "n": 45,
+   "caja": [
+    2071.5,
+    1425.9,
+    2264.2,
+    1661.4
+   ],
+   "puntaje": 0.716,
+   "textos": [
+    "dolex",
+    "Forte\""
+   ],
+   "propuesta": "FO",
+   "razon": "Dolex + Forte"
+  },
+  {
+   "n": 46,
+   "caja": [
+    2405.3,
+    1642.5,
+    2491.0,
+    1694.2
+   ],
+   "puntaje": 0.468,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 47,
+   "caja": [
+    2495.6,
+    1622.9,
+    2532.7,
+    1699.1
+   ],
+   "puntaje": 0.386,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 48,
+   "caja": [
+    2535.1,
+    1681.0,
+    2592.8,
+    1705.0
+   ],
+   "puntaje": 0.329,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 49,
+   "caja": [
+    2538.0,
+    1658.7,
+    2596.5,
+    1680.1
+   ],
+   "puntaje": 0.306,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 50,
+   "caja": [
+    2835.7,
+    1680.6,
+    2889.2,
+    1740.9
+   ],
+   "puntaje": 0.368,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 51,
+   "caja": [
+    0.2,
+    1824.9,
+    79.2,
+    2067.9
+   ],
+   "puntaje": 0.431,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 52,
+   "caja": [
+    991.8,
+    1815.1,
+    1333.9,
+    2031.2
+   ],
+   "puntaje": 0.83,
+   "textos": [
+    "Advil",
+    "ULTRA·",
+    "severo"
+   ],
+   "propuesta": "UL",
+   "razon": "Advil + Ultra"
+  },
+  {
+   "n": 53,
+   "caja": [
+    1364.3,
+    1885.4,
+    1615.8,
+    2075.8
+   ],
+   "puntaje": 0.84,
+   "textos": [
+    "Advil"
+   ],
+   "propuesta": null,
+   "razon": "Advil sin variante legible"
+  },
+  {
+   "n": 54,
+   "caja": [
+    1627.8,
+    1900.0,
+    1872.0,
+    2089.8
+   ],
+   "puntaje": 0.815,
+   "textos": [
+    "Advil"
+   ],
+   "propuesta": null,
+   "razon": "Advil sin variante legible"
+  },
+  {
+   "n": 55,
+   "caja": [
+    1926.5,
+    1854.9,
+    2218.5,
+    2090.7
+   ],
+   "puntaje": 0.717,
+   "textos": [
+    "Advil",
+    "FEM"
+   ],
+   "propuesta": "FE",
+   "razon": "Advil + Fem"
+  },
+  {
+   "n": 56,
+   "caja": [
+    988.7,
+    2043.1,
+    1321.1,
+    2245.6
+   ],
+   "puntaje": 0.84,
+   "textos": [
+    "LAPV",
+    "ULTRR"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 57,
+   "caja": [
+    1354.0,
+    2083.7,
+    1602.9,
+    2261.7
+   ],
+   "puntaje": 0.825,
+   "textos": [
+    "Advil",
+    "SURLOR"
+   ],
+   "propuesta": null,
+   "razon": "Advil sin variante legible"
+  },
+  {
+   "n": 58,
+   "caja": [
+    1616.2,
+    2099.6,
+    1860.1,
+    2275.2
+   ],
+   "puntaje": 0.836,
+   "textos": [
+    "Advil",
+    "SUALOA"
+   ],
+   "propuesta": null,
+   "razon": "Advil sin variante legible"
+  },
+  {
+   "n": 59,
+   "caja": [
+    1890.0,
+    2102.6,
+    2227.5,
+    2292.3
+   ],
+   "puntaje": 0.794,
+   "textos": [
+    "Advil",
+    "MRX"
+   ],
+   "propuesta": null,
+   "razon": "Advil sin variante legible"
+  },
+  {
+   "n": 60,
+   "caja": [
+    992.6,
+    2366.0,
+    1327.1,
+    2455.2
+   ],
+   "puntaje": 0.497,
+   "textos": [
+    "Adviil"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 61,
+   "caja": [
+    1326.8,
+    2372.0,
+    1600.5,
+    2441.5
+   ],
+   "puntaje": 0.584,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 62,
+   "caja": [
+    516.6,
+    2320.5,
+    743.9,
+    2809.2
+   ],
+   "puntaje": 0.812,
+   "textos": [
+    "GRIPA",
+    "dolex"
+   ],
+   "propuesta": "G:antigripales",
+   "razon": "Dolex Gripa: GM o DG según el tamaño"
+  },
+  {
+   "n": 63,
+   "caja": [
+    753.0,
+    2338.7,
+    972.0,
+    2815.2
+   ],
+   "puntaje": 0.832,
+   "textos": [
+    "GRIPA",
+    "SS"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 64,
+   "caja": [
+    989.2,
+    2454.0,
+    1306.3,
+    2638.6
+   ],
+   "puntaje": 0.821,
+   "textos": [
+    "Advil",
+    "GRIPAO",
+    "xewonpnnw"
+   ],
+   "propuesta": "GR",
+   "razon": "Advil + Gripa sin Max"
+  },
+  {
+   "n": 65,
+   "caja": [
+    1328.7,
+    2443.5,
+    1614.0,
+    2542.1
+   ],
+   "puntaje": 0.702,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 66,
+   "caja": [
+    1323.3,
+    2539.6,
+    1619.5,
+    2689.0
+   ],
+   "puntaje": 0.83,
+   "textos": [
+    "Advil",
+    "GRIPAMAX",
+    "三"
+   ],
+   "propuesta": "GX",
+   "razon": "Advil + Gripa Max"
+  },
+  {
+   "n": 67,
+   "caja": [
+    1624.1,
+    2478.0,
+    1910.4,
+    2554.4
+   ],
+   "puntaje": 0.615,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 68,
+   "caja": [
+    1625.5,
+    2552.1,
+    1910.8,
+    2702.3
+   ],
+   "puntaje": 0.804,
+   "textos": [
+    "Advil",
+    "GRIPAMAX"
+   ],
+   "propuesta": "GX",
+   "razon": "Advil + Gripa Max"
+  },
+  {
+   "n": 69,
+   "caja": [
+    1919.0,
+    2559.8,
+    2142.6,
+    2718.9
+   ],
+   "puntaje": 0.753,
+   "textos": [
+    "AdviTabs",
+    "SARGANTE"
+   ],
+   "propuesta": "AT",
+   "razon": "AdviTabs"
+  },
+  {
+   "n": 70,
+   "caja": [
+    984.2,
+    2649.2,
+    1297.8,
+    2826.4
+   ],
+   "puntaje": 0.824,
+   "textos": [
+    "GRIPA",
+    "CD",
+    "Malisfntonas"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 71,
+   "caja": [
+    1310.7,
+    2700.6,
+    1592.8,
+    2837.1
+   ],
+   "puntaje": 0.804,
+   "textos": [
+    "Advil",
+    "GRIPAMAX"
+   ],
+   "propuesta": "GX",
+   "razon": "Advil + Gripa Max"
+  },
+  {
+   "n": 72,
+   "caja": [
+    1605.4,
+    2710.9,
+    1893.6,
+    2851.1
+   ],
+   "puntaje": 0.823,
+   "textos": [
+    "Advil",
+    "GRIPAMAX",
+    "40"
+   ],
+   "propuesta": "GX",
+   "razon": "Advil + Gripa Max"
+  },
+  {
+   "n": 73,
+   "caja": [
+    1905.2,
+    2728.3,
+    2122.5,
+    2868.8
+   ],
+   "puntaje": 0.798,
+   "textos": [
+    "AdviTabs"
+   ],
+   "propuesta": "AT",
+   "razon": "AdviTabs"
+  },
+  {
+   "n": 74,
+   "caja": [
+    936.4,
+    2970.6,
+    1088.1,
+    3031.2
+   ],
+   "puntaje": 0.351,
+   "textos": [
+    "Advil",
+    "CAldr"
+   ],
+   "propuesta": null,
+   "razon": "Advil sin variante legible"
+  },
+  {
+   "n": 75,
+   "caja": [
+    332.2,
+    2998.6,
+    494.2,
+    3525.1
+   ],
+   "puntaje": 0.707,
+   "textos": [
+    "DRASO"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 76,
+   "caja": [
+    516.1,
+    3029.0,
+    648.6,
+    3294.2
+   ],
+   "puntaje": 0.756,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 77,
+   "caja": [
+    656.7,
+    3042.9,
+    778.7,
+    3295.1
+   ],
+   "puntaje": 0.761,
+   "textos": [
+    "dolex"
+   ],
+   "propuesta": null,
+   "razon": "Dolex sin variante legible"
+  },
+  {
+   "n": 78,
+   "caja": [
+    785.3,
+    2992.3,
+    919.3,
+    3299.5
+   ],
+   "puntaje": 0.821,
+   "textos": [
+    "dolex",
+    "SOUIN"
+   ],
+   "propuesta": null,
+   "razon": "Dolex sin variante legible"
+  },
+  {
+   "n": 79,
+   "caja": [
+    929.2,
+    3020.0,
+    1075.6,
+    3306.6
+   ],
+   "puntaje": 0.799,
+   "textos": [
+    "Advil",
+    "Children",
+    "FIELRE",
+    "8"
+   ],
+   "propuesta": "CH",
+   "razon": "Advil + Children"
+  },
+  {
+   "n": 80,
+   "caja": [
+    1083.8,
+    3034.2,
+    1232.8,
+    3307.5
+   ],
+   "puntaje": 0.786,
+   "textos": [
+    "Advil",
+    "Children",
+    "FLERE",
+    "8"
+   ],
+   "propuesta": "CH",
+   "razon": "Advil + Children"
+  },
+  {
+   "n": 81,
+   "caja": [
+    1244.8,
+    2920.6,
+    1366.8,
+    3305.5
+   ],
+   "puntaje": 0.804,
+   "textos": [
+    "福",
+    "SCOTT"
+   ],
+   "propuesta": "SC",
+   "razon": "Scott"
+  },
+  {
+   "n": 82,
+   "caja": [
+    1373.9,
+    2926.5,
+    1501.8,
+    3304.3
+   ],
+   "puntaje": 0.81,
+   "textos": [
+    "SCOTT"
+   ],
+   "propuesta": "SC",
+   "razon": "Scott"
+  },
+  {
+   "n": 83,
+   "caja": [
+    1510.7,
+    2935.1,
+    1633.5,
+    3303.8
+   ],
+   "puntaje": 0.793,
+   "textos": [
+    "SCOTT"
+   ],
+   "propuesta": "SC",
+   "razon": "Scott"
+  },
+  {
+   "n": 84,
+   "caja": [
+    1643.5,
+    3045.1,
+    1855.6,
+    3141.1
+   ],
+   "puntaje": 0.307,
+   "textos": [
+    "28"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 85,
+   "caja": [
+    1642.1,
+    3207.5,
+    1861.2,
+    3320.3
+   ],
+   "puntaje": 0.503,
+   "textos": [
+    "Centrum",
+    "ADVANCE"
+   ],
+   "propuesta": "CE",
+   "razon": "Centrum"
+  },
+  {
+   "n": 86,
+   "caja": [
+    1644.9,
+    3061.3,
+    1861.0,
+    3322.5
+   ],
+   "puntaje": 0.402,
+   "textos": [
+    "28",
+    "Centrum",
+    "ADVANCE"
+   ],
+   "propuesta": "CE",
+   "razon": "Centrum"
+  },
+  {
+   "n": 87,
+   "caja": [
+    1873.1,
+    3114.5,
+    1998.0,
+    3327.5
+   ],
+   "puntaje": 0.767,
+   "textos": [
+    "Centrum",
+    "WOMENSO+",
+    "0000"
+   ],
+   "propuesta": "CE",
+   "razon": "Centrum"
+  },
+  {
+   "n": 88,
+   "caja": [
+    2007.4,
+    3119.1,
+    2129.4,
+    3331.3
+   ],
+   "puntaje": 0.774,
+   "textos": [
+    "Centrum",
+    "WOMEN"
+   ],
+   "propuesta": "CE",
+   "razon": "Centrum"
+  },
+  {
+   "n": 89,
+   "caja": [
+    103.1,
+    3110.5,
+    317.3,
+    3667.7
+   ],
+   "puntaje": 0.738,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  }
+ ]
+}

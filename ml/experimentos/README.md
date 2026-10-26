@@ -37,4 +37,4 @@ ml/.venv/bin/python ml/experimentos/e6b_zona.py               # E6b (conteo dent
 - **`UNK`**: no identificable.
 - **`X`**: no es producto o la caja está mal hecha.
 
-Las etiquetas viven en `datos/etiquetas/` (versionado: el repositorio es privado). Las salidas regenerables viven en `ml/.salidas/experimentos/` (no versionado).
+Las etiquetas viven en `datos/etiquetas/` (versionado: el repositorio es privado). Las salidas viven en `ml/.salidas/experimentos/` y también se versionan desde el 2026-10-26; el índice está en `ml/.salidas/LEEME.md`. La hoja de ruta de mejoras está en `docs/PRUEBAS_MODELO.md` §7.

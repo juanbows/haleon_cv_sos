@@ -1,0 +1,646 @@
+{
+ "foto": "20261006_145815",
+ "visita": "V14",
+ "ancho": 3060,
+ "alto": 4080,
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    1837.6,
+    0.1,
+    2036.9,
+    287.5
+   ],
+   "puntaje": 0.458,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 2,
+   "caja": [
+    2257.0,
+    0.0,
+    2772.3,
+    357.3
+   ],
+   "puntaje": 0.442,
+   "textos": [
+    "rem",
+    "Termoactivo",
+    "Coacyu"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 3,
+   "caja": [
+    186.3,
+    615.2,
+    358.5,
+    1193.3
+   ],
+   "puntaje": 0.722,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 4,
+   "caja": [
+    371.6,
+    707.9,
+    640.9,
+    1220.3
+   ],
+   "puntaje": 0.804,
+   "textos": [
+    "ARAWAK",
+    "Anti-edad",
+    "Acido Hialuronico"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 5,
+   "caja": [
+    653.2,
+    718.7,
+    811.1,
+    1244.4
+   ],
+   "puntaje": 0.763,
+   "textos": [
+    "pili",
+    "ACIDO",
+    "GLICOUICO",
+    "Serumvacal",
+    "37000"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 6,
+   "caja": [
+    820.4,
+    738.0,
+    976.9,
+    1256.8
+   ],
+   "puntaje": 0.75,
+   "textos": [
+    "Pili",
+    "HIALURONICO",
+    "hEINOL+",
+    "SermFacial"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 7,
+   "caja": [
+    984.3,
+    778.1,
+    1091.7,
+    1269.6
+   ],
+   "puntaje": 0.545,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 8,
+   "caja": [
+    1098.5,
+    788.7,
+    1209.2,
+    1279.8
+   ],
+   "puntaje": 0.599,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 9,
+   "caja": [
+    1219.4,
+    814.4,
+    1435.1,
+    1302.6
+   ],
+   "puntaje": 0.786,
+   "textos": [
+    "Lehit"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 10,
+   "caja": [
+    1445.7,
+    824.2,
+    1658.4,
+    1314.7
+   ],
+   "puntaje": 0.789,
+   "textos": [
+    "Lehit",
+    "Oen"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 11,
+   "caja": [
+    1675.0,
+    886.0,
+    1930.9,
+    1343.8
+   ],
+   "puntaje": 0.716,
+   "textos": [
+    "babaria",
+    "Betinol",
+    "Jabaria",
+    "Retino",
+    "REDUCE"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 12,
+   "caja": [
+    1943.7,
+    901.1,
+    2219.4,
+    1359.0
+   ],
+   "puntaje": 0.719,
+   "textos": [
+    "babarie",
+    "Vitamin",
+    "babarla",
+    "VitaminD"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 13,
+   "caja": [
+    2693.7,
+    786.7,
+    2948.7,
+    1347.5
+   ],
+   "puntaje": 0.626,
+   "textos": [
+    "C",
+    "ANAMAR",
+    "kaloe"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 14,
+   "caja": [
+    1255.5,
+    1349.1,
+    1320.7,
+    1588.7
+   ],
+   "puntaje": 0.323,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 15,
+   "caja": [
+    1322.7,
+    1369.8,
+    1377.4,
+    1610.6
+   ],
+   "puntaje": 0.39,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 16,
+   "caja": [
+    172.2,
+    1568.9,
+    370.1,
+    2199.6
+   ],
+   "puntaje": 0.63,
+   "textos": [
+    "ICOM",
+    "S25000",
+    "dexex",
+    "Gel",
+    "Lubricante",
+    "Intimo.",
+    "Suave.y seguro",
+    "Libre de colorontes",
+    "No grasoso",
+    "50g"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: DEXEX"
+  },
+  {
+   "n": 17,
+   "caja": [
+    382.9,
+    1719.2,
+    519.2,
+    2207.8
+   ],
+   "puntaje": 0.711,
+   "textos": [
+    "1COM",
+    "dexex",
+    "0006",
+    "Lubricante",
+    "15g"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: DEXEX"
+  },
+  {
+   "n": 18,
+   "caja": [
+    894.3,
+    1607.7,
+    1129.2,
+    2211.4
+   ],
+   "puntaje": 0.374,
+   "textos": [
+    "IOM",
+    "dexex",
+    "Gel",
+    "Lubricante",
+    "Intimo",
+    "Suaveyegro"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: DEXEX"
+  },
+  {
+   "n": 19,
+   "caja": [
+    1151.7,
+    1652.2,
+    1402.5,
+    2248.1
+   ],
+   "puntaje": 0.435,
+   "textos": [
+    "Fisiomax",
+    "Calax305obres"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 20,
+   "caja": [
+    1403.5,
+    1963.3,
+    1666.6,
+    2279.8
+   ],
+   "puntaje": 0.331,
+   "textos": [
+    "Lie de Fare",
+    "uSO"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 21,
+   "caja": [
+    1676.4,
+    1962.7,
+    1823.6,
+    2259.5
+   ],
+   "puntaje": 0.322,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 22,
+   "caja": [
+    1843.6,
+    2020.5,
+    1993.3,
+    2257.1
+   ],
+   "puntaje": 0.522,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 23,
+   "caja": [
+    2497.3,
+    1904.7,
+    2848.6,
+    2259.1
+   ],
+   "puntaje": 0.495,
+   "textos": [
+    "MAYOMI"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 24,
+   "caja": [
+    1338.1,
+    2771.2,
+    1528.7,
+    3048.6
+   ],
+   "puntaje": 0.434,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 25,
+   "caja": [
+    1717.7,
+    2447.8,
+    2003.5,
+    3142.3
+   ],
+   "puntaje": 0.301,
+   "textos": [
+    "Colgate'",
+    "Perio",
+    "Gard",
+    "CLORHEXIDINA0.12%",
+    "ENCIAS",
+    "SALUDABLES",
+    "AYUDAAFREVENIR:",
+    "PLACABACTERIANA",
+    "CONDICIONESDEENCIAS'",
+    "MANCHAS*",
+    "HENTAORIOIRAL",
+    "250ml"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: COLGATE"
+  },
+  {
+   "n": 26,
+   "caja": [
+    2007.4,
+    2662.9,
+    2162.3,
+    3136.7
+   ],
+   "puntaje": 0.726,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 27,
+   "caja": [
+    2173.3,
+    2666.2,
+    2370.0,
+    3134.3
+   ],
+   "puntaje": 0.808,
+   "textos": [
+    "Odo"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 28,
+   "caja": [
+    178.7,
+    3499.9,
+    296.1,
+    3979.9
+   ],
+   "puntaje": 0.593,
+   "textos": [
+    "NO"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 29,
+   "caja": [
+    307.7,
+    3338.0,
+    491.6,
+    3965.9
+   ],
+   "puntaje": 0.705,
+   "textos": [
+    "ENSODYNE"
+   ],
+   "propuesta": "G:sensodyne",
+   "razon": "Sensodyne sin variante legible"
+  },
+  {
+   "n": 30,
+   "caja": [
+    505.4,
+    3335.6,
+    859.4,
+    3964.3
+   ],
+   "puntaje": 0.73,
+   "textos": [
+    "SENSODYNE",
+    "SENSODYNE",
+    "ECONO",
+    "PACK",
+    "180g",
+    "ISODYNE"
+   ],
+   "propuesta": "SD_PC",
+   "razon": "Sensodyne + Protección completa o Econo Pack"
+  },
+  {
+   "n": 31,
+   "caja": [
+    874.5,
+    3353.1,
+    1048.9,
+    3938.6
+   ],
+   "puntaje": 0.719,
+   "textos": [
+    "INAGOSNIS",
+    "QDYNE"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 32,
+   "caja": [
+    1059.2,
+    3364.0,
+    1222.8,
+    3944.9
+   ],
+   "puntaje": 0.75,
+   "textos": [
+    "NAIOSNIS",
+    "REPARA",
+    "ODYNE"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 33,
+   "caja": [
+    1235.9,
+    3382.5,
+    1400.4,
+    3952.7
+   ],
+   "puntaje": 0.737,
+   "textos": [
+    "RAPID",
+    "ODYNE"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 34,
+   "caja": [
+    1411.7,
+    3398.9,
+    1570.7,
+    3944.6
+   ],
+   "puntaje": 0.79,
+   "textos": [
+    "RAPIDO",
+    "SODYNE",
+    "LA MEJOR TECNOLOGIA PARA LA SENSIBILIDAD"
+   ],
+   "propuesta": "SD_RA",
+   "razon": "Sensodyne + Rápido / Rapid"
+  },
+  {
+   "n": 35,
+   "caja": [
+    1582.9,
+    3403.3,
+    1742.7,
+    3936.4
+   ],
+   "puntaje": 0.783,
+   "textos": [
+    "&GUM",
+    "ODYNE"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 36,
+   "caja": [
+    1754.0,
+    3507.6,
+    1886.3,
+    3899.3
+   ],
+   "puntaje": 0.727,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 37,
+   "caja": [
+    1902.5,
+    3507.9,
+    2035.4,
+    3898.6
+   ],
+   "puntaje": 0.737,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 38,
+   "caja": [
+    2045.3,
+    3634.6,
+    2160.5,
+    3916.9
+   ],
+   "puntaje": 0.65,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 39,
+   "caja": [
+    2170.6,
+    3627.9,
+    2292.8,
+    3914.5
+   ],
+   "puntaje": 0.675,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 40,
+   "caja": [
+    2312.1,
+    3415.0,
+    2649.0,
+    3898.8
+   ],
+   "puntaje": 0.735,
+   "textos": [
+    "MARCABECOMENDADAPORODONTOLOCOS",
+    "COREGA",
+    "3MINUTOS"
+   ],
+   "propuesta": "CG_TB",
+   "razon": "Corega + Tabs"
+  }
+ ]
+}

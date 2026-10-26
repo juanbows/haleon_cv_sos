@@ -1,0 +1,150 @@
+{
+ "foto": "20261006_144844",
+ "visita": "V14",
+ "ancho": 3060,
+ "alto": 4080,
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    1766.3,
+    0.7,
+    2248.8,
+    252.5
+   ],
+   "puntaje": 0.415,
+   "textos": [
+    "Coordinador(a）progra"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 2,
+   "caja": [
+    2274.0,
+    0.5,
+    2522.4,
+    233.5
+   ],
+   "puntaje": 0.348,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 3,
+   "caja": [
+    321.1,
+    1251.7,
+    424.7,
+    1555.9
+   ],
+   "puntaje": 0.301,
+   "textos": [],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 4,
+   "caja": [
+    1627.0,
+    1460.4,
+    1999.8,
+    1998.7
+   ],
+   "puntaje": 0.634,
+   "textos": [
+    "Tocay",
+    "COND",
+    "SURE"
+   ],
+   "propuesta": null,
+   "razon": "sin texto de marca"
+  },
+  {
+   "n": 5,
+   "caja": [
+    2029.3,
+    1467.0,
+    2402.9,
+    1994.4
+   ],
+   "puntaje": 0.684,
+   "textos": [
+    "Today"
+   ],
+   "propuesta": "G:today",
+   "razon": "Today sin referencia legible"
+  },
+  {
+   "n": 6,
+   "caja": [
+    2431.6,
+    1476.3,
+    2804.7,
+    1981.0
+   ],
+   "puntaje": 0.672,
+   "textos": [
+    "Today",
+    "CONDOMS",
+    "camonte",
+    "PUNTOG"
+   ],
+   "propuesta": "TD_PG",
+   "razon": "Today + puntog"
+  },
+  {
+   "n": 7,
+   "caja": [
+    428.0,
+    1775.6,
+    821.2,
+    2124.9
+   ],
+   "puntaje": 0.674,
+   "textos": [
+    "Piel'",
+    "RESISTENTE",
+    "RESISTENTE",
+    "Piel"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: PIEL"
+  },
+  {
+   "n": 8,
+   "caja": [
+    875.9,
+    1673.5,
+    1195.6,
+    2181.0
+   ],
+   "puntaje": 0.414,
+   "textos": [
+    "Piel'",
+    "Piel'",
+    "SABORES"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: PIEL"
+  },
+  {
+   "n": 9,
+   "caja": [
+    1208.9,
+    1921.0,
+    1526.1,
+    2181.4
+   ],
+   "puntaje": 0.505,
+   "textos": [
+    "dexex",
+    "Retardante"
+   ],
+   "propuesta": "NH",
+   "razon": "marca de la competencia: DEXEX"
+  }
+ ]
+}

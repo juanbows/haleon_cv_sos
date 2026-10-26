@@ -1,0 +1,137 @@
+{
+ "protocolo": "docs/PRUEBAS_MODELO.md §5",
+ "desglose": {
+  "omitidas_por_detector": 9,
+  "haleon_rechazadas": 10,
+  "haleon_grupo_equivocado": 2,
+  "nh_aceptadas": 37,
+  "x_aceptadas": 3,
+  "unk_aceptadas": 10,
+  "aceptadas": 362,
+  "en_duda": 94,
+  "errores_atrapados_por_duda": 34,
+  "errores_sin_atrapar": 8
+ },
+ "automatico": {
+  "celdas": 98,
+  "exactas": 70,
+  "pct_exactas": 0.7143,
+  "error_absoluto_medio": 0.5,
+  "dictamen_coincide": 0.9378,
+  "dictamen_comparaciones": 370,
+  "peores": [
+   "20261002_123940 centrum: verdad 0, cadena 11",
+   "20261008_144049 centrum: verdad 7, cadena 11",
+   "20261006_082435 centrum: verdad 3, cadena 0",
+   "20261006_144514 centrum: verdad 5, cadena 7",
+   "20261005_130337 antigripales: verdad 2, cadena 0",
+   "20261008_144049 gripa-max: verdad 4, cadena 6",
+   "20261006_082435 gripa-max: verdad 0, cadena 2",
+   "20261002_123940 scott: verdad 0, cadena 2",
+   "20261006_144514 gripa-max: verdad 7, cadena 5",
+   "20261005_113054 centrum: verdad 7, cadena 8"
+  ]
+ },
+ "automatico_today": {
+  "celdas": 2,
+  "exactas": 0,
+  "pct_exactas": 0.0,
+  "error_absoluto_medio": 1.0,
+  "dictamen_coincide": NaN,
+  "dictamen_comparaciones": 0,
+  "peores": [
+   "20261006_144844 today: verdad 3, cadena 2",
+   "20261010_092351 today: verdad 5, cadena 4"
+  ]
+ },
+ "con_revision": {
+  "celdas": 93,
+  "exactas": 74,
+  "pct_exactas": 0.7957,
+  "error_absoluto_medio": 0.237,
+  "dictamen_coincide": 0.9602,
+  "dictamen_comparaciones": 352,
+  "peores": [
+   "20261006_082435 centrum: verdad 3, cadena 1",
+   "20261005_130337 antigripales: verdad 2, cadena 0",
+   "20261006_144514 gripa-max: verdad 7, cadena 5",
+   "20261002_123940 gripa-max: verdad 1, cadena 0",
+   "20261008_144049 centrum: verdad 7, cadena 8",
+   "20261010_083519 antigripales: verdad 2, cadena 1",
+   "20261005_113054 ninos: verdad 7, cadena 6",
+   "20261006_082335 sensodyne: verdad 6, cadena 5",
+   "20261006_144514 voltaren: verdad 1, cadena 0",
+   "20261006_145815 corega: verdad 6, cadena 5"
+  ]
+ },
+ "con_revision_today": {
+  "celdas": 2,
+  "exactas": 0,
+  "pct_exactas": 0.0,
+  "error_absoluto_medio": 1.0,
+  "dictamen_coincide": NaN,
+  "dictamen_comparaciones": 0,
+  "peores": [
+   "20261006_144844 today: verdad 3, cadena 2",
+   "20261010_092351 today: verdad 5, cadena 4"
+  ]
+ },
+ "carga_revision": 0.2597,
+ "umbrales": [
+  [
+   "V02",
+   0.7947,
+   0.054
+  ],
+  [
+   "V06",
+   0.8083,
+   0.0537
+  ],
+  [
+   "V07",
+   0.8071,
+   0.058
+  ],
+  [
+   "V08",
+   0.8084,
+   0.0574
+  ],
+  [
+   "V10",
+   0.8059,
+   0.0595
+  ],
+  [
+   "V11",
+   0.8001,
+   0.0585
+  ],
+  [
+   "V14",
+   0.7775,
+   0.0544
+  ],
+  [
+   "V17",
+   0.8079,
+   0.0523
+  ],
+  [
+   "V18",
+   0.8066,
+   0.0554
+  ],
+  [
+   "V24",
+   0.8081,
+   0.057
+  ],
+  [
+   "V25",
+   0.8056,
+   0.0582
+  ]
+ ]
+}
