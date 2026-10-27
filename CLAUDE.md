@@ -19,14 +19,14 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
 
 | Frente | Estado | Documento |
 |---|---|---|
-| Modelo de visión | **En definición.** No se ha entrenado ni escrito código de ML. Plan de construcción y analítica en su versión 2, sobre 36 fotos de captura propia (originales de 9–12 MP). Las fotos de agosto son solo ejemplo del formato: no se entrena con ellas. Cómputo: análisis e inferencia en CPU en este equipo; entrenamiento en otro equipo con GPU y el mismo repositorio. **Primera prueba en CPU** con modelos preentrenados, sin entrenar (`ml/prueba_cpu/`, resultado en MODELO §12): 29/29 rieles leídos por OCR, ~7 s por foto. Fase siguiente: M0, protocolo de captura y campaña de fotos | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 y §2.9), [docs/MODELO.md](docs/MODELO.md) |
+| Modelo de visión | **En definición.** No se ha entrenado ni escrito código de ML. Plan de construcción y analítica en su versión 2, sobre 36 fotos de captura propia (originales de 9–12 MP). Las fotos de agosto son solo ejemplo del formato: no se entrena con ellas. Cómputo: análisis e inferencia en CPU en este equipo; entrenamiento en otro equipo con GPU y el mismo repositorio. **Primera prueba en CPU** con modelos preentrenados, sin entrenar (`ml/prueba_cpu/`, resultado en MODELO §12): 29/29 rieles leídos por OCR, ~7 s por foto. **Fase M0 en curso:** herramienta de anotación lista (`ml/anotacion/`, MODELO §14): Label Studio con las 36 fotos de ejemplo ya preanotadas (detector, OCR y propagación por apariencia con DINOv2 + color en la GPU), sin anotar todavía. Faltan el protocolo acordado con el campo y las fotos definitivas | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 y §2.9), [docs/MODELO.md](docs/MODELO.md) |
 | App web | **Prototipo navegable** con datos de demostración y motor de reglas real, protegido con **registro e inicio de sesión reales** contra Supabase. Pantalla de carga animada al abrir. Las pantallas del panel todavía muestran datos de demostración | [web/README.md](web/README.md), [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md) §6–§8 |
 | Datos | **Fase D0 creada** en el proyecto Supabase `svpdgcollmmvyxfvtast` (us-east-1): 43 tablas en 8 esquemas, todas con RLS, 6 buckets privados, hook de token, registro directo y semilla del Plan Victoria SWAT 3. 54 pruebas de comportamiento pasan y el asesor de Supabase solo avisa de la protección de contraseñas filtradas (plan Pro; la app ya la hace por su cuenta). La app aún **no lee** datos de la base: no hay esquema `api` expuesto (fase D1) | [docs/ARQUITECTURA_DATOS.md](docs/ARQUITECTURA_DATOS.md) §11 |
 | Identidad visual | Haleon `#30EA03` sobre tinta `#0B0D0B`, Eficacia `#1E5DA1`→`#13B8EC`, Archivo + JetBrains Mono. Logos reales en `web/public/brand/` | [docs/diseno/IDENTIDAD_VISUAL.md](docs/diseno/IDENTIDAD_VISUAL.md) |
 
 ## Reglas de trabajo
 
-- **Modelo: documentar antes de desarrollar.** No entrenar, no montar baselines ni escribir código de ML hasta que el usuario lo pida. El 2026-10-13 pidió la prueba en CPU con modelos preentrenados (`ml/prueba_cpu/`). El entrenamiento sigue esperando su pedido y se hará en el equipo con GPU. Las ideas y decisiones se agregan a `docs/PLANTEAMIENTO.md` y se registran en la bitácora (§11).
+- **Modelo: documentar antes de desarrollar.** No entrenar, no montar baselines ni escribir código de ML hasta que el usuario lo pida. El 2026-10-13 pidió la prueba en CPU con modelos preentrenados (`ml/prueba_cpu/`). El 2026-10-21 dejó elegir el siguiente paso y se construyó la herramienta de anotación (`ml/anotacion/`). El entrenamiento sigue esperando su pedido y se hará en el equipo con GPU (RTX 4060 de 8 GB, WSL2). Las ideas y decisiones se agregan a `docs/PLANTEAMIENTO.md` y se registran en la bitácora (§11).
 - **App web: una pieza a la vez.** El usuario pide los apartados uno por uno; desarrollar lo pedido sin adelantar ni analizar los demás. Verificar en el navegador con capturas (`npm run captura`) antes de dar algo por terminado, al tamaño de pantalla del usuario (≈1342 × 600) y en teléfono (390 × 844).
 - **Acceso simple, datos protegidos.** El usuario descartó segundo factor, códigos, apps autenticadoras, ingreso con Google, confirmación de correo y lista de dominios. No volver a proponerlos como requisito. La seguridad va del lado de los datos: RLS por rol y programa, Storage privado con URLs firmadas cortas, trazabilidad, secretos fuera del navegador.
 - **Supabase:** la app se conecta por `web/.env.local` (nunca versionado). No aplicar migraciones ni cambiar ajustes del proyecto sin pedido explícito. Toda migración nueva sigue estos pasos:
@@ -126,10 +126,13 @@ web/                        app Next.js 16 (ver web/README.md)
   src/lib/supabase/         clientes, cookies, tipos generados y chequeo de coherencia con el dominio
   src/proxy.ts              refresca la sesión, redirige al ingreso y cierra la sesión al abrir la web
   scripts/                  verificación del motor, semilla, pruebas de Supabase, fotos de prueba, capturas
-ml/                         código de visión: prueba_cpu/ (OCR + detector preentrenados), analisis_claude/ (API de
-                            Claude, INACTIVO por costo: el análisis se hace en el chat), requirements-cpu.txt,
-                            descargar_pesos.sh; ml/.venv/ y ml/.salidas/ (se regeneran) no se versionan
-datos/                      PDF del plan (datos/referencia/), registros, fotos de agosto y pesos (datos/modelos/); versionado (repo privado)
+ml/                         código de visión: prueba_cpu/ (OCR + detector preentrenados), anotacion/ (preanotación,
+                            Label Studio en Docker, esquema de etiquetas, guía), analisis_claude/ (API de Claude,
+                            INACTIVO por costo: el análisis se hace en el chat), requirements-{base,cpu,gpu}.txt, descargar_pesos.sh.
+                            No se versionan: ml/.venv/, ml/.salidas/ (se regeneran) y ml/.label-studio/ (base de
+                            Label Studio, clave y token: exportar antes de cambiar de equipo)
+datos/                      PDF del plan (datos/referencia/), registros, fotos de agosto, pesos (datos/modelos/) y etiquetas
+                            exportadas de Label Studio (datos/etiquetas/); versionado (repo privado)
 mock de fotos/              36 fotos ilustrativas (octubre), separadas de forma provisional; no son el lote de entrenamiento; versionado
 ```
 
@@ -156,6 +159,13 @@ python3 -m venv ml/.venv && ml/.venv/bin/pip install -r ml/requirements-cpu.txt
 ml/descargar_pesos.sh                       # detector SKU-110K a datos/modelos/, con sha256
 ml/.venv/bin/python ml/prueba_cpu/correr.py # ~5 min para 36 fotos; salidas en ml/.salidas/
 
+# Anotación (necesita Docker; ver ml/README.md y ml/anotacion/GUIA.md)
+ml/.venv/bin/python ml/anotacion/preanotar.py          # imágenes orientadas + predicciones (~3,6 s por foto)
+ml/.venv/bin/python ml/anotacion/propagar.py           # etiqueta por apariencia las cajas sin texto (~1 min en GPU)
+ml/anotacion/label_studio.sh                           # http://localhost:8080; clave en ml/.label-studio/credenciales
+ml/.venv/bin/python ml/anotacion/proyecto.py montar    # proyecto + tareas nuevas
+ml/.venv/bin/python ml/anotacion/proyecto.py exportar  # a datos/etiquetas/ (versionado)
+
 # SQL contra la base (desde web/; la CLI encuentra ../supabase)
 npx supabase db query --linked -o json "select …"
 npx supabase db push --linked        # aplica migraciones nuevas
@@ -171,7 +181,7 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 3. Vincular desde la raíz: `npx --prefix web supabase link --project-ref svpdgcollmmvyxfvtast`.
 4. `web/.env.local` ya viene en el repositorio (privado), con la URL y la clave publicable. Si hiciera falta rehacerlo: a partir de `web/.env.example`, con la clave de `npx supabase projects api-keys --project-ref svpdgcollmmvyxfvtast`. Nunca usar la secreta.
 5. `npm run supabase:probar`, `npm run supabase:pruebas` y `npm run dev`.
-6. El PDF del plan, los registros, las fotos y los pesos del detector **ya vienen en el repositorio** (`datos/`, `mock de fotos/`). Para la prueba en CPU: `python3 -m venv ml/.venv && ml/.venv/bin/pip install -r ml/requirements-cpu.txt`.
+6. El PDF del plan, los registros, las fotos y los pesos del detector **ya vienen en el repositorio** (`datos/`, `mock de fotos/`). Para la prueba en CPU: `python3 -m venv ml/.venv && ml/.venv/bin/pip install -r ml/requirements-cpu.txt`. Exige **Python 3.12** (`rapidocr-onnxruntime` no instala en 3.13+): si el sistema trae otra versión, crear el entorno con `uv` (ver `ml/README.md`). En el equipo de entrenamiento se usa `ml/requirements-gpu.txt` (PyTorch con CUDA) en lugar de `requirements-cpu.txt`.
 7. **En el equipo de entrenamiento (con GPU):** las fotos, etiquetas y pesos viajan por git. Un archivo de más de 100 MB (pesos grandes) necesita Git LFS o copia a mano (`docs/MODELO.md` §6.1).
 
 ## Pendiente
@@ -187,6 +197,10 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 - [ ] **Cargar los 11 PDV reales** con sus fichas: la base solo tiene las reglas del plan y la cuenta del administrador.
 - [ ] **Logos vectoriales (SVG) oficiales**, si se consiguen: reemplazan a los PNG generados.
 - [ ] **Token de la CLI de la cuenta anterior** (otra cuenta del usuario, con proyectos de otros clientes) guardado en `~/.supabase/access-token.cuenta-anterior` de la máquina original: borrarlo o revocarlo cuando el usuario confirme que no lo necesita. No mezclar esa cuenta con este proyecto.
+
+**Modelo (fase M0)**
+- [ ] **Piloto de anotación:** anotar ~10 fotos del programa en Label Studio para medir el tiempo por foto y ajustar `ml/anotacion/GUIA.md`; después, las 50 de la meta de M0.
+- [ ] Acordar con el equipo de campo el protocolo de captura (MODELO §2.5) y recibir las fotos definitivas.
 
 **Pendiente técnico de acceso y protección de datos**
 - [ ] Marca de agua en las fotos que muestra la app y registro de descargas (`auditoria.acceso`).

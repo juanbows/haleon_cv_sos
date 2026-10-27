@@ -1,0 +1,14 @@
+# Dependencias comunes a los dos equipos. Python 3.12 (rapidocr-onnxruntime no instala en 3.13+).
+# No se instala sola: use requirements-cpu.txt o requirements-gpu.txt, que solo difieren en PyTorch.
+numpy==2.2.6
+onnxruntime==1.31.0
+opencv-python-headless==5.0.0.93
+pillow==12.3.0
+pillow-heif==1.8.1
+RapidFuzz==3.14.6
+rapidocr-onnxruntime==1.4.4
+# Embeddings (DINOv2) de ml/anotacion/propagar.py
+transformers==5.20.2
+# Análisis con la API de Claude (inactivo)
+anthropic==1.13.0
+pydantic==2.14.1

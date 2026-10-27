@@ -9,4 +9,6 @@
 # Modelos: entorno local y salidas regenerables (ml/prueba_cpu/correr.py)
 ml/.venv/
 ml/.salidas/
+# Label Studio local (base, clave y token). Lo anotado se exporta a datos/etiquetas/, que sí se versiona.
+ml/.label-studio/
 __pycache__/

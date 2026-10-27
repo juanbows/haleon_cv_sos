@@ -1,0 +1,134 @@
+<!-- Generado por ml/anotacion/etiquetas.py: no editar a mano. -->
+<View>
+  <View style="display: flex; gap: 12px;">
+    <View style="flex: 4;">
+      <Image name="foto" value="$imagen" zoom="true" zoomControl="true" rotateControl="false"/>
+    </View>
+    <View style="flex: 1; min-width: 260px;">
+    <Header value="$foto" size="5"/>
+    <Header value="Caras (rectángulo)" size="6"/>
+    <RectangleLabels name="cara" toName="foto" strokeWidth="2" opacity="0.1" showInline="false">
+      <Label value="RA Dolex Rápida Acción" background="#0E7A3B"/>
+      <Label value="AV Dolex Avanzado x10" background="#13924A"/>
+      <Label value="AG Dolex ActivGel" background="#1B9E4B"/>
+      <Label value="FO Dolex Forte" background="#C8202F"/>
+      <Label value="GM Dolex Gripa Multi Síntomas grande" background="#1D3E8F"/>
+      <Label value="DG Dolex Gripa pequeña" background="#2D55B0"/>
+      <Label value="BB Dolex Bebés 1-24" background="#2E9F5A"/>
+      <Label value="N2 Dolex Niños 2+ jarabe" background="#3AAE64"/>
+      <Label value="N2C Dolex Niños 2+ masticables" background="#28934F"/>
+      <Label value="N7 Dolex Niños 7+" background="#45B36D"/>
+      <Label value="UL Advil Ultra" background="#E8761E"/>
+      <Label value="MX Advil Max" background="#C4122F"/>
+      <Label value="FE Advil Fem" background="#D4487E"/>
+      <Label value="EC Advil Espalda y Cuello" background="#6A2C8E"/>
+      <Label value="GR Advil Gripa" background="#8FB8DE"/>
+      <Label value="GX Advil Gripa Max" background="#14295C"/>
+      <Label value="CH Advil Children" background="#3EA6EE"/>
+      <Label value="AT AdviTabs Garganta" background="#8ED0C6"/>
+      <Label value="VO Voltaren Emulgel" background="#D9541E"/>
+      <Label value="SC Scott emulsión" background="#A85B1C"/>
+      <Label value="CE Centrum" background="#9A9A94"/>
+      <Label value="SD_PC Sensodyne Protección Completa" background="#1F6FB2"/>
+      <Label value="SD_RP Sensodyne Repara y Protege" background="#4A90C8"/>
+      <Label value="SD_RA Sensodyne Rápido Alivio" background="#7B4FA0"/>
+      <Label value="SD_SE Sensodyne Sensibilidad y Encías" background="#C0392B"/>
+      <Label value="CG_TB Corega Tabs" background="#2D6CB5"/>
+      <Label value="CG_CR Corega crema" background="#5DAE5B"/>
+      <Label value="TD_LU Today Lubricado" background="#1E3A8A"/>
+      <Label value="TD_TP Today Triple Pleasure" background="#B8B8B8"/>
+      <Label value="TD_PG Today Punto G" background="#D4A017"/>
+      <Label value="TD_LA Today Long Action" background="#1F2A55"/>
+      <Label value="TD_HS Today Hot Sensation" background="#B03A2E"/>
+      <Label value="TD_RS Today Real Sensation" background="#8E1B1B"/>
+      <Label value="CUBO_AT Cubo AdviTabs" background="#6FBFB3"/>
+      <Label value="CUBO_GX Cubo Advil Gripa Max" background="#0F2250"/>
+      <Label value="EXH_EC Exhibidor Advil Espalda y Cuello" background="#55217A"/>
+      <Label value="TE Advil Teens (otro Haleon)" background="#7BC043"/>
+      <Label value="CA Caltrate (otro Haleon)" background="#C2185B"/>
+      <Label value="OH Otro Haleon no listado" background="#8BC34A"/>
+      <Label value="NH No Haleon" background="#5C625C"/>
+      <Label value="UNK No identificable" background="#3A3F3A"/>
+      <Label value="CARA Cara sin clasificar (preanotación)" background="#FFEB3B"/>
+      <Label value="G:dolex-verdes Grupo Dolex Verdes (sin SKU seguro)" background="#BDBDBD"/>
+      <Label value="G:dolex-rojos Grupo Dolex Rojos (sin SKU seguro)" background="#BDBDBD"/>
+      <Label value="G:voltaren Grupo Total Voltaren (sin SKU seguro)" background="#BDBDBD"/>
+      <Label value="G:advil-adultos Grupo Total Advil Adultos (sin SKU seguro)" background="#BDBDBD"/>
+      <Label value="G:advil-eyc Grupo Advil Espalda y Cuello (sin SKU seguro)" background="#BDBDBD"/>
+      <Label value="G:ninos Grupo Total Niños (sin SKU seguro)" background="#BDBDBD"/>
+      <Label value="G:antigripales Grupo Total Antigripales (sin SKU seguro)" background="#BDBDBD"/>
+      <Label value="G:gripa-max Grupo Advil Gripa Max (sin SKU seguro)" background="#BDBDBD"/>
+      <Label value="G:advitabs Grupo Total AdviTabs (sin SKU seguro)" background="#BDBDBD"/>
+      <Label value="G:scott Grupo Total Scott (sin SKU seguro)" background="#BDBDBD"/>
+      <Label value="G:centrum Grupo Total Centrum (sin SKU seguro)" background="#BDBDBD"/>
+      <Label value="G:sensodyne Grupo Sensodyne (sin SKU seguro)" background="#BDBDBD"/>
+      <Label value="G:corega Grupo Corega (sin SKU seguro)" background="#BDBDBD"/>
+      <Label value="G:today Grupo Today (sin SKU seguro)" background="#BDBDBD"/>
+    </RectangleLabels>
+    <Header value="Estructura (polígono)" size="6"/>
+    <PolygonLabels name="estructura" toName="foto" strokeWidth="3" opacity="0.15" showInline="false">
+      <Label value="RIEL_HALEON Riel Haleon" background="#E91E63"/>
+      <Label value="RIEL_COMPETENCIA Riel de la competencia" background="#FF9800"/>
+      <Label value="SENALIZACION Señalización de la droguería" background="#795548"/>
+      <Label value="ZONA Zona Haleon (tramo del riel × alto del entrepaño)" background="#00BCD4"/>
+      <Label value="BASE_TODAY Base exhibidora de Today" background="#673AB7"/>
+      <Label value="TIRA_TODAY Tira Today Nueva imagen" background="#9C27B0"/>
+      <Label value="EXH_PISO Exhibidor Haleon de piso o cabezote" background="#3F51B5"/>
+      <Label value="AVISO_MOSTRADOR Aviso de mostrador (no marca zona)" background="#607D8B"/>
+      <Label value="MARCA_AGUA Marca de agua de la cámara" background="#9E9E9E"/>
+      <Label value="ROSTRO Rostro de una persona" background="#F44336"/>
+    </PolygonLabels>
+    <Header value="Posición de la caja" size="6"/>
+    <Choices name="posicion" toName="foto" choice="single-radio" perRegion="true" visibleWhen="region-selected" whenTagName="cara">
+      <Choice value="frontal"/>
+      <Choice value="apilada"/>
+      <Choice value="parada"/>
+      <Choice value="fondo"/>
+    </Choices>
+    <Header value="Tapada por" size="6"/>
+    <Choices name="tapada" toName="foto" choice="multiple" perRegion="true" visibleWhen="region-selected" whenTagName="cara">
+      <Choice value="precio"/>
+      <Choice value="gancho"/>
+      <Choice value="reflejo"/>
+      <Choice value="otro"/>
+    </Choices>
+    <Header value="Tipo de entrepaño del riel" size="6"/>
+    <Choices name="tipo_riel" toName="foto" choice="single-radio" perRegion="true" visibleWhen="region-selected" whenTagName="estructura" whenLabelValue="RIEL_HALEON Riel Haleon">
+      <Choice value="dolex-5x"/>
+      <Choice value="espalda-cuello"/>
+      <Choice value="fiebre-dolor"/>
+      <Choice value="garganta"/>
+      <Choice value="multivitaminico"/>
+      <Choice value="sensodyne"/>
+      <Choice value="gripa-max"/>
+      <Choice value="otro"/>
+    </Choices>
+    <Header value="Sección de la zona" size="6"/>
+    <Choices name="seccion" toName="foto" choice="single-radio" perRegion="true" visibleWhen="region-selected" whenTagName="estructura" whenLabelValue="ZONA Zona Haleon (tramo del riel × alto del entrepaño)">
+      <Choice value="OTC"/>
+      <Choice value="Cuidado Oral"/>
+      <Choice value="Today"/>
+    </Choices>
+    <Header value="Texto leído en el riel" size="6"/>
+    <TextArea name="texto" toName="foto" perRegion="true" editable="true" rows="2" visibleWhen="region-selected" whenTagName="estructura"/>
+    <Header value="Foto completa: zona" size="6"/>
+    <Choices name="zona_foto" toName="foto" choice="single-radio">
+      <Choice value="Zona Haleon con riel"/>
+      <Choice value="Zona de Today"/>
+      <Choice value="Zona no encontrada"/>
+    </Choices>
+    <Header value="Foto completa: problemas" size="6"/>
+    <Choices name="calidad" toName="foto" choice="multiple">
+      <Choice value="movida"/>
+      <Choice value="reflejos fuertes"/>
+      <Choice value="de cabeza"/>
+      <Choice value="captura de pantalla"/>
+      <Choice value="marca de agua"/>
+      <Choice value="personas"/>
+      <Choice value="rejas"/>
+    </Choices>
+    <Header value="Notas" size="6"/>
+    <TextArea name="notas" toName="foto" rows="2" editable="true"/>
+    </View>
+  </View>
+</View>

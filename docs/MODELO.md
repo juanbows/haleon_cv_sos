@@ -1,7 +1,7 @@
 # Construcción y analítica del modelo — Riel · Plan Victoria
 
-**Estado:** Propuesta. Sin entrenar ni escribir código de ML.
-**Versión:** 2.2 (2026-10-13). Cuidado Oral por caras, Today completa y cómputo decididos; primera prueba en CPU con modelos preentrenados (§12).
+**Estado:** Propuesta. Sin entrenar. Hay código de prueba (§12) y de anotación (§14), sin modelos propios.
+**Versión:** 2.4 (2026-10-21). Herramienta de anotación de la fase M0: preanotación, propagación por apariencia y Label Studio (§14). Primera evidencia sobre el reconocimiento con DINOv2 congelado (§14.2). El equipo de entrenamiento tiene una RTX 4060 (§6.1).
 
 **Qué cambió frente a la versión 1:**
 - Se rehízo después de revisar **36 fotos de captura propia**, tomadas con teléfono entre el 2 y el 10 de octubre de 2026.
@@ -307,8 +307,8 @@ Además, a nivel de **dictamen**: caras por grupo y cumple / no cumple. Así se 
 
 ### 5.4 Proceso
 
-1. **Preanotación** con el detector SKU-110K y SAM 3 o T-Rex2.
-2. **Corrección** en CVAT o Label Studio. Unos **10 minutos por foto OTC**, a nivel SKU.
+1. **Preanotación** con el detector SKU-110K y el OCR: cajas, producto cuando se leen la marca y la variante, rieles por su frase (§14). SAM 3 o T-Rex2 quedan como opción si el detector se queda corto.
+2. **Corrección** en **Label Studio** (decidido el 2026-10-21, §14), siguiendo [ml/anotacion/GUIA.md](../ml/anotacion/GUIA.md). Unos **10 minutos por foto OTC**, a nivel SKU.
 3. **Doble anotación** del 10 %, para medir el acuerdo entre anotadores (el techo realista del modelo).
 4. Esfuerzo inicial: ~200 fotos × ~8 min promedio ≈ **25–30 horas**.
 
@@ -335,7 +335,7 @@ Además, a nivel de **dictamen**: caras por grupo y cumple / no cumple. Así se 
 
 | | Este equipo | Equipo de entrenamiento |
 |---|---|---|
-| Hardware | CPU (12 núcleos, 7 GB de RAM), sin GPU | Con GPU |
+| Hardware | CPU (12 núcleos, 7 GB de RAM), sin GPU | **NVIDIA RTX 4060 de 8 GB**, 16 hilos, 15 GB de RAM, Windows con WSL2 (visto el 2026-10-21) |
 | Uso | Analizar las fotos de ejemplo, probar el pipeline, inferencia | Entrenar y ajustar los modelos |
 | PyTorch | Versión para CPU | Versión con CUDA |
 
@@ -348,6 +348,10 @@ Además, a nivel de **dictamen**: caras por grupo y cumple / no cumple. Así se 
 - **Un manifiesto versionado** (solo nombres y sha256 de pesos y conjuntos de datos) dice qué versión produjo cada resultado.
 - **Dependencias fijadas:** un archivo por equipo, que solo difiere en la variante de PyTorch (CPU o CUDA).
 - **Los pesos entrenados vuelven a este equipo** para la inferencia en CPU. Si hace falta velocidad, se exportan a ONNX.
+
+**Entorno:** `ml/requirements-gpu.txt` (PyTorch 2.14.1 con CUDA 13) y `ml/requirements-cpu.txt` (la misma versión para CPU), los dos sobre `ml/requirements-base.txt`. El 2026-10-21 había **6,2 de 8 GB de la GPU ocupados por otros procesos** (aplicaciones de Windows o contenedores): sobran para inferir, pero hay que liberarlos antes de entrenar.
+
+**Con 8 GB de GPU** caben el ajuste fino de un detector YOLO pequeño o mediano a 1024–1280 px con lote chico, y una cabeza lineal sobre DINOv2/v3 o SigLIP2 congelado. El ajuste completo de un backbone grande no cabe; tampoco hace falta (§6).
 
 **Orden de entrega:**
 1. Ingesta y calidad.
@@ -523,3 +527,69 @@ Todo eso se mide en M0 con las fotos definitivas anotadas.
 | Código | `ml/analisis_claude/analizar.py` (análisis) y `resumir.py` (evidencia por producto) |
 
 **Uso a futuro.** El mismo analizador puede **preanotar** las fotos de la campaña (proponer el código de cada producto) para que el anotador solo corrija. El modelo propio sigue siendo el objetivo: es determinista, mide su error y corre en CPU sin costo por foto.
+
+---
+
+## 14. Herramienta de anotación (2026-10-21)
+
+**Por qué ahora.** Sin etiquetas no se puede entrenar ni medir nada: es el paso que bloquea M0. El usuario dejó elegir el siguiente paso, y se eligió este porque sirve con cualquier lote de fotos, también con las definitivas cuando lleguen.
+
+### 14.1 Preanotación y Label Studio
+
+**Qué se construyó** ([ml/anotacion/](../ml/anotacion/), instrucciones en [ml/README.md](../ml/README.md)):
+
+| Pieza | Decisión |
+|---|---|
+| Herramienta | **Label Studio 1.23.0** en Docker, solo en localhost. Se instala con un comando y trabaja con polígonos, atributos por caja y predicciones. CVAT exige más servicios |
+| Esquema | Una sola fuente (`etiquetas.py`) para la configuración, la preanotación y la exportación. Cajas: los 33 productos de [CATALOGO_PRODUCTOS.md](CATALOGO_PRODUCTOS.md), los cubos y el exhibidor de Espalda y Cuello, Advil Teens, Caltrate, otro Haleon, No Haleon (`NH`), no identificable (`UNK`) y 14 etiquetas de grupo (`G:…`) para cuando no se distingue el SKU. Polígonos: riel Haleon con su tipo de entrepaño y texto, riel de la competencia, señalización, zona con su sección, base y tira de Today, exhibidor de piso, aviso de mostrador, marca de agua y rostros. Por caja: posición (frontal, apilada, parada, fondo) y qué la tapa. Por foto: zona encontrada o no, problemas de calidad y notas |
+| Preanotación | Detector SKU-110K con **mosaicos adaptativos**: una pasada completa mide el alto típico de las cajas y solo se divide la foto si salen pequeñas para el detector (§12.2, punto 4). OCR de toda la foto. A cada caja se le propone producto solo si dentro se leen **la marca y la palabra que lo distingue** (DC-6); con la marca y una palabra ambigua se propone el grupo (por ejemplo, "Dolex Avanzado" → Dolex Verdes, por DC-4). Las marcas de la competencia → `NH`. Los rieles salen de la frase leída, como polígono que sigue la perspectiva |
+| Imágenes | Copia JPEG **ya orientada** según el EXIF y a resolución completa. Las coordenadas de la anotación quedan referidas a la foto derecha |
+| Exportación | `datos/etiquetas/anotaciones.json`, en píxeles, con el **sha256 del original**, y la exportación completa de Label Studio. Las dos se versionan (repositorio privado). La base de Label Studio no viaja: hay que exportar antes de cambiar de equipo |
+| Guía | [ml/anotacion/GUIA.md](../ml/anotacion/GUIA.md): qué es una cara, cuándo usar grupo o `UNK`, reglas de lectura, cómo marcar rieles y zonas |
+
+**Resultado de la preanotación sobre las 36 fotos de ejemplo:**
+
+| Medida | Resultado |
+|---|---|
+| Tiempo | **3,6 s por foto** en mediana, en el equipo con GPU, corriendo en CPU |
+| Cajas propuestas | 3.372 (de 7 a 336 por foto) |
+| Mosaicos | En 16 de 36 fotos; las tomas de cerca (cajas de más de ~230 px de alto) van completas |
+| Producto propuesto por OCR | **349 cajas (10 %)**, más 88 con grupo. El resto queda como `CARA` sin clasificar. En la góndola del programa más completa sube a 51 de 102, con aciertos en Rápida Acción, ActivGel, Forte, Voltaren, Scott, Centrum, Caltrate, Niños 7+ y Children |
+| No Haleon | En esa misma góndola, las 13 propuestas son productos Genfar de la repisa de abajo, fuera del riel: correctas |
+| Rieles | Se marcan sobre el texto. Hay que extenderlos al largo completo. El riel de Dolex sale en dos trozos, porque sus dos frases quedan lejos. Los avisos de mostrador de AdviTabs siguen saliendo como riel (2 fotos de fuera del programa): la guía pide corregirlos |
+
+### 14.2 Propagación por apariencia: primer prototipo del reconocimiento
+
+Las cajas que el OCR identificó (437) son una **galería** gratuita. `ml/anotacion/propagar.py` la usa como el paso 5 del pipeline, sin entrenar:
+1. calcula el embedding de cada caja con **DINOv2-base congelado** (Apache-2.0), más un **histograma de color**;
+2. a cada caja sin clasificar le propone la etiqueta de sus 5 vecinas más parecidas, solo si superan el umbral y coinciden;
+3. si las vecinas dudan entre productos de un mismo grupo, propone el grupo.
+
+**Calibración.** Sin fotos anotadas, la referencia es el acuerdo con el OCR **entre fotos distintas**: cada caja de la galería se predice con las de las otras fotos. Es una medida optimista, porque las cajas con texto legible son las más fáciles, y no mide el rechazo de la competencia.
+
+| Similitud | Cobertura de la galería con acuerdo ≥ 95 % | Umbral |
+|---|---|---|
+| Solo DINOv2 | 51 % | 0,85 |
+| DINOv2 + color (mitad y mitad) | **58 %** (acuerdo 97 %) | 0,85 |
+
+**Revisión a ojo de lo propagado** (todas las propuestas nuevas, en hojas de recortes):
+
+| | Solo DINOv2 | DINOv2 + color |
+|---|---|---|
+| Propuestas nuevas | 186 | **243** (78 solo con grupo) |
+| Correctas | ~83 % | **~92 %** |
+| Haleon marcado como No Haleon | 0 | 0 |
+
+Con la propagación, las cajas con propuesta pasan del 13 % al **20 %**. El 80 % restante queda como `CARA` sin clasificar: sobre todo productos de la competencia, que no tienen galería, y cajas sin vecinas parecidas.
+
+**Lo que enseña para el modelo (paso 5):**
+1. **DINOv2 congelado se fija en el diseño de la caja, no en el color.** Sin color confundía variantes de una misma marca que cambian de grupo: Advil Gripa (gris), Gripa Max (azul) y Max (rojo) salían como Ultra, y Rápida Acción como Forte. Son justo los pares de CATALOGO §6. **Fusionar el color** corrigió casi todos. El ajuste fino con pérdida métrica (§6) tendrá que aprender esa distinción por sí solo; mientras tanto, el color es una señal barata y útil.
+2. **El conjunto abierto es el error que queda.** Tubos blancos de la competencia (Asepxia, Nistyn, Acid Mantle, Kin) salen como Sensodyne; cajas blancas de vitaminas, como Centrum o Caltrate; Colgate, como Corega. Hacen falta **negativos anotados**, sobre todo en Cuidado Oral y vitaminas, para calibrar el rechazo (planteamiento §3.4).
+3. **El error caro no apareció:** ningún producto Haleon quedó como No Haleon. Ese error dispararía falsas alertas de intruso.
+4. **Costo:** 3.372 embeddings en ~1 minuto en la RTX 4060.
+
+### 14.3 Lo que falta
+
+**Lo que todavía no se sabe:** cuánto tiempo ahorra la preanotación frente a anotar desde cero. Se mide con las primeras fotos anotadas: es la línea base de §5.4 (unos 10 minutos por foto OTC).
+
+**Siguiente paso:** anotar unas 10 fotos del programa como piloto para medir el tiempo por foto y ajustar la guía. Después vienen las 50 de la meta de M0, sobre las fotos definitivas si ya llegaron.

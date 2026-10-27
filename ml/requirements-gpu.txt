@@ -1,0 +1,5 @@
+# Equipo de entrenamiento (GPU NVIDIA). Difiere de requirements-cpu.txt solo en la variante de PyTorch.
+# torch 2.14.1 de PyPI trae CUDA 13; probado con una RTX 4060 (controlador 596, CUDA 13.2) en WSL2.
+-r requirements-base.txt
+torch==2.14.1
+torchvision==0.29.1

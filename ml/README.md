@@ -1,15 +1,30 @@
 # ml/ — modelo de visión
 
-Código de visión del proyecto. Hoy solo contiene la **prueba de factibilidad en CPU** (`prueba_cpu/`): modelos preentrenados sobre las fotos de ejemplo, **sin entrenar nada**. El plan del modelo está en [docs/MODELO.md](../docs/MODELO.md), y el resultado de esta prueba en su §12.
+Código de visión del proyecto. Todavía **no se entrena nada**. Contiene:
+- la **prueba de factibilidad en CPU** (`prueba_cpu/`): modelos preentrenados sobre las fotos de ejemplo. Resultado en [docs/MODELO.md](../docs/MODELO.md) §12;
+- la **herramienta de anotación** (`anotacion/`): preanotación y Label Studio, para producir las etiquetas con las que se entrenará. Detalle en MODELO §14.
+
+El plan del modelo está en [docs/MODELO.md](../docs/MODELO.md).
+
+**Python 3.12.** `rapidocr-onnxruntime` no instala en 3.13 o superior. Si el sistema trae otra versión, se crea el entorno con [uv](https://docs.astral.sh/uv/):
+
+```bash
+pip install uv          # o el instalador de uv
+uv python install 3.12
+uv venv --python 3.12 ml/.venv
+uv pip install --python ml/.venv/bin/python -r ml/requirements-cpu.txt   # o requirements-gpu.txt
+```
 
 ## Dos equipos
 
 | Equipo | Para qué | Entorno |
 |---|---|---|
 | Este (CPU) | Analizar fotos e inferir | `ml/.venv` con `requirements-cpu.txt` |
-| El de entrenamiento (GPU) | Entrenar y ajustar | Mismo repositorio; dependencias con PyTorch para CUDA |
+| El de entrenamiento (GPU) | Entrenar y ajustar | `ml/.venv` con `requirements-gpu.txt` (RTX 4060, WSL2) |
 
-Todo viaja por git (el repositorio es privado): código, fotos, etiquetas y pesos en `datos/`. Solo `ml/.venv/` y `ml/.salidas/` quedan fuera, porque se regeneran. Un archivo de más de 100 MB necesita Git LFS (ver docs/MODELO.md §6.1).
+Los dos archivos incluyen `requirements-base.txt` y solo difieren en la variante de PyTorch (CPU o CUDA).
+
+Todo viaja por git (el repositorio es privado): código, fotos, etiquetas y pesos en `datos/`. Quedan fuera `ml/.venv/` y `ml/.salidas/`, porque se regeneran, y `ml/.label-studio/` (ver Anotación). Un archivo de más de 100 MB necesita Git LFS (ver docs/MODELO.md §6.1).
 
 ## Prueba en CPU
 
@@ -31,6 +46,33 @@ ml/.venv/bin/python ml/prueba_cpu/correr.py            # unos 13 min para 36 fot
 | `detector.py` | Detector de una clase YOLO11s entrenado con SKU-110K, en ONNX; imagen completa o por mosaicos |
 | `catalogo.py` | Frases de riel, palabras de marca y variante, y la referencia de rieles por foto anotada a ojo |
 | `correr.py` | Corre todo, mide tiempos y escribe el resumen |
+
+## Anotación
+
+Se corrige una propuesta de la máquina en lugar de dibujar desde cero. Necesita Docker para Label Studio.
+
+```bash
+ml/.venv/bin/python ml/anotacion/preanotar.py         # ~3,6 s por foto; imágenes orientadas y tareas en ml/.salidas/anotacion/
+ml/.venv/bin/python ml/anotacion/propagar.py          # etiqueta por apariencia las cajas sin texto (~1 min en GPU)
+ml/anotacion/label_studio.sh                          # Label Studio en http://localhost:8080 (clave en ml/.label-studio/credenciales)
+ml/.venv/bin/python ml/anotacion/proyecto.py montar   # crea el proyecto e importa las fotos nuevas con su preanotación
+#  … anotar en el navegador, siguiendo ml/anotacion/GUIA.md …
+ml/.venv/bin/python ml/anotacion/proyecto.py exportar # guarda lo anotado en datos/etiquetas/ (versionado)
+ml/anotacion/label_studio.sh detener
+```
+
+| Archivo | Qué hace |
+|---|---|
+| `etiquetas.py` | Esquema de etiquetas: 33 productos, cubos, conjunto abierto, grupos, estructura y atributos. Genera `config_label_studio.xml` (correrlo tras cambiar una etiqueta y subir `VERSION`) |
+| `preanotar.py` | Detector con mosaicos adaptativos, OCR, producto propuesto cuando se leen marca y variante, rieles por su frase |
+| `propagar.py` | DINOv2 congelado más color: las cajas con producto por OCR son la galería y las demás toman la etiqueta de sus vecinas si coinciden. Calibra el umbral dejando fuera una foto a la vez. Se repite con otro umbral (`--umbral`, `--peso-color`) sin volver a preanotar |
+| `label_studio.sh` | Inicia o detiene Label Studio 1.23.0 en Docker, solo en localhost, con las imágenes de solo lectura |
+| `proyecto.py` | `montar` (proyecto, carpeta de imágenes, tareas nuevas) y `exportar` (a `datos/etiquetas/`) |
+| `GUIA.md` | Cómo se anota: qué es una cara, atributos, rieles, zonas, reglas de lectura |
+
+- Lo que vale son los archivos de `datos/etiquetas/`: `anotaciones.json` (formato propio, en píxeles de la foto orientada, con el sha256 del original) y `label-studio.json` (la exportación completa, para reimportarla).
+- `ml/.label-studio/` (base de Label Studio, clave y token) no se versiona. **Exporte antes de cambiar de equipo**: lo que no se exportó no viaja por git.
+- Para fotos nuevas: copiarlas a su carpeta, correr `preanotar.py --carpeta …`, `propagar.py` y `proyecto.py montar`. Se importan las que faltan y se actualiza la propuesta de las que nadie ha empezado a anotar; una foto con anotación o borrador no se toca.
 
 ## Análisis con la API de Claude (inactivo)
 
