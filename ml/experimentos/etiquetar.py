@@ -7,9 +7,14 @@ solo cambia la etiqueta de las cajas indicadas. Las asignaciones van por número
 
 Una nota opcional va entre paréntesis después de la etiqueta: "13 N2C (masticables)".
 
-La posición en profundidad va después de la etiqueta: "36-45 NH fondo" o "8 NH frente". Una caja de
-"fondo" está detrás de la primera fila (se ve por encima o entre las del frente): no es una cara y no
-puede ser intruso. Si se escribe solo la posición con "=" se conserva la etiqueta: "36-45 = fondo".
+La estructura va después de la etiqueta, en cualquier orden (PRUEBAS_MODELO §8.5 y §9):
+  - "fondo" o "frente": una caja de fondo está detrás de la primera fila; no es cara ni intruso;
+  - "n1", "n2"…: nivel de apilado (0, sin marcar, es apoyada en la repisa);
+  - "parado": el producto está de pie cuando normalmente va acostado o de frente.
+Con "=" se conserva la etiqueta: "36-45 = fondo", "12 = n1 parado".
+
+Con --estructura se deja constancia de que se revisó la estructura de todas las cajas Haleon de la
+foto: las que no tienen marca son nivel 0, no paradas y no de fondo.
 
 Cajas que el detector no encontró: "+ x1,y1,x2,y2 ETIQUETA (nota)", con coordenadas en píxeles del
 mapa (<foto>_mapa.jpg, lado mayor de 2000 px). Quedan con origen "manual": cuentan como omisiones del
@@ -58,13 +63,14 @@ def aplicar(datos: dict, asignaciones: str) -> list[str]:
             datos["cajas"].append(caja)
             por_numero[n] = caja
             continue
-        m = re.fullmatch(r"(\d+)(?:-(\d+))?\s+(\S+)(?:\s+(fondo|frente))?(?:\s*\((.*)\))?", parte)
+        m = re.fullmatch(r"(\d+)(?:-(\d+))?\s+(\S+)((?:\s+(?:fondo|frente|parado|n\d))*)(?:\s*\((.*)\))?", parte)
         if not m:
             errores.append(f"no se entiende: '{parte}'")
             continue
-        desde, hasta, etiqueta, posicion, nota = int(m[1]), int(m[2] or m[1]), m[3], m[4], (m[5] or "").strip()
-        if etiqueta == "=" and not posicion:
-            errores.append(f"'=' solo sirve con una posición (fondo o frente): '{parte}'")
+        desde, hasta, etiqueta, nota = int(m[1]), int(m[2] or m[1]), m[3], (m[5] or "").strip()
+        marcas = m[4].split()
+        if etiqueta == "=" and not marcas:
+            errores.append(f"'=' solo sirve con una marca de estructura (fondo, frente, nN, parado): '{parte}'")
             continue
         if etiqueta != "=" and not es_valida(etiqueta):
             errores.append(f"etiqueta desconocida: '{etiqueta}' en '{parte}'")
@@ -75,8 +81,13 @@ def aplicar(datos: dict, asignaciones: str) -> list[str]:
                 continue
             if etiqueta != "=":
                 por_numero[n]["etiqueta"] = etiqueta
-            if posicion:
-                por_numero[n]["fondo"] = posicion == "fondo"
+            for marca in marcas:
+                if marca in ("fondo", "frente"):
+                    por_numero[n]["fondo"] = marca == "fondo"
+                elif marca == "parado":
+                    por_numero[n]["parado"] = True
+                else:
+                    por_numero[n]["nivel"] = int(marca[1:])
             if nota:
                 por_numero[n]["nota"] = nota
     return errores
@@ -87,12 +98,16 @@ def main() -> None:
     parser.add_argument("foto")
     parser.add_argument("asignaciones", nargs="?", default="")
     parser.add_argument("--estado", action="store_true")
+    parser.add_argument("--estructura", action="store_true",
+                        help="deja constancia de que se revisó la estructura de todas las cajas Haleon")
     args = parser.parse_args()
     datos = cargar(args.foto)
     errores = aplicar(datos, args.asignaciones)
     if errores:
         raise SystemExit("Nada se guardó:\n  " + "\n  ".join(errores))
     datos["revisado"] = date.today().isoformat()
+    if args.estructura:
+        datos["estructura_revisada"] = date.today().isoformat()
     escribir_json(ETIQUETAS / "cajas" / f"{args.foto}.json", datos)
     faltan = [c["n"] for c in datos["cajas"] if c["etiqueta"] is None]
     distintas = sum(1 for c in datos["cajas"] if c["etiqueta"] and c["propuesta"] and c["etiqueta"] != c["propuesta"])

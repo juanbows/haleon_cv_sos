@@ -240,7 +240,8 @@
    ],
    "propuesta": "GX",
    "etiqueta": "GX",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 20,
@@ -300,7 +301,8 @@
    ],
    "propuesta": null,
    "etiqueta": "BB",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 25,
@@ -412,5 +414,6 @@
    "origen": "manual"
   }
  ],
- "revisado": "2026-10-26"
+ "revisado": "2026-10-26",
+ "estructura_revisada": "2026-10-26"
 }

@@ -449,7 +449,8 @@
    ],
    "propuesta": null,
    "etiqueta": "UL",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 38,
@@ -461,7 +462,8 @@
    ],
    "propuesta": null,
    "etiqueta": "FE",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 39,
@@ -497,7 +499,8 @@
    ],
    "propuesta": "GX",
    "etiqueta": "GX",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 42,
@@ -509,7 +512,8 @@
    ],
    "propuesta": "AT",
    "etiqueta": "AT",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 43,
@@ -521,7 +525,8 @@
    ],
    "propuesta": "AT",
    "etiqueta": "AT",
-   "nota": ""
+   "nota": "",
+   "nivel": 2
   },
   {
    "n": 44,
@@ -533,7 +538,8 @@
    ],
    "propuesta": "CH",
    "etiqueta": "CH",
-   "nota": "parcial"
+   "nota": "parcial",
+   "nivel": 1
   },
   {
    "n": 45,
@@ -1820,5 +1826,6 @@
    "nota": "muy pequeña"
   }
  ],
- "revisado": "2026-10-26"
+ "revisado": "2026-10-26",
+ "estructura_revisada": "2026-10-26"
 }

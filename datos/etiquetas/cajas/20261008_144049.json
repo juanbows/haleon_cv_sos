@@ -327,7 +327,8 @@
    ],
    "propuesta": null,
    "etiqueta": "AG",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 28,
@@ -375,7 +376,8 @@
    ],
    "propuesta": "VO",
    "etiqueta": "VO",
-   "nota": ""
+   "nota": "",
+   "parado": true
   },
   {
    "n": 32,
@@ -387,7 +389,8 @@
    ],
    "propuesta": "VO",
    "etiqueta": "VO",
-   "nota": ""
+   "nota": "",
+   "parado": true
   },
   {
    "n": 33,
@@ -1027,7 +1030,8 @@
    ],
    "propuesta": "GR",
    "etiqueta": "GR",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 86,
@@ -1075,7 +1079,8 @@
    ],
    "propuesta": "GX",
    "etiqueta": "GX",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 90,
@@ -1396,7 +1401,8 @@
    ],
    "propuesta": "AT",
    "etiqueta": "AT",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 115,
@@ -1421,7 +1427,8 @@
    ],
    "propuesta": "AT",
    "etiqueta": "AT",
-   "nota": "de lado"
+   "nota": "de lado",
+   "parado": true
   },
   {
    "n": 117,
@@ -1880,5 +1887,6 @@
    "nota": ""
   }
  ],
- "revisado": "2026-10-26"
+ "revisado": "2026-10-26",
+ "estructura_revisada": "2026-10-26"
 }

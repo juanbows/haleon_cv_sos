@@ -339,7 +339,8 @@
    ],
    "propuesta": null,
    "etiqueta": "SD_PC",
-   "nota": "marca de agua encima"
+   "nota": "marca de agua encima",
+   "parado": true
   },
   {
    "n": 29,
@@ -351,7 +352,8 @@
    ],
    "propuesta": "G:sensodyne",
    "etiqueta": "SD_PC",
-   "nota": "extra-blanqueador"
+   "nota": "extra-blanqueador",
+   "parado": true
   },
   {
    "n": 30,
@@ -363,7 +365,8 @@
    ],
    "propuesta": "SD_PC",
    "etiqueta": "SD_PC",
-   "nota": "Econo Pack 180 g"
+   "nota": "Econo Pack 180 g",
+   "parado": true
   },
   {
    "n": 31,
@@ -375,7 +378,8 @@
    ],
    "propuesta": null,
    "etiqueta": "SD_RP",
-   "nota": ""
+   "nota": "",
+   "parado": true
   },
   {
    "n": 32,
@@ -387,7 +391,8 @@
    ],
    "propuesta": null,
    "etiqueta": "SD_RP",
-   "nota": ""
+   "nota": "",
+   "parado": true
   },
   {
    "n": 33,
@@ -399,7 +404,8 @@
    ],
    "propuesta": null,
    "etiqueta": "SD_RA",
-   "nota": "Rapid Relief, inglés"
+   "nota": "Rapid Relief, inglés",
+   "parado": true
   },
   {
    "n": 34,
@@ -411,7 +417,8 @@
    ],
    "propuesta": "SD_RA",
    "etiqueta": "SD_RA",
-   "nota": "Rápido Alivio"
+   "nota": "Rápido Alivio",
+   "parado": true
   },
   {
    "n": 35,
@@ -423,7 +430,8 @@
    ],
    "propuesta": null,
    "etiqueta": "SD_SE",
-   "nota": ""
+   "nota": "",
+   "parado": true
   },
   {
    "n": 36,
@@ -435,7 +443,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CG_CR",
-   "nota": "sabor menta"
+   "nota": "sabor menta",
+   "parado": true
   },
   {
    "n": 37,
@@ -447,7 +456,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CG_CR",
-   "nota": "sin sabor"
+   "nota": "sin sabor",
+   "parado": true
   },
   {
    "n": 38,
@@ -459,7 +469,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CG_CR",
-   "nota": "sin sabor, tubo pequeño"
+   "nota": "sin sabor, tubo pequeño",
+   "parado": true
   },
   {
    "n": 39,
@@ -471,7 +482,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CG_CR",
-   "nota": "sabor menta, tubo pequeño"
+   "nota": "sabor menta, tubo pequeño",
+   "parado": true
   },
   {
    "n": 40,
@@ -499,5 +511,6 @@
    "origen": "manual"
   }
  ],
- "revisado": "2026-10-22"
+ "revisado": "2026-10-26",
+ "estructura_revisada": "2026-10-26"
 }

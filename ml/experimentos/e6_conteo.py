@@ -40,7 +40,8 @@ def cargar_todas() -> list[dict]:
         for c in d["cajas"]:
             cajas.append({"id": f"{d['foto']}:{c['n']}", "foto": d["foto"], "visita": d["visita"], "caja": c["caja"],
                           "etiqueta": c["etiqueta"], "grupo": grupo_de(c["etiqueta"]),
-                          "manual": c.get("origen") == "manual", "fondo": c.get("fondo")})
+                          "manual": c.get("origen") == "manual", "fondo": c.get("fondo"),
+                          "nivel": c.get("nivel"), "parado": c.get("parado")})
     return cajas
 
 

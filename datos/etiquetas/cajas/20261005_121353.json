@@ -183,7 +183,8 @@
    ],
    "propuesta": "CE",
    "etiqueta": "CE",
-   "nota": "dos cajas apiladas en una caja"
+   "nota": "dos cajas apiladas en una caja",
+   "nivel": 1
   },
   {
    "n": 16,
@@ -207,7 +208,8 @@
    ],
    "propuesta": "CE",
    "etiqueta": "CE",
-   "nota": "dos cajas apiladas en una caja"
+   "nota": "dos cajas apiladas en una caja",
+   "nivel": 1
   },
   {
    "n": 18,
@@ -821,7 +823,8 @@
    ],
    "propuesta": null,
    "etiqueta": "MX",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 69,
@@ -869,7 +872,8 @@
    ],
    "propuesta": null,
    "etiqueta": "VO",
-   "nota": "de lado"
+   "nota": "de lado",
+   "parado": true
   },
   {
    "n": 73,
@@ -1690,5 +1694,6 @@
    "nota": ""
   }
  ],
- "revisado": "2026-10-26"
+ "revisado": "2026-10-26",
+ "estructura_revisada": "2026-10-26"
 }

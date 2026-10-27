@@ -267,7 +267,8 @@
    ],
    "propuesta": "MX",
    "etiqueta": "MX",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 23,
@@ -303,7 +304,8 @@
    ],
    "propuesta": "RA",
    "etiqueta": "RA",
-   "nota": "caja pequeña de 24"
+   "nota": "caja pequeña de 24",
+   "nivel": 1
   },
   {
    "n": 26,
@@ -584,5 +586,6 @@
    "origen": "manual"
   }
  ],
- "revisado": "2026-10-22"
+ "revisado": "2026-10-26",
+ "estructura_revisada": "2026-10-26"
 }

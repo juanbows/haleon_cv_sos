@@ -27,6 +27,7 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
   - **E6a** (conteo con la cadena completa, sin zona): indicador del dictamen 96 % con revisión, pasa 3 de 4 criterios;
   - **E6b** (dentro de la zona del riel): con zona marcada a mano pasa todo (dictamen 96,7 %, IC 95 % [94,0 %, 99,0 %] por visita); con zona automática por OCR no pasa (74 % de zonas).
   - **Revisión independiente** (PRUEBAS_MODELO §8, 2026-10-26): cifras reproducidas; **intruso = competencia dentro del tramo y al frente** (16 en el banco): recall 100 %, precisión 31 % con todas las rechazadas y 76 % con la regla exploratoria de primera fila. El banco tiene 11 visitas. **Ficha por foto** (`ml/experimentos/ficha.py`) y **duda por grupo** (exploratorio): carga de revisión de 20 % a 11 % con el mismo acierto.
+  - **E7** (caras válidas, PRUEBAS_MODELO §9): estructura por geometría + `evaluarCaja` del motor (`web/scripts/evaluar-cajas.ts`). 83,3 % de celdas exactas (66,7 % con cajas visibles), estructura 92,1 %, dictamen 92,5 %: **no pasa** el 95 %. Con base de repisa inclinada (exploratorio): 88,5 %, 97,5 % y 95,1 %.
   - **Hoja de ruta de mejoras** (PRUEBAS_MODELO §7):
     1. zona del riel (detector de rieles E4, separar cabezotes y avisos, alto por sección);
     2. caras válidas (E7: apilados, parados, cubos, fila de atrás; conectar el motor);
@@ -42,7 +43,7 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
 - **Modelo: documentar antes de desarrollar.** No entrenar, no montar baselines ni escribir código de ML hasta que el usuario lo pida. El 2026-10-13 pidió la prueba en CPU con modelos preentrenados (`ml/prueba_cpu/`). El entrenamiento sigue esperando su pedido y se hará en el equipo con GPU. Las ideas y decisiones se agregan a `docs/PLANTEAMIENTO.md` y se registran en la bitácora (§11).
 - **App web: una pieza a la vez.** El usuario pide los apartados uno por uno; desarrollar lo pedido sin adelantar ni analizar los demás. Verificar en el navegador con capturas (`npm run captura`) antes de dar algo por terminado, al tamaño de pantalla del usuario (≈1342 × 600) y en teléfono (390 × 844).
 - **Acceso simple, datos protegidos.** El usuario descartó segundo factor, códigos, apps autenticadoras, ingreso con Google, confirmación de correo y lista de dominios. No volver a proponerlos como requisito. La seguridad va del lado de los datos: RLS por rol y programa, Storage privado con URLs firmadas cortas, trazabilidad, secretos fuera del navegador.
-- **Supabase:** la app se conecta por `web/.env.local` (nunca versionado). No aplicar migraciones ni cambiar ajustes del proyecto sin pedido explícito. Toda migración nueva sigue estos pasos:
+- **Supabase:** la app se conecta por `web/.env.local` (versionado: el repositorio es privado y el usuario pidió subir todos los `.env`). No aplicar migraciones ni cambiar ajustes del proyecto sin pedido explícito. Toda migración nueva sigue estos pasos:
   - archivo nuevo en `supabase/migrations/`; nunca editar una ya aplicada;
   - prueba en seco dentro de una transacción que se deshace;
   - `npm run supabase:pruebas`;
@@ -58,7 +59,7 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
     - el PDF del plan (material interno de Haleon con prohibición de reproducción);
     - las fotos reales (`datos/`, `mock de fotos/`);
     - los registros de auditoría;
-    - `web/.env.local`;
+    - `web/.env.local` y cualquier otro `.env` (decisión del 2026-10-26: "subir absolutamente todo");
     - desde el 2026-10-26, también las salidas de las pruebas (`ml/.salidas/`), las capturas (`web/.pruebas/`) y `supabase/.temp/`.
   - **Solo se excluye lo que se regenera con un comando y supera los límites de GitHub:** `ml/.venv/` (≈ 1,8 GB), `web/.next/` (≈ 0,9 GB), `node_modules/`, `__pycache__/` y los `Zone.Identifier` de Windows.
   - **No hacer público el repositorio, no agregar colaboradores y no copiar estos archivos a otro lugar** sin revisar esta decisión con el usuario.
@@ -181,6 +182,7 @@ ml/.venv/bin/python ml/experimentos/e1_identidad.py   # prueba E1/E2 (~10 min); 
 ml/.venv/bin/python ml/experimentos/e6_conteo.py      # prueba E6a, conteo con la cadena (~2 min, usa los embeddings de E1)
 ml/.venv/bin/python ml/experimentos/e6b_zona.py       # prueba E6b, conteo dentro de la zona (manual y automática)
 ml/.venv/bin/python ml/experimentos/ficha.py          # ficha por foto: la cadena como la vería el auditor (salidas en fichas/)
+ml/.venv/bin/python ml/experimentos/e7_caras.py       # prueba E7, caras válidas con el motor de la app (necesita npm install en web/)
 
 # SQL contra la base (desde web/; la CLI encuentra ../supabase)
 npx supabase db query --linked -o json "select …"
@@ -197,7 +199,11 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 3. Vincular desde la raíz: `npx --prefix web supabase link --project-ref svpdgcollmmvyxfvtast`.
 4. `web/.env.local` ya viene en el repositorio (privado), con la URL y la clave publicable. Si hiciera falta rehacerlo: a partir de `web/.env.example`, con la clave de `npx supabase projects api-keys --project-ref svpdgcollmmvyxfvtast`. Nunca usar la secreta.
 5. `npm run supabase:probar`, `npm run supabase:pruebas` y `npm run dev`.
-6. El PDF del plan, los registros, las fotos y los pesos del detector **ya vienen en el repositorio** (`datos/`, `mock de fotos/`). Para la prueba en CPU: `python3 -m venv ml/.venv && ml/.venv/bin/pip install -r ml/requirements-cpu.txt`.
+6. El PDF del plan, los registros, las fotos, los pesos del detector, las etiquetas y las salidas de las pruebas **ya vienen en el repositorio** (`datos/`, `mock de fotos/`, `ml/.salidas/`). Solo hay que rehacer los entornos, que no caben en GitHub (`ml/.venv/` ≈ 6 GB, `web/node_modules/` ≈ 1 GB):
+   - **Python 3.12** (`rapidocr-onnxruntime` no instala en 3.13 o superior). Si el sistema trae otra versión: `pip install uv && uv python install 3.12 && uv venv --python 3.12 ml/.venv`; si no, `python3 -m venv ml/.venv`. Luego `ml/.venv/bin/python -m ensurepip` (los entornos de uv no traen pip) y `ml/.venv/bin/python -m pip install -r ml/requirements-cpu.txt`.
+   - **En el equipo con GPU**, después: `ml/.venv/bin/python -m pip install torch==2.14.1 torchvision==0.29.1` (de PyPI, con CUDA 13; probado con una RTX 4060).
+   - `cd web && npm install`: también lo necesita la prueba E7, que llama al motor de reglas con `npx tsx`.
+   - La herramienta de anotación con Label Studio (sesión del 2026-10-21) está en la rama `respaldo/anotacion-label-studio`, no en `main`.
 7. **En el equipo de entrenamiento (con GPU):** las fotos, etiquetas y pesos viajan por git. Un archivo de más de 100 MB (pesos grandes) necesita Git LFS o copia a mano (`docs/MODELO.md` §6.1).
 
 ## Pendiente

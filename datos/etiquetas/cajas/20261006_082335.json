@@ -543,7 +543,8 @@
    ],
    "propuesta": "G:sensodyne",
    "etiqueta": "SD_PC",
-   "nota": "Protección completa, tras el vidrio"
+   "nota": "Protección completa, tras el vidrio",
+   "nivel": 1
   },
   {
    "n": 46,
@@ -567,7 +568,8 @@
    ],
    "propuesta": "G:sensodyne",
    "etiqueta": "SD_RA",
-   "nota": "Rapid Relief, tras el vidrio"
+   "nota": "Rapid Relief, tras el vidrio",
+   "nivel": 1
   },
   {
    "n": 48,
@@ -603,7 +605,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CG_CR",
-   "nota": "sin sabor"
+   "nota": "sin sabor",
+   "parado": true
   },
   {
    "n": 51,
@@ -615,7 +618,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CG_CR",
-   "nota": "sin sabor"
+   "nota": "sin sabor",
+   "parado": true
   },
   {
    "n": 52,
@@ -627,7 +631,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CG_CR",
-   "nota": "sabor menta"
+   "nota": "sabor menta",
+   "parado": true
   },
   {
    "n": 53,
@@ -639,7 +644,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CG_CR",
-   "nota": "de lado"
+   "nota": "de lado",
+   "parado": true
   },
   {
    "n": 54,
@@ -1060,8 +1066,10 @@
    "propuesta": null,
    "etiqueta": "G:sensodyne",
    "nota": "de lado en el borde, omitida por el detector",
-   "origen": "manual"
+   "origen": "manual",
+   "parado": true
   }
  ],
- "revisado": "2026-10-22"
+ "revisado": "2026-10-26",
+ "estructura_revisada": "2026-10-26"
 }

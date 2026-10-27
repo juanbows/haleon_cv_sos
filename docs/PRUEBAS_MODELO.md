@@ -733,7 +733,7 @@ Se mantienen las prioridades de §7. Esta revisión propone tres ajustes de orde
 |---|---|---|
 | 1 | **Validación humana ya, no en el paso 6.** Una persona revisa los conteos por grupo de las 16 fotos (80 celdas, ~1 hora) y se mide cuánto tarda hoy liquidar una droguería | Hoy toda la verdad es de un solo etiquetador (Claude), que además diseñó el método. Es lo único que convierte estas cifras en evidencia |
 | 2 | **Zona confirmada por el auditor como primera versión**, antes de entrenar el detector de rieles (E4) | Con la zona correcta, la cadena sin entrenar ya pasa (E6b-1). Las zonas automáticas de OTC salen bien (IoU 0,62–0,97); confirmarlas o ajustarlas toma segundos por foto con ~36 fotos al mes. E4 queda para cuando el volumen lo pida |
-| 3 | **Anotar la campaña con una herramienta de anotación**, no revisando recortes en el chat | ~200 fotos son ~20.000 cajas: el flujo de `etiquetar.py` no escala y mantiene un solo etiquetador. Hay una herramienta con Label Studio, preanotación, polígonos de riel y zona, y exportación, guardada en el `stash` del 2026-10-26 |
+| 3 | **Anotar la campaña con una herramienta de anotación**, no revisando recortes en el chat | ~200 fotos son ~20.000 cajas: el flujo de `etiquetar.py` no escala y mantiene un solo etiquetador. Hay una herramienta con Label Studio, preanotación, polígonos de riel y zona, y exportación, en la rama `respaldo/anotacion-label-studio` |
 
 ### 8.9 Otros hallazgos
 
@@ -766,3 +766,113 @@ Cuenta **cajas visibles**, no caras válidas (E7). Sirve también para la **vali
 - E6a y E6b no cambian: la política por defecto de `e6_conteo.py` sigue siendo la de producto (verificado: resultados idénticos).
 
 **Totales de las 13 fichas:** 69 de 82 grupos con el conteo exacto (cajas visibles); 39 cajas por revisar de 342 (11 %); 19 alertas de intruso para 16 intrusos al frente.
+
+---
+
+## 9. E7 · Caras válidas por grupo
+
+**Pregunta.** Si se aplican las reglas del plan (apilados, parados, fondo) con la estructura que la cadena deduce por geometría, ¿cuánto se acerca el conteo de **caras válidas** por grupo, y el dictamen, al de la verdad? ¿Cuánto se equivocaba contar cajas visibles?
+
+### 9.1 Procedimiento (fijado antes de correr, 2026-10-26)
+
+1. **Datos:** las 25 zonas de OTC y Cuidado Oral de `datos/etiquetas/zonas.json` (corregidas en §8.5). Today queda fuera: se evalúa por completitud, no por mínimos.
+2. **Verdad de estructura.** Cada caja Haleon dentro de una zona (287, incluidas las omitidas por el detector) lleva, marcado mirando la foto con `etiquetar.py`:
+   - **nivel:** 0 si apoya en la repisa, 1 o más si está apilada sobre otra;
+   - **parado:** sí si el producto, que normalmente va acostado o de frente, está de pie;
+   - **fondo:** sí si está detrás de la primera fila.
+
+   Lo no marcado es nivel 0, no parado y no fondo. La verdad se marca **antes** de correr la geometría de la cadena.
+3. **Reglas de caras válidas:**
+   - **OTC:** la función `evaluarCaja` del motor de la app (`web/src/domain/reglas.ts`), sin copiarla, llamada por `web/scripts/evaluar-cajas.ts`. Ficha: categoría (cada una de las 4), resto del país, sin cubo y góndola. En el banco no hay cubos.
+   - **Cuidado Oral** (no está en el motor): cada tubo o caja visible de Sensodyne o Corega es una cara, a ras o apilada (PLANTEAMIENTO §2.8.10). Sensodyne puede ir parado. Corega parada se cuenta y se marca (pregunta abierta, CATALOGO §9). El fondo no cuenta.
+   - Una etiqueta de grupo (`G:x`) cuenta con la regla del producto más restrictivo de su grupo.
+4. **Cadena.** Las cajas del detector dentro de la zona, con la identidad y los umbrales de E6a (validación anidada, política por defecto). La estructura sale por geometría, con umbrales fijados aquí:
+   - **Referencia de la zona:** cajas aceptadas como Haleon; H = alto mediano; base = percentil 75 de sus bordes inferiores.
+   - **Nivel 0:** borde inferior a menos de 0,35·H por encima de la base (la regla `al_frente` de §8.5).
+   - **Apilada:** una caja que no es de nivel 0 está apilada si tiene debajo, en la misma columna (solape horizontal ≥ 50 % del ancho menor), una caja de nivel conocido cuyo borde superior queda a menos de 0,25·H de su borde inferior, **y** su alto es al menos 0,7 veces el alto típico de su producto (mediana de las cajas de nivel 0 de ese producto en la zona; si no hay, H). Su nivel es el de la de abajo más uno. Se resuelve de abajo hacia arriba.
+   - **Fondo:** todo lo que no es nivel 0 ni apilada.
+   - **Parado:** la relación alto/ancho de la caja es al menos 1,6 veces la mediana de ese producto en la galería (otras visitas).
+5. **Revisión:** como en E6b-1, el auditor corrige la identidad de las cajas en duda y de los rechazos cercanos al umbral. La estructura no se revisa: se mide tal como la deduce la geometría.
+6. **Medidas:**
+   - **celdas** (foto × grupo × categoría): caras válidas exactas y error medio;
+   - **dictamen:** cumple o no cumple contra el mínimo de cada categoría, excluyendo las celdas en 0 en verdad y cadena;
+   - **estructura por caja** (cajas Haleon del detector en zona): exactitud de la clase nivel 0 / apilada / fondo, y de parado;
+   - **línea base:** el dictamen con **cajas visibles** de la cadena (sin E7) frente a la verdad de caras válidas.
+
+### 9.2 Criterios (fijados antes de correr)
+
+| Criterio | Umbral |
+|---|---|
+| Dictamen de caras válidas, con revisión | ≥ 95 % (sugerido en §7.2) |
+| Celdas exactas, automático | ≥ 80 % |
+| Estructura: clase nivel 0 / apilada / fondo por caja | ≥ 90 % |
+| Cuánto se equivocaba contar cajas visibles | Informativo |
+
+**Límite:** la verdad de estructura y la geometría las hace el mismo etiquetador (Claude). Por eso la verdad se marca antes de correr la geometría, y los umbrales quedan fijados arriba.
+
+### 9.3 Resultados (corrida del 2026-10-26)
+
+**Comando:** `ml/.venv/bin/python ml/experimentos/e7_caras.py` (unos 3 minutos; llama al motor con `npx tsx`, así que necesita `npm install` en `web/`). Resultados en `ml/.salidas/experimentos/e7/resultados.json`.
+
+**Verdad de estructura** (287 cajas Haleon de OTC y Cuidado Oral en 25 zonas de 11 fotos): 42 apiladas (40 de nivel 1 y 2 de nivel 2), 33 paradas y 6 Haleon del fondo.
+
+**Lo que cambian las reglas en la propia verdad** (cajas visibles frente a caras válidas, ambas de la verdad): el 24 % de las celdas cambia de conteo y el 5 % de las comparaciones del dictamen cambia. Con la ficha Oro no cuentan 26 cajas:
+- 10 por apilado sin cubo (Advil Ultra y Max);
+- 9 por apilado no válido (Rápida Acción, Forte, pediátricos fuera de Diamante);
+- 6 del fondo;
+- 1 parada sin permiso (AdviTabs de canto).
+
+**Cadena (312 celdas foto × grupo × categoría, 306 comparaciones del dictamen):**
+
+| Lectura | Celdas exactas | Error medio | Dictamen |
+|---|---|---|---|
+| Caras válidas, automático | **83,3 %** | 0,32 | **93,1 %** |
+| Caras válidas, con revisión de identidad | 83,3 % | 0,35 | **92,5 %** |
+| Línea base: cajas visibles (sin E7), automático | 66,7 % | 0,44 | 91,8 % |
+| Línea base: cajas visibles, con revisión | 70,5 % | 0,39 | 91,5 % |
+
+**Estructura por caja** (278 cajas Haleon del detector en zona): clase exacta **92,1 %**; "parado" exacto 89,2 %.
+
+| Verdad → cadena | Cajas |
+|---|---|
+| nivel 0 → nivel 0 | 216 |
+| apilada → apilada | 34 |
+| fondo → fondo | 6 |
+| **nivel 0 → fondo** | **14** |
+| apilada → fondo | 5 |
+| apilada → nivel 0 | 3 |
+
+**Veredicto:**
+
+| Criterio | Resultado | Veredicto |
+|---|---|---|
+| Dictamen de caras válidas con revisión ≥ 95 % | 92,5 % | **No pasa** |
+| Celdas exactas automático ≥ 80 % | 83,3 % | **Pasa** |
+| Estructura (nivel 0 / apilada / fondo) ≥ 90 % | 92,1 % | **Pasa** |
+
+### 9.4 Análisis
+
+1. **E7 hace falta.** Contar cajas visibles deja exactas solo el 67 % de las celdas de caras válidas; con la estructura y el motor sube a 83 %.
+2. **El error dominante es geométrico, no de identidad: la base de la repisa inclinada.** 13 de los 14 casos "nivel 0 → fondo" son de `20261008_144049`, tomada en ángulo: la repisa queda en diagonal y la regla supone una base horizontal, así que las cajas del extremo alto quedan "lejos de la base".
+3. **Base inclinada (exploratorio, elegido después de ver estos errores):** la base se ajusta como una recta por los bordes inferiores de la primera fila (se descartan los puntos muy por encima, tres veces).
+
+   | Variante | Celdas exactas | Dictamen con revisión | Estructura |
+   |---|---|---|---|
+   | Base horizontal (registrada) | 83,3 % | 92,5 % | 92,1 % |
+   | **Base inclinada** | **88,5 %** | **95,1 %** | **97,5 %** |
+   | Base horizontal, parado ≥ 2,0 | 82,0 % | 91,8 % | 92,1 % |
+
+   Con la base inclinada se cumplirían los tres criterios. Como se eligió mirando estas fotos, **se confirma con las de la campaña**. Es una forma barata de la rectificación por entrepaño (Z5). La misma base debería usarla la regla de intrusos `al_frente` (§8.5).
+4. **"Parado":** casi todos los fallos son Sensodyne, Corega y Voltaren parados que la regla no ve, y ahí no cambian el conteo (pueden ir parados; Corega parada se cuenta y se marca). Lo que sí resta son **2 Centrum tomados por parados** que entonces no cuentan. Subir el umbral a 2,0 no ayuda. Hace falta otra señal (el texto girado, o la orientación esperada por producto en la galería), o marcarlos para el auditor en vez de descontarlos.
+5. **La revisión de identidad no mejora el dictamen de caras válidas** (93,1 % → 92,5 %): los errores que quedan son de estructura. La revisión del auditor debe incluir la **estructura** donde decide: apiladas de grupos con reglas mezcladas (Dolex Verdes, Advil Adultos sin cubo), pediátricos apilados (regla de criterio) y paradas.
+6. **El motor de la app ya sirve como fuente única de las reglas de OTC** (`web/scripts/evaluar-cajas.ts`). Le faltan Cuidado Oral y Today, que en E7 se aplican desde el banco.
+
+### 9.5 Qué cambia
+
+| Cambio | Detalle |
+|---|---|
+| **Base de la repisa inclinada** para la estructura y para la regla de intrusos | Exploratorio; se confirma con la campaña (criterios de §9.2) |
+| **Revisión del auditor por estructura** donde las reglas deciden | Apiladas de Dolex Verdes y Advil Adultos sin cubo, pediátricos apilados, paradas: se marcan en vez de decidirse en silencio |
+| "Parado" no descuenta por sí solo | Si la geometría dice parado en un producto que no puede ir parado, se marca para el auditor |
+| **Cuidado Oral y Today en el motor de la app** | Hoy E7 los aplica desde el banco; el motor debe ser la única fuente de reglas |
+| **Respuestas de Haleon** que mueven el conteo | D6 (AdviTabs apilado sin cubo), la Corega parada y si Diamante permite pediátricos apilados: E7 muestra que el apilado decide el 7 % de las cajas |

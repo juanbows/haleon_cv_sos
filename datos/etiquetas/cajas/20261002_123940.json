@@ -1397,7 +1397,8 @@
    ],
    "propuesta": "SD_RP",
    "etiqueta": "SD_RP",
-   "nota": ""
+   "nota": "",
+   "parado": true
   },
   {
    "n": 117,
@@ -1409,7 +1410,8 @@
    ],
    "propuesta": "SD_RP",
    "etiqueta": "SD_RP",
-   "nota": "Repair and Protect, inglés"
+   "nota": "Repair and Protect, inglés",
+   "parado": true
   },
   {
    "n": 118,
@@ -1421,7 +1423,8 @@
    ],
    "propuesta": "SD_RA",
    "etiqueta": "SD_RA",
-   "nota": "Rapid Relief, inglés"
+   "nota": "Rapid Relief, inglés",
+   "parado": true
   },
   {
    "n": 119,
@@ -1433,7 +1436,8 @@
    ],
    "propuesta": null,
    "etiqueta": "SD_RA",
-   "nota": "Rápido Alivio"
+   "nota": "Rápido Alivio",
+   "parado": true
   },
   {
    "n": 120,
@@ -1445,7 +1449,8 @@
    ],
    "propuesta": null,
    "etiqueta": "SD_SE",
-   "nota": "Sensitivity and Gum"
+   "nota": "Sensitivity and Gum",
+   "parado": true
   },
   {
    "n": 121,
@@ -1469,7 +1474,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CG_CR",
-   "nota": "sabor menta"
+   "nota": "sabor menta",
+   "parado": true
   },
   {
    "n": 123,
@@ -1481,7 +1487,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CG_CR",
-   "nota": "sin sabor"
+   "nota": "sin sabor",
+   "parado": true
   },
   {
    "n": 124,
@@ -1493,7 +1500,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CG_CR",
-   "nota": "sabor menta"
+   "nota": "sabor menta",
+   "parado": true
   },
   {
    "n": 125,
@@ -1505,7 +1513,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CG_CR",
-   "nota": "sin sabor"
+   "nota": "sin sabor",
+   "parado": true
   },
   {
    "n": 126,
@@ -2528,5 +2537,6 @@
    "nota": ""
   }
  ],
- "revisado": "2026-10-26"
+ "revisado": "2026-10-26",
+ "estructura_revisada": "2026-10-26"
 }

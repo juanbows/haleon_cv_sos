@@ -30,11 +30,8 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
-.env*
-!.env.example
-# Repositorio privado: la conexión a Supabase se versiona (decisión del usuario, 2026-10-21)
-!.env.local
+# env files: NO se ignoran. Repositorio privado: por decisión del usuario (2026-10-21 y 2026-10-26)
+# se versionan todos los .env para poder trabajar desde otra máquina.
 
 # vercel
 .vercel

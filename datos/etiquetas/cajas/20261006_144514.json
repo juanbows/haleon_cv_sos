@@ -87,7 +87,8 @@
    ],
    "propuesta": null,
    "etiqueta": "RA",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 8,
@@ -447,7 +448,8 @@
    ],
    "propuesta": "AV",
    "etiqueta": "AV",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 38,
@@ -459,7 +461,8 @@
    ],
    "propuesta": "FO",
    "etiqueta": "FO",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 39,
@@ -471,7 +474,8 @@
    ],
    "propuesta": "FO",
    "etiqueta": "FO",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 40,
@@ -627,7 +631,8 @@
    ],
    "propuesta": "UL",
    "etiqueta": "UL",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 53,
@@ -639,7 +644,8 @@
    ],
    "propuesta": null,
    "etiqueta": "EC",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 54,
@@ -651,7 +657,8 @@
    ],
    "propuesta": null,
    "etiqueta": "EC",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 55,
@@ -663,7 +670,8 @@
    ],
    "propuesta": "FE",
    "etiqueta": "FE",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 56,
@@ -723,7 +731,8 @@
    ],
    "propuesta": null,
    "etiqueta": "GR",
-   "nota": "fila de atrás, parcial"
+   "nota": "fila de atrás, parcial",
+   "fondo": true
   },
   {
    "n": 61,
@@ -735,7 +744,8 @@
    ],
    "propuesta": null,
    "etiqueta": "GX",
-   "nota": "fila de atrás, parcial"
+   "nota": "fila de atrás, parcial",
+   "fondo": true
   },
   {
    "n": 62,
@@ -771,7 +781,8 @@
    ],
    "propuesta": "GR",
    "etiqueta": "GR",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 65,
@@ -783,7 +794,8 @@
    ],
    "propuesta": null,
    "etiqueta": "GX",
-   "nota": "fila de atrás, parcial"
+   "nota": "fila de atrás, parcial",
+   "fondo": true
   },
   {
    "n": 66,
@@ -795,7 +807,8 @@
    ],
    "propuesta": "GX",
    "etiqueta": "GX",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 67,
@@ -807,7 +820,8 @@
    ],
    "propuesta": null,
    "etiqueta": "GX",
-   "nota": "fila de atrás, parcial"
+   "nota": "fila de atrás, parcial",
+   "fondo": true
   },
   {
    "n": 68,
@@ -819,7 +833,8 @@
    ],
    "propuesta": "GX",
    "etiqueta": "GX",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 69,
@@ -831,7 +846,8 @@
    ],
    "propuesta": "AT",
    "etiqueta": "AT",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 70,
@@ -891,7 +907,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CH",
-   "nota": "fila de atrás, parcial"
+   "nota": "fila de atrás, parcial",
+   "fondo": true
   },
   {
    "n": 75,
@@ -1011,7 +1028,8 @@
    ],
    "propuesta": null,
    "etiqueta": "CE",
-   "nota": "parte superior de una caja"
+   "nota": "parte superior de una caja",
+   "fondo": true
   },
   {
    "n": 85,
@@ -1035,7 +1053,8 @@
    ],
    "propuesta": "CE",
    "etiqueta": "CE",
-   "nota": ""
+   "nota": "",
+   "nivel": 1
   },
   {
    "n": 87,
@@ -1097,8 +1116,10 @@
    "propuesta": null,
    "etiqueta": "VO",
    "nota": "de lado, omitida por el detector",
-   "origen": "manual"
+   "origen": "manual",
+   "parado": true
   }
  ],
- "revisado": "2026-10-22"
+ "revisado": "2026-10-26",
+ "estructura_revisada": "2026-10-26"
 }
