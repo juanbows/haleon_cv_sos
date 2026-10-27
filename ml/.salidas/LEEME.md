@@ -16,5 +16,6 @@ Se versionan desde el 2026-10-26 por pedido del usuario (el repositorio es priva
 | `experimentos/e1/errores_siglip2.jpg` | Los 16 errores de producto de SigLIP2 | análisis de E1 |
 | `experimentos/e6/` | E6a: `resultados.json`, `decisiones.json` (decisión por caja), embeddings extra, `nh_aceptadas.jpg` | `ml/experimentos/e6_conteo.py` |
 | `experimentos/e6b/` | E6b: `resultados.json` y `zonas_auto_<foto>.jpg` (magenta = zona de verdad, celeste = automática) | `ml/experimentos/e6b_zona.py` |
-| `experimentos/zonas_<foto>.jpg` | Control visual de las zonas marcadas a mano | `zonas.py` (control) |
+| `experimentos/fichas/<foto>.jpg`, `fichas/resumen.md` | Ficha por foto: la cadena sin entrenar con la zona confirmada, en colores, y la tabla por grupo con la verdad del banco y los mínimos (PRUEBAS_MODELO §8.10) | `ml/experimentos/ficha.py` |
+| `experimentos/zonas_<foto>.jpg` | Control visual de las zonas marcadas a mano | `zonas.py --control FOTO` |
 | `experimentos/*.log` | Registros de las corridas | — |

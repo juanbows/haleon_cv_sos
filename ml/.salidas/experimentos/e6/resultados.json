@@ -23,13 +23,13 @@
    "20261002_123940 centrum: verdad 0, cadena 11",
    "20261008_144049 centrum: verdad 7, cadena 11",
    "20261006_082435 centrum: verdad 3, cadena 0",
-   "20261006_144514 centrum: verdad 5, cadena 7",
-   "20261005_130337 antigripales: verdad 2, cadena 0",
-   "20261008_144049 gripa-max: verdad 4, cadena 6",
-   "20261006_082435 gripa-max: verdad 0, cadena 2",
    "20261002_123940 scott: verdad 0, cadena 2",
+   "20261005_130337 antigripales: verdad 2, cadena 0",
+   "20261006_082435 gripa-max: verdad 0, cadena 2",
+   "20261006_144514 centrum: verdad 5, cadena 7",
    "20261006_144514 gripa-max: verdad 7, cadena 5",
-   "20261005_113054 centrum: verdad 7, cadena 8"
+   "20261008_144049 gripa-max: verdad 4, cadena 6",
+   "20261002_123940 advil-eyc: verdad 1, cadena 0"
   ]
  },
  "automatico_today": {
@@ -52,16 +52,16 @@
   "dictamen_coincide": 0.9602,
   "dictamen_comparaciones": 352,
   "peores": [
-   "20261006_082435 centrum: verdad 3, cadena 1",
    "20261005_130337 antigripales: verdad 2, cadena 0",
+   "20261006_082435 centrum: verdad 3, cadena 1",
    "20261006_144514 gripa-max: verdad 7, cadena 5",
+   "20261002_123940 advil-eyc: verdad 1, cadena 0",
+   "20261002_123940 centrum: verdad 0, cadena 1",
    "20261002_123940 gripa-max: verdad 1, cadena 0",
-   "20261008_144049 centrum: verdad 7, cadena 8",
-   "20261010_083519 antigripales: verdad 2, cadena 1",
+   "20261005_113054 dolex-rojos: verdad 1, cadena 2",
    "20261005_113054 ninos: verdad 7, cadena 6",
    "20261006_082335 sensodyne: verdad 6, cadena 5",
-   "20261006_144514 voltaren: verdad 1, cadena 0",
-   "20261006_145815 corega: verdad 6, cadena 5"
+   "20261006_091249 sensodyne: verdad 5, cadena 4"
   ]
  },
  "con_revision_today": {

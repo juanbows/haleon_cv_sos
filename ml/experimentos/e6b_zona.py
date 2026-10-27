@@ -4,6 +4,10 @@ E6b-1 cuenta dentro de las zonas marcadas a mano (datos/etiquetas/zonas.json).
 E6b-2 cuenta dentro de zonas encontradas por la cadena: OCR de la frase del riel + cajas del detector.
 La cadena (detector → SigLIP2 → rechazo y duda) y sus umbrales son los de E6a (e6_conteo.py).
 
+Intruso (desde el 2026-10-26, PRUEBAS_MODELO §8): caja de la competencia dentro de la zona y **al
+frente** (etiqueta sin "fondo"). Las alertas se miden de dos formas: todas las cajas rechazadas en la
+zona, y solo las que la regla geométrica `al_frente` considera de la primera fila (exploratoria).
+
 Uso (desde la raíz):  ml/.venv/bin/python ml/experimentos/e6b_zona.py
 Escribe ml/.salidas/experimentos/e6b/{resultados.json, zonas_auto_<foto>.jpg}.
 """
@@ -19,6 +23,9 @@ import catalogo  # noqa: E402  (ml/prueba_cpu/catalogo.py: frases de riel)
 
 SALIDA = SALIDAS / "e6b"
 CERCA_DEL_UMBRAL = 0.03
+# Regla exploratoria de "al frente": la base de la caja queda a menos de esta fracción del alto típico
+# por encima de la base de la repisa (estimada con las cajas Haleon aceptadas en la zona).
+FRENTE_ALTURA = 0.35
 OCR = SALIDAS.parent / "prueba_cpu" / "resultados.json"
 
 
@@ -29,6 +36,20 @@ def dentro(caja, zona) -> bool:
 
 def en_alguna(caja, zonas) -> bool:
     return any(dentro(caja, z) for z in zonas)
+
+
+def zona_de(caja, zonas):
+    """Índice de la primera zona que contiene el centro de la caja, o None."""
+    return next((i for i, z in enumerate(zonas) if dentro(caja, z)), None)
+
+
+def al_frente(caja, referencia) -> bool:
+    """La base de la caja está cerca de la base de la repisa: primera fila, no el fondo."""
+    if not referencia:
+        return True
+    alto = float(np.median([r[3] - r[1] for r in referencia]))
+    base = float(np.percentile([r[3] for r in referencia], 75))
+    return caja[3] >= base - FRENTE_ALTURA * alto
 
 
 def iou(a, b) -> float:
@@ -92,9 +113,18 @@ def evaluar(cajas, decisiones, zonas_verdad, zonas_cadena=None) -> dict:
     """La verdad se cuenta siempre en las zonas marcadas a mano; la cadena, en sus zonas (o en las mismas)."""
     zonas_cadena = zonas_verdad if zonas_cadena is None else zonas_cadena
     por_id = {d["id"]: d for d in decisiones}
+    # Referencia de cada zona de la cadena para la regla "al frente": cajas que la cadena acepta como Haleon
+    referencia = defaultdict(list)
+    for c in cajas:
+        if not c["manual"] and por_id[c["id"]]["aceptada"]:
+            i = zona_de(c["caja"], zonas_cadena.get(c["foto"], []))
+            if i is not None:
+                referencia[(c["foto"], i)].append(c["caja"])
     verdad, auto, revisada = Counter(), Counter(), Counter()
     revision = cajas_zona = 0
     intrusos_v = alertas = aciertos = falsas_x = 0
+    nh_v = aciertos_nh = 0
+    alertas_f = aciertos_f = falsas_x_f = 0
     for c in cajas:
         if c["etiqueta"] == "UNK":
             continue
@@ -103,8 +133,10 @@ def evaluar(cajas, decisiones, zonas_verdad, zonas_cadena=None) -> dict:
         clave = lambda g: (c["foto"], g)  # noqa: E731
         if en_verdad and e6.es_haleon(c["etiqueta"]):
             verdad[clave(c["grupo"])] += 1
+        intruso = en_verdad and not c["manual"] and c["etiqueta"] == "NH" and not c.get("fondo")
         if en_verdad and not c["manual"] and c["etiqueta"] == "NH":
-            intrusos_v += 1
+            nh_v += 1
+        intrusos_v += intruso
         if c["manual"] or not en_cadena:
             continue
         d = por_id[c["id"]]
@@ -119,11 +151,16 @@ def evaluar(cajas, decisiones, zonas_verdad, zonas_cadena=None) -> dict:
                 revisada[clave(c["grupo"])] += 1
         elif d["aceptada"]:
             revisada[clave(d["grupo_pred"])] += 1
-        # intrusos: alerta = caja de la zona de la cadena rechazada; acierta si es NH dentro de una zona de verdad
+        # intrusos: alerta = caja de la zona de la cadena rechazada; acierta si es un intruso de verdad
         if not d["aceptada"]:
             alertas += 1
-            aciertos += c["etiqueta"] == "NH" and en_verdad
+            aciertos += intruso
+            aciertos_nh += c["etiqueta"] == "NH" and en_verdad
             falsas_x += c["etiqueta"] == "X"
+            if al_frente(c["caja"], referencia[(c["foto"], zona_de(c["caja"], zonas_cadena[c["foto"]]))]):
+                alertas_f += 1
+                aciertos_f += intruso
+                falsas_x_f += c["etiqueta"] == "X"
     return {
         "automatico": e6.metricas(verdad, auto),
         "con_revision": e6.metricas(verdad, revisada),
@@ -133,6 +170,13 @@ def evaluar(cajas, decisiones, zonas_verdad, zonas_cadena=None) -> dict:
                      "alertas_por_x": falsas_x,
                      "recall": round(aciertos / max(1, intrusos_v), 4),
                      "precision": round(aciertos / max(1, alertas), 4)},
+        "intrusos_al_frente": {"verdaderos": intrusos_v, "alertas": alertas_f, "alertas_correctas": aciertos_f,
+                               "alertas_por_x": falsas_x_f,
+                               "recall": round(aciertos_f / max(1, intrusos_v), 4),
+                               "precision": round(aciertos_f / max(1, alertas_f), 4)},
+        "intrusos_definicion_anterior": {"verdaderos": nh_v, "alertas": alertas, "alertas_correctas": aciertos_nh,
+                                         "recall": round(aciertos_nh / max(1, nh_v), 4),
+                                         "precision": round(aciertos_nh / max(1, alertas), 4)},
     }
 
 

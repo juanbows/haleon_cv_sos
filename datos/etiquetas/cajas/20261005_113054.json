@@ -219,7 +219,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 19,
@@ -231,7 +232,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 20,
@@ -1818,5 +1820,5 @@
    "nota": "muy pequeña"
   }
  ],
- "revisado": "2026-10-22"
+ "revisado": "2026-10-26"
 }

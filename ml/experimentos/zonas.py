@@ -8,15 +8,26 @@ y se guardan también en píxeles de la foto original. Los criterios de marcado:
     del frente; lo que se ve al fondo, detrás del entrepaño, queda fuera;
   - las fotos sin riel Haleon no tienen zona.
 
-Uso (desde la raíz):  ml/.venv/bin/python ml/experimentos/zonas.py
+Uso (desde la raíz):  ml/.venv/bin/python ml/experimentos/zonas.py [--control FOTO ...]
+
+Con --control dibuja además las zonas sobre el mapa de cada foto indicada, en
+ml/.salidas/experimentos/zonas_<foto>.jpg, para revisarlas a ojo.
 """
-from banco import ETIQUETAS, escribir_json, leer_json
+import argparse
+
+from PIL import Image, ImageDraw
+
+from banco import ETIQUETAS, SALIDAS, escribir_json, leer_json
 
 # foto: [(tipo, x1, y1, x2, y2) en el mapa]; marcado el 2026-10-22 sobre <foto>_mapa.jpg
+# Corregido el 2026-10-26 en 20261008_144049 (PRUEBAS_MODELO §8): la zona de fiebre y dolor empezaba en
+# el borde de la foto (y 0 → 40, deja fuera los pañales de la repisa de arriba); la de Dolex bajaba más
+# allá del riel (y2 745 → 722, deja fuera el fondo de la repisa de Advil); y la de multivitamínico bajaba
+# hasta los Genfar de la repisa de abajo, porque ese riel está inclinado (y2 1780 → 1700).
 ZONAS_MAPA = {
-    "20261008_144049": [("fiebre-dolor", 50, 0, 1515, 420), ("dolex-5x", 55, 420, 1520, 745),
+    "20261008_144049": [("fiebre-dolor", 50, 40, 1515, 420), ("dolex-5x", 55, 420, 1520, 722),
                         ("espalda-cuello", 60, 785, 1505, 1015), ("garganta", 70, 1015, 1490, 1340),
-                        ("multivitaminico", 85, 1340, 1490, 1780)],
+                        ("multivitaminico", 85, 1340, 1490, 1700)],
     "20261010_083519": [("gripa-max", 65, 60, 2000, 560), ("dolex-5x", 0, 600, 2000, 1100)],
     "20261005_130337": [("dolex-5x", 155, 550, 1960, 915)],
     "20261006_144514": [("dolex-5x", 488, 300, 1210, 850), ("espalda-cuello", 465, 870, 1115, 1140),
@@ -38,7 +49,21 @@ ZONAS_MAPA = {
 }
 
 
+def control(foto: str) -> None:
+    """Zonas en magenta sobre el mapa numerado de candidatos, reducido a 1000 px de alto."""
+    im = Image.open(SALIDAS / "candidatos" / f"{foto}_mapa.jpg").convert("RGB")
+    d = ImageDraw.Draw(im)
+    for tipo, x1, y1, x2, y2 in ZONAS_MAPA[foto]:
+        d.rectangle([x1, y1, x2, y2], outline=(255, 0, 255), width=6)
+        d.text((x1 + 8, y1 + 6), tipo, fill=(255, 0, 255))
+    im.thumbnail((1000, 1000))
+    im.save(SALIDAS / f"zonas_{foto}.jpg", quality=85)
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--control", nargs="+", default=[], help="fotos cuyas zonas se dibujan para revisarlas")
+    args = parser.parse_args()
     salida = {}
     for foto, zonas in ZONAS_MAPA.items():
         cajas = leer_json(ETIQUETAS / "cajas" / f"{foto}.json")
@@ -50,6 +75,8 @@ def main() -> None:
                     "fotos sin riel Haleon sin zona",
         "fotos": salida})
     print(f"{sum(len(z) for z in salida.values())} zonas en {len(salida)} fotos")
+    for foto in args.control:
+        control(foto)
 
 
 if __name__ == "__main__":

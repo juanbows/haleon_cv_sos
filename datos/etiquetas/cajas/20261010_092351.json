@@ -1299,7 +1299,8 @@
    ],
    "propuesta": "NH",
    "etiqueta": "NH",
-   "nota": "Dexex"
+   "nota": "Dexex",
+   "fondo": false
   },
   {
    "n": 109,
@@ -1831,5 +1832,5 @@
    "origen": "manual"
   }
  ],
- "revisado": "2026-10-22"
+ "revisado": "2026-10-26"
 }

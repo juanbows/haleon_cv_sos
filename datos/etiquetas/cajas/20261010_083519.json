@@ -99,7 +99,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 9,
@@ -111,7 +112,8 @@
    ],
    "propuesta": "NH",
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 10,
@@ -123,7 +125,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": "atomizador"
+   "nota": "atomizador",
+   "fondo": false
   },
   {
    "n": 11,
@@ -135,7 +138,8 @@
    ],
    "propuesta": "NH",
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 12,
@@ -159,7 +163,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 14,
@@ -171,7 +176,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 15,
@@ -183,7 +189,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 16,
@@ -195,7 +202,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 17,
@@ -207,7 +215,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 18,
@@ -403,5 +412,5 @@
    "origen": "manual"
   }
  ],
- "revisado": "2026-10-22"
+ "revisado": "2026-10-26"
 }

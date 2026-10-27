@@ -7,6 +7,10 @@ solo cambia la etiqueta de las cajas indicadas. Las asignaciones van por número
 
 Una nota opcional va entre paréntesis después de la etiqueta: "13 N2C (masticables)".
 
+La posición en profundidad va después de la etiqueta: "36-45 NH fondo" o "8 NH frente". Una caja de
+"fondo" está detrás de la primera fila (se ve por encima o entre las del frente): no es una cara y no
+puede ser intruso. Si se escribe solo la posición con "=" se conserva la etiqueta: "36-45 = fondo".
+
 Cajas que el detector no encontró: "+ x1,y1,x2,y2 ETIQUETA (nota)", con coordenadas en píxeles del
 mapa (<foto>_mapa.jpg, lado mayor de 2000 px). Quedan con origen "manual": cuentan como omisiones del
 detector en la prueba E3 y entran a las pruebas de identidad como cualquier otra caja.
@@ -54,19 +58,25 @@ def aplicar(datos: dict, asignaciones: str) -> list[str]:
             datos["cajas"].append(caja)
             por_numero[n] = caja
             continue
-        m = re.fullmatch(r"(\d+)(?:-(\d+))?\s+(\S+)(?:\s*\((.*)\))?", parte)
+        m = re.fullmatch(r"(\d+)(?:-(\d+))?\s+(\S+)(?:\s+(fondo|frente))?(?:\s*\((.*)\))?", parte)
         if not m:
             errores.append(f"no se entiende: '{parte}'")
             continue
-        desde, hasta, etiqueta, nota = int(m[1]), int(m[2] or m[1]), m[3], (m[4] or "").strip()
-        if not es_valida(etiqueta):
+        desde, hasta, etiqueta, posicion, nota = int(m[1]), int(m[2] or m[1]), m[3], m[4], (m[5] or "").strip()
+        if etiqueta == "=" and not posicion:
+            errores.append(f"'=' solo sirve con una posición (fondo o frente): '{parte}'")
+            continue
+        if etiqueta != "=" and not es_valida(etiqueta):
             errores.append(f"etiqueta desconocida: '{etiqueta}' en '{parte}'")
             continue
         for n in range(desde, hasta + 1):
             if n not in por_numero:
                 errores.append(f"no existe la caja {n}")
                 continue
-            por_numero[n]["etiqueta"] = etiqueta
+            if etiqueta != "=":
+                por_numero[n]["etiqueta"] = etiqueta
+            if posicion:
+                por_numero[n]["fondo"] = posicion == "fondo"
             if nota:
                 por_numero[n]["nota"] = nota
     return errores

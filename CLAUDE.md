@@ -19,13 +19,14 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
 
 | Frente | Estado | Documento |
 |---|---|---|
-| Modelo de visión | **En definición.** No se ha entrenado ni escrito código de ML. Plan de construcción y analítica en su versión 3, sobre 36 fotos de captura propia (originales de 9–12 MP), con **solución recomendada tras revisar el estado del arte** (MODELO §14 y docs/INVESTIGACION_MODELO.md). **Primeras pruebas** (docs/PRUEBAS_MODELO.md):
+| Modelo de visión | **En definición.** No se ha entrenado nada; hay banco de pruebas y una cadena sin entrenar. Plan de construcción y analítica en su versión 3, sobre 36 fotos de captura propia (originales de 9–12 MP), con **solución recomendada tras revisar el estado del arte** (MODELO §14 y docs/INVESTIGACION_MODELO.md). **Primeras pruebas** (docs/PRUEBAS_MODELO.md):
   - banco de 16 fotos y 1.551 cajas verificadas;
   - **E1 pasa con SigLIP2:** grupo 98,5 % sin entrenar;
   - E2 (texto) no pasa;
   - el detector encuentra el 97,4 % de las cajas Haleon;
   - **E6a** (conteo con la cadena completa, sin zona): indicador del dictamen 96 % con revisión, pasa 3 de 4 criterios;
-  - **E6b** (dentro de la zona del riel): con zona marcada a mano pasa todo (dictamen 96,7 %, intrusos 91 % y 85 %); con zona automática por OCR no pasa (74 % de zonas).
+  - **E6b** (dentro de la zona del riel): con zona marcada a mano pasa todo (dictamen 96,7 %, IC 95 % [94,0 %, 99,0 %] por visita); con zona automática por OCR no pasa (74 % de zonas).
+  - **Revisión independiente** (PRUEBAS_MODELO §8, 2026-10-26): cifras reproducidas; **intruso = competencia dentro del tramo y al frente** (16 en el banco): recall 100 %, precisión 31 % con todas las rechazadas y 76 % con la regla exploratoria de primera fila. El banco tiene 11 visitas. **Ficha por foto** (`ml/experimentos/ficha.py`) y **duda por grupo** (exploratorio): carga de revisión de 20 % a 11 % con el mismo acierto.
   - **Hoja de ruta de mejoras** (PRUEBAS_MODELO §7):
     1. zona del riel (detector de rieles E4, separar cabezotes y avisos, alto por sección);
     2. caras válidas (E7: apilados, parados, cubos, fila de atrás; conectar el motor);
@@ -179,6 +180,7 @@ ml/.venv/bin/python ml/prueba_cpu/correr.py # ~5 min para 36 fotos; salidas en m
 ml/.venv/bin/python ml/experimentos/e1_identidad.py   # prueba E1/E2 (~10 min); ver ml/experimentos/README.md
 ml/.venv/bin/python ml/experimentos/e6_conteo.py      # prueba E6a, conteo con la cadena (~2 min, usa los embeddings de E1)
 ml/.venv/bin/python ml/experimentos/e6b_zona.py       # prueba E6b, conteo dentro de la zona (manual y automática)
+ml/.venv/bin/python ml/experimentos/ficha.py          # ficha por foto: la cadena como la vería el auditor (salidas en fichas/)
 
 # SQL contra la base (desde web/; la CLI encuentra ../supabase)
 npx supabase db query --linked -o json "select …"
@@ -209,7 +211,7 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 - [ ] **Fórmula del puntaje de exhibición** (§6.13) y si el **orden** puntúa (§6.15). Hoy el puntaje es provisional: grupos que cumplen / grupos totales × 50.
 - [ ] Resto de preguntas abiertas: `docs/PLANTEAMIENTO.md` §11 y `docs/ARQUITECTURA_DATOS.md` §10 (dueño de los datos, quién firma el dictamen, retención de fotos).
 - [ ] **Cargar los 11 PDV reales** con sus fichas: la base solo tiene las reglas del plan y la cuenta del administrador.
-- [ ] **Modelo, hoja de ruta tras las pruebas** (PRUEBAS_MODELO §7; detalle y criterios allí):
+- [ ] **Modelo, hoja de ruta tras las pruebas** (PRUEBAS_MODELO §7; detalle y criterios allí). La revisión del 2026-10-26 (§8.8) propone adelantar la validación humana (conteos de las 16 fotos y tiempo actual de liquidación), usar la zona confirmada por el auditor antes de entrenar E4 y anotar la campaña con herramienta:
   1. **Campaña de fotos con el protocolo** (programa y fuera de él, 2–3 teléfonos, Today). Desbloquea casi todo.
   2. **E7 · caras válidas** (columnas, niveles, fondo, parados; conectar el motor de `web/src/domain`), y los exploratorios de zona Z2–Z4. Se pueden hacer ya en CPU.
   3. Anotar la campaña: cajas, rieles, productos, zonas y caras.
@@ -225,7 +227,7 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 - [ ] Cabeceras de seguridad (CSP con nonce, HSTS, `frame-ancestors`).
 - [ ] SMTP propio: con el correo por defecto de Supabase, "recuperar contraseña" solo llega a miembros del equipo del proyecto (2 correos por hora).
 - [ ] Plan Pro antes de producción: el plan Free pausa el proyecto a los 7 días sin uso.
-- [ ] Renombrar el proyecto de Supabase, que conserva el nombre por defecto.
+- [ ] Renombrar el proyecto de Supabase, que conserva el nombre por defecto. Ese nombre es un correo personal y queda versionado en `supabase/.temp/linked-project.json` (PRUEBAS_MODELO §8.9): renombrar el proyecto o sacar ese archivo de git, a decisión del usuario.
 - [ ] Pantalla para que el administrador gestione usuarios (rol, activo). Hoy se hace con SQL.
 
 **Siguientes pasos posibles** (solo cuando se pidan)

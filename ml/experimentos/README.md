@@ -15,6 +15,7 @@ ml/.venv/bin/python ml/experimentos/e1_identidad.py           # E1 (identidad) y
 ml/.venv/bin/python ml/experimentos/e6_conteo.py              # E6a (conteo con la cadena), ~2 min
 ml/.venv/bin/python ml/experimentos/zonas.py                  # zonas de verdad → datos/etiquetas/zonas.json
 ml/.venv/bin/python ml/experimentos/e6b_zona.py               # E6b (conteo dentro de la zona), ~2 min
+ml/.venv/bin/python ml/experimentos/ficha.py                  # ficha por foto: la cadena como la vería el auditor
 ```
 
 | Archivo | Qué hace |
@@ -25,7 +26,8 @@ ml/.venv/bin/python ml/experimentos/e6b_zona.py               # E6b (conteo dent
 | `candidatos.py` | Detector en modo combinado + OCR + propuesta; mapa numerado y hojas de recortes en `ml/.salidas/experimentos/candidatos/` |
 | `etiquetar.py` | Guarda las etiquetas verificadas en `datos/etiquetas/cajas/<foto>.json`; admite cajas omitidas por el detector |
 | `zonas.py` | Zonas Haleon marcadas a mano (verdad de E6b) → `datos/etiquetas/zonas.json` |
-| `e6b_zona.py` | E6b: conteo e intrusos dentro de la zona; E6b-1 con zona a mano, E6b-2 con zona automática (OCR del riel + cajas) |
+| `e6b_zona.py` | E6b: conteo e intrusos dentro de la zona; E6b-1 con zona a mano, E6b-2 con zona automática (OCR del riel + cajas). Intruso = competencia **al frente**; regla exploratoria `al_frente` |
+| `ficha.py` | Ficha por foto con la zona confirmada: cajas en colores (Haleon, por revisar, intruso, fondo) y tabla por grupo con la verdad y los mínimos. Duda por grupo, 10 % (exploratorio, PRUEBAS_MODELO §8.10) |
 | `e6_conteo.py` | E6a: cadena completa sin zona (detector → SigLIP2 → rechazo y duda calibrados en validación anidada); conteo por foto y grupo frente a la verdad |
 | `e1_identidad.py` | E1 y E2: embeddings congelados (SigLIP2, DINOv2), 1-NN y prototipo, una visita afuera, galerías de k = 1/3/5, abstención, rechazo de `NH`, fusión con texto |
 
@@ -36,5 +38,6 @@ ml/.venv/bin/python ml/experimentos/e6b_zona.py               # E6b (conteo dent
 - **`NH`**: no Haleon.
 - **`UNK`**: no identificable.
 - **`X`**: no es producto o la caja está mal hecha.
+- Posición, opcional: **`fondo`** (detrás de la primera fila: no es cara ni intruso) o **`frente`**. Con `etiquetar.py`: `"36-45 NH fondo"` o, para conservar la etiqueta, `"36-45 = fondo"`.
 
 Las etiquetas viven en `datos/etiquetas/` (versionado: el repositorio es privado). Las salidas viven en `ml/.salidas/experimentos/` y también se versionan desde el 2026-10-26; el índice está en `ml/.salidas/LEEME.md`. La hoja de ruta de mejoras está en `docs/PRUEBAS_MODELO.md` §7.

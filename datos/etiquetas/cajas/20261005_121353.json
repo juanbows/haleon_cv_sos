@@ -530,8 +530,8 @@
     1760.5
    ],
    "propuesta": null,
-   "etiqueta": "NH",
-   "nota": ""
+   "etiqueta": "X",
+   "nota": "franja superior de la caja 45, detectada dos veces"
   },
   {
    "n": 45,
@@ -543,7 +543,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 46,
@@ -555,7 +556,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 47,
@@ -879,7 +881,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 74,
@@ -903,7 +906,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": false
   },
   {
    "n": 76,
@@ -1686,5 +1690,5 @@
    "nota": ""
   }
  ],
- "revisado": "2026-10-22"
+ "revisado": "2026-10-26"
 }

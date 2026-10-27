@@ -20,7 +20,7 @@
 | Elemento | Detalle |
 |---|---|
 | Fotos | Las 16 fotos de `mock de fotos/programa/` (octubre de 2026, Samsung A05, 9–12 MP). Son ilustrativas, no el lote definitivo |
-| Visitas | 12 visitas a droguerías, en `datos/etiquetas/visitas.json`. Regla: mismo día y menos de 15 minutos entre fotos consecutivas. **La visita es la unidad de partición**: una droguería nunca queda a la vez en la galería y en la prueba |
+| Visitas | 11 visitas a droguerías *(decía 12; corregido en §8.3)*, en `datos/etiquetas/visitas.json`. Regla: mismo día y menos de 15 minutos entre fotos consecutivas. **La visita es la unidad de partición**: una droguería nunca queda a la vez en la galería y en la prueba |
 | Cajas candidatas | Detector YOLO11s SKU-110K en modo combinado (pasada completa + cajas pequeñas que solo salen por mosaicos), `ml/experimentos/candidatos.py` |
 | Etiquetas | `datos/etiquetas/cajas/<foto>.json`. El detector propuso las cajas y el texto propuso una etiqueta; **Claude revisó cada recorte en el chat** y fijó la etiqueta final con `etiquetar.py`. Las cajas que el detector no encontró se agregaron a mano (`origen: manual`) |
 
@@ -36,7 +36,7 @@
 | | Cajas |
 |---|---|
 | Total | 1.551 (9 agregadas a mano) |
-| Productos Haleon | **341**, de 30 productos más 3 cajas con solo el grupo, en 12 visitas |
+| Productos Haleon | **341**, de 30 productos más 3 cajas con solo el grupo, en 11 visitas |
 | No Haleon (`NH`) | 1.069 |
 | No identificables (`UNK`) | 90 |
 | Mal detectadas o no producto (`X`) | 51 |
@@ -504,7 +504,7 @@ Foto original (9–12 MP)
 **Resumen:**
 - **Con la zona correcta**, la cadena sin entrenar acierta el cumple / no cumple en el **96,7 %**:
   - 86,2 % de celdas foto×grupo exactas, 90,0 % con revisión;
-  - intrusos con recall de 91 % y precisión de 85 %;
+  - intrusos con recall de 91 % y precisión de 85 % *(revisado en §8: con la definición "al frente" y la zona corregida, recall 100 % y precisión 31 %, o 76 % con la regla exploratoria de primera fila)*;
   - unos 25 s por foto en CPU.
 - **Lo que limita:**
   - encontrar la zona sola;
@@ -604,7 +604,7 @@ Las cifras actuales **probablemente son optimistas**:
 
 | Limitación | Efecto | Qué hacer |
 |---|---|---|
-| Solo **16 fotos del programa** (12 visitas), de octubre | Poca variedad; varios productos con 1–2 visitas | **Campaña de captura con el protocolo** (MODELO §2.5): ~200 fotos de zona en ≥ 20 droguerías |
+| Solo **16 fotos del programa** (11 visitas), de octubre | Poca variedad; varios productos con 1–2 visitas | **Campaña de captura con el protocolo** (MODELO §2.5): ~200 fotos de zona en ≥ 20 droguerías |
 | **Un solo teléfono** (Samsung A05) | No se sabe cómo rinde con otras cámaras | Pedir fotos de 2–3 teléfonos distintos en la campaña |
 | **Un solo etiquetador** (Claude, en el chat) | No se conoce el acuerdo entre humanos, que es el techo realista | Una segunda persona etiqueta el 10–20 % del banco |
 | **Zonas marcadas por la misma persona** | Posible sesgo a favor del método | Segunda marcación de zonas en una parte de las fotos |
@@ -632,3 +632,137 @@ Las cifras actuales **probablemente son optimistas**:
 - **La liquidación de agosto llenada**, para medir contra el auditor.
 - **La licencia de DINOv3**, si se quiere probar.
 - **Cuándo empieza la campaña de fotos**, y con qué teléfonos.
+
+---
+
+## 8. Revisión independiente de las pruebas (2026-10-26)
+
+**Qué es.** Una segunda revisión de E1, E6a y E6b, hecha en otra sesión, para comprobar que las cifras significan lo que dicen. Se reprodujeron los resultados con las salidas versionadas y se buscaron debilidades de medición. Lo encontrado no mueve los criterios de las pruebas anteriores; donde corrige la verdad (zonas, intrusos) se vuelve a correr y se reportan las dos cifras.
+
+### 8.1 Reproducción
+
+Con los embeddings versionados, la cadena de E6a da **las mismas 1.542 decisiones** que las guardadas (0 diferencias). E1 (grupo 98,5 %, producto 95,2 %), E6a y E6b-1 dan exactamente las cifras publicadas.
+
+### 8.2 El indicador del dictamen no está inflado
+
+La duda era si el "no cumple" coincidía por obviedad, porque cada celda se compara contra los mínimos de las 4 categorías y muchas tienen pocas caras. No es así:
+
+| Lectura | Coincidencia | Línea base "nada cumple" (sin mirar la foto) | Solo comparaciones a ±1 del mínimo |
+|---|---|---|---|
+| E6a automático | 93,8 % | 45,4 % | 91,1 % (190 comparaciones) |
+| E6a con revisión | 96,0 % | 42,6 % | 92,6 % |
+| E6b-1 automático | 97,1 % | 40,5 % | 94,7 % (169 comparaciones) |
+| E6b-1 con revisión | 96,7 % | 40,5 % | 94,1 % |
+
+- En la verdad, el 55–59 % de las comparaciones son "cumple": las dos clases están parejas.
+- Por categoría, E6b-1 con revisión da entre 94,9 % (Plata) y 98,7 % (Diamante).
+
+### 8.3 Incertidumbre
+
+Las comparaciones no son independientes: salen de **11 visitas**. Remuestreando por visita (5.000 réplicas), E6b-1 con revisión da:
+- dictamen **96,7 %, IC 95 % [94,0 %, 99,0 %]**;
+- celdas exactas **90,0 %, IC 95 % [82,8 %, 95,8 %]**.
+
+El límite inferior del dictamen supera la meta del MVP (90 %) pero queda bajo el criterio de E6b-1 (95 %): ese "pasa" es justo.
+
+**Corrección:** el banco tiene **11 visitas** del programa, no 12 (§1.1 y bitácora v9.2). `visitas.json` agrupa las 36 fotos en 25 visitas; las 16 del programa caen en 11.
+
+### 8.4 Etiquetas: un solo etiquetador, anclado a la propuesta del texto
+
+- **Anclaje.** De las 291 cajas que traían propuesta del texto, **262 (90 %) se aceptaron tal cual** y 29 se corrigieron (casi todas de grupo a producto). Por eso el "solo texto acierta 97,6 %" de E2 (§2.3) está medido en parte contra sí mismo y es **optimista**. No cambia la conclusión de E1, que se mide con SigLIP2.
+- **Muestra revisada a ojo:** 24 cajas Haleon al azar, todas bien; las 48 `NH` con mayor similitud a la galería Haleon sí son de la competencia (Dolicox Forte, Colgate Sensitive, frascos y cajas de otras marcas). Unas 8 son cajas lejanas y borrosas que podrían haber sido `UNK`.
+- **Sin señales de fuga entre visitas:** ninguna caja `NH` tiene un vecino casi idéntico (similitud > 0,97) en otra visita.
+- **Sigue faltando una persona.** Las etiquetas, las zonas y esta revisión son de Claude. La validación humana (§7.6) no se puede reemplazar.
+
+### 8.5 Intrusos: la zona de una foto y la definición
+
+**Problema.** De los 56 intrusos de E6b-1, **36 eran de una sola foto** (`20261008_144049`) y casi ninguno era un intruso en el sentido del plan:
+- 2 cajas de pañales de la repisa de arriba (su nota dice "fuera de zona"), porque la zona empezaba en el borde de la foto;
+- ~30 cajas del **fondo**, de 22 a 186 px de alto contra ~311 px de una caja Haleon, que asoman entre la primera fila y la repisa de encima;
+- 4 cajas Genfar de la repisa de abajo, porque el riel de "22 vitaminas" está inclinado y la zona rectangular bajaba de más.
+
+Sin esa foto, la cifra publicada (recall 91 %, precisión 85 %) quedaba en **recall 100 % y precisión 69 %** (20 intrusos, 29 alertas).
+
+**Correcciones (2026-10-26):**
+1. **Zona de `20261008_144049`** (`ml/experimentos/zonas.py`): fiebre y dolor desde y 40 (no 0); Dolex hasta y 722 (el borde del riel, no 745); multivitamínico hasta y 1700 (no 1780). Salen 10 cajas `NH` y no entra ninguna. Las otras 12 fotos con zona se revisaron dibujadas y no tienen errores de ese tipo.
+2. **Intruso = caja de la competencia dentro del tramo del riel y al frente.** Una caja del fondo (detrás de la primera fila) no es una cara y no puede ser intruso. Se marcó la posición de las 45 `NH` que quedan en zona, mirando cada una con contexto (`etiquetar.py`, marca `fondo` / `frente`): **16 al frente y 29 al fondo**.
+   - Al frente: aerosoles Noraver, Bucogingival y Benidetil frente al riel de Gripa Max; Mareol, Oscillococcinum, Robaxin y otra caja junto a Caltrate; Clarityne y Canesten; un Dexex dentro de Today.
+   - La caja 44 de `20261005_121353` era la franja superior de la caja 45 detectada dos veces: pasa de `NH` a `X`.
+3. **Regla exploratoria de "al frente" para las alertas** (`e6b_zona.py`, `al_frente`): una caja rechazada alerta solo si su base queda a menos de 0,35 veces el alto típico por encima de la base de la repisa, estimada con las cajas Haleon aceptadas en la zona. Se diseñó mirando estas fotos: **solo es exploratoria** y se confirma con las fotos de la campaña. La misma regla sirve para la fila de atrás de E7 (C4).
+
+**Criterios (fijados antes de correr):** los de §6.3 y §6.5 sin cambios, con la zona corregida. Para los intrusos al frente, los de MODELO §7.1: **recall ≥ 80 % y precisión ≥ 60 %**, para la cadena sin filtro y con la regla de "al frente".
+
+### 8.6 Resultados con la zona corregida y la nueva definición (corrida del 2026-10-26)
+
+**Comando:** `ml/.venv/bin/python ml/experimentos/e6b_zona.py`. Las cifras anteriores de §6.6 quedan como registro.
+
+**Conteo de Haleon (E6b-1, zona a mano):** no cambia. Las 10 cajas que salieron de la zona eran `NH`.
+
+| Lectura | Celdas exactas | Error medio | Dictamen | Carga de revisión |
+|---|---|---|---|---|
+| Automática | 69 / 80 = 86,2 % | 0,18 | 97,1 % | — |
+| Con revisión | 72 / 80 = 90,0 % | 0,13 | 96,7 % | 20,3 % de 340 cajas |
+
+**Intrusos (16 al frente dentro de las zonas a mano):**
+
+| Alertas | Recall | Precisión | Alertas | Criterio (≥ 80 % y ≥ 60 %) |
+|---|---|---|---|---|
+| Definición anterior, zona corregida (todas las `NH` en zona) | 91,1 % | 80,4 % | 51 | — (solo comparación) |
+| **Todas las cajas rechazadas en la zona** | **100 %** | **31,4 %** | 51 | **No pasa** |
+| **Solo las que la regla considera al frente** (exploratoria) | **100 %** | **76,2 %** | 21 | **Pasa** |
+
+Con la zona automática (E6b-2), la regla sube la precisión de 11,1 % a 33,3 % (recall 100 %). Las zonas encontradas no cambian: 20 de 27, 3 falsas.
+
+**Las 5 alertas falsas que quedan con la regla:**
+- 2 productos Haleon rechazados por la identidad: un Advil Children (similitud 0,75 frente a un umbral de 0,81) y un Today Triple Pleasure, justo en el umbral (entra a la revisión por cercanía);
+- 1 aviso (`X`);
+- 2 cajitas del fondo de ~40 px, contra ~311 px de una caja Haleon. Las elimina el **tamaño mínimo de caja** de I4.
+
+### 8.7 Qué cambia
+
+1. **La cadena encuentra los 16 intrusos reales** sin entrenar nada. El problema de las alertas no es la identidad, es **separar la primera fila del fondo**: sin eso, 2 de cada 3 alertas son falsas aun con la zona correcta.
+2. **La regla de "al frente" pasa a ser parte de E7** (C4, fila de atrás), junto con el tamaño mínimo de caja (I4). Se confirma con las fotos de la campaña, con criterios fijados antes.
+3. **La precisión en campo será menor que aquí.** En el banco, el 5 % de las cajas de zona son intrusos al frente (16 de 340); en un entrepaño del programa que cumple, cualquier alerta es falsa. Al ser un apoyo, una alerta falsa le cuesta un vistazo al auditor; aun así conviene medirla como **alertas falsas por foto** (aquí: 5 en 13 fotos con zona).
+4. **La zona automática (E6b-2) sigue siendo el punto débil**, y además mete fondo y repisas vecinas: con ella la precisión de los intrusos cae a 33 %.
+
+### 8.8 Propuestas para la hoja de ruta (§7)
+
+Se mantienen las prioridades de §7. Esta revisión propone tres ajustes de orden:
+
+| # | Ajuste | Por qué |
+|---|---|---|
+| 1 | **Validación humana ya, no en el paso 6.** Una persona revisa los conteos por grupo de las 16 fotos (80 celdas, ~1 hora) y se mide cuánto tarda hoy liquidar una droguería | Hoy toda la verdad es de un solo etiquetador (Claude), que además diseñó el método. Es lo único que convierte estas cifras en evidencia |
+| 2 | **Zona confirmada por el auditor como primera versión**, antes de entrenar el detector de rieles (E4) | Con la zona correcta, la cadena sin entrenar ya pasa (E6b-1). Las zonas automáticas de OTC salen bien (IoU 0,62–0,97); confirmarlas o ajustarlas toma segundos por foto con ~36 fotos al mes. E4 queda para cuando el volumen lo pida |
+| 3 | **Anotar la campaña con una herramienta de anotación**, no revisando recortes en el chat | ~200 fotos son ~20.000 cajas: el flujo de `etiquetar.py` no escala y mantiene un solo etiquetador. Hay una herramienta con Label Studio, preanotación, polígonos de riel y zona, y exportación, guardada en el `stash` del 2026-10-26 |
+
+### 8.9 Otros hallazgos
+
+- **Correo personal en el repositorio:** `supabase/.temp/linked-project.json` guarda el nombre por defecto del proyecto de Supabase, que es un correo. Choca con la regla de no escribir correos en el repositorio. Se resuelve renombrando el proyecto (ya pendiente) o dejando ese archivo fuera de git; cualquiera de las dos lo decide el usuario.
+- **CLAUDE.md** decía "no se ha escrito código de ML": ya hay banco de pruebas y cadena; lo correcto es "no se ha entrenado nada".
+
+### 8.10 Cómo se vería funcionando: ficha por foto y duda por grupo (exploratorio)
+
+**Ficha por foto** (`ml/experimentos/ficha.py`, salidas en `ml/.salidas/experimentos/fichas/`). Es la cadena sin entrenar como la vería el auditor:
+- **zona confirmada:** la marcada a mano, que equivale a la zona propuesta por el sistema y confirmada por el auditor (propuesta 2 de §8.8);
+- **identidad honesta:** SigLIP2 con la galería de las *otras* visitas y umbrales en validación anidada, como en E6a;
+- **cajas en colores:** Haleon aceptada (con su grupo), por revisar (duda o rechazo cercano al umbral), intruso (rechazada y al frente) y fondo u otra repisa (no cuenta);
+- **tabla por grupo:** conteo de la cadena, cajas por revisar, verdad del banco y si cumple el mínimo de Diamante, Oro, Plata y Bronce.
+
+Cuenta **cajas visibles**, no caras válidas (E7). Sirve también para la **validación humana** (§8.8, propuesta 1): quien la revise mira la foto y comprueba la columna "verdad". El índice con todas las tablas está en `fichas/resumen.md`.
+
+**Duda por grupo.** En la ficha se vio que la mayoría de las dudas eran entre productos **del mismo grupo** (Niños 2+ jarabe o masticables, Dolex Bebés): una duda que no cambia el conteo. Se probó medir el margen contra el mejor producto de **otro grupo** (`e6_conteo.py`, `por_grupo=True`), calibrado igual, en validación anidada:
+
+| Política de duda (E6b-1, zona a mano) | Exactas con revisión | Dictamen con revisión | Carga de revisión |
+|---|---|---|---|
+| Margen de producto, 20 % en duda (la de E6a y E6b) | 90,0 % | 96,7 % | 20,3 % |
+| Margen de grupo, 20 % | 90,0 % | 97,1 % | 20,6 % |
+| Margen de grupo, 15 % | 91,2 % | 97,1 % | 15,6 % |
+| **Margen de grupo, 10 %** | **91,2 %** | **97,1 %** | **11,2 %** |
+| Margen de grupo, 5 % | 90,0 % | 96,7 % | 6,5 % |
+
+- **La carga de revisión baja a la mitad sin perder acierto.** La ficha usa margen de grupo con 10 % en duda: 39 de 342 cajas por revisar (11 %).
+- **Es exploratorio:** la política se eligió mirando estas fotos. Se adopta solo si en las fotos de la campaña, con criterios fijados antes, la exactitud con revisión no baja y la carga queda en la mitad o menos.
+- **La duda de producto sigue importando** para las reglas de apilado (Rápida Acción frente a Avanzado; Fem frente a Ultra y Max sin cubo). Se marca solo en las cajas **apiladas** de esos grupos, cuando exista E7.
+- E6a y E6b no cambian: la política por defecto de `e6_conteo.py` sigue siendo la de producto (verificado: resultados idénticos).
+
+**Totales de las 13 fichas:** 69 de 82 grupos con el conteo exacto (cajas visibles); 39 cajas por revisar de 342 (11 %); 19 alertas de intruso para 16 intrusos al frente.

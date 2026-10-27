@@ -40,7 +40,7 @@ def cargar_todas() -> list[dict]:
         for c in d["cajas"]:
             cajas.append({"id": f"{d['foto']}:{c['n']}", "foto": d["foto"], "visita": d["visita"], "caja": c["caja"],
                           "etiqueta": c["etiqueta"], "grupo": grupo_de(c["etiqueta"]),
-                          "manual": c.get("origen") == "manual"})
+                          "manual": c.get("origen") == "manual", "fondo": c.get("fondo")})
     return cajas
 
 
@@ -85,37 +85,47 @@ class Galeria:
         idx = {p: i for i, p in enumerate(self.productos)}
         self.columna = np.array([idx[c["etiqueta"]] for c in sel])
 
-    def clasificar(self, q: np.ndarray):
-        """Para una matriz de consultas: producto, similitud máxima y margen al segundo producto."""
+    def clasificar(self, q: np.ndarray, por_grupo: bool = False):
+        """Para una matriz de consultas: producto, similitud máxima y margen.
+
+        El margen es la distancia al segundo producto, o con por_grupo=True al mejor producto de OTRO grupo:
+        dudar entre dos productos del mismo grupo no cambia el conteo (PRUEBAS_MODELO §8.10).
+        """
         sim = q @ self.vec.T
         por_producto = np.full((len(q), len(self.productos)), -1.0)
         for j in range(len(self.productos)):
             por_producto[:, j] = sim[:, self.columna == j].max(axis=1)
-        orden = np.sort(por_producto, axis=1)
         mejor = por_producto.argmax(axis=1)
-        margen = orden[:, -1] - (orden[:, -2] if por_producto.shape[1] > 1 else -1.0)
+        if por_grupo:
+            grupos = np.array([GRUPO[p] for p in self.productos])
+            otro = np.where(grupos[None, :] != grupos[mejor][:, None], por_producto, -1.0).max(axis=1)
+            margen = por_producto.max(axis=1) - otro
+        else:
+            orden = np.sort(por_producto, axis=1)
+            margen = orden[:, -1] - (orden[:, -2] if por_producto.shape[1] > 1 else -1.0)
         return [self.productos[j] for j in mejor], sim.max(axis=1), margen
 
 
-def calibrar(cajas, vecs, v: str) -> tuple[float, float]:
+def calibrar(cajas, vecs, v: str, por_grupo: bool = False, cobertura: float = COBERTURA) -> tuple[float, float]:
     """Umbrales con las otras visitas, sin mirar la visita de prueba v (validación anidada)."""
     sims, margenes = [], []
     for w in sorted({c["visita"] for c in cajas} - {v}):
         consultas = [c for c in cajas if c["visita"] == w and not c["manual"] and es_haleon(c["etiqueta"])]
         if not consultas:
             continue
-        _, s, m = Galeria(cajas, vecs, {v, w}).clasificar(np.stack([vecs[c["id"]] for c in consultas]))
+        _, s, m = Galeria(cajas, vecs, {v, w}).clasificar(np.stack([vecs[c["id"]] for c in consultas]), por_grupo)
         sims.extend(s)
         margenes.extend(m)
-    return float(np.quantile(sims, 1 - RECALL_RECHAZO)), float(np.quantile(margenes, 1 - COBERTURA))
+    return float(np.quantile(sims, 1 - RECALL_RECHAZO)), float(np.quantile(margenes, 1 - cobertura))
 
 
-def correr(cajas, vecs) -> list[dict]:
+def correr(cajas, vecs, por_grupo: bool = False, cobertura: float = COBERTURA) -> list[dict]:
+    """Decisiones de la cadena. Por defecto, la política de E6a (margen de producto, 20 % en duda)."""
     decisiones = []
     for v in sorted({c["visita"] for c in cajas}):
-        umbral_sim, umbral_margen = calibrar(cajas, vecs, v)
+        umbral_sim, umbral_margen = calibrar(cajas, vecs, v, por_grupo, cobertura)
         detectadas = [c for c in cajas if c["visita"] == v and not c["manual"]]
-        prod, s, m = Galeria(cajas, vecs, {v}).clasificar(np.stack([vecs[c["id"]] for c in detectadas]))
+        prod, s, m = Galeria(cajas, vecs, {v}).clasificar(np.stack([vecs[c["id"]] for c in detectadas]), por_grupo)
         for c, p, si, ma in zip(detectadas, prod, s, m):
             aceptada = si >= umbral_sim
             decisiones.append({**{k: c[k] for k in ("id", "foto", "visita", "etiqueta", "grupo")},
@@ -154,7 +164,7 @@ def metricas(verdad, pred, excluir=("today",)) -> dict:
             for minimo in MINIMOS[k[1]]:
                 if minimo is not None:
                     dictamen.append((verdad[k] >= minimo) == (pred[k] >= minimo))
-    peores = sorted(celdas, key=lambda k: -abs(verdad[k] - pred[k]))[:10]
+    peores = sorted(celdas, key=lambda k: (-abs(verdad[k] - pred[k]), k))[:10]  # empates en orden fijo
     return {"celdas": len(celdas), "exactas": exactas, "pct_exactas": round(exactas / len(celdas), 4),
             "error_absoluto_medio": round(float(np.mean(errores)), 3),
             "dictamen_coincide": round(float(np.mean(dictamen)), 4), "dictamen_comparaciones": len(dictamen),

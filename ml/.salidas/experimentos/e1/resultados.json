@@ -24,7 +24,7 @@
     "exactitud_producto": 0.8746,
     "exactitud_grupo_cobertura80": 0.9704,
     "auroc_haleon_vs_nh": 0.9634,
-    "nh_aceptadas_al_95": 0.2254,
+    "nh_aceptadas_al_95": 0.2257,
     "errores_pares": 17,
     "errores_otros": 25,
     "confusiones": [
@@ -97,7 +97,7 @@
     "exactitud_producto": 0.8567,
     "exactitud_grupo_cobertura80": 0.9667,
     "auroc_haleon_vs_nh": 0.9634,
-    "nh_aceptadas_al_95": 0.2254,
+    "nh_aceptadas_al_95": 0.2257,
     "errores_pares": 20,
     "errores_otros": 28,
     "confusiones": [
@@ -170,7 +170,7 @@
     "exactitud_producto": 0.9134,
     "exactitud_grupo_cobertura80": 0.9889,
     "auroc_haleon_vs_nh": 0.9708,
-    "nh_aceptadas_al_95": 0.1768,
+    "nh_aceptadas_al_95": 0.177,
     "errores_pares": 19,
     "errores_otros": 10,
     "confusiones": [

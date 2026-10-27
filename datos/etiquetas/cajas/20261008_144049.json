@@ -519,7 +519,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": "al fondo, detrás del riel"
+   "nota": "al fondo, detrás del riel",
+   "fondo": true
   },
   {
    "n": 44,
@@ -975,7 +976,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 82,
@@ -987,7 +989,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 83,
@@ -999,7 +1002,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 84,
@@ -1083,7 +1087,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 91,
@@ -1095,7 +1100,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 92,
@@ -1107,7 +1113,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 93,
@@ -1119,7 +1126,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 94,
@@ -1131,7 +1139,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 95,
@@ -1143,7 +1152,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 96,
@@ -1155,7 +1165,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 97,
@@ -1167,7 +1178,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 98,
@@ -1179,7 +1191,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 99,
@@ -1191,7 +1204,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 100,
@@ -1203,7 +1217,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 101,
@@ -1227,7 +1242,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 103,
@@ -1239,7 +1255,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 104,
@@ -1251,7 +1268,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 105,
@@ -1263,7 +1281,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 106,
@@ -1275,7 +1294,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 107,
@@ -1287,7 +1307,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 108,
@@ -1299,7 +1320,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 109,
@@ -1323,7 +1345,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 111,
@@ -1335,7 +1358,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 112,
@@ -1347,7 +1371,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 113,
@@ -1383,7 +1408,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 116,
@@ -1854,5 +1880,5 @@
    "nota": ""
   }
  ],
- "revisado": "2026-10-22"
+ "revisado": "2026-10-26"
 }

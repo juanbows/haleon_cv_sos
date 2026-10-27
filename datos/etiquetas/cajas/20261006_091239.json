@@ -267,7 +267,8 @@
    ],
    "propuesta": null,
    "etiqueta": "NH",
-   "nota": ""
+   "nota": "",
+   "fondo": true
   },
   {
    "n": 23,
@@ -1362,5 +1363,5 @@
    "nota": ""
   }
  ],
- "revisado": "2026-10-22"
+ "revisado": "2026-10-26"
 }
