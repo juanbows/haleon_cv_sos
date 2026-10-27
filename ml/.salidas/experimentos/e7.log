@@ -1,0 +1,87 @@
+{
+ "protocolo": "docs/PRUEBAS_MODELO.md §9",
+ "automatico": {
+  "celdas": 312,
+  "pct_exactas": 0.8333,
+  "error_absoluto_medio": 0.321,
+  "dictamen_coincide": 0.9314,
+  "dictamen_comparaciones": 306
+ },
+ "automatico_cajas_visibles": {
+  "celdas": 312,
+  "pct_exactas": 0.6667,
+  "error_absoluto_medio": 0.436,
+  "dictamen_coincide": 0.9183,
+  "dictamen_comparaciones": 306
+ },
+ "con_revision": {
+  "celdas": 312,
+  "pct_exactas": 0.8333,
+  "error_absoluto_medio": 0.346,
+  "dictamen_coincide": 0.9248,
+  "dictamen_comparaciones": 306
+ },
+ "con_revision_cajas_visibles": {
+  "celdas": 312,
+  "pct_exactas": 0.7051,
+  "error_absoluto_medio": 0.385,
+  "dictamen_coincide": 0.915,
+  "dictamen_comparaciones": 306
+ },
+ "estructura": {
+  "cajas": 278,
+  "clase_exacta": 0.9209,
+  "parado_exacto": 0.8921,
+  "confusion": {
+   "apilada → apilada": 34,
+   "apilada → fondo": 5,
+   "apilada → nivel 0": 3,
+   "fondo → fondo": 6,
+   "nivel 0 → fondo": 14,
+   "nivel 0 → nivel 0": 216
+  }
+ },
+ "efecto_de_las_reglas_en_la_verdad": {
+  "celdas": 312,
+  "pct_exactas": 0.7628,
+  "error_absoluto_medio": 0.327,
+  "dictamen_coincide": 0.9477,
+  "dictamen_comparaciones": 306
+ },
+ "motivos_verdad": {
+  "fondo": 6,
+  "apilado-sin-cubo": 10,
+  "apilado-no-valido": 9,
+  "parado-no-permitido": 1
+ },
+ "exploratorio_base_inclinada": {
+  "nota": "elegido después de ver los errores (§9.4); se confirma con las fotos de la campaña",
+  "automatico": {
+   "celdas": 312,
+   "pct_exactas": 0.8846,
+   "error_absoluto_medio": 0.141,
+   "dictamen_coincide": 0.951,
+   "dictamen_comparaciones": 306
+  },
+  "con_revision": {
+   "celdas": 312,
+   "pct_exactas": 0.8846,
+   "error_absoluto_medio": 0.154,
+   "dictamen_coincide": 0.951,
+   "dictamen_comparaciones": 306
+  },
+  "estructura": {
+   "cajas": 278,
+   "clase_exacta": 0.9748,
+   "parado_exacto": 0.8921,
+   "confusion": {
+    "apilada → apilada": 35,
+    "apilada → fondo": 4,
+    "apilada → nivel 0": 3,
+    "fondo → fondo": 6,
+    "nivel 0 → nivel 0": 230
+   }
+  }
+ }
+}
+E7 terminó

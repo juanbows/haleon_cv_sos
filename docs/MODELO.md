@@ -535,6 +535,53 @@ Todo eso se mide en M0 con las fotos definitivas anotadas.
 
 **Uso a futuro.** El mismo analizador puede **preanotar** las fotos de la campaña (proponer el código de cada producto) para que el anotador solo corrija. El modelo propio sigue siendo el objetivo: es determinista, mide su error y corre en CPU sin costo por foto.
 
+### 13.1 Opción: Claude como revisor de dudas, con Claude Code en consola (2026-10-27)
+
+**Estado: opción, no decisión.** El usuario la pidió guardar como alternativa.
+
+**Prueba de humo del 2026-10-27** ([PRUEBAS_MODELO.md](PRUEBAS_MODELO.md) §10): **funciona de punta a punta**. Una foto, 23 recortes, 53 s, unos US$ 0,40 equivalentes y JSON válido. Lee bien variantes finas y rechaza cajas genéricas que la cadena había tomado por Haleon, pero no distingue frente de fondo con el recorte.
+
+**Idea.** Con unas 36 fotos al mes, el modelo propio (detector, SigLIP2, reglas) sigue haciendo todo el trabajo repetible. Claude **revisa solo lo que el modelo deja en duda**, y el auditor decide.
+
+**Qué revisa Claude:**
+- las cajas en duda (margen bajo);
+- los rechazos cercanos al umbral;
+- los casos de estructura donde las reglas deciden: apiladas, paradas, frente o fondo.
+
+**Qué no hace:** no cuenta ni dictamina. Se mantiene §4.1.2 del planteamiento.
+
+**Por qué ahí:** el error que queda tras las pruebas es de **lectura y estructura**, no de conteo:
+- variantes finas (N2/N2C, Sensodyne, Gripa frente a Gripa Max);
+- primera fila frente a fondo (precisión de intrusos de 31 % sin la regla "al frente");
+- apilados y parados (E7: dictamen de 92,5 %).
+
+Son tareas acotadas sobre un recorte con contexto, donde un modelo de lenguaje con visión sí es fuerte.
+
+**Motor: Claude Code en consola, con la suscripción del usuario, no la API.**
+
+| Aspecto | Decisión |
+|---|---|
+| Llamada | `claude -p` (Claude Code 2.1.311 o posterior), **una por foto**, con todos sus recortes dudosos |
+| Autenticación | La sesión de Claude Code del equipo (suscripción, OAuth). **Sin clave de API ni cobro aparte**. No usar `--bare`: ignora la sesión y exige clave de API |
+| Entorno | Se lanza con un entorno limpio (`env -i HOME=… PATH=…`) y **desde una carpeta fuera del repositorio**, para que no cargue CLAUDE.md, la memoria del proyecto ni nuestras conclusiones (sesgo y uso de más) |
+| Imágenes | El script escribe los recortes como archivos, cada uno con contexto y la caja marcada; Claude los lee con la herramienta Read |
+| Herramientas | Solo `Read` (`--tools Read --allowedTools Read`): no ejecuta comandos ni edita nada |
+| Contexto | `--append-system-prompt` con las instrucciones y la lista de productos (CATALOGO_PRODUCTOS.md). **Nunca el PDF del plan** |
+| Salida | `--json-schema` (una revisión por recorte: código, texto leído, frente o fondo, apilada, parada, confianza, razón) y `--output-format json`; se guarda la respuesta completa (modelo, sesión, uso, duración) |
+| Modelo | `--model opus --effort high` |
+| Historial | `--no-session-persistence` |
+| Uso del plan | Unas 36 llamadas al mes. Correr el mes en **un lote secuencial**, no en paralelo, y no en medio de una sesión larga de trabajo (comparten límite). Reintentar lo que falle |
+| Datos | Las fotos pasan por Anthropic igual que con la API: desenfocar rostros antes; recortes, no fotos completas |
+| Términos | Encaja para revisar **las fotos de trabajo del propio usuario** desde su equipo. Si se vuelve un servicio que corre para la empresa sin él, revisar los términos del plan o pasar a la API o a una cuenta de equipo |
+| Limitación | Corre solo donde haya una sesión de Claude Code iniciada; si vence, la revisión falla y la foto queda con la propuesta del modelo |
+| Código | `ml/experimentos/revision_claude.py` |
+
+**Cómo se mide (E8).**
+1. Errores corregidos y errores nuevos sobre las cajas en duda.
+2. Su efecto en caras válidas y dictamen.
+
+Los criterios se fijan antes de correr. **Requisito:** las etiquetas del banco las hizo Claude en el chat, así que medir a Claude contra ellas es circular. E8 necesita que **una persona valide las cajas en duda**.
+
 ---
 
 ## 14. Recapitulación y solución recomendada (2026-10-22)

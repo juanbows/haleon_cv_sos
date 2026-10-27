@@ -20,3 +20,4 @@ Se versionan desde el 2026-10-26 por pedido del usuario (el repositorio es priva
 | `experimentos/fichas/<foto>.jpg`, `fichas/resumen.md` | Ficha por foto: la cadena sin entrenar con la zona confirmada, en colores, y la tabla por grupo con la verdad del banco y los mínimos (PRUEBAS_MODELO §8.10) | `ml/experimentos/ficha.py` |
 | `experimentos/zonas_<foto>.jpg` | Control visual de las zonas marcadas a mano | `zonas.py --control FOTO` |
 | `experimentos/*.log` | Registros de las corridas | — |
+| `experimentos/e8_humo/<foto>/` | Prueba de humo de la revisión con Claude Code: recortes enviados, instrucciones, esquema, índice, respuesta completa (`respuesta.json`) y comparación con el banco | `ml/experimentos/revision_claude.py` |

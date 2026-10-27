@@ -876,3 +876,91 @@ Cuenta **cajas visibles**, no caras válidas (E7). Sirve también para la **vali
 | "Parado" no descuenta por sí solo | Si la geometría dice parado en un producto que no puede ir parado, se marca para el auditor |
 | **Cuidado Oral y Today en el motor de la app** | Hoy E7 los aplica desde el banco; el motor debe ser la única fuente de reglas |
 | **Respuestas de Haleon** que mueven el conteo | D6 (AdviTabs apilado sin cubo), la Corega parada y si Diamante permite pediátricos apilados: E7 muestra que el apilado decide el 7 % de las cajas |
+
+---
+
+## 10. E8 · Prueba de humo: Claude Code en consola como revisor de dudas (2026-10-27)
+
+**Pregunta.** ¿La opción de MODELO §13.1 funciona de punta a punta en este equipo?
+- `claude -p` con la suscripción, lanzado por un script;
+- lee los recortes;
+- devuelve el JSON del esquema;
+- deja el registro.
+
+**No es E8:** no mide si Claude reduce el error. Eso exige validación humana (MODELO §13.1).
+
+### 10.1 Procedimiento (fijado antes de correr)
+
+1. **Una foto:** `20261008_144049` (góndola completa, 5 zonas, la de más cajas en duda).
+2. **Cajas a revisar:** las del detector dentro de la zona marcada a mano que la cadena de E6a (política por defecto) deja **en duda** o **rechaza cerca del umbral** (similitud a menos de 0,03).
+3. **Recortes:** por cada caja, un recorte con contexto (la caja más el 60 % de su tamaño a cada lado) y la caja marcada en rojo, reducido a 1.000 px de lado mayor como máximo.
+4. **Llamada:** una sola, con las opciones de MODELO §13.1. Entorno limpio, carpeta fuera del repositorio, solo Read, esquema JSON, Opus con esfuerzo alto, sin guardar sesión. Límite de 15 minutos.
+5. **Registro:**
+   - la respuesta completa en `ml/.salidas/experimentos/e8_humo/<foto>/respuesta.json`;
+   - los recortes enviados y las instrucciones, junto a la respuesta.
+
+### 10.2 Criterios (funcionales, fijados antes de correr)
+
+| Criterio | Umbral |
+|---|---|
+| La llamada termina sin error, con la suscripción y sin clave de API | Sí |
+| Devuelve JSON válido por el esquema, **una revisión por recorte** | Sí |
+| Lee los recortes de verdad: el texto leído coincide con lo que se ve | Sí, en una revisión a ojo de todos |
+| Queda el registro: modelo, uso y duración | Sí |
+| Tiempo por foto | ≤ 5 minutos |
+
+**Informativo, no es criterio:** acuerdo con las etiquetas del banco en producto o grupo, frente o fondo, apilada y parada. Es circular (las dos son de Claude), sirve solo para ver si la salida tiene sentido.
+
+### 10.3 Resultados (corrida del 2026-10-27)
+
+**Comando:** `ml/.venv/bin/python ml/experimentos/revision_claude.py 20261008_144049`. Todo queda en `ml/.salidas/experimentos/e8_humo/20261008_144049/`: recortes enviados, instrucciones, esquema, índice, respuesta completa y comparación.
+
+**Qué se envió:** 23 recortes. 15 son cajas en duda y 8 son rechazos cercanos al umbral. Según el banco: 11 Haleon (7 N2, 2 N7, 1 N2C, 1 DG) y 12 `NH`, todas del fondo.
+
+**Criterios funcionales:**
+
+| Criterio | Resultado | Veredicto |
+|---|---|---|
+| Termina sin error, con la suscripción y sin clave de API | Código de salida 0, `is_error: false`. Entorno limpio, sin `ANTHROPIC_API_KEY` | **Pasa** |
+| JSON válido, una revisión por recorte | 23 de 23, en orden | **Pasa** |
+| Lee los recortes de verdad | Textos coherentes con cada recorte. Revisados a ojo: r01–r10 (Dolex Niños con su edad y precio), r08 ("100 tabletas masticables"), r12, r18, r19, r22 y r23 | **Pasa** |
+| Registro: modelo, uso y duración | `claude-opus-5-5`; 25 turnos (una lectura por recorte); 31.873 tokens escritos en caché, 99.705 leídos de caché y 6.279 de salida; costo equivalente en API de **US$ 0,40** (con la suscripción no se cobra aparte) | **Pasa** |
+| Tiempo por foto ≤ 5 min | **53 s** | **Pasa** |
+
+**Informativo, comparado con las etiquetas del banco.** Es circular: las dos son de Claude.
+
+| Caso | Cadena | Claude |
+|---|---|---|
+| 11 cajas Haleon en duda | 9 bien y 2 errores dentro del grupo (N2C→N2, DG→GM) | **11 de 11** iguales al banco, incluidos N2C ("100 tabletas masticables") y DG |
+| 4 cajas `NH` que la cadena **aceptó** como Haleon (GX, GX, CE, SC) | Contadas como Haleon | **Las 4 rechazadas**: 2 como `UNK` (cajas grises borrosas) y 2 como `NH` ("frasco genérico, no es Scott") |
+| 8 rechazos cercanos (`NH` del fondo) | Rechazados | 7 `UNK` y 1 `NH`: **ninguna tomada por Haleon** |
+| Frente o fondo | — | **Débil:** de las 12 cajas del fondo, 9 quedan como "no claro" y 3 como "frente"; ninguna como "fondo" |
+| Apilada y parada | — | 23 de 23 iguales (no había apiladas ni paradas entre estos recortes) |
+
+**Efecto en el conteo de esta foto.** En la ficha, las 3 diferencias con la verdad (Gripa Max 6 frente a 4, Scott 7 frente a 6, Centrum 8 frente a 7) son justo cajas que Claude rechazó. Con su revisión, los 12 grupos de la foto quedarían exactos, contra 9 de 12 sin ella. Es **una sola foto** y la comparación es circular.
+
+### 10.4 Análisis
+
+1. **La opción funciona de punta a punta.** Claude Code en consola, lanzado desde un script con la suscripción del equipo:
+   - lee los recortes;
+   - respeta el esquema;
+   - deja el registro;
+   - tarda menos de un minuto por foto.
+
+   La infraestructura de E8 está lista.
+2. **Uso del plan:** unos US$ 0,40 equivalentes por foto. Con ~36 fotos al mes, unos **US$ 15 equivalentes al mes**, en ~36 llamadas de menos de un minuto. Cada recorte se lee en un turno aparte, y la caché absorbe la mayor parte del contexto.
+3. **Donde aporta:**
+   - **Variantes finas dentro del grupo:** lee "100 tabletas masticables" y el tamaño de Dolex Gripa.
+   - **Rechazar cajas lejanas o genéricas que la cadena tomó por Haleon.**
+
+   En los dos casos, cuando no puede leer responde "no identificable" en lugar de adivinar. Eso es lo deseable: no introdujo ningún Haleon falso.
+4. **Donde no aporta todavía: frente o fondo.** Con un recorte de 60 % de margen no ve la profundidad, y nunca respondió "fondo". Para esa pregunta hace falta otro contexto (la repisa completa) o dejarla a la geometría y la regla "al frente" (§8.5).
+5. **Lo que no prueba:** que reduzca el error de verdad. Es una foto, y el banco es de Claude. Eso lo mide E8 con validación humana (MODELO §13.1).
+
+### 10.5 Qué cambia para E8
+
+| Cambio | Detalle |
+|---|---|
+| Frente o fondo **no se le pregunta con el recorte**; o se le da la repisa completa con la caja marcada | El recorte no muestra la profundidad |
+| `UNK` de Claude en una caja que la cadena aceptó → se marca para el auditor y no se cuenta | Así se comportó en las 4 aceptadas por error |
+| Criterios de E8 (a fijar con la validación humana) | Errores corregidos ≥ 50 % de los de la cadena en las cajas revisadas; errores nuevos ≤ 1 por cada 50 cajas revisadas; dictamen de caras válidas con revisión ≥ 95 % |

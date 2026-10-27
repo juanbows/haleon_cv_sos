@@ -27,6 +27,7 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
   - **E6a** (conteo con la cadena completa, sin zona): indicador del dictamen 96 % con revisión, pasa 3 de 4 criterios;
   - **E6b** (dentro de la zona del riel): con zona marcada a mano pasa todo (dictamen 96,7 %, IC 95 % [94,0 %, 99,0 %] por visita); con zona automática por OCR no pasa (74 % de zonas).
   - **Revisión independiente** (PRUEBAS_MODELO §8, 2026-10-26): cifras reproducidas; **intruso = competencia dentro del tramo y al frente** (16 en el banco): recall 100 %, precisión 31 % con todas las rechazadas y 76 % con la regla exploratoria de primera fila. El banco tiene 11 visitas. **Ficha por foto** (`ml/experimentos/ficha.py`) y **duda por grupo** (exploratorio): carga de revisión de 20 % a 11 % con el mismo acierto.
+  - **Opción guardada: Claude como revisor de dudas con Claude Code en consola** (`claude -p`, suscripción, sin API; MODELO §13.1). Prueba de humo (PRUEBAS_MODELO §10): funciona; 1 foto, 23 recortes, 53 s, ~US$ 0,40 equivalentes. Corrige variantes y Haleon falsos; no ve frente o fondo. E8 real pide validación humana.
   - **E7** (caras válidas, PRUEBAS_MODELO §9): estructura por geometría + `evaluarCaja` del motor (`web/scripts/evaluar-cajas.ts`). 83,3 % de celdas exactas (66,7 % con cajas visibles), estructura 92,1 %, dictamen 92,5 %: **no pasa** el 95 %. Con base de repisa inclinada (exploratorio): 88,5 %, 97,5 % y 95,1 %.
   - **Hoja de ruta de mejoras** (PRUEBAS_MODELO §7):
     1. zona del riel (detector de rieles E4, separar cabezotes y avisos, alto por sección);
@@ -183,6 +184,7 @@ ml/.venv/bin/python ml/experimentos/e6_conteo.py      # prueba E6a, conteo con l
 ml/.venv/bin/python ml/experimentos/e6b_zona.py       # prueba E6b, conteo dentro de la zona (manual y automática)
 ml/.venv/bin/python ml/experimentos/ficha.py          # ficha por foto: la cadena como la vería el auditor (salidas en fichas/)
 ml/.venv/bin/python ml/experimentos/e7_caras.py       # prueba E7, caras válidas con el motor de la app (necesita npm install en web/)
+ml/.venv/bin/python ml/experimentos/revision_claude.py FOTO   # opción: Claude Code en consola revisa las cajas en duda (usa la suscripción)
 
 # SQL contra la base (desde web/; la CLI encuentra ../supabase)
 npx supabase db query --linked -o json "select …"

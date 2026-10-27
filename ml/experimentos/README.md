@@ -30,6 +30,7 @@ ml/.venv/bin/python ml/experimentos/e7_caras.py               # E7 (caras válid
 | `e6b_zona.py` | E6b: conteo e intrusos dentro de la zona; E6b-1 con zona a mano, E6b-2 con zona automática (OCR del riel + cajas). Intruso = competencia **al frente**; regla exploratoria `al_frente` |
 | `e7_caras.py` | E7: estructura por geometría (nivel, fondo, parado) y caras válidas con `evaluarCaja` del motor (`web/scripts/evaluar-cajas.ts`); Cuidado Oral desde el banco. Guarda la corrida registrada y la exploratoria con base inclinada |
 | `ficha.py` | Ficha por foto con la zona confirmada: cajas en colores (Haleon, por revisar, intruso, fondo) y tabla por grupo con la verdad y los mínimos. Duda por grupo, 10 % (exploratorio, PRUEBAS_MODELO §8.10) |
+| `revision_claude.py` | Opción (MODELO §13.1): Claude Code en consola (`claude -p`, suscripción) revisa las cajas en duda de una foto; prueba de humo de E8 (PRUEBAS_MODELO §10) |
 | `e6_conteo.py` | E6a: cadena completa sin zona (detector → SigLIP2 → rechazo y duda calibrados en validación anidada); conteo por foto y grupo frente a la verdad |
 | `e1_identidad.py` | E1 y E2: embeddings congelados (SigLIP2, DINOv2), 1-NN y prototipo, una visita afuera, galerías de k = 1/3/5, abstención, rechazo de `NH`, fusión con texto |
 

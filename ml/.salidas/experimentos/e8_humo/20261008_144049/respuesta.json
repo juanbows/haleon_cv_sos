@@ -1,0 +1,455 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 53.2,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 50819,
+  "stop_reason": "tool_use",
+  "session_id": "46dcb833-cbf7-48ad-9205-3de7ff6b9d47",
+  "total_cost_usd": 0.400545,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 31873,
+   "cache_read_input_tokens": 99705,
+   "output_tokens": 6279,
+   "output_tokens_details": {
+    "thinking_tokens": 1383
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 31873,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 4301,
+     "cache_read_input_tokens": 30399,
+     "cache_creation_input_tokens": 844,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 844
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 6279,
+    "cacheReadInputTokens": 99705,
+    "cacheCreationInputTokens": 31873,
+    "webSearchRequests": 0,
+    "costUSD": 0.400545,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1383,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 31873,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 25,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":true,\"codigo\":\"N2\",\"texto_leido\":[\"$18500\",\"HALEON\",\"dolex\",\"Niños\",\"Para niños de\",\"2+\",\"Alivio efectivo de FIEBRE Y DOLOR\",\"Jarabe 90mL\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja verde Dolex Niños 2+ con franja inferior roja y vaso de jarabe 90 mL\"},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"N2\",\"texto_leido\":[\"$18500\",\"HALEON\",\"dolex\",\"Niños\",\"Para niños de\",\"2+\",\"Alivio efectivo de FIEBRE Y DOLOR\",\"Jarabe 90mL\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Niños 2+ jarabe 90 mL, franja inferior roja\"},{\"recorte\":\"r03.jpg\",\"es_haleon\":true,\"codigo\":\"N2\",\"texto_leido\":[\"$18500\",\"dolex\",\"Niños\",\"Para niños de\",\"2+\",\"Alivio efectivo de FIEBRE Y DOLOR\",\"Jarabe 90mL\",\"acetaminofén\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Niños 2+ jarabe 90 mL, franja inferior roja\"},{\"recorte\":\"r04.jpg\",\"es_haleon\":true,\"codigo\":\"N2\",\"texto_leido\":[\"HALEON\",\"dolex\",\"Niños\",\"Para niños de\",\"2+\",\"Alivio efectivo de FIEBRE Y DOLOR\",\"Jarabe 90mL\",\"acetaminofén\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Niños 2+ jarabe 90 mL, franja inferior roja\"},{\"recorte\":\"r05.jpg\",\"es_haleon\":true,\"codigo\":\"N2\",\"texto_leido\":[\"dolex\",\"Niños\",\"Para niños de\",\"2+\",\"Alivio efectivo de FIEBRE Y DOLOR\",\"Jarabe 90mL\",\"acetaminofén\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Niños 2+ jarabe 90 mL, franja inferior roja\"},{\"recorte\":\"r06.jpg\",\"es_haleon\":true,\"codigo\":\"N2\",\"texto_leido\":[\"HALEON\",\"dolex\",\"Niños\",\"Para niños de\",\"2+\",\"Alivio efectivo de FIEBRE Y DOLOR\",\"Jarabe 90mL\",\"acetaminofén\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Niños 2+ jarabe 90 mL, franja inferior roja\"},{\"recorte\":\"r07.jpg\",\"es_haleon\":true,\"codigo\":\"N2\",\"texto_leido\":[\"HALEON\",\"dolex\",\"Niños\",\"Para niños de\",\"2+\",\"Alivio efectivo de FIEBRE Y DOLOR\",\"Jarabe 90mL\",\"acetaminofén\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Niños 2+ jarabe 90 mL, franja inferior roja\"},{\"recorte\":\"r08.jpg\",\"es_haleon\":true,\"codigo\":\"N2C\",\"texto_leido\":[\"dolex\",\"Niños\",\"Para niños de\",\"2+\",\"Alivio efectivo de FIEBRE Y DOLOR\",\"100 Tabletas Masticables\",\"acetaminofén\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Niños 2+ con '100 Tabletas Masticables' y tabletas rosadas dibujadas\"},{\"recorte\":\"r09.jpg\",\"es_haleon\":true,\"codigo\":\"N7\",\"texto_leido\":[\"$20400\",\"dolex\",\"Niños\",\"Para niños de\",\"7+\",\"Alivio efectivo de FIEBRE Y DOLOR\",\"Suspensión 120mL\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Niños 7+, niños mayores, franja naranja, suspensión 120 mL\"},{\"recorte\":\"r10.jpg\",\"es_haleon\":true,\"codigo\":\"N7\",\"texto_leido\":[\"dolex\",\"Niños\",\"Para niños de\",\"7+\",\"Alivio efectivo de FIEBRE Y DOLOR\",\"Suspensión 120mL\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Niños 7+, franja naranja, suspensión 120 mL; a la derecha hay un Advil Children que no está en el rectángulo\"},{\"recorte\":\"r11.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Recorte diminuto y borroso; parece una franja de texto o etiqueta sobre fondo azul, ilegible\"},{\"recorte\":\"r12.jpg\",\"es_haleon\":true,\"codigo\":\"DG\",\"texto_leido\":[\"HALEON\",\"dolex\",\"CONTRA LOS SÍNTOMAS DE LA\",\"GRIPA\",\"MULTI SÍNTOMAS\",\"12 TABLETAS\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja pequeña azul y blanca de Dolex Gripa Multi Síntomas (12 tabletas); la caja grande de 100 tabletas está al lado, fuera del rectángulo\"},{\"recorte\":\"r13.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul y blanca con un detalle rojo, demasiado pequeña y borrosa para leer la marca\"},{\"recorte\":\"r14.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Recorte diminuto y borroso; no se lee ninguna marca\"},{\"recorte\":\"r15.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Recorte diminuto y borroso; no se lee ninguna marca\"},{\"recorte\":\"r16.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul y blanca con un detalle rojo, ilegible por tamaño y desenfoque\"},{\"recorte\":\"r17.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Recorte diminuto y borroso; no se lee ninguna marca\"},{\"recorte\":\"r18.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca y gris desenfocada; texto ilegible\"},{\"recorte\":\"r19.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca desenfocada junto a cajas de ibuprofeno; no se lee la marca de la caja marcada\"},{\"recorte\":\"r20.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca desenfocada; no se lee la marca\"},{\"recorte\":\"r21.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco ámbar de jarabe con tapa blanca y etiqueta blanca con franja roja; no coincide con Scott (no tiene pescador ni etiqueta de color) ni con ningún otro Haleon. La marca no se lee\"},{\"recorte\":\"r22.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Mismo frasco ámbar genérico con etiqueta blanca y roja; no se parece a ningún empaque Haleon. La marca no se lee\"},{\"recorte\":\"r23.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco ámbar con etiqueta blanca y franja roja inferior; no es Scott ni otro Haleon. El texto de la etiqueta no se lee con seguridad\"}]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": true,
+     "codigo": "N2",
+     "texto_leido": [
+      "$18500",
+      "HALEON",
+      "dolex",
+      "Niños",
+      "Para niños de",
+      "2+",
+      "Alivio efectivo de FIEBRE Y DOLOR",
+      "Jarabe 90mL"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja verde Dolex Niños 2+ con franja inferior roja y vaso de jarabe 90 mL"
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "N2",
+     "texto_leido": [
+      "$18500",
+      "HALEON",
+      "dolex",
+      "Niños",
+      "Para niños de",
+      "2+",
+      "Alivio efectivo de FIEBRE Y DOLOR",
+      "Jarabe 90mL"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Niños 2+ jarabe 90 mL, franja inferior roja"
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": true,
+     "codigo": "N2",
+     "texto_leido": [
+      "$18500",
+      "dolex",
+      "Niños",
+      "Para niños de",
+      "2+",
+      "Alivio efectivo de FIEBRE Y DOLOR",
+      "Jarabe 90mL",
+      "acetaminofén"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Niños 2+ jarabe 90 mL, franja inferior roja"
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": true,
+     "codigo": "N2",
+     "texto_leido": [
+      "HALEON",
+      "dolex",
+      "Niños",
+      "Para niños de",
+      "2+",
+      "Alivio efectivo de FIEBRE Y DOLOR",
+      "Jarabe 90mL",
+      "acetaminofén"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Niños 2+ jarabe 90 mL, franja inferior roja"
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": true,
+     "codigo": "N2",
+     "texto_leido": [
+      "dolex",
+      "Niños",
+      "Para niños de",
+      "2+",
+      "Alivio efectivo de FIEBRE Y DOLOR",
+      "Jarabe 90mL",
+      "acetaminofén"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Niños 2+ jarabe 90 mL, franja inferior roja"
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": true,
+     "codigo": "N2",
+     "texto_leido": [
+      "HALEON",
+      "dolex",
+      "Niños",
+      "Para niños de",
+      "2+",
+      "Alivio efectivo de FIEBRE Y DOLOR",
+      "Jarabe 90mL",
+      "acetaminofén"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Niños 2+ jarabe 90 mL, franja inferior roja"
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": true,
+     "codigo": "N2",
+     "texto_leido": [
+      "HALEON",
+      "dolex",
+      "Niños",
+      "Para niños de",
+      "2+",
+      "Alivio efectivo de FIEBRE Y DOLOR",
+      "Jarabe 90mL",
+      "acetaminofén"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Niños 2+ jarabe 90 mL, franja inferior roja"
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": true,
+     "codigo": "N2C",
+     "texto_leido": [
+      "dolex",
+      "Niños",
+      "Para niños de",
+      "2+",
+      "Alivio efectivo de FIEBRE Y DOLOR",
+      "100 Tabletas Masticables",
+      "acetaminofén"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Niños 2+ con '100 Tabletas Masticables' y tabletas rosadas dibujadas"
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": true,
+     "codigo": "N7",
+     "texto_leido": [
+      "$20400",
+      "dolex",
+      "Niños",
+      "Para niños de",
+      "7+",
+      "Alivio efectivo de FIEBRE Y DOLOR",
+      "Suspensión 120mL"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Niños 7+, niños mayores, franja naranja, suspensión 120 mL"
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": true,
+     "codigo": "N7",
+     "texto_leido": [
+      "dolex",
+      "Niños",
+      "Para niños de",
+      "7+",
+      "Alivio efectivo de FIEBRE Y DOLOR",
+      "Suspensión 120mL"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Niños 7+, franja naranja, suspensión 120 mL; a la derecha hay un Advil Children que no está en el rectángulo"
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Recorte diminuto y borroso; parece una franja de texto o etiqueta sobre fondo azul, ilegible"
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": true,
+     "codigo": "DG",
+     "texto_leido": [
+      "HALEON",
+      "dolex",
+      "CONTRA LOS SÍNTOMAS DE LA",
+      "GRIPA",
+      "MULTI SÍNTOMAS",
+      "12 TABLETAS"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja pequeña azul y blanca de Dolex Gripa Multi Síntomas (12 tabletas); la caja grande de 100 tabletas está al lado, fuera del rectángulo"
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul y blanca con un detalle rojo, demasiado pequeña y borrosa para leer la marca"
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Recorte diminuto y borroso; no se lee ninguna marca"
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Recorte diminuto y borroso; no se lee ninguna marca"
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul y blanca con un detalle rojo, ilegible por tamaño y desenfoque"
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Recorte diminuto y borroso; no se lee ninguna marca"
+    },
+    {
+     "recorte": "r18.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca y gris desenfocada; texto ilegible"
+    },
+    {
+     "recorte": "r19.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca desenfocada junto a cajas de ibuprofeno; no se lee la marca de la caja marcada"
+    },
+    {
+     "recorte": "r20.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca desenfocada; no se lee la marca"
+    },
+    {
+     "recorte": "r21.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco ámbar de jarabe con tapa blanca y etiqueta blanca con franja roja; no coincide con Scott (no tiene pescador ni etiqueta de color) ni con ningún otro Haleon. La marca no se lee"
+    },
+    {
+     "recorte": "r22.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Mismo frasco ámbar genérico con etiqueta blanca y roja; no se parece a ningún empaque Haleon. La marca no se lee"
+    },
+    {
+     "recorte": "r23.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco ámbar con etiqueta blanca y franja roja inferior; no es Scott ni otro Haleon. El texto de la etiqueta no se lee con seguridad"
+    }
+   ]
+  },
+  "ttft_ms": 1406,
+  "type": "result",
+  "duration_ms": 51278,
+  "uuid": "6254f501-d891-4121-88be-31e753d36782",
+  "ttft_stream_ms": 963,
+  "time_to_request_ms": 281,
+  "first_content_frame_ms": 964,
+  "queued_turn_count": 0,
+  "result_index": 0
+ }
+}

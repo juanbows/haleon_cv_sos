@@ -1,0 +1,54 @@
+{
+ "foto": "20261008_144049",
+ "codigo_salida": 0,
+ "duracion_s": 53.2,
+ "recortes": 23,
+ "revisiones": 23,
+ "una_por_recorte": true,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.400545,
+ "uso": {
+  "input_tokens": 10,
+  "cache_creation_input_tokens": 31873,
+  "cache_read_input_tokens": 99705,
+  "output_tokens": 6279,
+  "output_tokens_details": {
+   "thinking_tokens": 1383
+  },
+  "server_tool_use": {
+   "web_search_requests": 0,
+   "web_fetch_requests": 0
+  },
+  "service_tier": "standard",
+  "cache_creation": {
+   "ephemeral_1h_input_tokens": 31873,
+   "ephemeral_5m_input_tokens": 0
+  },
+  "inference_geo": "global",
+  "iterations": [
+   {
+    "input_tokens": 2,
+    "output_tokens": 4301,
+    "cache_read_input_tokens": 30399,
+    "cache_creation_input_tokens": 844,
+    "cache_creation": {
+     "ephemeral_5m_input_tokens": 0,
+     "ephemeral_1h_input_tokens": 844
+    },
+    "type": "message"
+   }
+  ],
+  "speed": "standard",
+  "fallback_credit": null
+ },
+ "es_error": false,
+ "acuerdo_grupo_con_banco": 14,
+ "acuerdo_producto_con_banco": 14,
+ "acuerdo_fondo_con_banco": 11,
+ "acuerdo_apilada_con_banco": 23,
+ "acuerdo_parada_con_banco": 23,
+ "cadena_grupo_con_banco": 19
+}
+revisión terminada
