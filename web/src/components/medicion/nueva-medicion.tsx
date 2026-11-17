@@ -2,9 +2,10 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
-import { CheckCircle2, CircleDashed, ImagePlus, Loader2, TriangleAlert, XCircle } from "lucide-react"
+import { Camera, CheckCircle2, CircleDashed, ImagePlus, Loader2, TriangleAlert, Upload, XCircle } from "lucide-react"
 import { motion } from "motion/react"
 
+import { PantallaCaptura, type FotoAceptada } from "@/components/captura/captura-guiada"
 import {
   DynamicContainer,
   DynamicIsland,
@@ -23,10 +24,13 @@ import {
   type TerminalLine,
 } from "@/components/ui/terminal-animation"
 import { GlifoCategoria } from "@/components/riel/glifos"
-import { CUBOS, REGIONES, RIELES } from "@/domain/catalogo"
+import { CATEGORIAS, CUBOS, REGIONES, RIELES } from "@/domain/catalogo"
+import { nombreEstandar, SECCIONES, type Seccion } from "@/domain/nombre-foto"
+import { planogramaPara } from "@/domain/planogramas"
 import type { ResultadoMedicion } from "@/domain/reglas"
-import type { FichaPDV } from "@/domain/tipos"
-import { ejemplos, validarFoto, type Chequeo, type FotoValidada } from "@/lib/validar-foto"
+import type { Categoria, FichaPDV, Mueble, Region, VarianteCubo } from "@/domain/tipos"
+import { pedirPermisoSensores } from "@/lib/captura/sensores"
+import { CHEQUEO_RIEL, chequeoFecha, ejemplos, validarFoto, type Chequeo, type FotoValidada } from "@/lib/validar-foto"
 import { cn } from "@/lib/utils"
 
 const ETAPAS = [
@@ -39,9 +43,33 @@ const ETAPAS = [
 ]
 const MS_ETAPA = 1100
 
-function lineasLog(r: ResultadoMedicion, fotos: number): TerminalLine[] {
+/** Secciones que liquida el plan: se espera al menos una foto de cada una. "Contexto" es opcional. */
+const SECCIONES_DEL_PLAN: Seccion[] = ["otc", "cuidado-oral", "today"]
+
+const MUEBLES: Record<Mueble, string> = { gondola: "Góndola de la droguería", multimarca: "Mueble multimarca" }
+
+/** Ficha de la droguería en el mes: decide el planograma, los mínimos y el nombre de las fotos. */
+interface FichaMes {
+  categoria: Categoria
+  region: Region
+  cubo: VarianteCubo
+  mueble: Mueble
+  entrepanos: number
+}
+
+export interface MesMedicion {
+  /** AAAA-MM */
+  valor: string
+  texto: string
+}
+
+function fichaInicial(d: FichaPDV): FichaMes {
+  return { categoria: d.categoria, region: d.region, cubo: d.cubo, mueble: d.mueble, entrepanos: CATEGORIAS[d.categoria].entrepanos }
+}
+
+function lineasLog(r: ResultadoMedicion, fotos: number, ficha: FichaMes): TerminalLine[] {
   const lineas: TerminalLine[] = [
-    { text: `${fotos} ${fotos === 1 ? "foto válida" : "fotos válidas"} · ficha ${r.ficha.categoria} · ${r.ficha.region} · ${r.ficha.cubo}`, color: "text-ink-300", delay: 350 },
+    { text: `${fotos} ${fotos === 1 ? "foto válida" : "fotos válidas"} · ficha ${ficha.categoria} · ${ficha.region} · ${ficha.cubo}`, color: "text-ink-300", delay: 350 },
     { text: `planograma → ${r.planograma?.clave}`, color: "text-efi-cyan", delay: 500 },
     { text: `${r.entrepanos.filter((e) => e.visible).length} de ${r.entrepanos.length} rieles detectados`, color: "text-haleon", delay: 600 },
   ]
@@ -110,19 +138,31 @@ function IconoChequeo({ c }: { c: Chequeo }) {
   return <CircleDashed className="text-ink-300 size-3.5 shrink-0" />
 }
 
-function Miniatura({ f, onQuitar }: { f: FotoValidada; onQuitar: () => void }) {
+function Miniatura({
+  f,
+  nombre,
+  onSeccion,
+  onQuitar,
+}: {
+  f: FotoValidada
+  /** Nombre estándar, cuando la foto es válida, tiene sección y la ficha está confirmada. */
+  nombre?: string
+  onSeccion: (s: Seccion) => void
+  onQuitar: () => void
+}) {
   const falla = f.chequeos.find((c) => c.estado === "falla")
+  const sinSeccion = f.valida && !f.seccion
   return (
     <li
       className={cn(
         "flex flex-col overflow-hidden rounded-md border bg-white",
-        falla ? "border-alerta" : f.chequeos.some((c) => c.estado === "aviso") ? "border-aviso" : "border-ink-100"
+        falla ? "border-alerta" : sinSeccion || f.chequeos.some((c) => c.estado === "aviso") ? "border-aviso" : "border-ink-100"
       )}
     >
       <div className="bg-ink-950 relative aspect-[4/3]">
         {f.url ? (
           // eslint-disable-next-line @next/next/no-img-element -- vista previa local (object URL), no se optimiza
-          <img src={f.url} alt={f.nombre} className="size-full object-cover" />
+          <img src={f.url} alt={f.nombre} className="absolute inset-0 size-full object-cover" />
         ) : (
           <div className="flex size-full flex-col justify-end gap-1.5 p-3" aria-hidden>
             {[0, 1, 2].map((k) => (
@@ -137,7 +177,9 @@ function Miniatura({ f, onQuitar }: { f: FotoValidada; onQuitar: () => void }) {
             ))}
           </div>
         )}
-        {f.demo && <span className="micro bg-ink-900/80 text-ink-300 absolute top-2 left-2 rounded-[3px] px-1.5 text-[9px]">Ejemplo</span>}
+        <span className="micro bg-ink-900/80 text-ink-300 absolute top-2 left-2 rounded-[3px] px-1.5 text-[9px]">
+          {f.demo ? "Ejemplo" : f.origen === "captura" ? "Tomada en el punto" : "Cargada"}
+        </span>
       </div>
       <div className="flex flex-1 flex-col gap-2 p-3">
         <div className="flex items-start justify-between gap-2">
@@ -146,6 +188,28 @@ function Miniatura({ f, onQuitar }: { f: FotoValidada; onQuitar: () => void }) {
             Quitar
           </button>
         </div>
+        {f.valida && (
+          <label className="flex items-center gap-2">
+            <span className="micro text-ink-500 shrink-0">Sección</span>
+            <select
+              value={f.seccion ?? ""}
+              onChange={(e) => onSeccion(e.target.value as Seccion)}
+              className={cn(
+                "h-8 min-w-0 flex-1 rounded-sm border bg-white px-1.5 text-[12px]",
+                sinSeccion ? "border-aviso text-aviso-700" : "border-ink-100"
+              )}
+            >
+              <option value="" disabled>
+                Elige la sección…
+              </option>
+              {(Object.keys(SECCIONES) as Seccion[]).map((s) => (
+                <option key={s} value={s}>
+                  {SECCIONES[s]}
+                </option>
+              ))}
+            </select>
+          </label>
+        )}
         <ul className="flex flex-col gap-1">
           {f.chequeos.map((c) => (
             <li key={c.id} className="flex items-start gap-1.5 text-[11px] leading-[15px]" title={c.detalle}>
@@ -155,6 +219,11 @@ function Miniatura({ f, onQuitar }: { f: FotoValidada; onQuitar: () => void }) {
             </li>
           ))}
         </ul>
+        {nombre && (
+          <span className="cifra text-ink-500 border-ink-100 mt-auto border-t pt-2 text-[10px] leading-[13px] break-all" title="Nombre estándar">
+            {nombre}
+          </span>
+        )}
         {falla && (
           <span className="text-alerta-700 mt-auto text-[11px] font-semibold">No se usará en el análisis: reemplázala</span>
         )}
@@ -163,19 +232,122 @@ function Miniatura({ f, onQuitar }: { f: FotoValidada; onQuitar: () => void }) {
   )
 }
 
-export function NuevaMedicion({ droguerias, resultados }: { droguerias: FichaPDV[]; resultados: ResultadoMedicion[] }) {
+function Campo({ etiqueta, children, nota }: { etiqueta: string; children: React.ReactNode; nota?: string }) {
+  return (
+    <label className="flex flex-col gap-1">
+      <span className="micro text-ink-500">{etiqueta}</span>
+      {children}
+      {nota && <span className="text-ink-500 text-[11px] leading-[14px]">{nota}</span>}
+    </label>
+  )
+}
+
+const CLASE_SELECT = "border-ink-100 h-9 rounded-sm border bg-white px-2 text-[13px] disabled:bg-paper disabled:text-ink-500"
+
+/** Una foto tomada en el punto, con la revisión que hizo la captura guiada, en el formato de la medición. */
+function desdeCaptura(f: FotoAceptada, mes: string): FotoValidada {
+  const chequeos: Chequeo[] = [
+    ...f.indicadores.filter((i) => ["resolucion", "nitidez", "luz"].includes(i.id)).map((i) => i as Chequeo),
+    { id: "original", etiqueta: "Tomada en el punto", estado: "ok", detalle: "Con la captura guiada: calidad revisada al tomarla" },
+    ...f.indicadores.filter((i) => (i.id === "nivel" || i.id === "vertical") && i.estado !== "pendiente").map((i) => i as Chequeo),
+    chequeoFecha(f.tomada, mes),
+    CHEQUEO_RIEL,
+  ]
+  return {
+    id: `captura-${f.tomada.getTime()}-${f.archivo.size}`,
+    nombre: `Captura de ${SECCIONES[f.seccion]} · ${f.tomada.toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" })}`,
+    url: URL.createObjectURL(f.archivo),
+    ancho: f.ancho,
+    alto: f.alto,
+    megapixeles: (f.ancho * f.alto) / 1e6,
+    bytes: f.archivo.size,
+    fecha: f.tomada.toISOString(),
+    tomada: f.tomada.toISOString(),
+    extension: f.extension,
+    origen: "captura",
+    seccion: f.seccion,
+    archivo: f.archivo,
+    chequeos,
+    valida: chequeos.every((c) => c.estado !== "falla"),
+  }
+}
+
+export function NuevaMedicion({
+  droguerias,
+  resultados,
+  meses,
+}: {
+  droguerias: FichaPDV[]
+  resultados: ResultadoMedicion[]
+  meses: MesMedicion[]
+}) {
   const [pdv, setPdv] = useState(droguerias[0].id)
-  const [mes, setMes] = useState("2026-09")
+  const [mes, setMes] = useState(meses[0].valor)
+  const [ficha, setFicha] = useState<FichaMes>(() => fichaInicial(droguerias[0]))
+  const [confirmada, setConfirmada] = useState(false)
   const [fotos, setFotos] = useState<FotoValidada[]>([])
   const [leyendo, setLeyendo] = useState(false)
   const [etapa, setEtapa] = useState<number | null>(null)
   const [arrastre, setArrastre] = useState(false)
+  const [capturando, setCapturando] = useState<Seccion | null>(null)
+  const [tabsTerminal, setTabsTerminal] = useState<{ label: string; command: string; lines: TerminalLine[] }[]>([])
   const input = useRef<HTMLInputElement>(null)
 
-  const ficha = droguerias.find((d) => d.id === pdv)!
+  const drogueria = droguerias.find((d) => d.id === pdv)!
   const r = resultados.find((x) => x.ficha.id === pdv)!
   const validas = fotos.filter((f) => f.valida)
+  const sinSeccion = validas.filter((f) => !f.seccion).length
   const listo = etapa !== null && etapa >= ETAPAS.length
+  const plan = planogramaPara(ficha.categoria, ficha.region, ficha.cubo, ficha.mueble)
+  // Para el visor basta un planograma de referencia: sin el de multimarca, se usa el de góndola.
+  const planVisor = plan ?? planogramaPara(ficha.categoria, ficha.region, ficha.cubo, "gondola")!
+  const fichaCaptura: FichaPDV = { ...drogueria, categoria: ficha.categoria, region: ficha.region, cubo: ficha.cubo, mueble: ficha.mueble }
+
+  /** Nombre estándar de cada foto válida con sección: el consecutivo cuenta por sección, en el orden de la lista. */
+  const nombres = useMemo(() => {
+    const m = new Map<string, string>()
+    if (!confirmada) return m
+    const n: Partial<Record<Seccion, number>> = {}
+    for (const f of fotos) {
+      if (!f.valida || !f.seccion) continue
+      n[f.seccion] = (n[f.seccion] ?? 0) + 1
+      m.set(
+        f.id,
+        nombreEstandar({
+          codigo: pdv,
+          categoria: ficha.categoria,
+          region: ficha.region,
+          cubo: ficha.cubo,
+          mueble: ficha.mueble,
+          seccion: f.seccion,
+          tomada: new Date(f.tomada),
+          n: n[f.seccion]!,
+          extension: f.extension,
+        })
+      )
+    }
+    return m
+  }, [fotos, confirmada, pdv, ficha])
+
+  const porSeccion = (s: Seccion) => validas.filter((f) => f.seccion === s).length
+  const faltantes = SECCIONES_DEL_PLAN.filter((s) => porSeccion(s) === 0)
+
+  function cambiarDrogueria(id: string) {
+    setPdv(id)
+    setFicha(fichaInicial(droguerias.find((d) => d.id === id)!))
+    setConfirmada(false)
+  }
+
+  function cambiarFicha(cambio: Partial<FichaMes>) {
+    setFicha((f) => {
+      const nueva = { ...f, ...cambio }
+      // Bronce no tiene variante con cubo; al cambiar de categoría se propone su número de entrepaños.
+      if (nueva.categoria === "bronce") nueva.cubo = "sin-cubo"
+      if (cambio.categoria) nueva.entrepanos = CATEGORIAS[cambio.categoria].entrepanos
+      return nueva
+    })
+    setConfirmada(false)
+  }
 
   const agregar = useCallback(
     async (lista: FileList | File[]) => {
@@ -186,6 +358,12 @@ export function NuevaMedicion({ droguerias, resultados }: { droguerias: FichaPDV
     },
     [mes]
   )
+
+  function tomarEnElPunto() {
+    // En iPhone el permiso de los sensores solo se puede pedir dentro del toque.
+    void pedirPermisoSensores()
+    setCapturando(faltantes[0] ?? "otc")
+  }
 
   useEffect(() => {
     if (etapa === null || etapa >= ETAPAS.length) return
@@ -203,18 +381,28 @@ export function NuevaMedicion({ droguerias, resultados }: { droguerias: FichaPDV
     if (f.url) URL.revokeObjectURL(f.url)
     setFotos((p) => p.filter((x) => x.id !== f.id))
   }
+  const asignarSeccion = (f: FotoValidada, s: Seccion) => setFotos((p) => p.map((x) => (x.id === f.id ? { ...x, seccion: s } : x)))
 
-  const region = ficha.categoria === "plata" || ficha.categoria === "bronce" ? "Total país" : REGIONES[ficha.region]
-  // Memorizado: un arreglo nuevo en cada render reiniciaría la animación de la terminal.
-  const tabsTerminal = useMemo(
-    () => [{ label: "análisis", command: `riel analizar --pdv ${ficha.id} --mes ${mes} --fotos ${validas.length}`, lines: lineasLog(r, validas.length) }],
-    [ficha.id, mes, validas.length, r]
-  )
+  const nombreMes = meses.find((m) => m.valor === mes)?.texto ?? mes
+
+  function analizar() {
+    // El registro se arma una vez al empezar: un arreglo nuevo en cada render reiniciaría la animación de la terminal.
+    setTabsTerminal([{ label: "análisis", command: `riel analizar --pdv ${pdv} --mes ${mes} --fotos ${validas.length}`, lines: lineasLog(r, validas.length, ficha) }])
+    setEtapa(0)
+  }
+
+  const pendiente = !confirmada
+    ? "Confirma la ficha del mes"
+    : validas.length === 0
+      ? "Agrega al menos una foto válida"
+      : sinSeccion
+        ? `Elige la sección de ${sinSeccion} ${sinSeccion === 1 ? "foto" : "fotos"}`
+        : null
 
   if (etapa !== null) {
     return (
       <DynamicIslandProvider initialSize="compact">
-        <div className="flex flex-col gap-6 px-4 sm:px-8 pb-10">
+        <div className="flex flex-col gap-6 px-4 pb-10 sm:px-8">
           <div className="h-[88px]">
             <Isla etapa={Math.min(etapa, ETAPAS.length - 1)} listo={listo} />
           </div>
@@ -245,10 +433,10 @@ export function NuevaMedicion({ droguerias, resultados }: { droguerias: FichaPDV
               </TerminalAnimationWindow>
             </TerminalAnimationContainer>
           </TerminalAnimationRoot>
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-4">
             <p className="text-ink-500 max-w-xl text-[12px]">
-              Prototipo: todavía no hay modelo de visión. El análisis muestra la medición de demostración de {ficha.nombre}; las
-              fotos solo se validaron en tu navegador y no se enviaron a ningún lado.
+              Prototipo: todavía no hay modelo de visión. El análisis muestra la medición de demostración de {drogueria.nombre}; las
+              fotos solo se revisaron en tu navegador y no se enviaron a ningún lado.
             </p>
             <div className="flex gap-3">
               <button type="button" onClick={() => setEtapa(null)} className="text-ink-500 hover:text-ink-950 h-10 px-3 text-[13px]">
@@ -271,9 +459,151 @@ export function NuevaMedicion({ droguerias, resultados }: { droguerias: FichaPDV
     )
   }
 
+  const conFotos = fotos.length > 0
+  const sinCuboPorCategoria = ficha.categoria === "bronce"
+
   return (
-    <div className="grid grid-cols-1 gap-6 px-4 sm:px-8 pb-10 xl:grid-cols-[1fr_340px]">
-      <section className="flex flex-col gap-5">
+    <div className="grid grid-cols-1 gap-6 px-4 pb-10 sm:px-8 xl:grid-cols-[1fr_340px] xl:grid-rows-[auto_1fr]">
+      {/* 1. Droguería, mes y ficha: obligatoria antes de agregar fotos. En teléfono va primero. */}
+      <aside className="border-ink-100 flex flex-col gap-4 rounded-md border bg-white p-4 xl:col-start-2 xl:row-start-1">
+        <div className="flex items-center justify-between">
+          <span className="micro text-ink-950">1 · Droguería y ficha del mes</span>
+          <GlifoCategoria categoria={ficha.categoria} />
+        </div>
+        <Campo etiqueta="Droguería" nota={conFotos ? "Quita las fotos para cambiar de droguería o de mes." : undefined}>
+          <select value={pdv} disabled={conFotos} onChange={(e) => cambiarDrogueria(e.target.value)} className={CLASE_SELECT}>
+            {droguerias.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.nombre} · {d.ciudad}
+              </option>
+            ))}
+          </select>
+        </Campo>
+        <Campo etiqueta="Mes de medición">
+          <select
+            value={mes}
+            disabled={conFotos}
+            onChange={(e) => {
+              setMes(e.target.value)
+              setConfirmada(false)
+            }}
+            className={CLASE_SELECT}
+          >
+            {meses.map((m) => (
+              <option key={m.valor} value={m.valor}>
+                {m.texto}
+              </option>
+            ))}
+          </select>
+        </Campo>
+
+        {confirmada ? (
+          <div className="bg-haleon/10 flex flex-col gap-2 rounded-sm p-3">
+            <span className="text-haleon-700 flex items-center gap-1.5 text-[12px] font-semibold">
+              <CheckCircle2 className="size-4" /> Ficha confirmada para {nombreMes.toLowerCase()}
+            </span>
+            <span className="text-[12px] leading-[17px]">
+              {CATEGORIAS[ficha.categoria].nombre} · {REGIONES[ficha.region]} · {CUBOS[ficha.cubo]} · {MUEBLES[ficha.mueble]} ·{" "}
+              {ficha.entrepanos} {ficha.entrepanos === 1 ? "entrepaño" : "entrepaños"} OTC
+            </span>
+            <button type="button" onClick={() => setConfirmada(false)} className="text-efi-blue self-start text-[12px] font-semibold hover:underline">
+              Cambiar la ficha
+            </button>
+          </div>
+        ) : (
+          <div className="bg-paper flex flex-col gap-3 rounded-sm p-3">
+            <div className="grid grid-cols-2 gap-3">
+              <Campo etiqueta="Categoría">
+                <select value={ficha.categoria} onChange={(e) => cambiarFicha({ categoria: e.target.value as Categoria })} className={CLASE_SELECT}>
+                  {(Object.keys(CATEGORIAS) as Categoria[]).map((c) => (
+                    <option key={c} value={c}>
+                      {CATEGORIAS[c].nombre}
+                    </option>
+                  ))}
+                </select>
+              </Campo>
+              <Campo etiqueta="Entrepaños OTC">
+                <select value={ficha.entrepanos} onChange={(e) => cambiarFicha({ entrepanos: Number(e.target.value) })} className={CLASE_SELECT}>
+                  {Array.from({ length: 12 }, (_, i) => i + 1).map((n) => (
+                    <option key={n} value={n}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </Campo>
+            </div>
+            <Campo
+              etiqueta="Región"
+              nota={ficha.categoria === "plata" || ficha.categoria === "bronce" ? "Plata y Bronce usan los mínimos de todo el país." : undefined}
+            >
+              <select value={ficha.region} onChange={(e) => cambiarFicha({ region: e.target.value as Region })} className={CLASE_SELECT}>
+                {(Object.keys(REGIONES) as Region[]).map((rg) => (
+                  <option key={rg} value={rg}>
+                    {REGIONES[rg]}
+                  </option>
+                ))}
+              </select>
+            </Campo>
+            <Campo etiqueta="Cubo" nota={sinCuboPorCategoria ? "Bronce no tiene variante con cubo." : undefined}>
+              <select
+                value={ficha.cubo}
+                disabled={sinCuboPorCategoria}
+                onChange={(e) => cambiarFicha({ cubo: e.target.value as VarianteCubo })}
+                className={CLASE_SELECT}
+              >
+                {(Object.keys(CUBOS) as VarianteCubo[]).map((c) => (
+                  <option key={c} value={c}>
+                    {CUBOS[c]}
+                  </option>
+                ))}
+              </select>
+            </Campo>
+            <Campo etiqueta="Mueble" nota={!plan ? "Sin planograma transcrito para este mueble: el análisis no podrá comparar el orden." : undefined}>
+              <select value={ficha.mueble} onChange={(e) => cambiarFicha({ mueble: e.target.value as Mueble })} className={CLASE_SELECT}>
+                {(Object.keys(MUEBLES) as Mueble[]).map((m) => (
+                  <option key={m} value={m}>
+                    {MUEBLES[m]}
+                  </option>
+                ))}
+              </select>
+            </Campo>
+
+            <span className="text-ink-500 text-[11px] leading-[15px]">
+              Decide el planograma, los mínimos y el nombre de las fotos. Revísala cada mes: si cambió en la droguería, corrígela
+              antes de confirmar.
+            </span>
+            <button
+              type="button"
+              onClick={() => setConfirmada(true)}
+              className="bg-ink-950 h-10 rounded-sm text-[13px] font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              Confirmar ficha
+            </button>
+          </div>
+        )}
+      </aside>
+
+      {/* 2. Fotos por sección: tomadas en el punto o cargadas. */}
+      <section className="flex flex-col gap-5 xl:col-start-1 xl:row-span-2 xl:row-start-1">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="micro text-ink-950 mr-1">2 · Fotos por sección</span>
+          {SECCIONES_DEL_PLAN.map((s) => {
+            const n = porSeccion(s)
+            return (
+              <span
+                key={s}
+                className={cn(
+                  "flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[12px]",
+                  n ? "border-haleon/40 bg-haleon/10 text-haleon-700" : "border-ink-100 text-ink-500 bg-white"
+                )}
+              >
+                {n ? <CheckCircle2 className="size-3.5" /> : <CircleDashed className="size-3.5" />}
+                {SECCIONES[s]} · {n ? `${n} ${n === 1 ? "foto" : "fotos"}` : "falta"}
+              </span>
+            )
+          })}
+        </div>
+
         <GridBeam
           colorVariant="eficacia"
           theme="dark"
@@ -285,26 +615,46 @@ export function NuevaMedicion({ droguerias, resultados }: { droguerias: FichaPDV
           className="bg-ink-950"
         >
           <div
-            role="button"
-            tabIndex={0}
-            onClick={() => input.current?.click()}
-            onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && input.current?.click()}
             onDragOver={(e) => {
               e.preventDefault()
-              setArrastre(true)
+              if (confirmada) setArrastre(true)
             }}
             onDragLeave={() => setArrastre(false)}
             onDrop={(e) => {
               e.preventDefault()
               setArrastre(false)
-              agregar(e.dataTransfer.files)
+              if (confirmada) agregar(e.dataTransfer.files)
             }}
-            className="flex min-h-[240px] cursor-pointer flex-col items-center justify-center gap-3 px-6 py-10 text-center"
+            className="flex min-h-[240px] flex-col items-center justify-center gap-4 px-6 py-8 text-center"
           >
             <ImagePlus className="text-efi-cyan size-8" strokeWidth={1.5} />
-            <p className="expandido text-[22px] font-extrabold text-white">Suelta aquí las fotos originales de la góndola</p>
-            <p className="micro text-ink-300">JPG · mínimo 8 MP · enviadas como archivo, no como foto de WhatsApp</p>
-            <p className="text-ink-500 text-[12px]">{leyendo ? "Leyendo fotos…" : "o haz clic para elegirlas · se validan en tu navegador"}</p>
+            <p className="expandido text-[20px] leading-[26px] font-extrabold text-white sm:text-[22px]">Fotos de cada sección del plan</p>
+            <p className="micro text-ink-300">OTC · Cuidado Oral · Today · originales, mínimo 8 MP</p>
+            <div className="flex w-full max-w-md flex-col gap-2 sm:flex-row">
+              <button
+                type="button"
+                disabled={!confirmada}
+                onClick={tomarEnElPunto}
+                className="text-ink-950 flex h-11 flex-1 items-center justify-center gap-2 rounded-sm bg-white text-[14px] font-semibold transition-opacity hover:opacity-90 disabled:opacity-40"
+              >
+                <Camera className="size-4" /> Tomar foto en el punto
+              </button>
+              <button
+                type="button"
+                disabled={!confirmada}
+                onClick={() => input.current?.click()}
+                className="border-ink-700 flex h-11 flex-1 items-center justify-center gap-2 rounded-sm border text-[14px] font-semibold text-white transition-colors hover:bg-ink-800 disabled:opacity-40"
+              >
+                <Upload className="size-4" /> Cargar fotos
+              </button>
+            </div>
+            <p className="text-ink-500 text-[12px]">
+              {!confirmada
+                ? "Primero confirma la ficha del mes"
+                : leyendo
+                  ? "Revisando fotos…"
+                  : "o suéltalas aquí · se revisan en tu navegador: resolución, nitidez, luz y fecha"}
+            </p>
           </div>
         </GridBeam>
         <input
@@ -319,11 +669,11 @@ export function NuevaMedicion({ droguerias, resultados }: { droguerias: FichaPDV
           }}
         />
 
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-3">
           <span className="text-ink-500 text-[13px]">
             {fotos.length === 0 ? "Aún no hay fotos." : `${fotos.length} ${fotos.length === 1 ? "foto" : "fotos"} · ${validas.length} ${validas.length === 1 ? "válida" : "válidas"}`}
           </span>
-          {fotos.length === 0 && (
+          {fotos.length === 0 && confirmada && (
             <button type="button" onClick={() => setFotos(ejemplos(mes))} className="text-efi-blue text-[13px] font-semibold hover:underline">
               Probar con fotos de ejemplo
             </button>
@@ -331,68 +681,56 @@ export function NuevaMedicion({ droguerias, resultados }: { droguerias: FichaPDV
         </div>
 
         {fotos.length > 0 && (
-          <ul className="grid grid-cols-2 gap-4 lg:grid-cols-3">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {fotos.map((f) => (
-              <Miniatura key={f.id} f={f} onQuitar={() => quitar(f)} />
+              <Miniatura key={f.id} f={f} nombre={nombres.get(f.id)} onSeccion={(s) => asignarSeccion(f, s)} onQuitar={() => quitar(f)} />
             ))}
           </ul>
         )}
       </section>
 
-      <aside className="flex flex-col gap-5">
-        <div className="border-ink-100 flex flex-col gap-4 rounded-md border bg-white p-4">
-          <label className="flex flex-col gap-1.5">
-            <span className="micro text-ink-500">Droguería</span>
-            <select
-              value={pdv}
-              onChange={(e) => setPdv(e.target.value)}
-              className="border-ink-100 h-10 rounded-sm border bg-white px-2 text-[13px]"
-            >
-              {droguerias.map((d) => (
-                <option key={d.id} value={d.id}>
-                  {d.nombre} · {d.ciudad}
-                </option>
-              ))}
-            </select>
-          </label>
-          <div className="bg-paper flex flex-col gap-2 rounded-sm p-3">
-            <div className="flex items-center justify-between">
-              <span className="micro text-ink-500">Ficha del mes</span>
-              <GlifoCategoria categoria={ficha.categoria} />
-            </div>
-            <span className="micro text-ink-950">
-              {region} · {CUBOS[ficha.cubo]} · Góndola
-            </span>
-            <span className="text-ink-500 text-[11px]">Si la ficha cambió este mes, actualízala antes de analizar: decide el planograma.</span>
-          </div>
-          <label className="flex flex-col gap-1.5">
-            <span className="micro text-ink-500">Mes de medición</span>
-            <select value={mes} onChange={(e) => setMes(e.target.value)} className="border-ink-100 h-10 rounded-sm border bg-white px-2 text-[13px]">
-              <option value="2026-09">Septiembre 2026</option>
-              <option value="2026-10">Octubre 2026</option>
-            </select>
-          </label>
-        </div>
-
+      {/* 3. Protocolo y análisis */}
+      <div className="flex flex-col gap-5 xl:col-start-2 xl:row-start-2">
         <div className="border-ink-100 flex flex-col gap-2 rounded-md border bg-white p-4 text-[12px]">
           <span className="micro text-ink-500">Protocolo de captura</span>
           <ul className="text-ink-500 flex list-disc flex-col gap-1 pl-4 leading-[17px]">
-            <li>Todos los entrepaños Haleon en la foto, de frente</li>
+            <li>Una foto por sección: OTC, Cuidado Oral y Today</li>
+            <li>Todos los entrepaños de la sección, de frente</li>
             <li>El riel completo, de borde a borde</li>
             <li>Sin flash: los empaques brillan</li>
-            <li>Enviar como archivo, no como foto</li>
           </ul>
         </div>
 
-        <button
-          type="button"
-          disabled={validas.length === 0}
-          onClick={() => setEtapa(0)}
-          className="bg-ink-950 h-11 rounded-sm text-[14px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-30"
-        >
-          {validas.length ? `Analizar ${validas.length} ${validas.length === 1 ? "foto válida" : "fotos válidas"}` : "Agrega al menos una foto válida"}
-        </button>
-      </aside>
+        <div className="flex flex-col gap-2">
+          <button
+            type="button"
+            disabled={pendiente !== null}
+            onClick={analizar}
+            className="bg-ink-950 h-11 rounded-sm text-[14px] font-semibold text-white transition-opacity hover:opacity-90 disabled:opacity-30"
+          >
+            {pendiente ?? `Analizar ${validas.length} ${validas.length === 1 ? "foto válida" : "fotos válidas"}`}
+          </button>
+          {confirmada && validas.length > 0 && faltantes.length > 0 && (
+            <span className="text-aviso-700 text-[12px] leading-4">
+              Sin foto de {faltantes.map((s) => SECCIONES[s]).join(" ni de ")}: {faltantes.length === 1 ? "esa sección quedará" : "esas secciones quedarán"} sin medir.
+            </span>
+          )}
+        </div>
+      </div>
+
+      {capturando && (
+        <div className="bg-ink-950/90 fixed inset-0 z-[60] flex items-center justify-center" role="dialog" aria-modal="true" aria-label="Tomar foto en el punto">
+          <PantallaCaptura
+            plan={planVisor}
+            ficha={fichaCaptura}
+            modo="medicion"
+            seccionInicial={capturando}
+            onAgregar={(f) => setFotos((p) => [...p, desdeCaptura(f, mes)])}
+            onCerrar={() => setCapturando(null)}
+            marco="h-dvh w-full lg:h-[min(844px,calc(100dvh-32px))] lg:w-[390px] lg:rounded-[40px] lg:border-[10px] lg:shadow-2xl"
+          />
+        </div>
+      )}
     </div>
   )
 }

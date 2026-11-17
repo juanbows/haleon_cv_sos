@@ -3,6 +3,7 @@
 // Requiere la app corriendo (npm run dev) y los videos de .pruebas/captura/ (ml/captura/videos_prueba.py).
 //
 // Uso: npm run probar:captura [-- http://localhost:3000]
+// Cubre /captura (modo entrenamiento) y la foto en el punto dentro de Nueva medición (modo medición).
 // Salida: capturas en .pruebas/captura/ y un resumen de lo que mostró la pantalla en cada paso.
 import { resolve } from "node:path"
 import { chromium } from "playwright"
@@ -76,7 +77,7 @@ const linea = (titulo, valor) => console.log(`${titulo.padEnd(26)} ${Array.isArr
   linea("moviéndose · indicación", await indicacion(pagina))
   await sensores(pagina, 0.5, 2, 0)
 
-  await pagina.getByRole("button", { name: "Tomar foto" }).click()
+  await pagina.getByRole("button", { name: "Tomar foto", exact: true }).click()
   await pagina.getByText("Revisión de la foto", { exact: false }).waitFor({ timeout: 15000 })
   await pagina.waitForTimeout(700)
   linea("foto en vivo · revisión", await pagina.locator("ul li").allInnerTexts())
@@ -106,11 +107,57 @@ const linea = (titulo, valor) => console.log(`${titulo.padEnd(26)} ${Array.isArr
   linea("borrosa · chips", await chips(pagina))
   linea("borrosa · indicación", await indicacion(pagina))
   await pagina.screenshot({ path: `${dir}/6-borrosa.png` })
-  await pagina.getByRole("button", { name: "Tomar foto" }).click()
+  await pagina.getByRole("button", { name: "Tomar foto", exact: true }).click()
   await pagina.getByText("Revisión de la foto", { exact: false }).waitFor({ timeout: 15000 })
   await pagina.waitForTimeout(700)
   linea("borrosa · revisión", await pagina.locator("ul li").allInnerTexts())
   await pagina.screenshot({ path: `${dir}/7-revision-borrosa.png` })
+  linea("errores de consola", errores.length ? errores : "ninguno")
+  await navegador.close()
+}
+
+// 4. Nueva medición: ficha obligatoria, foto cargada con su sección y foto tomada en el punto.
+{
+  const navegador = await chromium.launch({
+    args: ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", `--use-file-for-fake-video-capture=${resolve(dir, "camara-nitida.mjpeg")}`],
+  })
+  const contexto = await navegador.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, permissions: ["camera"] })
+  const pagina = await contexto.newPage()
+  const errores = []
+  pagina.on("pageerror", (e) => errores.push(e.message))
+  pagina.on("console", (m) => m.type() === "error" && errores.push(m.text().slice(0, 200)))
+  await pagina.goto(`${base}/mediciones/nueva`, { waitUntil: "networkidle" })
+  await pagina.waitForTimeout(4500)
+  const boton = () => pagina.locator("button.bg-ink-950.h-11").innerText()
+  linea("medición · sin ficha", await boton())
+  linea("medición · cámara bloqueada", (await pagina.getByRole("button", { name: "Tomar foto en el punto" }).isDisabled()) ? "sí" : "no")
+  await pagina.screenshot({ path: `${dir}/10-medicion-inicio.png`, fullPage: true })
+
+  await pagina.getByRole("button", { name: "Confirmar ficha" }).click()
+  await pagina.locator('input[type="file"][multiple]').setInputFiles(FOTO_TELEFONO)
+  await pagina.locator("li select").first().waitFor({ timeout: 20000 })
+  linea("medición · foto sin sección", await boton())
+  await pagina.locator("li select").first().selectOption("otc")
+  await pagina.waitForTimeout(300)
+
+  await pagina.getByRole("button", { name: "Tomar foto en el punto" }).click()
+  await pagina.waitForTimeout(2500)
+  await sensores(pagina, 0.5, 2)
+  linea("medición · sección propuesta", await pagina.locator('[aria-label="Sección que vas a fotografiar"] [aria-pressed="true"]').innerText())
+  await pagina.screenshot({ path: `${dir}/11-medicion-camara.png` })
+  await pagina.getByRole("button", { name: "Tomar foto", exact: true }).click()
+  await pagina.getByText("Revisión de la foto", { exact: false }).waitFor({ timeout: 15000 })
+  await pagina.getByRole("button", { name: /Usar/ }).click()
+  await pagina.waitForTimeout(700)
+  await pagina.screenshot({ path: `${dir}/12-medicion-agregada.png` })
+  await pagina.getByRole("button", { name: "Volver a la medición" }).click()
+  await pagina.waitForTimeout(800)
+
+  linea("medición · secciones", await pagina.locator("section > div").first().locator("span.rounded-full").allInnerTexts())
+  const nombres = await pagina.locator('span[title="Nombre estándar"]').allInnerTexts()
+  linea("medición · nombres", nombres.map((n) => `${n} ${PATRON.test(n) ? "✓" : "✗"}`))
+  linea("medición · botón", await boton())
+  await pagina.screenshot({ path: `${dir}/13-medicion-fotos.png`, fullPage: true })
   linea("errores de consola", errores.length ? errores : "ninguno")
   await navegador.close()
 }

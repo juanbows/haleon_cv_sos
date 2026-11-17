@@ -1,6 +1,6 @@
 # Captura guiada: la cámara que ayuda a tomar la foto
 
-**Versión:** 1 · **Fecha:** 2026-11-17 · **Estado:** fase 1 construida en la app (rama `frontend`); fase 2 espera el detector de rieles (E4).
+**Versión:** 1.2 · **Fecha:** 2026-11-17 · **Estado:** fase 1 construida en la app (rama `frontend`); fase 2 espera el detector de rieles (E4).
 
 Este documento describe el asistente de cámara de la app: qué mide mientras el equipo de campo encuadra la góndola, cómo lo mide, con qué umbrales y de dónde salen, qué límites pone el navegador del teléfono y qué falta para la fase 2. Complementa el protocolo de captura de [MODELO.md](MODELO.md) §2.5, que sigue vigente.
 
@@ -63,7 +63,7 @@ La app es una web, no una app nativa. Eso evita instalar nada, pero pone condici
 
 **Conexión segura.** El navegador solo da la cámara en vivo con **HTTPS** o en `localhost`. Desplegada en Vercel no hay problema. Para probar en el celular contra el equipo de desarrollo hay que servir con HTTPS (§8). Sin HTTPS la app lo dice y ofrece la cámara del teléfono, que funciona igual.
 
-**El teléfono de campo.** Las fotos de octubre son de un Samsung Galaxy A05, un Android de gama de entrada ([MODELO.md](MODELO.md) §2.1). En ese caso la app toma la foto completa. Si alguien usa iPhone, la foto en vivo sale del video, de unos 2 MP en 1080p: la revisión la marca en rojo ("Muy baja resolución: usa la cámara del teléfono").
+**El teléfono de campo.** **Confirmado por el usuario (2026-11-17): el equipo usa Android.** Las fotos de octubre son de un Samsung Galaxy A05, de gama de entrada ([MODELO.md](MODELO.md) §2.1). Con Chrome, la app toma la foto completa. El caso de iPhone queda cubierto por si acaso: la foto en vivo saldría del video, de unos 2 MP en 1080p, y la revisión la marca en rojo ("Muy baja resolución: usa la cámara del teléfono").
 
 **Por qué la cámara del teléfono sigue disponible.** Es el camino de máxima calidad en cualquier teléfono, con EXIF completo. La app la abre desde el botón "Cámara del teléfono" y revisa la foto igual: resolución, nitidez y luz. Lo único que no puede medir es el nivel al disparar, porque la toma ocurre fuera de la app.
 
@@ -179,11 +179,57 @@ Ruta: **`/captura`** (menú "Captura guiada").
 - **El nombre estándar se asigna al aceptar**, con el consecutivo por sección. La fecha es la del disparo; con la cámara del teléfono, la del EXIF.
 - **Datos de demostración.** La pantalla usa la droguería de ejemplo y su ficha. Cuando la app lea las fichas reales de Supabase, la droguería se elegirá al empezar y su ficha decidirá las guías y el nombre.
 
-### 5.2 Qué cambia para el equipo de campo
+### 5.2 Dos usos de las fotos (2026-11-17)
 
-**Por ahora, nada del envío.** La foto se descarga con el nombre estándar y se sigue enviando al grupo de WhatsApp como **Documento**, que es lo que conserva el original. No se ofrece "Compartir": en Android, compartir una imagen con WhatsApp la manda como foto comprimida.
+El usuario aclaró que las fotos cumplen dos papeles, con flujos distintos:
 
-Lo que cambia es que se toma desde la app y no desde la cámara. Más adelante, cuando la app suba fotos a Supabase (fase D1 de [ARQUITECTURA_DATOS.md](ARQUITECTURA_DATOS.md)), la foto podrá subirse directo desde la captura, sin pasar por WhatsApp. Esa decisión es del usuario (§7).
+| | **Entrenamiento** | **Seguimiento mensual** |
+|---|---|---|
+| Quién toma la foto | El equipo de campo | Un **analista** |
+| Cuántas | Muchas, de droguerías del programa y de fuera | **Una por droguería al mes** |
+| Cómo llega | Grupo de WhatsApp **como documento**; el usuario la descarga | **En la web**: la toma en el punto con la captura guiada o la **carga** desde el equipo |
+| Para qué | Anotar y entrenar el modelo (equipo con GPU) | Medir el Plan Victoria de esa droguería y ese mes |
+| Dónde termina | `datos/`, renombrada con el nombre estándar (`ml/nombre_foto.py renombrar`) | La medición de la droguería y el mes, con su ficha confirmada |
+
+Consecuencias para la app (construidas en Nueva medición, §5.4):
+- **Seguimiento: la foto no pasa por WhatsApp.** Tomada o cargada, entra directo a la medición. La descarga con nombre estándar (§5.3) queda para el equipo de entrenamiento, si usa la captura guiada.
+- **La captura guiada y la carga de fotos son dos puertas a la misma medición.** Ambas parten de la droguería y el mes, con la ficha obligatoria confirmada, y aplican la misma revisión: resolución, nitidez y luz. La captura guiada agrega lo que solo se puede medir en el momento: nivel, ángulo y movimiento.
+- **El volumen es pequeño:** 11 fotos al mes con las droguerías actuales. Sostiene la inferencia en CPU (ARQUITECTURA_DATOS §2).
+
+### 5.3 Qué cambia para el equipo de campo
+
+**Para el entrenamiento, nada del envío.** Si el equipo usa la captura guiada, la foto se descarga con el nombre estándar y se sigue enviando al grupo de WhatsApp como **Documento**, que es lo que conserva el original. No se ofrece "Compartir": en Android, compartir una imagen con WhatsApp la manda como foto comprimida.
+
+Lo que cambia es que se toma desde la app y no desde la cámara. El seguimiento mensual del analista no usa este camino: va directo a la medición (§5.2). Guardarla en Supabase depende de la fase D1 de [ARQUITECTURA_DATOS.md](ARQUITECTURA_DATOS.md).
+
+### 5.4 Nueva medición: el seguimiento del analista (2026-11-17)
+
+La pantalla `/mediciones/nueva` es la entrada del seguimiento mensual. Está ordenada en tres pasos:
+
+1. **Droguería y ficha del mes (obligatoria).**
+   - Se elige la droguería y el mes: el mes en curso o uno de los dos anteriores.
+   - La ficha trae categoría, entrepaños OTC, región, cubo y mueble, todos editables. Bronce fuerza "sin cubo", y si no hay planograma para el mueble lo avisa.
+   - El analista la revisa y pulsa **Confirmar ficha**. Hasta entonces no se pueden agregar fotos ni analizar.
+   - Confirmada, la ficha queda en un resumen de una línea, con "Cambiar la ficha". Cambiar cualquier campo pide confirmarla de nuevo.
+   - Con fotos agregadas no se puede cambiar de droguería ni de mes, para que los nombres no queden con la ficha equivocada.
+2. **Fotos por sección.**
+   - Unos chips muestran la cobertura: OTC, Cuidado Oral y Today, con "falta" o el número de fotos válidas.
+   - Hay dos puertas:
+     - **Tomar foto en el punto** abre la captura guiada dentro de la misma pantalla, en modo medición: arranca en la cámara, en la primera sección que falta, y cada foto aceptada pasa a la medición, sin descargas.
+     - **Cargar fotos** abre el selector de archivos; también se pueden soltar.
+   - Cada foto válida lleva una **sección obligatoria**: viene puesta si se tomó en el punto y se elige si se cargó.
+   - Con la ficha confirmada y la sección elegida, la foto muestra su **nombre estándar**. El consecutivo cuenta por sección.
+3. **Análisis.**
+   - El botón dice lo que falta: confirmar la ficha, agregar una foto válida o elegir la sección de N fotos.
+   - Si falta alguna sección del plan, avisa que quedará sin medir, pero no bloquea.
+
+**La misma revisión para las dos puertas.** La carga (`web/src/lib/validar-foto.ts`) ahora mide también nitidez y luz, con las fórmulas y umbrales de §4. La foto tomada en el punto trae además el nivel y el ángulo del disparo, y se marca "Tomada en el punto". En ambas se revisa la fecha frente al mes de medición.
+
+**Sin cuentas, todo queda en el navegador.** En la rama `frontend` la app no tiene cuentas (`CON_CUENTAS = false`), así que la confirmación de la ficha y las fotos no se guardan en Supabase. Cuando se guarden (fase D1):
+- la confirmación irá a `api.registrar_ficha`;
+- las fotos irán a `captura.foto`, con su sección y su nombre estándar, que la base exige.
+
+Las dos piezas están en las migraciones pendientes de commit.
 
 ---
 
@@ -209,8 +255,9 @@ Lo que cambia es que se toma desde la app y no desde la cámara. Más adelante, 
 
 ## 7. Preguntas abiertas
 
-- [ ] **¿Qué teléfonos usa el equipo de campo?** Si alguno es iPhone, la foto en vivo no sale a resolución completa y conviene que use "Cámara del teléfono".
-- [ ] **¿Se sigue enviando por WhatsApp o se sube desde la app?** Subir desde la app ahorra el paso de descargar y reenviar y conserva la revisión. Depende de la fase D1.
+- [x] ~~¿Qué teléfonos usa el equipo de campo?~~ → **Android** (usuario, 2026-11-17): la foto en vivo sale a resolución completa.
+- [x] ~~¿Se sigue enviando por WhatsApp o se sube desde la app?~~ → **las dos cosas, para usos distintos** (usuario, 2026-11-17): WhatsApp para las fotos de entrenamiento; la web para el seguimiento mensual del analista (§5.2).
+- [x] ~~"Una foto por droguería" en el seguimiento: ¿solo OTC o una por sección?~~ → **por sección**, pocas: son las que usa el analista para rectificar el cumplimiento (usuario, 2026-11-17). Así quedó Nueva medición (§5.4).
 - [ ] **Calibrar en el A05:** umbrales en vivo de nitidez, nivel, de frente y quieto, con las medidas registradas en la campaña.
 - [ ] **¿Guardar las medidas de cada foto?** Sirven para la analítica de "calidad de captura por usuario" ([MODELO.md](MODELO.md) §8) y como chequeo en el servidor (`captura.foto_chequeo`).
 - [ ] **¿Bloquear el disparo** cuando algo está en rojo? Hoy solo avisa (§5.1).
@@ -240,8 +287,12 @@ Resultado del 2026-11-17, sin errores de consola:
 | Video desenfocado | "Espera a que enfoque o toca la pantalla"; la foto, nitidez 4 → falla |
 | Cámara del teléfono (original) | 9,4 MP y nitidez 1.306 → bien; nivel "no se midió" |
 | Nombre | `pv_san-rafael_diamante_resto_cubo-advitabs_gondola_otc_AAAAMMDD-HHMM_1.jpg`, válido |
+| Nueva medición, sin ficha | Botón "Confirma la ficha del mes"; "Tomar foto en el punto" y "Cargar fotos" bloqueados |
+| Nueva medición, foto cargada | "Elige la sección de 1 foto"; con OTC elegida, nombre estándar válido |
+| Nueva medición, foto en el punto | La captura abre en Cuidado Oral, la primera sección que falta; la foto vuelve a la medición marcada "Tomada en el punto" |
+| Nueva medición, al final | "Analizar 1 foto válida", con el aviso de las secciones sin foto |
 
-La cámara falsa de Chromium entrega una foto de 2,1 MP, así que la revisión de la foto en vivo marca "muy baja resolución". En un Android real, `takePhoto` usa la resolución del sensor.
+La cámara falsa de Chromium entrega una foto de 2,1 MP, así que la revisión de la foto en vivo marca "muy baja resolución" y, en Nueva medición, esa foto no cuenta. En un Android real, `takePhoto` usa la resolución del sensor.
 
 **En un teléfono:** hace falta HTTPS (§3). Hay tres opciones:
 - un despliegue de prueba en Vercel;
@@ -257,7 +308,9 @@ La cámara falsa de Chromium entrega una foto de 2,1 MP, así que la revisión d
 | Archivo | Qué hace |
 |---|---|
 | `web/src/app/(oscuro)/captura/page.tsx` | Página; pasa la droguería de ejemplo y su planograma |
-| `web/src/components/captura/captura-guiada.tsx` | Guía, revisión, lista, nombre estándar y descargas |
+| `web/src/components/captura/captura-guiada.tsx` | `PantallaCaptura` (guía, revisión, lista; modo entrenamiento con descargas o modo medición) y la página `/captura` |
+| `web/src/components/medicion/nueva-medicion.tsx` | Nueva medición: ficha obligatoria, fotos por sección, las dos puertas y el análisis |
+| `web/src/lib/validar-foto.ts` | Revisión de las fotos cargadas: resolución, nitidez, luz, EXIF y fecha |
 | `web/src/components/captura/visor-camara.tsx` | Video, recuadro, guías, nivel, indicadores y controles; nitidez y luz en vivo |
 | `web/src/lib/captura/calidad.ts` | Medidas y umbrales (funciones puras) |
 | `web/src/lib/captura/analizar.ts` | Lee los píxeles de un cuadro o de una foto a la escala de la calibración |

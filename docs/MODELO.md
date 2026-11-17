@@ -201,6 +201,8 @@ Es lo que más mejora el resultado y no cuesta modelo:
 
 Lo que no pase la validación se pide de nuevo al equipo de campo por el mismo grupo.
 
+**Dos flujos (2026-11-17).** Este flujo por WhatsApp es el de las fotos de **entrenamiento**. El **seguimiento mensual** lo hace un analista en la web: una foto por droguería al mes, tomada en el punto con la captura guiada o cargada, directo a la medición ([CAPTURA_GUIADA.md](CAPTURA_GUIADA.md) §5.2).
+
 **Captura guiada (2026-11-17).** La app trae un asistente de cámara que adelanta parte de esta validación al momento de la toma ([CAPTURA_GUIADA.md](CAPTURA_GUIADA.md)):
 - mientras se encuadra, mide si el teléfono está derecho, de frente, quieto, enfocado y con buena luz;
 - revisa cada foto apenas se toma;

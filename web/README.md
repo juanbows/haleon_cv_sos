@@ -66,7 +66,7 @@ Las opciones de `captura` (tamaño, pasos como clics o teclas, página completa)
 | `/recuperar` · `/restablecer` | Enlace por correo y contraseña nueva |
 | `/panorama` | Indicadores del programa, cumplimiento por categoría, droguerías, grupos más incumplidos, alertas |
 | `/droguerias` | Ficha mensual de cada PDV: categoría, región, cubo, mueble; enlaces al análisis y al planograma aplicado |
-| `/mediciones/nueva` | Carga de fotos con **validación real en el navegador** (resolución, EXIF, firma de WhatsApp, fecha) y procesamiento |
+| `/mediciones/nueva` | Seguimiento mensual del analista: **ficha obligatoria** confirmada, fotos **por sección** tomadas en el punto (captura guiada) o cargadas, **revisión real en el navegador** (resolución, nitidez, luz, EXIF, firma de WhatsApp, fecha), nombre estándar y procesamiento |
 | `/analisis/[id]` | Góndola reconstruida (vista máquina, a color y contra planograma), caras por grupo contra mínimo, puntos para el auditor, **auditoría ciega** |
 | `/alertas` | Cola de verificación de productos no Haleon y cajas no identificables, con atajos de teclado |
 | `/planogramas` | Los 16 planogramas de góndola, reglas de conteo y discrepancias del documento |
