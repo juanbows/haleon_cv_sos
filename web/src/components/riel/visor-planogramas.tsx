@@ -65,7 +65,7 @@ export function VisorPlanogramas({
   const plan = planogramaPara(categoria, region, sinCubo ? "sin-cubo" : cubo, "gondola")
 
   return (
-    <div className="flex flex-col gap-6 px-8 pb-10">
+    <div className="flex flex-col gap-6 px-4 sm:px-8 pb-10">
       <div className="flex flex-wrap items-start gap-6">
         <Segmentos
           etiqueta="Categoría"

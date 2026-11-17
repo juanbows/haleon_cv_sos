@@ -6,6 +6,7 @@ import { redirect } from "next/navigation"
 import { supabaseConfigurado } from "@/lib/supabase/config"
 import { crearClienteServidor } from "@/lib/supabase/servidor"
 import type { Database } from "@/lib/supabase/tipos-bd"
+import { CON_CUENTAS } from "./modo"
 
 export type Rol = Database["core"]["Enums"]["rol"]
 
@@ -31,7 +32,8 @@ export interface Sesion {
  * pantalla mostrar. Los datos los protege RLS, que lee el rol de la base en cada consulta.
  */
 export const leerSesion = cache(async (): Promise<Sesion | null> => {
-  if (!supabaseConfigurado()) {
+  // Sin cuentas (lib/acceso/modo.ts) o sin Supabase, todo el panel usa la sesión de demostración.
+  if (!CON_CUENTAS || !supabaseConfigurado()) {
     return { id: "demostracion", correo: "sin-supabase@local", nombre: "Modo demostración", rol: "admin", demostracion: true }
   }
   const supabase = await crearClienteServidor()

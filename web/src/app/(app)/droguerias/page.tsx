@@ -14,7 +14,7 @@ export default function Droguerias() {
   return (
     <div className="flex flex-col pb-10">
       <Encabezado ceja="Plan Victoria · fichas de septiembre 2026" titulo="Droguerías" />
-      <section className="px-8">
+      <section className="px-4 sm:px-8">
         <TituloSeccion
           extra={<span className="text-ink-500 text-[12px]">La ficha decide contra cuál de los 16 planogramas de góndola se compara cada medición</span>}
         >

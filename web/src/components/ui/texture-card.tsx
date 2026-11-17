@@ -44,10 +44,10 @@ const TextureCard = React.forwardRef<
       )}
       {...props}
     >
-      <div className="rounded-[calc(var(--radius)-1px)] border border-black/10 dark:border-neutral-900/80">
-        <div className="rounded-[calc(var(--radius)-2px)] border border-white/50 dark:border-neutral-950">
-          <div className="rounded-[calc(var(--radius)-3px)] border border-neutral-950/20 dark:border-neutral-900/70">
-            <div className="from-card/70 to-secondary/50 w-full rounded-[calc(var(--radius)-4px)] border border-white/50 bg-gradient-to-b text-neutral-500 dark:border-neutral-700/50">
+      <div className="h-full rounded-[calc(var(--radius)-1px)] border border-black/10 dark:border-neutral-900/80">
+        <div className="h-full rounded-[calc(var(--radius)-2px)] border border-white/50 dark:border-neutral-950">
+          <div className="h-full rounded-[calc(var(--radius)-3px)] border border-neutral-950/20 dark:border-neutral-900/70">
+            <div className="h-full from-card/70 to-secondary/50 w-full rounded-[calc(var(--radius)-4px)] border border-white/50 bg-gradient-to-b text-neutral-500 dark:border-neutral-700/50">
               {children}
             </div>
           </div>

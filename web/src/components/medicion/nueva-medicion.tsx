@@ -214,7 +214,7 @@ export function NuevaMedicion({ droguerias, resultados }: { droguerias: FichaPDV
   if (etapa !== null) {
     return (
       <DynamicIslandProvider initialSize="compact">
-        <div className="flex flex-col gap-6 px-8 pb-10">
+        <div className="flex flex-col gap-6 px-4 sm:px-8 pb-10">
           <div className="h-[88px]">
             <Isla etapa={Math.min(etapa, ETAPAS.length - 1)} listo={listo} />
           </div>
@@ -272,7 +272,7 @@ export function NuevaMedicion({ droguerias, resultados }: { droguerias: FichaPDV
   }
 
   return (
-    <div className="grid grid-cols-1 gap-6 px-8 pb-10 xl:grid-cols-[1fr_340px]">
+    <div className="grid grid-cols-1 gap-6 px-4 sm:px-8 pb-10 xl:grid-cols-[1fr_340px]">
       <section className="flex flex-col gap-5">
         <GridBeam
           colorVariant="eficacia"

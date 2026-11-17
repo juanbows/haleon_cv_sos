@@ -12,10 +12,17 @@ export const RUTAS_SOLO_SIN_SESION = ["/ingresar", "/registro"]
  */
 export const RUTAS_QUE_CIERRAN_SESION = ["/", "/ingresar"]
 
+/** Todas las pantallas del flujo de cuentas. Sin cuentas (lib/acceso/modo.ts) quedan ocultas. */
+export const PANTALLAS_DE_ACCESO = ["/ingresar", "/registro", "/recuperar", "/restablecer", "/pendiente", "/auth/confirmar"]
+
 export const INICIO = "/panorama"
 
 export function esPublica(ruta: string): boolean {
   return RUTAS_PUBLICAS.some((r) => ruta === r || ruta.startsWith(`${r}/`))
+}
+
+export function esPantallaDeAcceso(ruta: string): boolean {
+  return PANTALLAS_DE_ACCESO.some((r) => ruta === r || ruta.startsWith(`${r}/`))
 }
 
 /**

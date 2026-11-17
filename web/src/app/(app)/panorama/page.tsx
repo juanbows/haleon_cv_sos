@@ -54,7 +54,7 @@ export default function Panorama() {
       <div className="bg-ink-950 flex h-[26px] items-center overflow-hidden" aria-label={cinta}>
         <div className="animar-cinta flex whitespace-nowrap" aria-hidden>
           {[0, 1].map((k) => (
-            <span key={k} className="micro text-haleon px-8">
+            <span key={k} className="micro text-haleon px-4 sm:px-8">
               {cinta} &nbsp;·&nbsp; {cinta}
             </span>
           ))}
@@ -74,7 +74,7 @@ export default function Panorama() {
         }
       />
 
-      <div className="grid grid-cols-2 gap-6 px-8 xl:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 px-4 sm:gap-6 sm:px-8 xl:grid-cols-4">
         <Kpi
           etiqueta="Droguerías en el programa"
           valor={total}
@@ -91,9 +91,9 @@ export default function Panorama() {
         <Kpi etiqueta="Alertas por verificar" valor={alertas} pie="productos no Haleon en entrepaños" />
       </div>
 
-      <section className="px-8 pt-7">
+      <section className="px-4 sm:px-8 pt-7">
         <TituloSeccion>Grupos que cumplen su mínimo, por categoría</TituloSeccion>
-        <div className="grid grid-cols-2 gap-x-8 gap-y-3 xl:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-4 sm:gap-x-8 sm:gap-y-3 xl:grid-cols-4">
           {porCategoria.map((c) => (
             <div key={c.categoria} className="flex flex-col gap-2">
               <div className="flex items-center justify-between">
@@ -111,12 +111,12 @@ export default function Panorama() {
         </div>
       </section>
 
-      <section className="px-8 pt-7">
+      <section className="px-4 sm:px-8 pt-7">
         <TituloSeccion>Droguerías</TituloSeccion>
         <TablaDroguerias resultados={RESULTADOS} />
       </section>
 
-      <div className="grid grid-cols-1 gap-6 px-8 pt-7 pb-10 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 px-4 sm:px-8 pt-7 pb-10 lg:grid-cols-2">
           <section>
             <TituloSeccion>Grupos más incumplidos</TituloSeccion>
             <div className="border-ink-100 flex flex-col gap-3 rounded-md border bg-white p-4">

@@ -6,7 +6,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   const sesion = await exigirAcceso()
   const alertas = RESULTADOS.reduce((n, r) => n + r.intrusos, 0)
   return (
-    <div className="flex min-h-dvh">
+    <div className="flex min-h-dvh flex-col lg:flex-row">
       <BarraLateral
         alertas={alertas}
         usuario={{ nombre: sesion.nombre ?? sesion.correo, rol: ROLES[sesion.rol], demostracion: sesion.demostracion }}

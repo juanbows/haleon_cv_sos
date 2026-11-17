@@ -138,17 +138,17 @@ export function VistaAnalisis({ resultado: r, escaneo }: { resultado: ResultadoM
 
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-ink-800 flex h-16 shrink-0 items-center justify-between gap-6 border-b px-8">
-        <nav className="micro text-ink-300 flex min-w-0 items-center gap-1.5 truncate" aria-label="Ruta">
+      <header className="border-ink-800 flex shrink-0 flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b px-4 py-3 sm:px-8 lg:h-16 lg:flex-nowrap lg:py-0">
+        <nav className="micro text-ink-300 flex w-full min-w-0 items-center gap-1.5 truncate lg:w-auto" aria-label="Ruta">
           <Link href="/panorama" className="hover:text-white">Panorama</Link>
           <span>/</span>
-          <Link href="/droguerias" className="hover:text-white">{r.ficha.ciudad}</Link>
-          <span>/</span>
+          <Link href="/droguerias" className="hidden hover:text-white sm:inline">{r.ficha.ciudad}</Link>
+          <span className="hidden sm:inline">/</span>
           <span className="text-white">{r.ficha.nombre}</span>
           <span>/</span>
           <span>Medición {fmt.fecha(r.medicion.fecha)}</span>
         </nav>
-        <div className="flex shrink-0 items-center gap-5">
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 lg:shrink-0 lg:flex-nowrap">
           <GlifoCategoria categoria={r.ficha.categoria} oscuro />
           {ciego ? (
             <span className="micro text-ink-500">Puntaje oculto</span>
@@ -176,7 +176,7 @@ export function VistaAnalisis({ resultado: r, escaneo }: { resultado: ResultadoM
       </header>
 
       <div className="flex min-h-0 flex-1 flex-col xl:flex-row">
-        <section className="flex min-w-0 flex-1 flex-col gap-4 px-6 py-5" aria-label="Góndola reconstruida">
+        <section className="flex min-w-0 flex-1 flex-col gap-4 px-4 py-5 sm:px-6" aria-label="Góndola reconstruida">
           <div className="micro text-ink-500 flex flex-wrap gap-x-3">
             <span>{r.ficha.categoria === "plata" || r.ficha.categoria === "bronce" ? "Total país" : REGIONES[r.ficha.region]}</span>
             <span>· {CUBOS[r.ficha.cubo]}</span>
@@ -184,7 +184,7 @@ export function VistaAnalisis({ resultado: r, escaneo }: { resultado: ResultadoM
             <span>· {r.medicion.fotos} {r.medicion.fotos === 1 ? "foto" : "fotos"}</span>
             <span>· Planograma {r.planograma?.clave}</span>
           </div>
-          <div className="border-ink-800 relative flex-1 rounded-md border bg-[#050605] p-5">
+          <div className="border-ink-800 relative flex-1 rounded-md border bg-[#050605] p-3 sm:p-5">
             <DirectionAwareTabs
               tabs={tabsLienzo}
               className="bg-ink-900 border-ink-800 mb-4 border"
@@ -196,7 +196,7 @@ export function VistaAnalisis({ resultado: r, escaneo }: { resultado: ResultadoM
           </div>
         </section>
 
-        <aside className="bg-ink-900 border-ink-800 flex w-full shrink-0 flex-col gap-5 border-t p-6 xl:w-[520px] xl:border-t-0 xl:border-l">
+        <aside className="bg-ink-900 border-ink-800 flex w-full shrink-0 flex-col gap-5 border-t p-4 sm:p-6 xl:w-[520px] xl:border-t-0 xl:border-l">
           <p className="text-ink-300 min-h-[66px] text-[15px] leading-[22px] italic">
             {ciego ? (
               "Propuesta oculta mientras dura la auditoría ciega."
@@ -235,7 +235,7 @@ export function VistaAnalisis({ resultado: r, escaneo }: { resultado: ResultadoM
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <span className="text-ink-300 text-[12px]">
                 {ciego ? (
                   <span>Cuenta cada grupo sin ver la propuesta</span>
@@ -257,7 +257,7 @@ export function VistaAnalisis({ resultado: r, escaneo }: { resultado: ResultadoM
                 {confirmada ? "Confirmada" : "Confirmar propuesta"}
               </button>
             </div>
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <Chip tono="neutro" className="bg-ink-800 text-ink-300">Puntaje con fórmula provisional (§6.13)</Chip>
               <CoBrand negativo alto={12} />
             </div>

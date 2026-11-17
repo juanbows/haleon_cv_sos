@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react"
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react"
 import Link from "next/link"
 import { Check, ShieldAlert, ShieldCheck } from "lucide-react"
 import { motion } from "motion/react"
@@ -98,6 +98,7 @@ const VISTAS: ViewsRegistry = { default: VistaMotivos, listo: VistaListo }
 export function Verificacion({ alertas }: { alertas: Alerta[] }) {
   const [decisiones, setDecisiones] = useState<Record<string, Decision>>({})
   const [seleccion, setSeleccion] = useState<string | undefined>(alertas[0]?.id)
+  const evidencia = useRef<HTMLElement>(null)
   const [cajonAbierto, setCajonAbierto] = useState(false)
   const [pestana, setPestana] = useState<"pendientes" | "resueltas">("pendientes")
 
@@ -143,7 +144,7 @@ export function Verificacion({ alertas }: { alertas: Alerta[] }) {
 
   return (
     <Ctx.Provider value={ctx}>
-      <div className="flex flex-wrap items-center justify-between gap-3 px-8 pb-5">
+      <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-8 pb-5">
         <p className="text-ink-500 text-[13px]">
           Tu decisión entrena al modelo. Una alerta falsa cuesta un clic; un intruso aceptado suma caras que no existen.
         </p>
@@ -152,13 +153,13 @@ export function Verificacion({ alertas }: { alertas: Alerta[] }) {
             Confirmadas este mes · <span className="cifra font-semibold">{confirmadas}</span>
             <span className="text-ink-500"> de {resueltas.length} resueltas</span>
           </span>
-          <span className="micro text-ink-500 border-ink-100 rounded-sm border bg-white px-2 py-1">
+          <span className="micro text-ink-500 border-ink-100 hidden rounded-sm border bg-white px-2 py-1 md:inline">
             A confirmar · D es Haleon · → saltar
           </span>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 px-8 pb-10 lg:grid-cols-[320px_1fr]">
+      <div className="grid grid-cols-1 gap-6 px-4 sm:px-8 pb-10 lg:grid-cols-[320px_1fr]">
         <aside className="border-ink-100 flex flex-col overflow-hidden rounded-md border bg-white">
           <div className="border-ink-100 flex border-b" role="tablist">
             {(["pendientes", "resueltas"] as const).map((p) => (
@@ -189,7 +190,11 @@ export function Verificacion({ alertas }: { alertas: Alerta[] }) {
                 <li key={a.id}>
                   <button
                     type="button"
-                    onClick={() => setSeleccion(a.id)}
+                    onClick={() => {
+                      setSeleccion(a.id)
+                      // En una sola columna la evidencia queda debajo de la lista: se lleva a la vista.
+                      if (window.matchMedia("(max-width: 1023px)").matches) evidencia.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+                    }}
                     className={cn(
                       "border-ink-100 flex w-full items-center gap-3 border-b px-3 py-2.5 text-left transition-colors",
                       seleccion === a.id ? "bg-paper" : "hover:bg-paper/60"
@@ -227,7 +232,7 @@ export function Verificacion({ alertas }: { alertas: Alerta[] }) {
           </ul>
         </aside>
 
-        <section aria-live="polite">{actual ? <Evidencia alerta={actual} decision={decisiones[actual.id]} onConfirmar={() => resolver({ tipo: "intruso" })} onHaleon={() => setCajonAbierto(true)} onSaltar={() => resolver({ tipo: "saltada" })} /> : null}</section>
+        <section ref={evidencia} aria-live="polite" className="scroll-mt-16">{actual ? <Evidencia alerta={actual} decision={decisiones[actual.id]} onConfirmar={() => resolver({ tipo: "intruso" })} onHaleon={() => setCajonAbierto(true)} onSaltar={() => resolver({ tipo: "saltada" })} /> : null}</section>
       </div>
 
       <FamilyDrawerRoot key={actual?.id} views={VISTAS} open={cajonAbierto} onOpenChange={setCajonAbierto}>
@@ -267,8 +272,8 @@ function Evidencia({
 
   return (
     <CutoutCard key={a.id} className={cn(cutoutCardSurfaceClassName, "dark bg-ink-900 text-white")}>
-      <CutoutCardMedia className="h-80 bg-[#050605]">
-        <div className="absolute inset-x-10 bottom-[60px] flex origin-bottom scale-[1.9] items-end justify-center gap-[3px]">
+      <CutoutCardMedia className="h-64 bg-[#050605] sm:h-80">
+        <div className="absolute inset-x-10 bottom-[60px] flex origin-bottom scale-[1.25] items-end justify-center gap-[3px] sm:scale-[1.9]">
           {a.vecinoIzq && (
             <div className="w-28 opacity-30">
               <Caja sku={a.vecinoIzq} modo="color" />
@@ -303,7 +308,7 @@ function Evidencia({
         </CutoutCardPin>
       </CutoutCardMedia>
 
-      <CutoutCardContent className="flex flex-col gap-5 p-6">
+      <CutoutCardContent className="flex flex-col gap-5 p-5 sm:p-6">
         <motion.div initial="hidden" animate="show" variants={stagger.container} className="contents">
           <motion.div variants={stagger.item} className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 className="text-[18px] font-semibold">
@@ -349,13 +354,13 @@ function Evidencia({
             ) : (
               <>
                 <button type="button" onClick={onConfirmar} className="bg-alerta text-ink-950 h-10 rounded-sm px-4 text-[13px] font-semibold hover:opacity-90">
-                  {intruso ? "Confirmar: no es Haleon" : "No es Haleon"} <kbd className="cifra ml-1 opacity-70">A</kbd>
+                  {intruso ? "Confirmar: no es Haleon" : "No es Haleon"} <kbd className="cifra ml-1 hidden opacity-70 md:inline">A</kbd>
                 </button>
                 <button type="button" onClick={onHaleon} className="border-ink-700 h-10 rounded-sm border px-4 text-[13px] font-semibold text-white hover:bg-ink-800">
-                  Es Haleon <kbd className="cifra ml-1 opacity-60">D</kbd>
+                  Es Haleon <kbd className="cifra ml-1 hidden opacity-60 md:inline">D</kbd>
                 </button>
                 <button type="button" onClick={onSaltar} className="text-ink-300 h-10 px-3 text-[13px] hover:text-white">
-                  Saltar <kbd className="cifra ml-1 opacity-60">→</kbd>
+                  Saltar <kbd className="cifra ml-1 hidden opacity-60 md:inline">→</kbd>
                 </button>
               </>
             )}

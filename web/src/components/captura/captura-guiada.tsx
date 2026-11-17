@@ -3,7 +3,7 @@
 import { useState } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
-import { Check, Image as ImageIcon, RotateCcw, TriangleAlert, ZapOff } from "lucide-react"
+import { ArrowLeft, Check, Image as ImageIcon, RotateCcw, TriangleAlert, ZapOff } from "lucide-react"
 
 import { Onboarding, TipsList } from "@/components/ui/onboarding"
 import { LienzoPlanograma } from "@/components/riel/lienzo-gondola"
@@ -45,7 +45,7 @@ export function CapturaGuiada({ plan }: { plan: Planograma }) {
   }
 
   return (
-    <div className="grid min-h-dvh grid-cols-1 items-center justify-items-center gap-10 px-6 py-10 lg:grid-cols-[380px_390px] lg:justify-center">
+    <div className="grid min-h-dvh grid-cols-1 items-center justify-items-center lg:grid-cols-[380px_390px] lg:justify-center lg:gap-10 lg:px-6 lg:py-10">
       <div className="hidden max-w-sm flex-col gap-4 lg:flex">
         <Link href="/panorama" className="micro text-ink-300 hover:text-white">
           ← Panorama
@@ -61,8 +61,16 @@ export function CapturaGuiada({ plan }: { plan: Planograma }) {
         </p>
       </div>
 
-      <div className="border-ink-800 relative h-[844px] w-[390px] overflow-hidden rounded-[48px] border-[10px] bg-black shadow-2xl">
-        <div className="absolute top-2 left-1/2 z-40 h-7 w-28 -translate-x-1/2 rounded-full bg-black" aria-hidden />
+      <div className="border-ink-800 relative h-dvh w-full overflow-hidden bg-black lg:h-[844px] lg:w-[390px] lg:rounded-[48px] lg:border-[10px] lg:shadow-2xl">
+        <div className="absolute top-2 left-1/2 z-40 hidden h-7 w-28 -translate-x-1/2 rounded-full bg-black lg:block" aria-hidden />
+        {/* En el teléfono no hay panel lateral: esta es la salida de la captura en cualquier paso. */}
+        <Link
+          href="/panorama"
+          className="bg-ink-900/85 border-ink-700 absolute top-3 left-3 z-50 flex h-9 items-center gap-1.5 rounded-full border pr-3.5 pl-2.5 text-[13px] font-semibold text-white backdrop-blur transition-colors hover:bg-ink-800 lg:hidden"
+        >
+          <ArrowLeft className="size-4" strokeWidth={2} />
+          Panorama
+        </Link>
 
         {/* Vista de cámara: la góndola esquemática como si fuera el visor */}
         <div className="absolute inset-0 flex flex-col justify-center gap-5 px-4 blur-[0.4px]">
