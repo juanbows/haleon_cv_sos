@@ -2,7 +2,7 @@
 
 Este archivo resume lo necesario para continuar el proyecto en una sesión nueva o en otra máquina. El detalle vive en los documentos enlazados; aquí está el estado, las reglas de trabajo, las decisiones tomadas y lo pendiente.
 
-**Última actualización:** 2026-10-26
+**Última actualización:** 2026-11-17
 
 ## Qué es
 
@@ -35,7 +35,7 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
     3. ajuste del detector (E3);
     4. galería y calidad;
     5. validez de la medición (campaña de fotos, segundo etiquetador, conteo del auditor). Las fotos de agosto son solo ejemplo del formato: no se entrena con ellas. Cómputo: análisis e inferencia en CPU en este equipo; entrenamiento en otro equipo con GPU y el mismo repositorio. **Primera prueba en CPU** con modelos preentrenados, sin entrenar (`ml/prueba_cpu/`, resultado en MODELO §12): 29/29 rieles leídos por OCR, ~7 s por foto. Fase siguiente: M0, protocolo de captura y campaña de fotos | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 y §2.9), [docs/MODELO.md](docs/MODELO.md) |
-| App web | **Prototipo navegable** con datos de demostración y motor de reglas real, protegido con **registro e inicio de sesión reales** contra Supabase. Pantalla de carga animada al abrir. Las pantallas del panel todavía muestran datos de demostración | [web/README.md](web/README.md), [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md) §6–§8 |
+| App web | **Prototipo navegable** con datos de demostración y motor de reglas real. El registro y el inicio de sesión contra Supabase existen, pero en la rama `frontend` están **ocultos por pedido del usuario (2026-11-17)**: `CON_CUENTAS = false` en `web/src/lib/acceso/modo.ts`, y la web abre directo en el Panorama. **Responsive para teléfono y tableta** (barra superior con menú bajo 1024 px). **Captura guiada, fase 1** ([docs/CAPTURA_GUIADA.md](docs/CAPTURA_GUIADA.md)): cámara en vivo con recuadro, nivel e indicadores reales (nivel, de frente, quieto, nitidez calibrada, luz), revisión de cada foto y nombre estándar. Pantalla de carga animada al abrir. Las pantallas del panel todavía muestran datos de demostración | [web/README.md](web/README.md), [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md) §6–§8 |
 | Datos | **Fase D0 creada** en el proyecto Supabase `svpdgcollmmvyxfvtast` (us-east-1): 43 tablas en 8 esquemas, todas con RLS, 6 buckets privados, hook de token, registro directo y semilla del Plan Victoria SWAT 3. 54 pruebas de comportamiento pasan y el asesor de Supabase solo avisa de la protección de contraseñas filtradas (plan Pro; la app ya la hace por su cuenta). La app aún **no lee** datos de la base: no hay esquema `api` expuesto (fase D1) | [docs/ARQUITECTURA_DATOS.md](docs/ARQUITECTURA_DATOS.md) §11 |
 | Identidad visual | Haleon `#30EA03` sobre tinta `#0B0D0B`, Eficacia `#1E5DA1`→`#13B8EC`, Archivo + JetBrains Mono. Logos reales en `web/public/brand/` | [docs/diseno/IDENTIDAD_VISUAL.md](docs/diseno/IDENTIDAD_VISUAL.md) |
 
@@ -97,6 +97,8 @@ Al desplegar en un dominio real hay que cambiar la URL del sitio y las redirecci
 
 ## Interfaz de acceso
 
+> **Rama `frontend` (2026-11-17):** por pedido del usuario no hay cuentas por ahora. `CON_CUENTAS = false` (`web/src/lib/acceso/modo.ts`): las pantallas de acceso redirigen al Panorama y todo el panel usa la sesión de demostración. Lo de abajo sigue implementado y vuelve con `true`. Trabajar en esa rama mientras el usuario no diga otra cosa; no guardar nada en `main`.
+
 - **Pantallas** en `web/src/app/(acceso)/`: `/ingresar`, `/registro`, `/recuperar`, `/restablecer` y `/pendiente`, más `/auth/confirmar`, que canjea el enlace de recuperación.
 - **Diseño de la pantalla de acceso:**
   - Base: pantalla 6 del mockup.
@@ -132,6 +134,7 @@ docs/
   PRUEBAS_MODELO.md         pruebas del planteamiento: banco, protocolo con criterios previos, resultados E1/E2/E3/E6a/E6b,
                             y la hoja de ruta de mejoras del modelo (§7)
   CATALOGO_PRODUCTOS.md     lista cerrada de productos (33), apariencias, textos (es/en), confusores y registro de decisiones (DC-n)
+  CAPTURA_GUIADA.md         asistente de cámara: qué mide en vivo, umbrales calibrados, límites del navegador, fase 2 con rieles
   diseno/                   identidad visual, prompt y mockup inicial, mock de la pantalla de carga
 supabase/                   CLI de Supabase, vinculada a svpdgcollmmvyxfvtast
   migrations/               esquema de la base; la semilla del plan se genera desde web/src/domain
@@ -148,7 +151,8 @@ web/                        app Next.js 16 (ver web/README.md)
   src/proxy.ts              refresca la sesión, redirige al ingreso y cierra la sesión al abrir la web
   scripts/                  verificación del motor, semilla, pruebas de Supabase, fotos de prueba, capturas
 ml/                         código de visión: prueba_cpu/ (OCR + detector preentrenados), experimentos/ (banco de
-                            pruebas: visitas, candidatos, etiquetado, E1), analisis_claude/ (API de
+                            pruebas: visitas, candidatos, etiquetado, E1), captura/ (calibración de nitidez y luz de la
+                            captura guiada y videos de la cámara falsa), analisis_claude/ (API de
                             Claude, INACTIVO por costo: el análisis se hace en el chat), requirements-cpu.txt,
                             descargar_pesos.sh; ml/.salidas/ (resultados, embeddings, hojas, mapas; índice en LEEME.md) SÍ se
                             versiona; ml/.venv/ (1,8 GB) no
@@ -167,7 +171,8 @@ npx playwright install chromium   # solo la primera vez, para las capturas
 npm run dev            # http://localhost:3000
 npm run verificar      # motor de reglas: los 16 planogramas cumplen sus mínimos + resumen de la demo
 npm run fotos-prueba   # genera en .pruebas/ una foto válida y una reenviada por WhatsApp
-npm run captura -- http://localhost:3000/ingresar .pruebas/ingresar.png 1342 601 3000   # captura y errores de consola
+npm run captura -- http://localhost:3000/panorama .pruebas/panorama.png 1342 601 3000   # captura y errores de consola
+npm run probar:captura    # captura guiada con cámara falsa y sensores simulados (docs/CAPTURA_GUIADA.md §8)
 npm run supabase:probar   # comprueba web/.env.local contra el proyecto de Supabase
 npm run supabase:pruebas  # 54 pruebas de RLS e integridad contra la base (no dejan datos)
 npm run supabase:tipos    # regenera src/lib/supabase/tipos-bd.ts tras una migración
@@ -185,6 +190,8 @@ ml/.venv/bin/python ml/experimentos/e6b_zona.py       # prueba E6b, conteo dentr
 ml/.venv/bin/python ml/experimentos/ficha.py          # ficha por foto: la cadena como la vería el auditor (salidas en fichas/)
 ml/.venv/bin/python ml/experimentos/e7_caras.py       # prueba E7, caras válidas con el motor de la app (necesita npm install en web/)
 ml/.venv/bin/python ml/experimentos/revision_claude.py FOTO   # opción: Claude Code en consola revisa las cajas en duda (usa la suscripción)
+ml/.venv/bin/python ml/captura/calibrar_calidad.py   # calibra nitidez y luz de la captura guiada con mock de fotos/
+ml/.venv/bin/python ml/captura/videos_prueba.py      # rehace los videos de la cámara falsa (web/.pruebas/captura/)
 
 # SQL contra la base (desde web/; la CLI encuentra ../supabase)
 npx supabase db query --linked -o json "select …"

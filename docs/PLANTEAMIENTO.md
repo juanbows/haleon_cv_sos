@@ -1794,6 +1794,7 @@ Estado de la antigua Fase 0:
 |---|---|---|
 | 2026-09-22 | v1 | Planteamiento inicial: SoS de Haleon vs competencia sobre la categoría completa |
 | 2026-09-22 | **v2** | **Reencuadre:** la competencia es Haleon vs Haleon dentro de entrepaños asignados. La competencia externa solo genera alerta de intruso, no se clasifica ni se cuenta. Se elimina el requisito de presentación. Salida principal pasa a ser una categoría de cumplimiento contra un documento de participación objetivo |
+| 2026-11-17 | **v10** | **Captura guiada en la app** ([CAPTURA_GUIADA.md](CAPTURA_GUIADA.md)). Fase 1, sin modelo: cámara en vivo con recuadro y guías de riel, línea de nivel e indicadores reales de nivel, de frente, quieto (sensores del teléfono), nitidez y luz (imagen). También revisa cada foto (resolución, nitidez, luz, nivel y ángulo al disparar) y le pone el nombre estándar. **Nitidez direccional** calibrada con las 34 originales de octubre (`ml/captura/calibrar_calidad.py`): con umbral 100 pasa el 97 % de las originales (solo cae la movida conocida) y ninguna versión desenfocada o movida. El laplaciano clásico no detecta las movidas. En Android la foto sale a resolución completa (`ImageCapture`); en iPhone, del video, y se ofrece la cámara del teléfono. Fase 2: rieles en vivo con el detector de E4. Prueba con cámara falsa: `npm run probar:captura` |
 | 2026-10-27 | **v9.9** | **Opción: Claude como revisor de dudas con Claude Code en consola** (`claude -p` con la suscripción del usuario, sin API; [MODELO.md](MODELO.md) §13.1), guardada como alternativa, no como decisión. **Prueba de humo** ([PRUEBAS_MODELO.md](PRUEBAS_MODELO.md) §10) en una foto: 23 recortes en duda, 53 s, ~US$ 0,40 equivalentes, JSON válido, pasan los 5 criterios funcionales. De forma informativa y circular, coincide con el banco en las 11 Haleon (corrige N2C y DG) y rechaza las 4 `NH` que la cadena había aceptado. Con eso los 12 grupos de la foto quedarían exactos, frente a 9 sin revisión. No distingue frente de fondo con el recorte. E8 real pide validación humana |
 | 2026-10-26 | **v9.8** | **E7, caras válidas** ([PRUEBAS_MODELO.md](PRUEBAS_MODELO.md) §9): estructura marcada a mano en 287 cajas (42 apiladas, 33 paradas, 6 del fondo), geometría de la cadena y la regla `evaluarCaja` del motor de la app llamada desde el banco (`web/scripts/evaluar-cajas.ts`). Las reglas cambian el 24 % de las celdas de la verdad. La cadena: 83,3 % de celdas exactas (contra 66,7 % contando cajas visibles), estructura 92,1 %, dictamen 92,5 % con revisión: **no pasa el criterio de 95 %**. El error dominante es la repisa inclinada en una foto en ángulo; con una base inclinada (exploratorio) sube a 88,5 % exactas, 95,1 % de dictamen y 97,5 % de estructura |
 | 2026-10-26 | **v9.7** | **Ficha por foto** ([PRUEBAS_MODELO.md](PRUEBAS_MODELO.md) §8.10, `ml/experimentos/ficha.py`): la cadena sin entrenar como la vería el auditor, con la zona confirmada, las cajas en colores y la tabla por grupo con la verdad y los mínimos; sirve también para la validación humana. **Duda por grupo** (exploratorio): medir el margen contra el mejor producto de otro grupo baja la carga de revisión de 20 % a 11 % con el mismo acierto (91,2 % exactas con revisión, dictamen 97,1 %) |
@@ -1881,8 +1882,18 @@ Estado de la antigua Fase 0:
 | 2026-09-23 | C6b pasa de binario a **3 valores**: frontal / elevado en grada / back-stock | §2.7.4 — la grada produce facings legítimos elevados |
 | 2026-09-23 | La alerta S4 opera en punto **conservador** con verificación en 2 etapas y abstención por defecto | §2.7.5 — a tasa base realista, 2 % de FP por facing da 11 % de precisión |
 | 2026-09-23 | R4 (ingesta) reencuadrado: de "existencial" a **"margen de seguridad para la alerta"** | §2.7.6 — la resolución actual es marginalmente suficiente para nivel de variante en toma frontal |
+| 2026-11-17 | **Captura guiada en el navegador**, fase 1 sin modelo: los chequeos que no necesitan el modelo se hacen en el teléfono, en vivo y al tomar cada foto | CAPTURA_GUIADA §1–§5 |
+| 2026-11-17 | **Nitidez direccional** (la menor varianza de la segunda derivada horizontal o vertical) en lugar del laplaciano, que no detecta las fotos movidas | CAPTURA_GUIADA §4.1 — calibración con 34 originales |
+| 2026-11-17 | Los chequeos de la captura **avisan, no bloquean**: la foto con fallas se puede usar, marcada | CAPTURA_GUIADA §5.1 |
+| 2026-11-17 | La foto sale de la captura con el **nombre estándar** y se sigue enviando por WhatsApp **como documento**; no se ofrece "Compartir", que la comprime | CAPTURA_GUIADA §5.2 |
 
 ### Preguntas abiertas
+
+**Nuevas (v10) — captura guiada ([CAPTURA_GUIADA.md](CAPTURA_GUIADA.md) §7)**
+- [ ] ¿Qué teléfonos usa el equipo de campo? En iPhone la foto en vivo no sale a resolución completa
+- [ ] ¿Se sigue enviando por WhatsApp o se sube desde la app (fase D1)?
+- [ ] Calibrar en el teléfono de campo los umbrales en vivo de nitidez, nivel, de frente y quieto
+- [ ] ¿Se guardan las medidas de cada foto para la analítica de calidad de captura?
 
 **Nuevas (v7) — salen del registro de agosto (§2.9)**
 - [x] ~~¿Se pueden obtener las fotos originales de la plataforma?~~ → ya no hace falta: el equipo de campo envía el original como documento por WhatsApp (2026-10-13)

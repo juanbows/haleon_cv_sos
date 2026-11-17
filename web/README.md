@@ -52,6 +52,7 @@ npx playwright install chromium   # solo la primera vez
 npm run verificar      # motor de reglas contra los 16 planogramas y resumen de la demo
 npm run fotos-prueba   # fotos sintéticas en .pruebas/ para probar /mediciones/nueva
 npm run captura -- http://localhost:3000/alertas .pruebas/alertas.png   # captura + errores de consola
+npm run probar:captura # captura guiada con cámara falsa y sensores simulados (docs/CAPTURA_GUIADA.md §8)
 ```
 
 Las opciones de `captura` (tamaño, pasos como clics o teclas, página completa) están en el encabezado de `scripts/captura.mjs`.
@@ -69,7 +70,7 @@ Las opciones de `captura` (tamaño, pasos como clics o teclas, página completa)
 | `/analisis/[id]` | Góndola reconstruida (vista máquina, a color y contra planograma), caras por grupo contra mínimo, puntos para el auditor, **auditoría ciega** |
 | `/alertas` | Cola de verificación de productos no Haleon y cajas no identificables, con atajos de teclado |
 | `/planogramas` | Los 16 planogramas de góndola, reglas de conteo y discrepancias del documento |
-| `/captura` | Captura guiada en el teléfono: protocolo, visor y prueba de legibilidad |
+| `/captura` | Captura guiada: cámara en vivo con recuadro, nivel e indicadores reales (nivel, de frente, quieto, nitidez, luz), revisión de cada foto y nombre estándar ([docs/CAPTURA_GUIADA.md](../docs/CAPTURA_GUIADA.md)) |
 
 ## Estructura
 
@@ -81,6 +82,7 @@ src/
     reglas.ts          conteo de caras válidas, mínimos, marcas para el auditor
     alineacion.ts      Needleman-Wunsch por columnas contra el planograma
     droguerias.ts      fichas de los 11 PDV (ficticias)
+    nombre-foto.ts     nombre estándar de las fotos (pv_<codigo>_<ficha>_<seccion>_<fecha>_<n>)
     mediciones.ts      mediciones de demostración y sus resultados
     alertas.ts         cola de verificación derivada de los resultados
   components/
@@ -90,6 +92,8 @@ src/
     ui/                componentes de terceros (shadcn/ui y Cult UI), con ajustes marcados "Ajuste Riel"
   lib/
     validar-foto.ts    protocolo de captura evaluado en el navegador
+    captura/           captura guiada: medidas y umbrales, lectura de píxeles, sensores y cámara
+    acceso/modo.ts     interruptor de cuentas (hoy sin cuentas: la web abre en el panel)
     formato.ts         números y fechas es-CO
 ```
 

@@ -1,15 +1,29 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { AnimatePresence, motion } from "motion/react"
-import { ArrowLeft, Check, Image as ImageIcon, RotateCcw, TriangleAlert, ZapOff } from "lucide-react"
+import { ArrowLeft, Check, Download, Maximize2, RotateCcw } from "lucide-react"
 
 import { Onboarding, TipsList } from "@/components/ui/onboarding"
-import { LienzoPlanograma } from "@/components/riel/lienzo-gondola"
 import { Marca } from "@/components/shell/logo-slot"
-import type { Planograma } from "@/domain/tipos"
+import { extensionDe, nombreEstandar, SECCIONES, type Seccion } from "@/domain/nombre-foto"
+import type { FichaPDV, Planograma } from "@/domain/tipos"
+import { medirFoto } from "@/lib/captura/analizar"
+import { useCamara, type OrigenFoto } from "@/lib/captura/camara"
+import {
+  indicadorLuz,
+  indicadorNitidezFoto,
+  indicadorNivel,
+  indicadorResolucion,
+  indicadorVertical,
+  INDICADOR_RIELES,
+  type Indicador,
+} from "@/lib/captura/calidad"
+import { pedirPermisoSensores, useSensores } from "@/lib/captura/sensores"
 import { cn } from "@/lib/utils"
+
+import { IconoIndicador, VisorCamara } from "./visor-camara"
 
 const PASOS = [
   {
@@ -23,26 +37,146 @@ const PASOS = [
     tips: ["Si una caja alta tapa el riel, muévete un poco", "Sin flash: los empaques brillan y ocultan el texto"],
   },
   {
-    titulo: "Envía el archivo original",
-    texto: "Por WhatsApp, usa la opción Documento. Como foto, se comprime a 1.600 px y se pierden la fecha y el detalle.",
-    tips: ["Nunca reenvíes una foto de otro mes", "Nombra la foto con el código del punto de venta"],
+    titulo: "La cámara te ayuda",
+    texto: "Mientras encuadras, la cámara mide si el teléfono está derecho, de frente, quieto, enfocado y con buena luz.",
+    tips: ["Cuando todo esté en verde, toma la foto", "Las fotos salen con el nombre estándar: envíalas por WhatsApp como Documento"],
   },
 ]
 
-type Fase = "guia" | "camara" | "verificar" | "lista"
+const MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
 
-export function CapturaGuiada({ plan }: { plan: Planograma }) {
+type Fase = "guia" | "camara" | "revisar" | "lista"
+
+interface FotoTomada {
+  id: string
+  archivo: Blob
+  url: string
+  seccion: Seccion
+  tomada: Date
+  origen: OrigenFoto
+  extension: string
+  indicadores: Indicador[]
+  /** Nombre estándar; se asigna al aceptar la foto, con su consecutivo en la sección. */
+  nombre?: string
+}
+
+const TONO_FILA: Record<Indicador["estado"], string> = {
+  ok: "text-haleon",
+  aviso: "text-aviso",
+  falla: "text-alerta",
+  pendiente: "text-ink-500",
+}
+
+/** Fecha de la toma de una foto de la cámara del teléfono: la del EXIF o, sin ella, la del archivo. */
+async function fechaDeToma(archivo: File): Promise<Date> {
+  try {
+    const { default: exifr } = await import("exifr")
+    const exif = await exifr.parse(archivo, ["DateTimeOriginal"])
+    if (exif?.DateTimeOriginal instanceof Date) return exif.DateTimeOriginal
+  } catch {
+    // Sin EXIF: se usa la fecha del archivo.
+  }
+  return new Date(archivo.lastModified || Date.now())
+}
+
+function descargar(url: string, nombre: string) {
+  const a = document.createElement("a")
+  a.href = url
+  a.download = nombre
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+}
+
+export function CapturaGuiada({ plan, ficha }: { plan: Planograma; ficha: FichaPDV }) {
   const [fase, setFase] = useState<Fase>("guia")
   const [destello, setDestello] = useState(false)
-  const [tomadas, setTomadas] = useState(0)
+  const [seccion, setSeccion] = useState<Seccion>("otc")
+  const [fotos, setFotos] = useState<FotoTomada[]>([])
+  const [revision, setRevision] = useState<FotoTomada | null>(null)
+  const [midiendo, setMidiendo] = useState(false)
+  const camara = useCamara()
+  const sensores = useSensores(fase === "camara")
+  const entradaTelefono = useRef<HTMLInputElement>(null)
 
-  function disparar() {
-    setDestello(true)
-    setTimeout(() => {
-      setDestello(false)
-      setFase("verificar")
-    }, 180)
+  // Las vistas previas son object URLs: se liberan al salir.
+  const vivas = useRef<FotoTomada[]>([])
+  useEffect(() => {
+    vivas.current = revision ? [...fotos, revision] : fotos
+  }, [fotos, revision])
+  useEffect(() => () => vivas.current.forEach((f) => URL.revokeObjectURL(f.url)), [])
+
+  function abrirCamara() {
+    // En iPhone el permiso de los sensores solo se puede pedir dentro del toque: va antes de cualquier espera.
+    void pedirPermisoSensores()
+    setFase("camara")
+    void camara.encender()
   }
+
+  async function revisar(archivo: Blob, origen: OrigenFoto, tomada: Date, extension: string, enDisparo?: { nivel: number | null; vertical: number | null }) {
+    setMidiendo(true)
+    const m = await medirFoto(archivo)
+    const indicadores: Indicador[] = m
+      ? [indicadorResolucion(m.ancho, m.alto), indicadorNitidezFoto(m.nitidez), indicadorLuz(m.luzMedia, m.quemados)]
+      : [{ id: "resolucion", etiqueta: "Ilegible", estado: "falla", detalle: "El navegador no pudo leer la foto. Expórtala como JPG." }]
+    if (enDisparo) indicadores.push(indicadorNivel(enDisparo.nivel), indicadorVertical(enDisparo.vertical))
+    else {
+      indicadores.push({ id: "nivel", etiqueta: "Nivel", estado: "pendiente", detalle: "Tomada con la cámara del teléfono: no se midió" })
+    }
+    indicadores.push(INDICADOR_RIELES)
+    setRevision({ id: `${tomada.getTime()}-${archivo.size}`, archivo, url: URL.createObjectURL(archivo), seccion, tomada, origen, extension, indicadores })
+    setMidiendo(false)
+    setFase("revisar")
+  }
+
+  async function disparar() {
+    const enDisparo = { nivel: sensores.nivel, vertical: sensores.vertical }
+    const tomada = new Date()
+    setDestello(true)
+    setTimeout(() => setDestello(false), 180)
+    const r = await camara.tomarFoto()
+    if (r) await revisar(r.archivo, r.origen, tomada, "jpg", enDisparo)
+  }
+
+  async function desdeTelefono(archivo: File) {
+    await revisar(archivo, "camara-del-telefono", await fechaDeToma(archivo), extensionDe(archivo.name))
+  }
+
+  function repetir() {
+    if (revision) URL.revokeObjectURL(revision.url)
+    setRevision(null)
+    setFase("camara")
+  }
+
+  function aceptar() {
+    if (!revision) return
+    const n = fotos.filter((f) => f.seccion === revision.seccion).length + 1
+    const nombre = nombreEstandar({
+      codigo: ficha.id,
+      categoria: ficha.categoria,
+      region: ficha.region,
+      cubo: ficha.cubo,
+      mueble: ficha.mueble,
+      seccion: revision.seccion,
+      tomada: revision.tomada,
+      n,
+      extension: revision.extension,
+    })
+    setFotos((p) => [...p, { ...revision, nombre }])
+    setRevision(null)
+    setFase("lista")
+  }
+
+  async function descargarTodas() {
+    for (const f of fotos) {
+      descargar(f.url, f.nombre!)
+      // Los navegadores ignoran varias descargas seguidas sin una pausa.
+      await new Promise((ok) => setTimeout(ok, 350))
+    }
+  }
+
+  const falla = revision?.indicadores.some((i) => i.estado === "falla")
+  const mes = MESES[(fotos.at(-1)?.tomada ?? new Date()).getMonth()]
 
   return (
     <div className="grid min-h-dvh grid-cols-1 items-center justify-items-center lg:grid-cols-[380px_390px] lg:justify-center lg:gap-10 lg:px-6 lg:py-10">
@@ -53,11 +187,12 @@ export function CapturaGuiada({ plan }: { plan: Planograma }) {
         <Marca className="text-white" />
         <h1 className="expandido text-[34px] leading-[40px] font-extrabold">Captura guiada</h1>
         <p className="text-ink-300 text-[14px] leading-[22px]">
-          Lo que vería el equipo de campo en el teléfono. La foto se valida antes de salir del punto de venta: así se evitan las
-          fotos reenviadas, los entrepaños fuera de cuadro y los rieles tapados.
+          Lo que ve el equipo de campo en el teléfono. Mientras encuadra, la cámara mide si el teléfono está derecho, de frente,
+          quieto, enfocado y con buena luz; después revisa cada foto y le pone el nombre estándar.
         </p>
         <p className="text-ink-500 text-[12px] leading-[18px]">
-          Los indicadores en vivo son una simulación: detectar el riel y medir el ángulo en tiempo real requiere el modelo de visión.
+          Nivel, inclinación, movimiento, nitidez y luz son medidas reales del teléfono y de la imagen. Encontrar los rieles en vivo
+          requiere el modelo de rieles (fase 2). Para la cámara en vivo hace falta HTTPS; en un computador se usa la cámara web.
         </p>
       </div>
 
@@ -72,73 +207,48 @@ export function CapturaGuiada({ plan }: { plan: Planograma }) {
           Panorama
         </Link>
 
-        {/* Vista de cámara: la góndola esquemática como si fuera el visor */}
-        <div className="absolute inset-0 flex flex-col justify-center gap-5 px-4 blur-[0.4px]">
-          {plan.entrepanos.slice(0, 3).map((e) => (
-            <div key={e.prioridad} className="flex flex-col gap-1">
-              <LienzoPlanograma columnas={e.columnas} />
-              <div className="bg-haleon h-[3px] rounded-[2px]" />
-            </div>
-          ))}
-        </div>
-        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/70" aria-hidden />
-
-        {fase === "camara" && (
-          <>
-            {/* Esquinas del encuadre y guías de riel */}
-            <div className="pointer-events-none absolute inset-x-6 top-[170px] bottom-[210px]" aria-hidden>
-              {["top-0 left-0 border-t-2 border-l-2", "top-0 right-0 border-t-2 border-r-2", "bottom-0 left-0 border-b-2 border-l-2", "right-0 bottom-0 border-r-2 border-b-2"].map((c) => (
-                <span key={c} className={cn("absolute size-6 border-white", c)} />
-              ))}
-            </div>
-            <div className="pointer-events-none absolute inset-x-4 top-[46%] border-t border-dashed border-efi-cyan/80" aria-hidden />
-            <div className="pointer-events-none absolute inset-x-4 top-[63%] border-t border-dashed border-efi-cyan/80" aria-hidden />
-
-            <div className="absolute inset-x-3 top-14 z-30 flex flex-wrap justify-center gap-1.5">
-              {["Riel detectado", "Frontal · 3°", "12 MP", "Luz"].map((t) => (
-                <span key={t} className="micro bg-ink-950/80 text-haleon flex items-center gap-1 rounded-full px-2 py-1 text-[10px]">
-                  <Check className="size-3" /> {t}
-                </span>
-              ))}
-              <span className="micro bg-aviso text-ink-950 flex items-center gap-1 rounded-full px-2 py-1 text-[10px]">
-                <TriangleAlert className="size-3" /> Acércate 20 cm
-              </span>
-            </div>
-            <span className="micro text-ink-500 absolute inset-x-0 top-[112px] z-30 text-center text-[9px]">Simulación · requiere el modelo</span>
-
-            <div className="absolute inset-x-0 bottom-0 z-30 flex items-center justify-between px-10 pt-6 pb-12">
-              <button type="button" className="text-ink-300 flex flex-col items-center gap-1 text-[10px]" aria-label="Galería">
-                <ImageIcon className="size-6" /> Galería
-              </button>
-              <button
-                type="button"
-                onClick={disparar}
-                aria-label="Tomar foto"
-                className="from-efi-blue to-efi-cyan flex size-[74px] items-center justify-center rounded-full bg-gradient-to-br p-[3px] shadow-[0_0_24px_rgba(19,184,236,0.45)] transition-transform active:scale-95"
-              >
-                <span className="flex size-full items-center justify-center rounded-full bg-black">
-                  <span className="size-[58px] rounded-full bg-white" />
-                </span>
-              </button>
-              <span className="text-ink-300 flex flex-col items-center gap-1 text-center text-[10px]" title="Sin flash: los empaques brillan">
-                <ZapOff className="size-6" /> Sin flash
-              </span>
-            </div>
-            <span className="micro text-ink-300 absolute inset-x-0 bottom-5 z-30 text-center text-[10px]">
-              {tomadas} {tomadas === 1 ? "foto tomada" : "fotos tomadas"} · Droguería San Rafael
-            </span>
-          </>
-        )}
+        <VisorCamara
+          video={camara.video}
+          estado={camara.estado}
+          sensores={sensores}
+          activo={fase === "camara"}
+          plan={plan}
+          seccion={seccion}
+          onSeccion={setSeccion}
+          tomadas={fotos.length}
+          ultima={fotos.at(-1)?.url}
+          onDisparar={disparar}
+          onCamaraTelefono={() => entradaTelefono.current?.click()}
+          onVerFotos={() => setFase("lista")}
+          pie={`${SECCIONES[seccion]} · ${ficha.nombre}`}
+        />
+        <input
+          ref={entradaTelefono}
+          type="file"
+          accept="image/*,.heic,.heif"
+          capture="environment"
+          hidden
+          onChange={(e) => {
+            const f = e.target.files?.[0]
+            e.target.value = ""
+            if (f) void desdeTelefono(f)
+          }}
+        />
 
         <AnimatePresence>
           {destello && (
             <motion.div className="absolute inset-0 z-50 bg-white" initial={{ opacity: 0.9 }} animate={{ opacity: 0.9 }} exit={{ opacity: 0 }} transition={{ duration: 0.18 }} />
           )}
         </AnimatePresence>
+        {midiendo && (
+          <div className="bg-ink-950/70 absolute inset-0 z-40 flex items-center justify-center">
+            <span className="micro text-ink-100 text-[11px]">Revisando la foto…</span>
+          </div>
+        )}
 
         {fase === "guia" && (
           <div className="bg-ink-950/95 absolute inset-0 z-40 flex flex-col px-6 pt-16 pb-10">
-            <Onboarding totalSteps={PASOS.length} onComplete={() => setFase("camara")} className="flex flex-1 flex-col">
+            <Onboarding totalSteps={PASOS.length} onComplete={abrirCamara} className="flex flex-1 flex-col">
               <Onboarding.StepIndicator className="mb-8 justify-center" />
               {PASOS.map((p, i) => (
                 <Onboarding.Step key={p.titulo} step={i + 1} className="flex flex-1 flex-col gap-6">
@@ -164,59 +274,109 @@ export function CapturaGuiada({ plan }: { plan: Planograma }) {
         )}
 
         <AnimatePresence>
-          {(fase === "verificar" || fase === "lista") && (
+          {(fase === "revisar" || fase === "lista") && (
             <motion.div
-              className="bg-ink-900 border-ink-800 absolute inset-x-0 bottom-0 z-40 flex flex-col gap-4 rounded-t-[28px] border-t px-6 pt-5 pb-10"
+              className="bg-ink-900 border-ink-800 absolute inset-x-0 bottom-0 z-40 flex max-h-[88%] flex-col gap-4 overflow-y-auto rounded-t-[28px] border-t px-6 pt-5 pb-10"
               initial={{ y: "100%" }}
               animate={{ y: 0 }}
               exit={{ y: "100%" }}
               transition={{ type: "spring", bounce: 0.15, duration: 0.45 }}
             >
-              <span className="bg-ink-700 mx-auto h-1 w-10 rounded-full" aria-hidden />
-              {fase === "verificar" ? (
+              <span className="bg-ink-700 mx-auto h-1 w-10 shrink-0 rounded-full" aria-hidden />
+              {fase === "revisar" && revision ? (
                 <>
-                  <span className="micro text-efi-cyan">Prueba de legibilidad</span>
-                  <h3 className="text-[20px] leading-6 font-semibold text-white">¿Se lee «Forte» en la caja roja?</h3>
-                  <p className="text-ink-300 text-[13px] leading-5">
-                    Si no se lee la palabra de variante, la foto no sirve para identificar productos. Es la forma más rápida de saberlo
-                    sin esperar el análisis.
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="micro text-efi-cyan">Revisión de la foto · {SECCIONES[revision.seccion]}</span>
+                    <a href={revision.url} target="_blank" rel="noreferrer" className="text-ink-300 flex items-center gap-1 text-[12px] hover:text-white">
+                      <Maximize2 className="size-3.5" /> Ampliar
+                    </a>
+                  </div>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- vista previa local (object URL) */}
+                  <img src={revision.url} alt="Foto tomada" className="bg-ink-950 h-44 w-full shrink-0 rounded-xl object-contain" />
+                  <ul className="flex flex-col gap-1.5">
+                    {revision.indicadores.map((i) => (
+                      <li key={i.id} className="flex items-start gap-2 text-[12px] leading-4">
+                        <IconoIndicador i={i} className={cn("mt-0.5 size-3.5", TONO_FILA[i.estado])} />
+                        <span className="cifra shrink-0 text-white">{i.etiqueta}</span>
+                        <span className="text-ink-300">· {i.detalle}</span>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="text-ink-300 text-[12px] leading-[18px]">
+                    Amplía la foto: si no se lee la variante de las cajas (Forte, Max, Ultra), no sirve para identificar productos.
                   </p>
                   <div className="flex gap-3">
                     <button
                       type="button"
-                      onClick={() => setFase("camara")}
-                      className="border-ink-700 flex h-12 flex-1 items-center justify-center gap-2 rounded-xl border text-[14px] text-white"
+                      onClick={repetir}
+                      className={cn(
+                        "flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-[14px]",
+                        falla ? "bg-white font-semibold text-ink-950" : "border-ink-700 border text-white"
+                      )}
                     >
                       <RotateCcw className="size-4" /> Repetir
                     </button>
                     <button
                       type="button"
-                      onClick={() => {
-                        setTomadas((n) => n + 1)
-                        setFase("lista")
-                      }}
-                      className="bg-haleon text-ink-950 flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-[14px] font-semibold"
+                      onClick={aceptar}
+                      className={cn(
+                        "flex h-12 flex-1 items-center justify-center gap-2 rounded-xl text-[14px]",
+                        falla ? "border-ink-700 border text-white" : "bg-haleon text-ink-950 font-semibold"
+                      )}
                     >
-                      <Check className="size-4" /> Sí, se lee
+                      <Check className="size-4" /> {falla ? "Usar igual" : "Usar foto"}
                     </button>
                   </div>
                 </>
               ) : (
                 <>
-                  <span className="micro text-haleon">Foto lista</span>
-                  <h3 className="text-[20px] leading-6 font-semibold text-white">Se enviará como archivo original</h3>
+                  <span className="micro text-haleon">
+                    {fotos.length} {fotos.length === 1 ? "foto lista" : "fotos listas"} · {ficha.nombre} · {mes}
+                  </span>
+                  <h3 className="text-[20px] leading-6 font-semibold text-white">Descárgalas y envíalas como Documento</h3>
                   <p className="text-ink-300 text-[13px] leading-5">
-                    {tomadas} {tomadas === 1 ? "foto" : "fotos"} de Droguería San Rafael · septiembre 2026. Si falta algún entrepaño, toma
-                    otra foto sin solapar la anterior.
+                    En el grupo de WhatsApp: 📎 → Documento → elige las fotos de Descargas. Ya llevan el nombre estándar, con la droguería,
+                    su ficha y la sección. Si falta algún entrepaño, toma otra foto sin solapar la anterior.
                   </p>
+                  <ul className="flex flex-col gap-2">
+                    {fotos.map((f) => (
+                      <li key={f.id} className="border-ink-800 flex items-center gap-3 rounded-xl border p-2">
+                        {/* eslint-disable-next-line @next/next/no-img-element -- vista previa local (object URL) */}
+                        <img src={f.url} alt="" className="size-10 shrink-0 rounded-md object-cover" />
+                        <span className="flex min-w-0 flex-1 flex-col">
+                          <span className="cifra text-[11px] leading-[14px] break-all text-white">{f.nombre}</span>
+                          <span className="text-ink-500 text-[11px]">
+                            {SECCIONES[f.seccion]}
+                            {f.indicadores.some((i) => i.estado === "falla") && <span className="text-alerta"> · con fallas</span>}
+                          </span>
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => descargar(f.url, f.nombre!)}
+                          aria-label={`Descargar ${f.nombre}`}
+                          className="text-ink-300 hover:bg-ink-800 flex size-9 shrink-0 items-center justify-center rounded-lg hover:text-white"
+                        >
+                          <Download className="size-4" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
                   <div className="flex gap-3">
                     <button type="button" onClick={() => setFase("camara")} className="border-ink-700 h-12 flex-1 rounded-xl border text-[14px] text-white">
                       Otra foto
                     </button>
-                    <Link href="/mediciones/nueva" className="flex h-12 flex-1 items-center justify-center rounded-xl bg-white text-[14px] font-semibold text-ink-950">
-                      Ir a la medición
-                    </Link>
+                    <button
+                      type="button"
+                      onClick={descargarTodas}
+                      disabled={fotos.length === 0}
+                      className="flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-white text-[14px] font-semibold text-ink-950 disabled:opacity-40"
+                    >
+                      <Download className="size-4" /> Descargar {fotos.length > 1 ? "todas" : ""}
+                    </button>
                   </div>
+                  <Link href="/mediciones/nueva" className="text-ink-300 text-center text-[12px] hover:text-white">
+                    Ir a la medición →
+                  </Link>
                 </>
               )}
             </motion.div>

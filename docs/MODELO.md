@@ -201,6 +201,13 @@ Es lo que más mejora el resultado y no cuesta modelo:
 
 Lo que no pase la validación se pide de nuevo al equipo de campo por el mismo grupo.
 
+**Captura guiada (2026-11-17).** La app trae un asistente de cámara que adelanta parte de esta validación al momento de la toma ([CAPTURA_GUIADA.md](CAPTURA_GUIADA.md)):
+- mientras se encuadra, mide si el teléfono está derecho, de frente, quieto, enfocado y con buena luz;
+- revisa cada foto apenas se toma;
+- le pone el nombre estándar.
+
+La fase 2 marcará los rieles en vivo con el detector de E4. El envío sigue siendo por WhatsApp como documento.
+
 ---
 
 ## 3. Arquitectura del pipeline (v8)

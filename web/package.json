@@ -14,7 +14,8 @@
     "semilla": "tsx scripts/generar-semilla.ts",
     "supabase:tipos": "supabase gen types typescript --linked --schema core,plan,captura,vision,evaluacion,revision,historico > src/lib/supabase/tipos-bd.ts",
     "supabase:pruebas": "node scripts/pruebas-supabase.mjs",
-    "logos:neon": "node scripts/logos-neon.mjs"
+    "logos:neon": "node scripts/logos-neon.mjs",
+    "probar:captura": "node scripts/probar-captura.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",
