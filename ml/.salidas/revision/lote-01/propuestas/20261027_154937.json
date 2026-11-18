@@ -1,0 +1,1768 @@
+{
+ "foto": "20261027_154937",
+ "archivo": "00003125-20261027_154937.jpg",
+ "lote": "lote-01",
+ "visita": "L1-V63",
+ "ancho": 4080,
+ "alto": 3060,
+ "umbral_sim": 0.8084,
+ "umbral_margen": 0.085,
+ "zonas_propuestas": [
+  {
+   "tipo": "advitabs",
+   "caja": [
+    0.0,
+    152.47500000000002,
+    3131.2,
+    791.4
+   ]
+  },
+  {
+   "tipo": "dolex",
+   "caja": [
+    799.7,
+    791.4,
+    3159.1,
+    1558.5
+   ]
+  },
+  {
+   "tipo": "espalda_cuello",
+   "caja": [
+    0.0,
+    1558.5,
+    3174.7,
+    2339.8
+   ]
+  }
+ ],
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    0.8,
+    387.4,
+    184.2,
+    666.6
+   ],
+   "puntaje": 0.755,
+   "textos": [
+    "DITOPAX"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "FO",
+   "similitud": 0.6668,
+   "margen_grupo": 0.0004,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 2,
+   "caja": [
+    193.5,
+    393.5,
+    409.4,
+    676.7
+   ],
+   "puntaje": 0.722,
+   "textos": [
+    "DITOPAX",
+    "RAFDOALVO"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "RA",
+   "similitud": 0.698,
+   "margen_grupo": 0.0135,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 3,
+   "caja": [
+    437.2,
+    356.7,
+    757.3,
+    687.3
+   ],
+   "puntaje": 0.692,
+   "textos": [
+    "Talcid",
+    "Pepsamar"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CA",
+   "similitud": 0.7259,
+   "margen_grupo": 0.0042,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 4,
+   "caja": [
+    856.5,
+    136.1,
+    1111.5,
+    618.8
+   ],
+   "puntaje": 0.656,
+   "textos": [
+    "GRIPA",
+    "dolex",
+    "S"
+   ],
+   "propuesta_texto": "G:antigripales",
+   "propuesta_imagen": "GM",
+   "similitud": 0.9437,
+   "margen_grupo": 0.1535,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 5,
+   "caja": [
+    1095.3,
+    477.8,
+    1447.1,
+    653.9
+   ],
+   "puntaje": 0.771,
+   "textos": [
+    "Advil",
+    "GRIPA"
+   ],
+   "propuesta_texto": "GR",
+   "propuesta_imagen": "GR",
+   "similitud": 0.9463,
+   "margen_grupo": 0.0695,
+   "estado": "duda",
+   "conflicto": false
+  },
+  {
+   "n": 6,
+   "caja": [
+    1459.5,
+    547.1,
+    1788.9,
+    668.5
+   ],
+   "puntaje": 0.781,
+   "textos": [
+    "Advil",
+    "GRIPAMAX"
+   ],
+   "propuesta_texto": "GX",
+   "propuesta_imagen": "GX",
+   "similitud": 0.9584,
+   "margen_grupo": 0.0583,
+   "estado": "duda",
+   "conflicto": false
+  },
+  {
+   "n": 7,
+   "caja": [
+    1462.2,
+    368.5,
+    1791.2,
+    539.5
+   ],
+   "puntaje": 0.83,
+   "textos": [
+    "Advil",
+    "GRIPAMAX"
+   ],
+   "propuesta_texto": "GX",
+   "propuesta_imagen": "GX",
+   "similitud": 0.9424,
+   "margen_grupo": 0.0946,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 8,
+   "caja": [
+    1793.9,
+    563.9,
+    2034.3,
+    682.9
+   ],
+   "puntaje": 0.806,
+   "textos": [
+    "AdviTabs",
+    "ARG"
+   ],
+   "propuesta_texto": "AT",
+   "propuesta_imagen": "AT",
+   "similitud": 0.9167,
+   "margen_grupo": 0.2012,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 9,
+   "caja": [
+    1799.9,
+    396.6,
+    2039.1,
+    556.3
+   ],
+   "puntaje": 0.822,
+   "textos": [
+    "AdviTabs",
+    "SARGANTR"
+   ],
+   "propuesta_texto": "AT",
+   "propuesta_imagen": "AT",
+   "similitud": 0.9153,
+   "margen_grupo": 0.2496,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 10,
+   "caja": [
+    2043.9,
+    480.0,
+    2187.5,
+    690.1
+   ],
+   "puntaje": 0.812,
+   "textos": [
+    "Centrum",
+    "W"
+   ],
+   "propuesta_texto": "CE",
+   "propuesta_imagen": "CE",
+   "similitud": 0.8993,
+   "margen_grupo": 0.2351,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 11,
+   "caja": [
+    2192.0,
+    482.6,
+    2334.9,
+    692.8
+   ],
+   "puntaje": 0.829,
+   "textos": [
+    "Centrum",
+    "MEN"
+   ],
+   "propuesta_texto": "CE",
+   "propuesta_imagen": "CE",
+   "similitud": 0.9516,
+   "margen_grupo": 0.2949,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 12,
+   "caja": [
+    2324.9,
+    0.0,
+    2472.9,
+    28.5
+   ],
+   "puntaje": 0.316,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.8172,
+   "margen_grupo": 0.0552,
+   "estado": "duda",
+   "conflicto": false
+  },
+  {
+   "n": 13,
+   "caja": [
+    2340.7,
+    490.3,
+    2484.6,
+    695.4
+   ],
+   "puntaje": 0.832,
+   "textos": [
+    "Centrum"
+   ],
+   "propuesta_texto": "CE",
+   "propuesta_imagen": "CE",
+   "similitud": 0.9046,
+   "margen_grupo": 0.2492,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 14,
+   "caja": [
+    2480.0,
+    0.1,
+    2588.1,
+    37.0
+   ],
+   "puntaje": 0.326,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7505,
+   "margen_grupo": 0.0299,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 15,
+   "caja": [
+    2489.8,
+    494.0,
+    2632.5,
+    703.2
+   ],
+   "puntaje": 0.829,
+   "textos": [
+    "Centrum"
+   ],
+   "propuesta_texto": "CE",
+   "propuesta_imagen": "CE",
+   "similitud": 0.9428,
+   "margen_grupo": 0.269,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 16,
+   "caja": [
+    2594.9,
+    0.0,
+    2646.5,
+    41.2
+   ],
+   "puntaje": 0.385,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.711,
+   "margen_grupo": 0.0259,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 17,
+   "caja": [
+    2649.6,
+    0.0,
+    2698.8,
+    42.0
+   ],
+   "puntaje": 0.385,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7096,
+   "margen_grupo": 0.0458,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 18,
+   "caja": [
+    2638.4,
+    495.6,
+    2787.6,
+    708.7
+   ],
+   "puntaje": 0.819,
+   "textos": [
+    "Centrum",
+    "WOMENS0+"
+   ],
+   "propuesta_texto": "CE",
+   "propuesta_imagen": "CE",
+   "similitud": 0.9388,
+   "margen_grupo": 0.2672,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 19,
+   "caja": [
+    2795.5,
+    227.5,
+    2938.1,
+    713.1
+   ],
+   "puntaje": 0.786,
+   "textos": [
+    "SCOTT"
+   ],
+   "propuesta_texto": "SC",
+   "propuesta_imagen": "SC",
+   "similitud": 0.9436,
+   "margen_grupo": 0.2799,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 20,
+   "caja": [
+    2946.9,
+    180.3,
+    3131.2,
+    714.0
+   ],
+   "puntaje": 0.822,
+   "textos": [
+    "COTT"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.9191,
+   "margen_grupo": 0.2772,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 21,
+   "caja": [
+    3364.2,
+    291.9,
+    3473.8,
+    556.2
+   ],
+   "puntaje": 0.458,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7716,
+   "margen_grupo": 0.0378,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 22,
+   "caja": [
+    3492.8,
+    182.0,
+    3576.2,
+    481.9
+   ],
+   "puntaje": 0.466,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6843,
+   "margen_grupo": 0.0051,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 23,
+   "caja": [
+    3580.2,
+    119.7,
+    3649.2,
+    408.1
+   ],
+   "puntaje": 0.589,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SD_RA",
+   "similitud": 0.6858,
+   "margen_grupo": 0.0055,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 24,
+   "caja": [
+    3653.3,
+    66.3,
+    3728.0,
+    344.6
+   ],
+   "puntaje": 0.539,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CH",
+   "similitud": 0.6924,
+   "margen_grupo": 0.0287,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 25,
+   "caja": [
+    3729.4,
+    23.2,
+    3782.7,
+    298.1
+   ],
+   "puntaje": 0.331,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7737,
+   "margen_grupo": 0.0601,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 26,
+   "caja": [
+    3783.7,
+    5.7,
+    3882.5,
+    246.8
+   ],
+   "puntaje": 0.428,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7447,
+   "margen_grupo": 0.0486,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 27,
+   "caja": [
+    0.3,
+    1222.9,
+    161.2,
+    1452.4
+   ],
+   "puntaje": 0.832,
+   "textos": [
+    "eda"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.7392,
+   "margen_grupo": 0.0382,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 28,
+   "caja": [
+    170.4,
+    1134.4,
+    379.5,
+    1456.7
+   ],
+   "puntaje": 0.846,
+   "textos": [
+    "Genfar",
+    "ANTIDIARREICO",
+    "OT"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "FO",
+   "similitud": 0.703,
+   "margen_grupo": 0.0044,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 29,
+   "caja": [
+    388.3,
+    1155.3,
+    522.8,
+    1456.8
+   ],
+   "puntaje": 0.764,
+   "textos": [
+    "ENER"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CA",
+   "similitud": 0.6108,
+   "margen_grupo": 0.0041,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 30,
+   "caja": [
+    531.1,
+    1115.1,
+    691.2,
+    1459.4
+   ],
+   "puntaje": 0.759,
+   "textos": [
+    "ENER"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CA",
+   "similitud": 0.6326,
+   "margen_grupo": 0.0121,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 31,
+   "caja": [
+    799.7,
+    997.9,
+    1106.4,
+    1420.0
+   ],
+   "puntaje": 0.861,
+   "textos": [
+    "dolex",
+    "Rapida",
+    "accion",
+    "Avanzado"
+   ],
+   "propuesta_texto": "RA",
+   "propuesta_imagen": "RA",
+   "similitud": 0.9585,
+   "margen_grupo": 0.1338,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 32,
+   "caja": [
+    1117.2,
+    1009.0,
+    1429.0,
+    1429.0
+   ],
+   "puntaje": 0.855,
+   "textos": [
+    "Rapida",
+    "accion",
+    "Avanzado"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "RA",
+   "similitud": 0.9614,
+   "margen_grupo": 0.1273,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 33,
+   "caja": [
+    1439.9,
+    1249.3,
+    1735.9,
+    1435.7
+   ],
+   "puntaje": 0.819,
+   "textos": [
+    "dolex",
+    "ActivGEL"
+   ],
+   "propuesta_texto": "AG",
+   "propuesta_imagen": "AG",
+   "similitud": 0.9473,
+   "margen_grupo": 0.1543,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 34,
+   "caja": [
+    1462.8,
+    1051.8,
+    1729.5,
+    1245.1
+   ],
+   "puntaje": 0.79,
+   "textos": [
+    "dolex",
+    "Avanzado"
+   ],
+   "propuesta_texto": "AV",
+   "propuesta_imagen": "AV",
+   "similitud": 0.9501,
+   "margen_grupo": 0.1247,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 35,
+   "caja": [
+    1744.8,
+    1244.6,
+    1952.3,
+    1445.2
+   ],
+   "puntaje": 0.826,
+   "textos": [
+    "dolex",
+    "Forte'"
+   ],
+   "propuesta_texto": "FO",
+   "propuesta_imagen": "FO",
+   "similitud": 0.9232,
+   "margen_grupo": 0.1154,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 36,
+   "caja": [
+    1961.7,
+    1248.4,
+    2164.3,
+    1450.6
+   ],
+   "puntaje": 0.827,
+   "textos": [
+    "dolex",
+    "Forte'"
+   ],
+   "propuesta_texto": "FO",
+   "propuesta_imagen": "FO",
+   "similitud": 0.9477,
+   "margen_grupo": 0.1329,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 37,
+   "caja": [
+    2170.5,
+    1195.5,
+    2322.1,
+    1457.3
+   ],
+   "puntaje": 0.824,
+   "textos": [
+    "dolex",
+    "Bebes",
+    "-24"
+   ],
+   "propuesta_texto": "BB",
+   "propuesta_imagen": "BB",
+   "similitud": 0.9578,
+   "margen_grupo": 0.153,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 38,
+   "caja": [
+    2327.0,
+    1200.3,
+    2469.4,
+    1458.7
+   ],
+   "puntaje": 0.822,
+   "textos": [
+    "dolex",
+    "Ninos"
+   ],
+   "propuesta_texto": "G:ninos",
+   "propuesta_imagen": "N2",
+   "similitud": 0.9656,
+   "margen_grupo": 0.1955,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 39,
+   "caja": [
+    2473.9,
+    1203.7,
+    2621.5,
+    1464.2
+   ],
+   "puntaje": 0.81,
+   "textos": [
+    "dolex",
+    "Ninos"
+   ],
+   "propuesta_texto": "G:ninos",
+   "propuesta_imagen": "N2",
+   "similitud": 0.9631,
+   "margen_grupo": 0.1921,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 40,
+   "caja": [
+    2627.3,
+    1126.8,
+    2785.5,
+    1471.0
+   ],
+   "puntaje": 0.813,
+   "textos": [
+    "dolex",
+    "Ninos",
+    "7+"
+   ],
+   "propuesta_texto": "N7",
+   "propuesta_imagen": "N7",
+   "similitud": 0.9275,
+   "margen_grupo": 0.1907,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 41,
+   "caja": [
+    2791.5,
+    1167.3,
+    2968.4,
+    1476.9
+   ],
+   "puntaje": 0.838,
+   "textos": [
+    "Advil",
+    "Children",
+    "FIERE"
+   ],
+   "propuesta_texto": "CH",
+   "propuesta_imagen": "CH",
+   "similitud": 0.96,
+   "margen_grupo": 0.1795,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 42,
+   "caja": [
+    2975.2,
+    1171.9,
+    3159.1,
+    1481.7
+   ],
+   "puntaje": 0.832,
+   "textos": [
+    "Advil",
+    "Children"
+   ],
+   "propuesta_texto": "CH",
+   "propuesta_imagen": "CH",
+   "similitud": 0.9141,
+   "margen_grupo": 0.1672,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 43,
+   "caja": [
+    3562.1,
+    1425.6,
+    3749.9,
+    1663.0
+   ],
+   "puntaje": 0.437,
+   "textos": [
+    "ikzon"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6633,
+   "margen_grupo": 0.0272,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 44,
+   "caja": [
+    0.0,
+    2032.2,
+    26.3,
+    2278.8
+   ],
+   "puntaje": 0.404,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7439,
+   "margen_grupo": 0.0675,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 45,
+   "caja": [
+    0.0,
+    1831.1,
+    46.9,
+    2023.5
+   ],
+   "puntaje": 0.382,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7215,
+   "margen_grupo": 0.0204,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 46,
+   "caja": [
+    3.7,
+    1823.3,
+    138.6,
+    2278.0
+   ],
+   "puntaje": 0.321,
+   "textos": [
+    "NAFAZOL"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6761,
+   "margen_grupo": 0.0043,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 47,
+   "caja": [
+    25.0,
+    2029.5,
+    137.6,
+    2278.4
+   ],
+   "puntaje": 0.58,
+   "textos": [
+    "NAFAZOL"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6646,
+   "margen_grupo": 0.0218,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 48,
+   "caja": [
+    47.8,
+    1812.3,
+    157.5,
+    2018.0
+   ],
+   "puntaje": 0.448,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7227,
+   "margen_grupo": 0.0042,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 49,
+   "caja": [
+    152.8,
+    1730.7,
+    311.2,
+    2278.9
+   ],
+   "puntaje": 0.778,
+   "textos": [
+    "marimer"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "VO",
+   "similitud": 0.6457,
+   "margen_grupo": 0.0117,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 50,
+   "caja": [
+    318.7,
+    1723.0,
+    477.6,
+    2274.7
+   ],
+   "puntaje": 0.8,
+   "textos": [
+    "marimer"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "VO",
+   "similitud": 0.6722,
+   "margen_grupo": 0.0273,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 51,
+   "caja": [
+    485.4,
+    1737.7,
+    650.5,
+    2277.9
+   ],
+   "puntaje": 0.78,
+   "textos": [
+    "marimer"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "VO",
+   "similitud": 0.6814,
+   "margen_grupo": 0.0223,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 52,
+   "caja": [
+    717.8,
+    2035.5,
+    1115.0,
+    2231.6
+   ],
+   "puntaje": 0.792,
+   "textos": [
+    "Advil",
+    "ULTRA"
+   ],
+   "propuesta_texto": "UL",
+   "propuesta_imagen": "UL",
+   "similitud": 0.9109,
+   "margen_grupo": 0.0855,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 53,
+   "caja": [
+    1115.8,
+    2045.9,
+    1502.4,
+    2238.3
+   ],
+   "puntaje": 0.808,
+   "textos": [
+    "Advil",
+    "ULTRA"
+   ],
+   "propuesta_texto": "UL",
+   "propuesta_imagen": "UL",
+   "similitud": 0.9434,
+   "margen_grupo": 0.107,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 54,
+   "caja": [
+    1510.2,
+    2079.1,
+    1782.2,
+    2248.3
+   ],
+   "puntaje": 0.819,
+   "textos": [
+    "Advil",
+    "SSUALER",
+    "DelrLUMBAR Y DECUELO"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "EC",
+   "similitud": 0.9105,
+   "margen_grupo": 0.156,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 55,
+   "caja": [
+    1790.4,
+    2087.2,
+    2063.7,
+    2254.6
+   ],
+   "puntaje": 0.825,
+   "textos": [
+    "Advil",
+    "ESPALOA",
+    "Dolar LUBARYDECUELLO"
+   ],
+   "propuesta_texto": "EC",
+   "propuesta_imagen": "EC",
+   "similitud": 0.9473,
+   "margen_grupo": 0.1766,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 56,
+   "caja": [
+    2071.8,
+    2092.6,
+    2341.8,
+    2261.4
+   ],
+   "puntaje": 0.807,
+   "textos": [
+    "Advil",
+    "SSUALOA",
+    "DolrLUMBARYDECULLIO"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "EC",
+   "similitud": 0.9379,
+   "margen_grupo": 0.1794,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 57,
+   "caja": [
+    2348.7,
+    2076.8,
+    2730.2,
+    2268.6
+   ],
+   "puntaje": 0.82,
+   "textos": [
+    "Advil",
+    "MRX·"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "MX",
+   "similitud": 0.9466,
+   "margen_grupo": 0.098,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 58,
+   "caja": [
+    2729.7,
+    2083.7,
+    3020.6,
+    2278.8
+   ],
+   "puntaje": 0.816,
+   "textos": [
+    "Advil",
+    "FEM"
+   ],
+   "propuesta_texto": "FE",
+   "propuesta_imagen": "FE",
+   "similitud": 0.9294,
+   "margen_grupo": 0.1204,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 59,
+   "caja": [
+    3031.3,
+    1823.5,
+    3174.7,
+    2287.5
+   ],
+   "puntaje": 0.643,
+   "textos": [
+    "mulgel",
+    "Voltaren"
+   ],
+   "propuesta_texto": "VO",
+   "propuesta_imagen": "VO",
+   "similitud": 0.9324,
+   "margen_grupo": 0.2533,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 60,
+   "caja": [
+    3276.3,
+    1686.9,
+    3440.8,
+    1913.4
+   ],
+   "puntaje": 0.352,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6604,
+   "margen_grupo": 0.0118,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 61,
+   "caja": [
+    3558.1,
+    2080.6,
+    3669.1,
+    2457.5
+   ],
+   "puntaje": 0.672,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.6665,
+   "margen_grupo": 0.0038,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 62,
+   "caja": [
+    3507.3,
+    1674.5,
+    3744.6,
+    1918.9
+   ],
+   "puntaje": 0.453,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6592,
+   "margen_grupo": 0.0172,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 63,
+   "caja": [
+    3678.1,
+    2109.2,
+    3829.0,
+    2506.5
+   ],
+   "puntaje": 0.786,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.6549,
+   "margen_grupo": 0.0132,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 64,
+   "caja": [
+    3764.5,
+    1512.0,
+    3947.2,
+    1923.1
+   ],
+   "puntaje": 0.775,
+   "textos": [
+    "XRAY",
+    "DOL",
+    "ALVIO",
+    "DELDOIOR"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "RA",
+   "similitud": 0.7247,
+   "margen_grupo": 0.0268,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 65,
+   "caja": [
+    3840.2,
+    2124.7,
+    4020.0,
+    2581.9
+   ],
+   "puntaje": 0.79,
+   "textos": [
+    "Noraver\"",
+    "GRIPA",
+    "Diay"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "GR",
+   "similitud": 0.649,
+   "margen_grupo": 0.0186,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 66,
+   "caja": [
+    3956.5,
+    1479.3,
+    4080.0,
+    1931.5
+   ],
+   "puntaje": 0.785,
+   "textos": [
+    "XRAY",
+    "DOL",
+    "RAPIDO",
+    "AUVIO",
+    "DELDOLOR"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "RA",
+   "similitud": 0.688,
+   "margen_grupo": 0.0187,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 67,
+   "caja": [
+    4032.5,
+    2137.7,
+    4079.7,
+    2623.4
+   ],
+   "puntaje": 0.595,
+   "textos": [
+    "N"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.773,
+   "margen_grupo": 0.0051,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 68,
+   "caja": [
+    6.0,
+    2779.7,
+    217.2,
+    3057.7
+   ],
+   "puntaje": 0.519,
+   "textos": [
+    "15ml",
+    "AZ/TROBAC",
+    "AZITROMICINA",
+    "200mg/5ml"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6639,
+   "margen_grupo": 0.0055,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 69,
+   "caja": [
+    222.8,
+    2781.7,
+    390.0,
+    3057.0
+   ],
+   "puntaje": 0.561,
+   "textos": [
+    "DEUCILINA",
+    "100ml",
+    "Ampicilina",
+    "250mg/5ml"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CH",
+   "similitud": 0.7024,
+   "margen_grupo": 0.0318,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 70,
+   "caja": [
+    400.0,
+    2784.3,
+    563.7,
+    3057.5
+   ],
+   "puntaje": 0.459,
+   "textos": [
+    "Eumoxina",
+    "Amoxicilina"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CH",
+   "similitud": 0.6708,
+   "margen_grupo": 0.0048,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 71,
+   "caja": [
+    679.6,
+    2489.1,
+    840.3,
+    3046.6
+   ],
+   "puntaje": 0.44,
+   "textos": [
+    "Noxpirin"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "VO",
+   "similitud": 0.66,
+   "margen_grupo": 0.0088,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 72,
+   "caja": [
+    845.4,
+    2485.1,
+    1014.1,
+    3046.8
+   ],
+   "puntaje": 0.575,
+   "textos": [
+    "ALIVIO",
+    "12",
+    "LESPONEFIN",
+    "NO"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GR",
+   "similitud": 0.6351,
+   "margen_grupo": 0.0163,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 73,
+   "caja": [
+    1013.3,
+    2794.8,
+    1110.8,
+    3055.5
+   ],
+   "puntaje": 0.312,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.689,
+   "margen_grupo": 0.0176,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 74,
+   "caja": [
+    1106.8,
+    2782.8,
+    1272.0,
+    3056.8
+   ],
+   "puntaje": 0.517,
+   "textos": [
+    "NO"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7342,
+   "margen_grupo": 0.0021,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 75,
+   "caja": [
+    1281.0,
+    2884.0,
+    1548.4,
+    2999.6
+   ],
+   "puntaje": 0.557,
+   "textos": [
+    "Noxpirin",
+    "+",
+    "SINUS"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "GX",
+   "similitud": 0.6417,
+   "margen_grupo": 0.0082,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 76,
+   "caja": [
+    1284.5,
+    2602.6,
+    1549.5,
+    3045.0
+   ],
+   "puntaje": 0.424,
+   "textos": [
+    "Noxpirin",
+    "INUS",
+    "Noxpirin",
+    "+",
+    "SINUS"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "N2",
+   "similitud": 0.6747,
+   "margen_grupo": 0.0154,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 77,
+   "caja": [
+    1287.2,
+    2602.4,
+    1551.7,
+    2713.7
+   ],
+   "puntaje": 0.592,
+   "textos": [
+    "Noxpirin",
+    "INUS"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "GX",
+   "similitud": 0.6607,
+   "margen_grupo": 0.0123,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 78,
+   "caja": [
+    1559.4,
+    2688.2,
+    1812.3,
+    3060.0
+   ],
+   "puntaje": 0.727,
+   "textos": [
+    "12",
+    "GRIPACAPSULAS",
+    "CONGESTEX",
+    "Gripa"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GM",
+   "similitud": 0.7065,
+   "margen_grupo": 0.0029,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 79,
+   "caja": [
+    1571.9,
+    2473.0,
+    1827.5,
+    2556.6
+   ],
+   "puntaje": 0.316,
+   "textos": [
+    "LeGribnu"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7319,
+   "margen_grupo": 0.0268,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 80,
+   "caja": [
+    1587.4,
+    2570.1,
+    1828.8,
+    2652.5
+   ],
+   "puntaje": 0.533,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.7443,
+   "margen_grupo": 0.0168,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 81,
+   "caja": [
+    1815.1,
+    2950.3,
+    1923.3,
+    3060.0
+   ],
+   "puntaje": 0.502,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.7764,
+   "margen_grupo": 0.0059,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 82,
+   "caja": [
+    1822.5,
+    2720.1,
+    1928.4,
+    2933.2
+   ],
+   "puntaje": 0.411,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.721,
+   "margen_grupo": 0.0041,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 83,
+   "caja": [
+    2085.1,
+    2721.5,
+    2349.1,
+    3059.1
+   ],
+   "puntaje": 0.742,
+   "textos": [
+    "Descongel",
+    "Gripa",
+    "Fiebreyescalofios"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "DG",
+   "similitud": 0.7167,
+   "margen_grupo": 0.0374,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 84,
+   "caja": [
+    2358.1,
+    2839.6,
+    2597.0,
+    3056.3
+   ],
+   "puntaje": 0.743,
+   "textos": [
+    "女",
+    "Noraver:",
+    "GRIPA"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6991,
+   "margen_grupo": 0.01,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 85,
+   "caja": [
+    2528.8,
+    2480.9,
+    2693.2,
+    2773.3
+   ],
+   "puntaje": 0.522,
+   "textos": [
+    "LeGripNF"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GR",
+   "similitud": 0.6367,
+   "margen_grupo": 0.0013,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 86,
+   "caja": [
+    2607.5,
+    2874.8,
+    2755.2,
+    3058.0
+   ],
+   "puntaje": 0.482,
+   "textos": [
+    "Noraver",
+    "GRIPA-IOS"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6833,
+   "margen_grupo": 0.0237,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 87,
+   "caja": [
+    2702.8,
+    2493.3,
+    2867.0,
+    2834.8
+   ],
+   "puntaje": 0.652,
+   "textos": [
+    "LeGripNF"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6517,
+   "margen_grupo": 0.0004,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 88,
+   "caja": [
+    3517.8,
+    2681.9,
+    3700.9,
+    2977.9
+   ],
+   "puntaje": 0.396,
+   "textos": [
+    "DOLORSIN"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "FO",
+   "similitud": 0.6926,
+   "margen_grupo": 0.0372,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 89,
+   "caja": [
+    3711.4,
+    2710.4,
+    3923.2,
+    3056.1
+   ],
+   "puntaje": 0.568,
+   "textos": [
+    "RAPROT",
+    "FORT"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "FO",
+   "similitud": 0.6341,
+   "margen_grupo": 0.002,
+   "estado": "no-haleon",
+   "conflicto": false
+  }
+ ]
+}

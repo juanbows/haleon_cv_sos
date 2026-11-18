@@ -11,3 +11,7 @@
 # desde el 2026-10-26, por pedido del usuario.
 ml/.venv/
 __pycache__/
+
+# Exportaciones del grupo de WhatsApp en zip: superan los 100 MB de GitHub. Su contenido se descomprime y
+# se versiona en datos/campana/<lote>/ (ml/revision/inventario.py).
+*.zip

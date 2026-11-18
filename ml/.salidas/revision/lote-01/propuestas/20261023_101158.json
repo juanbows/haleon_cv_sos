@@ -1,0 +1,379 @@
+{
+ "foto": "20261023_101158",
+ "archivo": "00003105-20261023_101158.jpg",
+ "lote": "lote-01",
+ "visita": "L1-V59",
+ "ancho": 4080,
+ "alto": 3060,
+ "umbral_sim": 0.8084,
+ "umbral_margen": 0.085,
+ "zonas_propuestas": [
+  {
+   "tipo": "today",
+   "caja": [
+    195.4,
+    724.9500000000002,
+    1762.7,
+    1906.4
+   ]
+  }
+ ],
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    177.6,
+    746.2,
+    525.9,
+    969.7
+   ],
+   "puntaje": 0.41,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "EC",
+   "similitud": 0.6421,
+   "margen_grupo": 0.0053,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 2,
+   "caja": [
+    3581.6,
+    911.7,
+    3789.4,
+    1251.9
+   ],
+   "puntaje": 0.47,
+   "textos": [
+    "dexex"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "GM",
+   "similitud": 0.7253,
+   "margen_grupo": 0.0009,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 3,
+   "caja": [
+    3801.2,
+    917.7,
+    3961.1,
+    1246.1
+   ],
+   "puntaje": 0.34,
+   "textos": [
+    "dexexdex"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "N2",
+   "similitud": 0.7438,
+   "margen_grupo": 0.0099,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 4,
+   "caja": [
+    3963.6,
+    920.7,
+    4080.0,
+    1236.5
+   ],
+   "puntaje": 0.467,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GM",
+   "similitud": 0.7261,
+   "margen_grupo": 0.0038,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 5,
+   "caja": [
+    1341.4,
+    1053.0,
+    1762.7,
+    1575.8
+   ],
+   "puntaje": 0.422,
+   "textos": [
+    "Today",
+    "CONDOMS",
+    "100% testeados-electronicamente*"
+   ],
+   "propuesta_texto": "G:today",
+   "propuesta_imagen": "TD_RS",
+   "similitud": 0.8351,
+   "margen_grupo": 0.1976,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 6,
+   "caja": [
+    1997.6,
+    1359.5,
+    2338.7,
+    1807.8
+   ],
+   "puntaje": 0.759,
+   "textos": [
+    "DUO",
+    "SUPER",
+    "OFERTA",
+    "Retardante",
+    "3"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "RA",
+   "similitud": 0.6368,
+   "margen_grupo": 0.0083,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 7,
+   "caja": [
+    2353.3,
+    1354.6,
+    2622.6,
+    1765.0
+   ],
+   "puntaje": 0.782,
+   "textos": [
+    "dexex",
+    "Triple Place",
+    "3",
+    "ICOM"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "RA",
+   "similitud": 0.6974,
+   "margen_grupo": 0.0168,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 8,
+   "caja": [
+    2639.7,
+    1331.4,
+    2890.6,
+    1718.9
+   ],
+   "puntaje": 0.762,
+   "textos": [
+    "dexex",
+    "Sabores",
+    "IOM"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "RA",
+   "similitud": 0.7609,
+   "margen_grupo": 0.012,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 9,
+   "caja": [
+    2906.4,
+    1309.9,
+    3123.6,
+    1691.7
+   ],
+   "puntaje": 0.746,
+   "textos": [
+    "dexex",
+    "Sen"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "RA",
+   "similitud": 0.7095,
+   "margen_grupo": 0.0037,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 10,
+   "caja": [
+    3140.3,
+    1300.2,
+    3338.2,
+    1665.0
+   ],
+   "puntaje": 0.725,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2C",
+   "similitud": 0.7131,
+   "margen_grupo": 0.0041,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 11,
+   "caja": [
+    3351.4,
+    1291.3,
+    3541.0,
+    1627.4
+   ],
+   "puntaje": 0.702,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "FO",
+   "similitud": 0.7304,
+   "margen_grupo": 0.0056,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 12,
+   "caja": [
+    3558.1,
+    1270.0,
+    3723.6,
+    1583.9
+   ],
+   "puntaje": 0.671,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GM",
+   "similitud": 0.7023,
+   "margen_grupo": 0.0022,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 13,
+   "caja": [
+    3733.7,
+    1263.8,
+    3889.0,
+    1564.7
+   ],
+   "puntaje": 0.639,
+   "textos": [
+    "dexexdexexdexex"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "N2",
+   "similitud": 0.7193,
+   "margen_grupo": 0.009,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 14,
+   "caja": [
+    3900.6,
+    1252.9,
+    4058.6,
+    1545.0
+   ],
+   "puntaje": 0.538,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2",
+   "similitud": 0.779,
+   "margen_grupo": 0.0035,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 15,
+   "caja": [
+    2687.0,
+    2237.0,
+    2848.9,
+    2744.1
+   ],
+   "puntaje": 0.494,
+   "textos": [
+    "WON",
+    "dexex"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "GM",
+   "similitud": 0.7002,
+   "margen_grupo": 0.0207,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 16,
+   "caja": [
+    2861.7,
+    2047.1,
+    3024.5,
+    2706.7
+   ],
+   "puntaje": 0.533,
+   "textos": [
+    "dexex"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "GM",
+   "similitud": 0.7371,
+   "margen_grupo": 0.0101,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 17,
+   "caja": [
+    3046.9,
+    1882.7,
+    3269.3,
+    2637.2
+   ],
+   "puntaje": 0.337,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.8046,
+   "margen_grupo": 0.0041,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 18,
+   "caja": [
+    3253.3,
+    2202.3,
+    3416.4,
+    2545.9
+   ],
+   "puntaje": 0.398,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7767,
+   "margen_grupo": 0.037,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 19,
+   "caja": [
+    3498.8,
+    1892.2,
+    3630.5,
+    2475.9
+   ],
+   "puntaje": 0.319,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7107,
+   "margen_grupo": 0.0067,
+   "estado": "no-haleon",
+   "conflicto": false
+  }
+ ]
+}

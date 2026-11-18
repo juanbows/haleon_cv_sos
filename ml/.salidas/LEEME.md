@@ -21,3 +21,9 @@ Se versionan desde el 2026-10-26 por pedido del usuario (el repositorio es priva
 | `experimentos/zonas_<foto>.jpg` | Control visual de las zonas marcadas a mano | `zonas.py --control FOTO` |
 | `experimentos/*.log` | Registros de las corridas | — |
 | `experimentos/e8_humo/<foto>/` | Prueba de humo de la revisión con Claude Code: recortes enviados, instrucciones, esquema, índice, respuesta completa (`respuesta.json`) y comparación con el banco | `ml/experimentos/revision_claude.py` |
+| `captura/calibracion.csv` | Nitidez direccional y luz de cada original de octubre y de sus versiones desenfocadas y movidas (CAPTURA_GUIADA §4) | `ml/captura/calibrar_calidad.py` |
+| `revision/<lote>/ocr.json` | Rieles leídos por OCR en cada foto del lote | `ml/revision/rieles_lote.py` |
+| `revision/<lote>/propuestas/` | Cadena sin entrenar por foto: cajas, estado, producto propuesto, embeddings (`<foto>_emb.npy`) y galería usada | `ml/revision/cadena_lote.py` |
+| `revision/<lote>/propuestas-banco/`, `propuestas-curada/` | Corridas de comparación de la tanda 2 con las mismas cajas: solo galería del banco y galería ampliada y curada (PRUEBAS_MODELO §11.5) | `cadena_lote.py --reusar-cajas --destino …` |
+| `revision/<lote>/tanda-N/` | Hojas de revisión para el chat (identidad, cercanas, muestra de rechazos, mapas numerados) y las notas de la revisión | `ml/revision/paquetes.py` |
+| `revision/<lote>/lupa/` | Vistas a resolución completa de las dudas | `ml/revision/lupa.py` |

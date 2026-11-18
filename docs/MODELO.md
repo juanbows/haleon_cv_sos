@@ -1,7 +1,8 @@
 # Construcción y analítica del modelo — Riel · Plan Victoria
 
-**Estado:** Propuesta. Sin entrenar ni escribir código de ML.
-**Versión:** 3 (2026-10-22).
+**Estado:** Propuesta. Sin entrenar; hay banco de pruebas y una cadena sin entrenar (PRUEBAS_MODELO.md).
+**Versión:** 4 (2026-11-12). Decisiones para construir la versión 1, con lo que resuelve el documento del plan (§15), y plan de trabajo con Claude en el chat para el entrenamiento y el pulido (§16).
+**Versión 3** (2026-10-22).
 - **Novedad de esta versión:** recapitulación, revisión del estado del arte 2025–2026 y **solución recomendada** (§14).
 - **Versiones anteriores:** Cuidado Oral por caras, Today completa y cómputo decididos; primera prueba en CPU con modelos preentrenados (§12).
 
@@ -682,3 +683,132 @@ La galería de embeddings se actualiza agregando fotos.
 - [SAM 3: Segment Anything with Concepts](https://arxiv.org/pdf/2511.16719) · [YOLOE](https://arxiv.org/html/2503.07465v1) · [VLMs y conteo composicional](https://arxiv.org/html/2510.04401v1).
 - [RF-DETR, documentación y licencia](https://rfdetr.roboflow.com/latest/).
 - Pietrini et al., *Shelf Management: A deep learning-based system for shelf visual monitoring*, Expert Systems with Applications, 2024 ([PDF](https://iris.univpm.it/retrieve/82ff3f72-911d-492f-9726-bac1fe1b9c41/1-s2.0-S0957417424015021-main.pdf)).
+
+---
+
+## 15. Decisiones para construir la versión 1 (2026-11-12)
+
+### 15.1 Lo que resuelve el documento del plan
+
+Se releyó el PDF completo (texto e imágenes de los planogramas, los cubos, el mueble multimarca y los indicadores) buscando los puntos abiertos.
+
+| Punto | Lo que dice el plan | Regla para el sistema | Estado |
+|---|---|---|---|
+| Entrepaños de Bronce (D1) | Indicadores (p. 3) y planograma: **2**. Solo la tabla de transferencias (p. 4) dice 3 | 2 entrepaños | **Resuelto** |
+| Pediátricos apilados | "Solo cuando los 16 frascos/cajas no cuenten con suficiente espacio (solo Diamante y muebles multimarca)"; en multimarca "aplica excepción de caras apiladas para Dolex y Advil Children" | Cuentan solo en Diamante o mueble multimarca, y como **regla de criterio** (se marcan). En Oro, Plata y Bronce sobre góndola no cuentan | **Resuelto** (el motor ya lo hace) |
+| Corega parada | "Sensodyne y Voltaren son las **únicas** marcas que se podrán exhibir paradas" | **Corega parada no es cara válida**; se marca "parado no permitido" para el auditor. Sensodyne y Voltaren paradas cuentan; "de frente y sin afectar la visibilidad" es criterio | **Resuelto** (cambia la regla provisional de E7) |
+| Voltaren apilado | "Siempre y cuando sea de manera frontal y no se priorice su espacio sobre analgésicos adultos" | Cuenta y se marca: criterio del auditor | **Resuelto** |
+| Caras fuera de su entrepaño | Se pueden agregar referencias "siempre y cuando cumpla con el número de caras que exige **cada entrepaño** por marca y/o categoría" | El mínimo es por entrepaño: una cara en otro entrepaño no suma ahí | **Resuelto** (el motor ya lo hace) |
+| Referencias adicionales | Permitidas si se cumple el mínimo | Otro Haleon nunca es intruso | **Resuelto** |
+| Más de 5 entrepaños | Con 6 se duplica la prioridad 1 (Dolex); con 7, la 1 y la 2 (Advil) | Planograma esperado con el entrepaño duplicado. Si el duplicado cumple solo o suma con el original: abierto (no hubo casos en agosto) | Parcial |
+| AdviTabs apilado sin cubo (D6) | El texto no lo permite; los planogramas sin cubo lo dibujan apilado y sin él no cumplen su propio mínimo | **Supuesto:** cuenta y se marca | Abierto: Haleon |
+| Exhibidor de Espalda y Cuello (D4) | No lo nombra; "los cubos SI son válidos como caras" | **Supuesto:** cuenta como cara, igual que un cubo, y se marca | Abierto: Haleon |
+| Sensodyne en Bronce (D7) | Solo en imágenes: 5 en la opción de 26 cm y 4 en la de 40 cm | **Supuesto:** mínimo 4 | Abierto: Haleon |
+| Exhibidor de piso (cabezote Centrum, base Advil Max) | **No es el mueble multimarca**, que es un mueble blanco con "HALEON" en la base (p. 22). El plan no lo define | Se evalúa por sus rieles, como una góndola, y se marca | Abierto: Haleon |
+| Puntaje de exhibición | Solo dice "Exhibición entrepaños: # caras y entrepaños (planometría) — 50 puntos" (p. 3) | El sistema propone el cumple / no cumple por grupo; el puntaje sigue provisional y se muestra como tal | Abierto: la liquidación llenada |
+| Orden (planometría) | "Planometría" sugiere que el orden importa, pero no dice cómo puntúa | Las diferencias de orden se reportan, no restan | Abierto |
+
+**Fichas de las droguerías** (de la liquidación de agosto, `datos/registros/`): trae categoría, regional y número de entrepaños de 12 droguerías: **7 Plata (3 entrepaños), 4 Diamante (5) y 1 Oro (4)**; 1 en la Costa. No trae el cubo ni el mueble: se infieren de las fotos (el cubo abre el entrepaño por la izquierda; el multimarca tiene "HALEON" en la base) y se confirman con el usuario.
+
+**Consecuencia para el modelo:** la mayoría de las droguerías son Plata, donde los pediátricos apilados no cuentan y la regla de apilado de Rápida Acción, Advil Ultra y Max decide. La estructura (E7) pesa más que la identidad fina.
+
+### 15.2 Decisiones técnicas
+
+| # | Decisión | Por qué | Se revisa cuando |
+|---|---|---|---|
+| 1 | **Alcance de la versión 1: asistente de liquidación por droguería y mes.** Entrada: las fotos y la ficha. Salida: zonas propuestas, caras válidas por grupo, cumple / no cumple, intrusos al frente, dudas, Today completa o con alerta, la ficha visual y un JSON en el formato del motor | Es lo que el auditor usa; todo lo demás (puntaje, orden) depende de respuestas de Haleon | — |
+| 2 | **Zona: automática y confirmada por el auditor.** OCR de la frase del riel más las cajas, con base de repisa inclinada; el auditor la acepta o la ajusta | Con la zona correcta la cadena ya pasa (E6b-1); la automática encuentra el 74 % | El detector de rieles (E4), entrenado con la campaña, pasa su criterio |
+| 3 | **Detector: piloto interno con YOLO11 SKU-110K; producción con RF-DETR (Apache-2.0) entrenado con nuestras cajas (E3).** Los pesos académicos nunca salen de un piloto interno | Licencias (INVESTIGACION §7); el detector actual encuentra el 97 % de las cajas Haleon | E3 con las fotos de la campaña |
+| 4 | **Identidad: SigLIP2 base congelado + galería + 1-NN.** Rechazo por similitud calibrado; duda por **grupo** (10 %); el producto solo decide en apiladas de grupos con reglas mezcladas. Cabeza lineal (I6) cuando haya ≥ 20 recortes por producto | E1: grupo 98,5 % sin entrenar; la duda por grupo baja la revisión a la mitad | E1 repetido con la campaña |
+| 5 | **Estructura: geometría con base inclinada por defecto.** Caja muy pequeña → no identificable. "Parado" y apiladas de reglas mezcladas **se marcan** para el auditor, no se descuentan en silencio | E7: con base inclinada, estructura 97,5 % y dictamen 95,1 % | E7 repetido con la campaña |
+| 6 | **Un solo motor de reglas** (`web/src/domain`), ampliado con Cuidado Oral, Today, los rieles de Gripa Max (antigripales) y Sensodyne, y la regla de Corega parada. El banco y la app lo llaman igual | Una regla escrita dos veces termina divergiendo | — |
+| 7 | **Galería** con recortes de la campaña (≥ 5 por apariencia, de visitas distintas) y, cada mes, las correcciones confirmadas por el auditor. La cura Claude en el chat (§16) | Se actualiza sin reentrenar; las tiendas se repiten cada mes | — |
+| 8 | **Ingesta de la versión 1:** HEIC, EXIF y orientación, nitidez, capturas de pantalla y reenvíos. El desenfoque de rostros, cuando las fotos se muestren en la app | Lo mínimo para no analizar fotos inservibles | — |
+| 9 | **Dónde corre:** un comando local en CPU, en un paquete nuevo `ml/cadena/` que reúne lo que hoy está repartido en `ml/experimentos/` (que queda como banco de pruebas). Después, el trabajador conectado a Supabase (ARQUITECTURA_DATOS §5.3) | Probar con usuarios reales antes de integrar | Cuando la versión 1 pase E5 |
+| 10 | **Las mejoras exploratorias se adoptan en la versión 1** (base inclinada, duda por grupo, regla de primera fila) y se confirman con la campaña con criterios fijados antes | Mejor punto de partida con lo que hay; la campaña decide | Campaña |
+| 11 | **El éxito se mide contra el auditor (E5)**; mientras tanto, contra la verdad revisada del banco | Es la métrica del proyecto | — |
+
+---
+
+## 16. Plan de trabajo con Claude en el chat (suscripción del usuario)
+
+**Decisión del usuario (2026-11-12):** el análisis de imágenes para el entrenamiento y el pulido del modelo se hace **con Claude en el chat** (Claude Code con la suscripción), sin pagar la API por foto. Es la misma línea de la lista de productos (CATALOGO §10) y del banco de pruebas, donde Claude revisó 1.551 recortes, 27 zonas y la estructura de 287 cajas.
+
+### 16.1 Qué hace Claude y qué no
+
+| Sí | No |
+|---|---|
+| Revisar **propuestas de la máquina** en hojas numeradas: identidad, estructura, zonas, rieles | **Contar caras desde cero** en una foto: un modelo de lenguaje con visión no cuenta bien en escenas densas (PLANTEAMIENTO §4.1.2) |
+| Curar la galería: elegir los recortes representativos de cada apariencia | Decidir reglas del negocio: las marca para el usuario o Haleon |
+| Analizar los errores de cada corrida y de cada entrenamiento, y proponer cambios | Ser la **única** verdad de evaluación |
+| Escribir criterios antes de cada prueba y mantener el catálogo (DC-n) | Entrenar con sus propias propuestas sin revisión |
+| Lanzar y vigilar los entrenamientos en el equipo con GPU: correrlos, leer curvas, comparar contra criterios | — |
+
+### 16.2 El ciclo por lote de fotos
+
+| Paso | Quién | Qué |
+|---|---|---|
+| 1 | Máquina | Ingesta y cadena; arma los **paquetes de revisión**: (a) hojas de identidad **agrupadas por etiqueta propuesta** (todas las "Gripa Max" juntas: el error salta a la vista), ordenadas por margen; (b) dudas y rechazos cercanos; (c) mapas con las zonas propuestas; (d) estructura por zona, solo donde la geometría duda; (e) recortes de rieles con su frase leída |
+| 2 | Claude, en el chat | Revisa cada paquete y corrige con las herramientas del banco (`etiquetar.py` y sus equivalentes para zonas y rieles). Cada corrección guarda **fuente** (`claude`), fecha y sesión. Lo que no puede decidir queda como `UNK` o como pregunta |
+| 3 | Persona (el usuario o un auditor) | Valida una **muestra al azar del 10–20 %** de las fotos y todo lo que Claude marcó como duda; se mide el acuerdo |
+| 4 | Máquina | Congela una versión de las etiquetas (`datos/etiquetas/`, con manifiesto) → entrenamiento en GPU → evaluación con criterios fijados antes |
+| 5 | Claude | Hoja de errores → causas → cambios para el siguiente lote, registrados en PRUEBAS_MODELO |
+
+### 16.3 Reglas para que la verdad siga siendo verdad
+
+1. **Conjunto de evaluación aparte**, separado por droguería y congelado antes de entrenar. Nunca se entrena con él.
+2. **Parte de la evaluación se etiqueta a ciegas:** Claude etiqueta sin ver la propuesta, para medir el anclaje. En el banco se aceptó tal cual el 90 % de lo propuesto por el texto (PRUEBAS_MODELO §8.4).
+3. **Validación humana:** doble anotación del 10–20 %. Meta: acuerdo de grupo ≥ 98 % y de conteo por grupo ≥ 95 %. Si no se alcanza, se corrige la guía antes de seguir.
+4. **Nada entra al entrenamiento sin revisión:** ni predicciones, ni aceptaciones sin mirar.
+5. **Cada etiqueta dice de dónde salió:** máquina, Claude, persona o auditor. Lo aceptado por el auditor sin cambios no cuenta como verdad independiente (ARQUITECTURA_DATOS §5.5).
+6. **Criterios escritos antes de cada corrida**, como en el banco.
+
+### 16.4 Volumen y ritmo (campaña de ~200 fotos)
+
+| Qué | Volumen estimado | Cómo se reduce |
+|---|---|---|
+| Cajas detectadas | 15–20 mil | Solo se revisan las Haleon y las dudosas: ~4–5 mil |
+| Hojas de identidad | ~50–60 hojas de 96 recortes | Agrupadas por etiqueta propuesta: se busca la que no encaja |
+| Zonas y rieles | ~600 zonas | Solo se corrigen las que la cadena marca como dudosas o falsas |
+| Estructura | ~6 mil cajas Haleon en zona | Solo donde la geometría duda (apiladas, fondo y paradas cerca del umbral) |
+
+- **Lotes de ~20 fotos por sesión.** Todo queda en archivos (`datos/etiquetas/`, un registro de lotes y PRUEBAS_MODELO), así que cualquier sesión o máquina retoma donde quedó la anterior.
+- **Imágenes livianas:** recortes de ~150 px en hojas, sin repetir lo ya revisado. El costo es tiempo de sesión, no dinero.
+
+### 16.5 Herramientas a construir antes de la campaña
+
+| Herramienta | Qué hace |
+|---|---|
+| `ml/revision/` | Genera los paquetes de §16.2, mantiene la **cola priorizada** (aprendizaje activo: margen bajo, rechazos cercanos, apariencias nuevas, pares confusos), registra la fuente de cada etiqueta, mide el acuerdo Claude–persona y exporta a formatos de entrenamiento (YOLO / COCO para cajas y rieles; galería) |
+| Label Studio (rama `respaldo/anotacion-label-studio`) | Para la **persona**: validar la muestra y dibujar polígonos de riel y zona, que en el chat son incómodos |
+| Registro de lotes | Qué fotos entraron, qué se revisó, quién, con qué versión de la cadena |
+
+**Hecho (2026-11-18):** inventario, OCR de rieles, clasificación de zona, cadena por lote, paquetes por tanda, lupa, etiquetado por foto con fuente, galería ampliada y curada entre tandas, y medida de cada tanda (`ml/revision/README.md`). Faltan la cola priorizada entre lotes, el acuerdo Claude–persona y la exportación a formatos de entrenamiento.
+
+### 16.6 Orden de trabajo
+
+1. **Fichas** de las droguerías desde la liquidación de agosto, con cubo y mueble inferidos de las fotos y confirmados por el usuario.
+2. **Motor ampliado** (Cuidado Oral, Today, rieles de Gripa Max y Sensodyne, Corega parada) y **`ml/cadena/` versión 1** (piloto interno): ficha por droguería con la zona confirmada. Se repite E7 con la regla de Corega del plan.
+3. **`ml/revision/`** y registro de lotes.
+4. **Campaña de fotos** → ciclo de §16.2 → datos para E3 (cajas), E4 (rieles), galería e E7.
+5. **Entrenamientos en el equipo con GPU:** E3 (RF-DETR), E4 (rieles) y, si hace falta, la cabeza lineal (I6) → evaluación → errores.
+6. **E5 contra el auditor**, con la medición de tiempo.
+7. **Ciclo mensual:** cadena → auditor → correcciones → galería; reentrenamiento cuando la evaluación lo justifique.
+
+### 16.7 Qué datos de entrenamiento produce el chat, y con qué límites
+
+**Decidido por el usuario (2026-11-12):** el trabajo de imágenes para entrenar se hace aquí, con Claude en el chat, además del código que Claude escribe y corre en el equipo.
+
+| Lo produce el código (sin costo por foto) | Lo produce Claude mirando las imágenes |
+|---|---|
+| Recortes de cada caja a resolución completa (galería, identidad) | Etiqueta de cada recorte: producto, grupo, competencia, no identificable |
+| Exportación a YOLO / COCO (cajas y rieles) y carpetas por producto (galería) | Corrección de cajas propuestas: aceptar, borrar, unir las partidas, agregar las que faltan con coordenadas sobre un mapa con cuadrícula |
+| Aumentos (reflejos, etiquetas de precio, desenfoque) y sintéticos con recortes reales pegados | Polígonos de rieles y zonas sobre mapas con cuadrícula |
+| Entrenamientos en el equipo con GPU, lanzados desde una sesión allí | Estructura (apilada, parada, fondo), curaduría de la galería, negativos, análisis de errores |
+
+**Límites:**
+- Claude **no genera imágenes**: los sintéticos salen de código que pega recortes reales.
+- Las cajas dibujadas desde cero son **aproximadas**: para el detector se corrigen las propuestas de la máquina. La precisión de las cajas agregadas a mano se mide con una muestra revisada por una persona.
+- Claude **no cuenta** una foto completa sin propuestas.
+- La suscripción tiene **límites de uso**: lotes de ~20 fotos por sesión, hojas livianas y todo guardado en archivos.
+- Sigue haciendo falta la **validación humana** del 10–20 % (§16.3).

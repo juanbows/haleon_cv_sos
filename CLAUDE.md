@@ -2,7 +2,7 @@
 
 Este archivo resume lo necesario para continuar el proyecto en una sesión nueva o en otra máquina. El detalle vive en los documentos enlazados; aquí está el estado, las reglas de trabajo, las decisiones tomadas y lo pendiente.
 
-**Última actualización:** 2026-11-17
+**Última actualización:** 2026-11-18 (tandas 1 y 2 del lote 01; fusión de la rama `frontend`)
 
 ## Qué es
 
@@ -37,7 +37,7 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
     3. ajuste del detector (E3);
     4. galería y calidad;
     5. validez de la medición (campaña de fotos, segundo etiquetador, conteo del auditor). Las fotos de agosto son solo ejemplo del formato: no se entrena con ellas. Cómputo: análisis e inferencia en CPU en este equipo; entrenamiento en otro equipo con GPU y el mismo repositorio. **Primera prueba en CPU** con modelos preentrenados, sin entrenar (`ml/prueba_cpu/`, resultado en MODELO §12): 29/29 rieles leídos por OCR, ~7 s por foto. Fase siguiente: M0, protocolo de captura y campaña de fotos | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 y §2.9), [docs/MODELO.md](docs/MODELO.md) |
-| App web | **Prototipo navegable** con datos de demostración y motor de reglas real. El registro y el inicio de sesión contra Supabase existen, pero en la rama `frontend` están **ocultos por pedido del usuario (2026-11-17)**: `CON_CUENTAS = false` en `web/src/lib/acceso/modo.ts`, y la web abre directo en el Panorama. **Responsive para teléfono y tableta** (barra superior con menú bajo 1024 px). **Captura guiada, fase 1** ([docs/CAPTURA_GUIADA.md](docs/CAPTURA_GUIADA.md)): cámara en vivo con recuadro, nivel e indicadores reales (nivel, de frente, quieto, nitidez calibrada, luz), revisión de cada foto y nombre estándar. **Nueva medición** (seguimiento del analista, CAPTURA_GUIADA §5.4): ficha obligatoria confirmada antes de agregar fotos, fotos por sección (OTC, Cuidado Oral, Today) tomadas en el punto o cargadas, con la misma revisión de calidad y su nombre estándar; sin cuentas, todo queda en el navegador. Pantalla de carga animada al abrir. Las pantallas del panel todavía muestran datos de demostración | [web/README.md](web/README.md), [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md) §6–§8 |
+| App web | **Prototipo navegable** con datos de demostración y motor de reglas real. El registro y el inicio de sesión contra Supabase existen, pero están **ocultos por pedido del usuario (2026-11-17)**: `CON_CUENTAS = false` en `web/src/lib/acceso/modo.ts`, y la web abre directo en el Panorama. **Responsive para teléfono y tableta** (barra superior con menú bajo 1024 px). **Captura guiada, fase 1** ([docs/CAPTURA_GUIADA.md](docs/CAPTURA_GUIADA.md)): cámara en vivo con recuadro, nivel e indicadores reales (nivel, de frente, quieto, nitidez calibrada, luz), revisión de cada foto y nombre estándar. **Nueva medición** (seguimiento del analista, CAPTURA_GUIADA §5.4): ficha obligatoria confirmada antes de agregar fotos, fotos por sección (OTC, Cuidado Oral, Today) tomadas en el punto o cargadas, con la misma revisión de calidad y su nombre estándar; sin cuentas, todo queda en el navegador. Pantalla de carga animada al abrir. Las pantallas del panel todavía muestran datos de demostración | [web/README.md](web/README.md), [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md) §6–§8 |
 | Datos | **Fase D0 creada** en el proyecto Supabase `svpdgcollmmvyxfvtast` (us-east-1): 43 tablas en 8 esquemas, todas con RLS, 6 buckets privados, hook de token, registro directo y semilla del Plan Victoria SWAT 3. 54 pruebas de comportamiento pasan y el asesor de Supabase solo avisa de la protección de contraseñas filtradas (plan Pro; la app ya la hace por su cuenta). La app aún **no lee** datos de la base: no hay esquema `api` expuesto (fase D1) | [docs/ARQUITECTURA_DATOS.md](docs/ARQUITECTURA_DATOS.md) §11 |
 | Identidad visual | Haleon `#30EA03` sobre tinta `#0B0D0B`, Eficacia `#1E5DA1`→`#13B8EC`, Archivo + JetBrains Mono. Logos reales en `web/public/brand/` | [docs/diseno/IDENTIDAD_VISUAL.md](docs/diseno/IDENTIDAD_VISUAL.md) |
 
@@ -71,6 +71,7 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
 - **Commits y push** solo cuando el usuario los pida.
 - **Next.js 16** cambia varias APIs (por ejemplo, `middleware` ahora es `proxy.ts`): antes de tocar código de `web/`, leer `web/AGENTS.md` y la guía en `web/node_modules/next/dist/docs/`.
 - **Idioma:** documentos, interfaz y código de dominio en español (es-CO).
+- **Claude en el chat como analista de imágenes** (MODELO §16): revisa propuestas de la máquina en hojas numeradas, nunca cuenta caras desde cero ni decide reglas del negocio; cada etiqueta guarda su fuente; nada entra al entrenamiento sin revisión; la evaluación va aparte y en parte a ciegas.
 - **La métrica que decide el éxito** es la coincidencia del dictamen cumple/no cumple por grupo con el auditor, y el tiempo ahorrado. No el mAP ni el top-1.
 - **El usuario dicta por voz:** algunos términos técnicos llegan mal transcritos ("punto M" = `.env`). Interpretarlos por contexto.
 
@@ -99,7 +100,7 @@ Al desplegar en un dominio real hay que cambiar la URL del sitio y las redirecci
 
 ## Interfaz de acceso
 
-> **Rama `frontend` (2026-11-17):** por pedido del usuario no hay cuentas por ahora. `CON_CUENTAS = false` (`web/src/lib/acceso/modo.ts`): las pantallas de acceso redirigen al Panorama y todo el panel usa la sesión de demostración. Lo de abajo sigue implementado y vuelve con `true`. Trabajar en esa rama mientras el usuario no diga otra cosa; no guardar nada en `main`.
+> **Sin cuentas por ahora (2026-11-17; la rama `frontend` se fusionó en `main` el 2026-11-18):** por pedido del usuario no hay cuentas. `CON_CUENTAS = false` (`web/src/lib/acceso/modo.ts`): las pantallas de acceso redirigen al Panorama y todo el panel usa la sesión de demostración. Lo de abajo sigue implementado y vuelve con `true`.
 
 - **Pantallas** en `web/src/app/(acceso)/`: `/ingresar`, `/registro`, `/recuperar`, `/restablecer` y `/pendiente`, más `/auth/confirmar`, que canjea el enlace de recuperación.
 - **Diseño de la pantalla de acceso:**
@@ -154,12 +155,13 @@ web/                        app Next.js 16 (ver web/README.md)
   scripts/                  verificación del motor, semilla, pruebas de Supabase, fotos de prueba, capturas
 ml/                         código de visión: prueba_cpu/ (OCR + detector preentrenados), experimentos/ (banco de
                             pruebas: visitas, candidatos, etiquetado, E1), captura/ (calibración de nitidez y luz de la
-                            captura guiada y videos de la cámara falsa), analisis_claude/ (API de
+                            captura guiada y videos de la cámara falsa), revision/ (campaña: cadena por lote, hojas
+                            para el chat, lupa, etiquetas y medida por tanda), analisis_claude/ (API de
                             Claude, INACTIVO por costo: el análisis se hace en el chat), requirements-cpu.txt,
                             descargar_pesos.sh; ml/.salidas/ (resultados, embeddings, hojas, mapas; índice en LEEME.md) SÍ se
                             versiona; ml/.venv/ (1,8 GB) no
 datos/                      PDF del plan (datos/referencia/), registros, fotos de agosto, pesos (datos/modelos/) y
-                            etiquetas verificadas (datos/etiquetas/); versionado (repo privado)
+                            etiquetas verificadas (datos/etiquetas/), lotes de la campaña (datos/campana/); versionado (repo privado)
 mock de fotos/              36 fotos ilustrativas (octubre), separadas de forma provisional; no son el lote de entrenamiento; versionado
 ```
 
@@ -195,6 +197,16 @@ ml/.venv/bin/python ml/experimentos/revision_claude.py FOTO   # opción: Claude 
 ml/.venv/bin/python ml/captura/calibrar_calidad.py   # calibra nitidez y luz de la captura guiada con mock de fotos/
 ml/.venv/bin/python ml/captura/videos_prueba.py      # rehace los videos de la cámara falsa (web/.pruebas/captura/)
 
+# Campaña: lotes del grupo de WhatsApp descomprimidos en datos/campana/<lote>/ (ver ml/revision/README.md)
+ml/.venv/bin/python ml/revision/inventario.py datos/campana/lote-01
+ml/.venv/bin/python ml/revision/rieles_lote.py datos/campana/lote-01
+ml/.venv/bin/python ml/revision/clasificar.py datos/campana/lote-01
+ml/.venv/bin/python ml/revision/cadena_lote.py datos/campana/lote-01      # cadena sin entrenar sobre las fotos con zona
+ml/.venv/bin/python ml/revision/paquetes.py datos/campana/lote-01 --tanda 2   # hojas de revisión para el chat
+ml/.venv/bin/python ml/revision/lupa.py datos/campana/lote-01 contexto F20#15 # dudas a resolución completa
+ml/.venv/bin/python ml/revision/etiquetar_lote.py datos/campana/lote-01 F20 "15 RA; 16 X"   # o --archivo …json; y --aceptar tanda-N
+ml/.venv/bin/python ml/revision/medir_tanda.py datos/campana/lote-01 tanda-2   # qué tan bien propuso la cadena
+
 # SQL contra la base (desde web/; la CLI encuentra ../supabase)
 npx supabase db query --linked -o json "select …"
 npx supabase db push --linked        # aplica migraciones nuevas
@@ -228,6 +240,18 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 - [ ] **Fórmula del puntaje de exhibición** (§6.13) y si el **orden** puntúa (§6.15). Hoy el puntaje es provisional: grupos que cumplen / grupos totales × 50.
 - [ ] Resto de preguntas abiertas: `docs/PLANTEAMIENTO.md` §11 y `docs/ARQUITECTURA_DATOS.md` §10 (dueño de los datos, quién firma el dictamen, retención de fotos).
 - [ ] **Cargar los 11 PDV reales** con sus fichas: la base solo tiene las reglas del plan y la cuenta del administrador.
+- [ ] **Campaña, lote 01** (PRUEBAS_MODELO §11): 91 fotos nuevas inventariadas y clasificadas (33 con zona Haleon, revisadas por Claude).
+  - La cadena sin entrenar corrió sobre las 33 (3.913 cajas).
+  - **Lote etiquetado por Claude:** tandas 1 y 2 (33 fotos, 3.960 cajas, 914 Haleon, en `datos/etiquetas/campana/lote-01/`).
+  - **Tanda 1:** la cadena aceptó el 88 % de las cajas Haleon (§11.4).
+  - **Tanda 2:** con la galería ampliada con la tanda 1 y **curada**, 84,5 % de Haleon aceptadas, frente a 78 % con solo el banco, con la misma precisión (§11.5).
+  - **Sigue:**
+    1. exportar a formatos de entrenamiento (cajas para E3, recortes para la galería);
+    2. validación humana del 10–20 %;
+    3. lotes nuevos con `--galeria tanda-1 tanda-2`.
+  - Pedir al campo las ~35 fotos del 13 al 17 de octubre que la exportación omitió, desactivar la marca de agua y activar la ubicación.
+  - Para el plan: ¿una caja apilada al revés o girada cuenta como cara? (CATALOGO DC-18)
+- [ ] **Modelo: construcción de la versión 1** (MODELO §15 y §16, 2026-11-12). Orden: fichas de las droguerías → motor ampliado (Cuidado Oral, Today, rieles, Corega parada) y `ml/cadena/` → `ml/revision/` → campaña → entrenamientos en GPU (E3 RF-DETR, E4 rieles) → E5 contra el auditor. El análisis de imágenes para entrenar y pulir lo hace **Claude en el chat** sobre propuestas de la máquina, con fuente registrada y validación humana del 10–20 %.
 - [ ] **Modelo, hoja de ruta tras las pruebas** (PRUEBAS_MODELO §7; detalle y criterios allí). La revisión del 2026-10-26 (§8.8) propone adelantar la validación humana (conteos de las 16 fotos y tiempo actual de liquidación), usar la zona confirmada por el auditor antes de entrenar E4 y anotar la campaña con herramienta:
   1. **Campaña de fotos con el protocolo** (programa y fuera de él, 2–3 teléfonos, Today). Desbloquea casi todo.
   2. **E7 · caras válidas** (columnas, niveles, fondo, parados; conectar el motor de `web/src/domain`), y los exploratorios de zona Z2–Z4. Se pueden hacer ya en CPU.

@@ -62,7 +62,7 @@ Dolex    Dolex Verdes        RA · Dolex Rápida Acción            caja de 200 
 | N2C | Dolex Niños 2+ masticables | Niños | "NIÑOS", "2+", "100 TABLETAS MASTICABLES" | Caja verde, franja inferior magenta, con tabletas rosadas dibujadas | Apilado: criterio. DC-5 |
 | N7 | Dolex Niños 7+ | Niños | "NIÑOS", "7+", "SUSPENSIÓN 120 mL" | Caja blanca y verde, niños mayores, franja inferior naranja | Apilado: criterio |
 | UL | Advil Ultra | Advil Adultos | "ULTRA" | Caja naranja | Apilado solo con cubo |
-| MX | Advil Max | Advil Adultos | "MAX" **sin** "GRIPA" | Caja roja, 72 cápsulas líquidas | Apilado solo con cubo |
+| MX | Advil Max | Advil Adultos | "MAX" **sin** "GRIPA" | Caja roja, 72 cápsulas líquidas. **Diseño nuevo** con "Rápido y efectivo contra el dolor fuerte" (lote 01) | Apilado solo con cubo |
 | FE | Advil Fem | Advil Adultos | "FEM" | Caja rosada | Apilado válido |
 | EC | Advil Espalda y Cuello | Advil Espalda y Cuello | "ESPALDA Y CUELLO" | Caja morada | Apilado solo con cubo |
 | GR | Advil Gripa | Antigripales | "GRIPA" y "MULTISÍNTOMAS", **sin** "MAX" | Caja blanca y gris con burbuja azul clara, 72 cápsulas | |
@@ -101,7 +101,7 @@ Dolex    Dolex Verdes        RA · Dolex Rápida Acción            caja de 200 
 | TD_TP | Triple Pleasure | "TRIPLE PLEASURE" | **Tarjeta blanca** con anillo de perlas plateadas |
 | TD_PG | Punto G | "PUNTO G" | Tarjeta negra con puntos dorados y franja amarilla |
 | TD_LA | Long Action | "LONG ACTION" | Tarjeta negra, centro azul oscuro |
-| TD_HS | Hot Sensation | "HOT SENSATION" | No vista en Today. **Dexex tiene un producto con el mismo nombre** |
+| TD_HS | Hot Sensation | "HOT SENSATION" | Tarjeta negra con anillo de fuego naranja (vista en el lote 01). **Dexex tiene un producto con el mismo nombre** |
 | TD_RS | Real Sensation | "REAL SENSATION" | Tarjeta negra con anillo rojo |
 
 - **Completa:** 7 caras de las 6 referencias (Lubricado ×2). Si falta alguna, alerta.
@@ -115,7 +115,7 @@ Dolex    Dolex Verdes        RA · Dolex Rápida Acción            caja de 200 
 
 | Código | Producto | Texto | Nota |
 |---|---|---|---|
-| TE | Advil Teens | "TEENS" | Ya existe en la app. No se vio en las fotos |
+| TE | Advil Teens | "TEENS" | Ya existe en la app. Caja verde. Vista en 6 fotos del lote 01, varias de lado y dos dentro del riel de Espalda y Cuello: sin ella en la galería sería una falsa alerta de intruso |
 | CA | Caltrate | "CALTRATE" | Apariencias: **600+D Calcio y Vitamina D** (caja rosada) y **Plus** (caja morada). Va junto a Centrum |
 | OH | Otro producto Haleon no listado | — | Para lo que el anotador reconoce como Haleon y no está en la lista |
 
@@ -136,7 +136,7 @@ Dolex    Dolex Verdes        RA · Dolex Rápida Acción            caja de 200 
 | Aviso de mostrador AdviTabs | "Nuevo · AdviTabs Garganta · Alivio al instante del dolor de garganta" | **No** marca zona | Repite la frase del riel: la confundió el OCR en la prueba en CPU |
 | Base de Today | "Siente la seguridad del #1" | Marca la zona de Today | No es cara |
 | Tira de Today | "Nueva imagen · Today #1" | Marca la zona de Today | No es cara |
-| Rieles | Tipos de la app (`dolex-5x`, `espalda-cuello`, `fiebre-dolor`, `garganta`, `multivitaminico`), más `sensodyne` y `gripa-max` (nuevos) | Marcan la zona | Frases en MODELO §2.4. Un riel nuevo es solo una fila, sin reentrenar |
+| Rieles | Tipos de la app (`dolex-5x`, `espalda-cuello`, `fiebre-dolor`, `garganta`, `multivitaminico`), más `sensodyne` y `gripa-max` (nuevos) | Marcan la zona | Frases en MODELO §2.4. Un riel nuevo es solo una fila, sin reentrenar. En el lote 01 apareció una versión de `espalda-cuello` que empieza con "Máxima potencia" |
 
 ---
 
@@ -165,9 +165,10 @@ Vistos en las fotos de ejemplo. Son los negativos más útiles para entrenar el 
 | Genfar Kids, MK y Adorem (acetaminofén e ibuprofeno infantil, "2+", "6+") | Dolex Niños, Advil Children | Marca y logo; Adorem también es verde |
 | Ibuflash, Apronax, Noraver, Sevedol, Lumbal | Advil, antigripales | Marca y diseño |
 | Bayer: Aspirina, Alka-Seltzer, Cafiaspirina | — | Marca; tienen riel propio ("Bayer+ Te da más") |
-| Colgate Sensitive y Sensitive Pro-Alivio | Sensodyne | Caja blanca con acento rojo o morado: decide la marca. Colgate tiene riel propio ("Alivio de la sensibilidad 2X") |
+| Colgate Sensitive y Sensitive Pro-Alivio | Sensodyne | Caja blanca con acento rojo o morado: decide la marca. Colgate tiene riel propio ("Alivio de la sensibilidad 2X"). La cadena sin entrenar la tomó por Sensodyne Repara (lote 01) |
 | Whole Fresh (tabletas limpiadoras y crema adhesiva con caléndula), Proquident | Corega Tabs, Corega crema | Marca; Whole Fresh tabletas usa caja blanca y azul como Corega Tabs |
 | Piel, KY | Today | Marca y tarjeta |
+| Avisos y exhibidores con fotos de producto ("Prueba dolex 5X", logo de Advil en el riel) | Dolex Rápida Acción, Dolex Forte, Advil | Son impresos, no cajas: DC-16 |
 | Calcibon D, Biocalcium, Orocal | Caltrate | Marca |
 | Healthy America, Dayamineral (vitaminas) | Centrum | Marca; no tienen la franja arcoíris |
 | Tarrito Rojo, Ferro-Vital | Scott | Frasco y marca |
@@ -192,10 +193,11 @@ Vistos en las fotos de ejemplo. Son los negativos más útiles para entrenar el 
 Dependen de las reglas del plan, así que las responde el usuario o Haleon:
 
 - [ ] **Exhibidor Haleon de piso:** ¿sus rieles cuentan como entrepaños asignados?
-- [ ] **Corega crema parada:** se vio de pie en 2 fotos. La regla dice que solo Sensodyne y Voltaren pueden ir parados. ¿Esa regla aplica también en Cuidado Oral?
+- [x] ~~**Corega crema parada:**~~ Resuelto por el plan (DC-14): solo Sensodyne y Voltaren pueden ir parados. Pregunta original: se vio de pie en 2 fotos. La regla dice que solo Sensodyne y Voltaren pueden ir parados. ¿Esa regla aplica también en Cuidado Oral?
 - [ ] **GM y DG:** ¿el plan los quiere como dos productos (por tamaño) o es uno solo? Para el conteo da igual, porque son del mismo grupo.
 - [ ] **Otro Haleon:** una lista oficial del portafolio de Haleon en Colombia confirmaría que no falta nada.
-- [ ] **D7:** Bronce, ¿4 o 5 Sensodyne?
+- [ ] **D7:** Bronce, ¿4 o 5 Sensodyne? (supuesto: 4; MODELO §15.1)
+- [ ] **Cajas giradas o al revés** (DC-18): una caja de Advil apilada al revés o acostada de lado, ¿vale como cara? Se vieron 4 en la tanda 1 del lote 01, y en la tanda 2 hay **góndolas enteras con las cajas de Advil de lado** (18 cajas en 4 fotos). Si no valen, esas droguerías incumplen Advil Adultos y Espalda y Cuello.
 
 Las preguntas sobre N2/N2C, Avanzado frente a Rápida Acción, Sensodyne, Corega, Today y Voltaren quedaron como decisiones provisionales en §11.
 
@@ -235,4 +237,9 @@ El script `ml/analisis_claude/` (API de Claude) queda guardado pero **inactivo**
 | DC-10 | 2026-10-13 | En Today, la tarjeta negra "Nueva imagen", la tarjeta blanca (Triple Pleasure) y el empaque anterior valen como la misma referencia | Revisión de fotos | Provisional |
 | DC-11 | 2026-10-13 | VO = Voltaren Emulgel en cualquier tamaño. Otra presentación de Voltaren se etiqueta OH hasta confirmarla | Revisión de fotos | Provisional |
 | DC-12 | 2026-10-13 | Caltrate (600+D y Plus) es "otro Haleon"; no apareció ningún otro Haleon fuera de la lista | Revisión de fotos | Provisional |
+| DC-14 | 2026-11-12 | **Corega parada no es cara válida:** el plan dice que Sensodyne y Voltaren son las únicas marcas que pueden ir paradas. Se marca "parado no permitido" para el auditor | Plan (texto de las páginas de estrategia) | Confirmada por el plan |
+| DC-15 | 2026-11-12 | El **exhibidor de piso** con cabezote de Centrum y base de Advil Max **no es el mueble multimarca** (mueble blanco con "HALEON" en la base). Se evalúa por sus rieles, como una góndola | Plan (p. 22) y revisión de fotos | Provisional: Haleon |
 | DC-13 | 2026-10-13 | El aviso de mostrador de AdviTabs no marca zona, aunque repita la frase del riel | Revisión de fotos y prueba en CPU | Provisional |
+| DC-16 | 2026-11-12 | **Una foto de producto impresa no es cara:** las cajas dibujadas en avisos y exhibidores ("Prueba dolex 5X") y el logo impreso en el riel se etiquetan X. La cadena sin entrenar las aceptó como Dolex Rápida Acción, Dolex Forte y Gripa Max | Revisión de la tanda 1 del lote 01 | Provisional |
+| DC-17 | 2026-11-12 | **El cubo AdviTabs lleva el mismo arte que la caja** (logo, "Garganta", cabeza). Se reconoce porque es unas dos veces más grande que las cajas de su repisa y abre el entrepaño por la izquierda (variante con cubo, PLANTEAMIENTO §2.8.7). Se etiqueta CUBO_AT. El banco no tenía ningún ejemplo | Revisión de la tanda 1 del lote 01 | Provisional |
+| DC-18 | 2026-11-12 | **Caja girada, al revés o acostada:** se etiqueta con su producto y una nota. Si cuenta como cara lo decide el plan (pregunta abierta, §9) | Revisión de la tanda 1 del lote 01 | Provisional |

@@ -1,0 +1,801 @@
+{
+ "foto": "20260727_144247",
+ "archivo": "00003104-20260727_144247.jpg",
+ "lote": "lote-01",
+ "visita": "L1-V56",
+ "ancho": 4080,
+ "alto": 3060,
+ "umbral_sim": 0.8084,
+ "umbral_margen": 0.085,
+ "zonas_propuestas": [
+  {
+   "tipo": "dolex_ninos",
+   "caja": [
+    237.0,
+    434.9500000000003,
+    4080.0,
+    1702.9
+   ]
+  }
+ ],
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    5.9,
+    5.8,
+    846.6,
+    450.2
+   ],
+   "puntaje": 0.708,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2",
+   "similitud": 0.6902,
+   "margen_grupo": 0.0032,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 2,
+   "caja": [
+    862.8,
+    6.6,
+    1657.8,
+    395.9
+   ],
+   "puntaje": 0.682,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.714,
+   "margen_grupo": 0.005,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 3,
+   "caja": [
+    1670.6,
+    2.7,
+    2558.5,
+    333.3
+   ],
+   "puntaje": 0.552,
+   "textos": [
+    "M"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6834,
+   "margen_grupo": 0.0069,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 4,
+   "caja": [
+    2582.0,
+    3.7,
+    3023.2,
+    297.9
+   ],
+   "puntaje": 0.385,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2",
+   "similitud": 0.6725,
+   "margen_grupo": 0.0496,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 5,
+   "caja": [
+    3295.9,
+    0.0,
+    3676.4,
+    226.5
+   ],
+   "puntaje": 0.502,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7556,
+   "margen_grupo": 0.0555,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 6,
+   "caja": [
+    3687.5,
+    0.0,
+    4079.9,
+    235.4
+   ],
+   "puntaje": 0.455,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7514,
+   "margen_grupo": 0.0329,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 7,
+   "caja": [
+    0.0,
+    1054.2,
+    86.2,
+    1441.6
+   ],
+   "puntaje": 0.647,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7754,
+   "margen_grupo": 0.0333,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 8,
+   "caja": [
+    237.0,
+    1053.4,
+    338.1,
+    1400.6
+   ],
+   "puntaje": 0.47,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "BB",
+   "similitud": 0.724,
+   "margen_grupo": 0.0569,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 9,
+   "caja": [
+    342.1,
+    1053.1,
+    490.6,
+    1395.4
+   ],
+   "puntaje": 0.72,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "BB",
+   "similitud": 0.9092,
+   "margen_grupo": 0.1142,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 10,
+   "caja": [
+    499.2,
+    1053.0,
+    657.4,
+    1413.1
+   ],
+   "puntaje": 0.761,
+   "textos": [
+    "dolex"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2",
+   "similitud": 0.8844,
+   "margen_grupo": 0.0852,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 11,
+   "caja": [
+    670.8,
+    876.7,
+    908.9,
+    1425.8
+   ],
+   "puntaje": 0.781,
+   "textos": [
+    "dolex",
+    "Ninos",
+    "2+"
+   ],
+   "propuesta_texto": "N2",
+   "propuesta_imagen": "N2",
+   "similitud": 0.9287,
+   "margen_grupo": 0.1437,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 12,
+   "caja": [
+    920.1,
+    919.5,
+    1108.5,
+    1432.1
+   ],
+   "puntaje": 0.73,
+   "textos": [
+    "dolex",
+    "rO5"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N7",
+   "similitud": 0.9317,
+   "margen_grupo": 0.17,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 13,
+   "caja": [
+    1117.3,
+    994.1,
+    1348.1,
+    1454.5
+   ],
+   "puntaje": 0.83,
+   "textos": [
+    "Advil",
+    "7+Children",
+    "Suspension",
+    "FIEBRE"
+   ],
+   "propuesta_texto": "CH",
+   "propuesta_imagen": "CH",
+   "similitud": 0.9341,
+   "margen_grupo": 0.1664,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 14,
+   "caja": [
+    1356.3,
+    999.0,
+    1596.7,
+    1464.2
+   ],
+   "puntaje": 0.836,
+   "textos": [
+    "Advil",
+    "Children",
+    "Suspension",
+    "FIEBRE"
+   ],
+   "propuesta_texto": "CH",
+   "propuesta_imagen": "CH",
+   "similitud": 0.9419,
+   "margen_grupo": 0.1833,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 15,
+   "caja": [
+    1360.6,
+    999.8,
+    1604.2,
+    1135.0
+   ],
+   "puntaje": 0.569,
+   "textos": [
+    "Advil"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GR",
+   "similitud": 0.8202,
+   "margen_grupo": 0.0204,
+   "estado": "duda",
+   "conflicto": false
+  },
+  {
+   "n": 16,
+   "caja": [
+    1606.4,
+    1048.4,
+    1830.3,
+    1479.6
+   ],
+   "puntaje": 0.831,
+   "textos": [
+    "Adorem'",
+    "NINOS"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "N2",
+   "similitud": 0.7077,
+   "margen_grupo": 0.1013,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 17,
+   "caja": [
+    1840.5,
+    939.1,
+    2164.9,
+    1494.8
+   ],
+   "puntaje": 0.855,
+   "textos": [
+    "Acetaminofen",
+    "160mg5mL",
+    "MK"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CH",
+   "similitud": 0.6807,
+   "margen_grupo": 0.0011,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 18,
+   "caja": [
+    2178.6,
+    1064.9,
+    2438.4,
+    1505.5
+   ],
+   "puntaje": 0.822,
+   "textos": [
+    "Dolivium",
+    "Ibuprofeno",
+    "Minos"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "N2C",
+   "similitud": 0.725,
+   "margen_grupo": 0.1194,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 19,
+   "caja": [
+    2447.1,
+    1038.2,
+    2715.1,
+    1508.2
+   ],
+   "puntaje": 0.844,
+   "textos": [
+    "Cronofen' L",
+    "150mg/5",
+    "JARABE100mL"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CH",
+   "similitud": 0.635,
+   "margen_grupo": 0.0016,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 20,
+   "caja": [
+    2721.6,
+    1156.7,
+    2901.4,
+    1521.6
+   ],
+   "puntaje": 0.823,
+   "textos": [
+    "Cronofen",
+    "S",
+    "100mg/mL"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "AV",
+   "similitud": 0.6823,
+   "margen_grupo": 0.0009,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 21,
+   "caja": [
+    2910.9,
+    1145.8,
+    3128.3,
+    1544.3
+   ],
+   "puntaje": 0.811,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7072,
+   "margen_grupo": 0.0367,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 22,
+   "caja": [
+    3142.3,
+    1144.4,
+    3385.1,
+    1549.4
+   ],
+   "puntaje": 0.823,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2C",
+   "similitud": 0.6226,
+   "margen_grupo": 0.0463,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 23,
+   "caja": [
+    3396.7,
+    1087.3,
+    3645.3,
+    1558.0
+   ],
+   "puntaje": 0.819,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.683,
+   "margen_grupo": 0.0879,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 24,
+   "caja": [
+    3661.4,
+    1158.4,
+    3918.0,
+    1560.0
+   ],
+   "puntaje": 0.798,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7545,
+   "margen_grupo": 0.1054,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 25,
+   "caja": [
+    3933.1,
+    1160.3,
+    4080.0,
+    1566.1
+   ],
+   "puntaje": 0.761,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.8669,
+   "margen_grupo": 0.1329,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 26,
+   "caja": [
+    0.0,
+    1595.8,
+    64.2,
+    1906.5
+   ],
+   "puntaje": 0.344,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.8246,
+   "margen_grupo": 0.0338,
+   "estado": "duda",
+   "conflicto": false
+  },
+  {
+   "n": 27,
+   "caja": [
+    224.5,
+    2040.8,
+    402.7,
+    2489.6
+   ],
+   "puntaje": 0.329,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.7684,
+   "margen_grupo": 0.0369,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 28,
+   "caja": [
+    420.1,
+    2160.3,
+    625.2,
+    2516.6
+   ],
+   "puntaje": 0.628,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6899,
+   "margen_grupo": 0.0038,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 29,
+   "caja": [
+    826.4,
+    2403.4,
+    1148.0,
+    2599.8
+   ],
+   "puntaje": 0.436,
+   "textos": [
+    "Dipiret\"",
+    "Dipirona",
+    "500mg",
+    "OM"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SD_RA",
+   "similitud": 0.6999,
+   "margen_grupo": 0.0101,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 30,
+   "caja": [
+    859.2,
+    2129.6,
+    1174.7,
+    2392.6
+   ],
+   "puntaje": 0.581,
+   "textos": [
+    "Afelex\"",
+    "Cefalexina",
+    "500mg"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "RA",
+   "similitud": 0.7109,
+   "margen_grupo": 0.0,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 31,
+   "caja": [
+    1182.1,
+    2442.6,
+    1550.6,
+    2669.9
+   ],
+   "puntaje": 0.619,
+   "textos": [
+    "LosanHCT",
+    "OM"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6947,
+   "margen_grupo": 0.0012,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 32,
+   "caja": [
+    1568.0,
+    2433.7,
+    1913.6,
+    2735.0
+   ],
+   "puntaje": 0.674,
+   "textos": [
+    "Baciprex\"",
+    "Amoxicilina",
+    "OM"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "RA",
+   "similitud": 0.7069,
+   "margen_grupo": 0.0306,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 33,
+   "caja": [
+    1577.4,
+    2105.5,
+    1938.0,
+    2412.0
+   ],
+   "puntaje": 0.612,
+   "textos": [
+    "Baciprex\"",
+    "Amoxicilina",
+    "500mg",
+    "IOM"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "RA",
+   "similitud": 0.7099,
+   "margen_grupo": 0.0344,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 34,
+   "caja": [
+    1944.5,
+    2556.3,
+    2222.6,
+    2791.1
+   ],
+   "puntaje": 0.617,
+   "textos": [
+    "Meprogal",
+    "Meloxicam",
+    "7,5mg",
+    "OM"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6413,
+   "margen_grupo": 0.0011,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 35,
+   "caja": [
+    2238.2,
+    2600.0,
+    2541.3,
+    2853.7
+   ],
+   "puntaje": 0.71,
+   "textos": [
+    "Meprogab",
+    "Meloxicam",
+    "15mg",
+    "COM"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6599,
+   "margen_grupo": 0.0009,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 36,
+   "caja": [
+    2557.2,
+    2590.6,
+    2766.9,
+    2878.1
+   ],
+   "puntaje": 0.431,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7682,
+   "margen_grupo": 0.0183,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 37,
+   "caja": [
+    2778.3,
+    2793.9,
+    2994.0,
+    2934.3
+   ],
+   "puntaje": 0.377,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6668,
+   "margen_grupo": 0.0274,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 38,
+   "caja": [
+    2782.5,
+    2662.7,
+    2998.9,
+    2785.4
+   ],
+   "puntaje": 0.337,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6359,
+   "margen_grupo": 0.0044,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 39,
+   "caja": [
+    2978.0,
+    2017.3,
+    3408.4,
+    2330.8
+   ],
+   "puntaje": 0.596,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.7615,
+   "margen_grupo": 0.0296,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 40,
+   "caja": [
+    3020.8,
+    2568.6,
+    3567.6,
+    3005.6
+   ],
+   "puntaje": 0.731,
+   "textos": [
+    "Catalac\"",
+    "F·RGO2SL·2S872SV·AGO28",
+    "ICOM"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "RA",
+   "similitud": 0.746,
+   "margen_grupo": 0.0008,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 41,
+   "caja": [
+    3586.9,
+    2469.5,
+    4080.0,
+    3050.8
+   ],
+   "puntaje": 0.319,
+   "textos": [
+    "40mg",
+    "Esomeprazol",
+    "ICOM"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.698,
+   "margen_grupo": 0.0222,
+   "estado": "no-haleon",
+   "conflicto": false
+  }
+ ]
+}

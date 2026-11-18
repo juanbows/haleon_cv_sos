@@ -1,0 +1,2395 @@
+{
+ "foto": "20261027_091909",
+ "archivo": "00003121-20261027_091909.jpg",
+ "lote": "lote-01",
+ "visita": "L1-V61",
+ "ancho": 4080,
+ "alto": 3060,
+ "umbral_sim": 0.8084,
+ "umbral_margen": 0.085,
+ "zonas_propuestas": [
+  {
+   "tipo": "advitabs",
+   "caja": [
+    1021.3,
+    203.75,
+    3430.4,
+    1102.7
+   ]
+  },
+  {
+   "tipo": "dolex",
+   "caja": [
+    0.0,
+    1102.7,
+    3400.0,
+    1729.4
+   ]
+  },
+  {
+   "tipo": "espalda_cuello",
+   "caja": [
+    918.2,
+    1729.4,
+    3360.2,
+    2364.2
+   ]
+  }
+ ],
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    2007.6,
+    0.4,
+    2823.2,
+    209.8
+   ],
+   "puntaje": 0.43,
+   "textos": [
+    "Etapa",
+    "winny",
+    "Sunethe",
+    "Panales",
+    "20",
+    "A20元"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2C",
+   "similitud": 0.5986,
+   "margen_grupo": 0.0067,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 2,
+   "caja": [
+    2855.8,
+    21.1,
+    3647.0,
+    262.9
+   ],
+   "puntaje": 0.529,
+   "textos": [
+    "LLEVA",
+    "Etapo",
+    "Panales",
+    "6a9Kg",
+    "13g20lbs",
+    "+10",
+    "Toollitos"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2",
+   "similitud": 0.5993,
+   "margen_grupo": 0.0014,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 3,
+   "caja": [
+    3692.5,
+    7.3,
+    4080.0,
+    279.7
+   ],
+   "puntaje": 0.414,
+   "textos": [
+    "Etapa"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_TB",
+   "similitud": 0.6542,
+   "margen_grupo": 0.0578,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 4,
+   "caja": [
+    0.4,
+    541.3,
+    107.2,
+    838.9
+   ],
+   "puntaje": 0.8,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7917,
+   "margen_grupo": 0.0319,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 5,
+   "caja": [
+    122.1,
+    556.8,
+    316.7,
+    847.9
+   ],
+   "puntaje": 0.797,
+   "textos": [
+    "ECONOPACK",
+    "Redoxon",
+    "TOTAL"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SD_PC",
+   "similitud": 0.6987,
+   "margen_grupo": 0.0156,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 6,
+   "caja": [
+    326.0,
+    562.9,
+    434.9,
+    855.7
+   ],
+   "puntaje": 0.762,
+   "textos": [
+    "ActyCel",
+    "Vitamina C"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "AG",
+   "similitud": 0.6909,
+   "margen_grupo": 0.0104,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 7,
+   "caja": [
+    443.9,
+    611.6,
+    539.7,
+    863.2
+   ],
+   "puntaje": 0.722,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.6989,
+   "margen_grupo": 0.0002,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 8,
+   "caja": [
+    556.3,
+    559.9,
+    710.1,
+    871.6
+   ],
+   "puntaje": 0.749,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7047,
+   "margen_grupo": 0.0435,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 9,
+   "caja": [
+    740.1,
+    670.2,
+    949.1,
+    832.4
+   ],
+   "puntaje": 0.535,
+   "textos": [
+    "VARTA"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6563,
+   "margen_grupo": 0.0031,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 10,
+   "caja": [
+    767.0,
+    547.8,
+    955.6,
+    663.4
+   ],
+   "puntaje": 0.501,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6603,
+   "margen_grupo": 0.0051,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 11,
+   "caja": [
+    776.6,
+    418.8,
+    963.2,
+    536.7
+   ],
+   "puntaje": 0.616,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.676,
+   "margen_grupo": 0.0057,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 12,
+   "caja": [
+    792.0,
+    311.7,
+    968.9,
+    410.0
+   ],
+   "puntaje": 0.484,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6807,
+   "margen_grupo": 0.0015,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 13,
+   "caja": [
+    1021.3,
+    362.7,
+    1257.9,
+    902.2
+   ],
+   "puntaje": 0.786,
+   "textos": [
+    "GRIPA",
+    "dolex",
+    "S"
+   ],
+   "propuesta_texto": "G:antigripales",
+   "propuesta_imagen": "GM",
+   "similitud": 0.9477,
+   "margen_grupo": 0.1349,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 14,
+   "caja": [
+    1256.2,
+    713.9,
+    1593.6,
+    928.0
+   ],
+   "puntaje": 0.845,
+   "textos": [
+    "Advil",
+    "GRIPA",
+    "Moitishtomas"
+   ],
+   "propuesta_texto": "GR",
+   "propuesta_imagen": "GR",
+   "similitud": 0.9347,
+   "margen_grupo": 0.0742,
+   "estado": "duda",
+   "conflicto": false
+  },
+  {
+   "n": 15,
+   "caja": [
+    1268.2,
+    497.6,
+    1602.4,
+    704.2
+   ],
+   "puntaje": 0.803,
+   "textos": [
+    "Advil",
+    "GRIPA",
+    "Motisntomas"
+   ],
+   "propuesta_texto": "GR",
+   "propuesta_imagen": "GR",
+   "similitud": 0.9434,
+   "margen_grupo": 0.1041,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 16,
+   "caja": [
+    1604.5,
+    780.0,
+    1911.2,
+    943.7
+   ],
+   "puntaje": 0.844,
+   "textos": [
+    "Advil",
+    "GRIPAMAX"
+   ],
+   "propuesta_texto": "GX",
+   "propuesta_imagen": "GX",
+   "similitud": 0.9517,
+   "margen_grupo": 0.0956,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 17,
+   "caja": [
+    1613.8,
+    604.2,
+    1927.6,
+    771.5
+   ],
+   "puntaje": 0.829,
+   "textos": [
+    "Advil"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.9531,
+   "margen_grupo": 0.088,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 18,
+   "caja": [
+    1917.9,
+    800.6,
+    2142.8,
+    953.8
+   ],
+   "puntaje": 0.835,
+   "textos": [
+    "AdviTabs",
+    "GARGAN"
+   ],
+   "propuesta_texto": "AT",
+   "propuesta_imagen": "AT",
+   "similitud": 0.9144,
+   "margen_grupo": 0.2641,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 19,
+   "caja": [
+    2151.4,
+    812.4,
+    2378.1,
+    970.5
+   ],
+   "puntaje": 0.811,
+   "textos": [
+    "AdviTabs"
+   ],
+   "propuesta_texto": "AT",
+   "propuesta_imagen": "AT",
+   "similitud": 0.9141,
+   "margen_grupo": 0.2365,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 20,
+   "caja": [
+    2387.8,
+    713.8,
+    2641.3,
+    845.2
+   ],
+   "puntaje": 0.75,
+   "textos": [
+    "Centrum."
+   ],
+   "propuesta_texto": "CE",
+   "propuesta_imagen": "CE",
+   "similitud": 0.9385,
+   "margen_grupo": 0.2924,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 21,
+   "caja": [
+    2389.3,
+    854.8,
+    2641.8,
+    984.1
+   ],
+   "puntaje": 0.812,
+   "textos": [
+    "Centrum.",
+    "WOMEN"
+   ],
+   "propuesta_texto": "CE",
+   "propuesta_imagen": "CE",
+   "similitud": 0.9477,
+   "margen_grupo": 0.2621,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 22,
+   "caja": [
+    2650.6,
+    873.3,
+    2906.8,
+    995.2
+   ],
+   "puntaje": 0.799,
+   "textos": [
+    "Centrum",
+    "SILVERWOMEN",
+    "+50"
+   ],
+   "propuesta_texto": "CE",
+   "propuesta_imagen": "CE",
+   "similitud": 0.948,
+   "margen_grupo": 0.2598,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 23,
+   "caja": [
+    2653.9,
+    724.3,
+    2908.3,
+    861.9
+   ],
+   "puntaje": 0.799,
+   "textos": [
+    "Centrum"
+   ],
+   "propuesta_texto": "CE",
+   "propuesta_imagen": "CE",
+   "similitud": 0.9418,
+   "margen_grupo": 0.2477,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 24,
+   "caja": [
+    2924.3,
+    434.8,
+    3093.1,
+    1007.2
+   ],
+   "puntaje": 0.819,
+   "textos": [
+    "福",
+    "SCOTT"
+   ],
+   "propuesta_texto": "SC",
+   "propuesta_imagen": "SC",
+   "similitud": 0.9374,
+   "margen_grupo": 0.2976,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 25,
+   "caja": [
+    3104.6,
+    444.7,
+    3283.2,
+    1020.7
+   ],
+   "puntaje": 0.815,
+   "textos": [
+    "SCOTT"
+   ],
+   "propuesta_texto": "SC",
+   "propuesta_imagen": "SC",
+   "similitud": 0.9383,
+   "margen_grupo": 0.2949,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 26,
+   "caja": [
+    3296.0,
+    531.1,
+    3430.4,
+    1030.1
+   ],
+   "puntaje": 0.74,
+   "textos": [
+    "SCOTT"
+   ],
+   "propuesta_texto": "SC",
+   "propuesta_imagen": "SC",
+   "similitud": 0.9237,
+   "margen_grupo": 0.2786,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 27,
+   "caja": [
+    3405.8,
+    331.5,
+    3601.0,
+    450.5
+   ],
+   "puntaje": 0.347,
+   "textos": [
+    "MVAI",
+    "SUPER+"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6693,
+   "margen_grupo": 0.0147,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 28,
+   "caja": [
+    3416.6,
+    470.4,
+    3607.9,
+    558.9
+   ],
+   "puntaje": 0.438,
+   "textos": [
+    "VVARTA",
+    "YVARTA"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6787,
+   "margen_grupo": 0.0086,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 29,
+   "caja": [
+    3426.9,
+    566.0,
+    3619.7,
+    653.1
+   ],
+   "puntaje": 0.543,
+   "textos": [
+    "TVARTA",
+    "VVARTA"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6902,
+   "margen_grupo": 0.0061,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 30,
+   "caja": [
+    3429.2,
+    659.4,
+    3624.0,
+    745.7
+   ],
+   "puntaje": 0.522,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.699,
+   "margen_grupo": 0.0112,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 31,
+   "caja": [
+    3437.2,
+    751.5,
+    3628.2,
+    849.5
+   ],
+   "puntaje": 0.438,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.687,
+   "margen_grupo": 0.0111,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 32,
+   "caja": [
+    3665.3,
+    532.5,
+    3875.4,
+    957.8
+   ],
+   "puntaje": 0.829,
+   "textos": [
+    "CALYMAG."
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CA",
+   "similitud": 0.7109,
+   "margen_grupo": 0.0703,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 33,
+   "caja": [
+    3884.4,
+    532.9,
+    4079.3,
+    959.7
+   ],
+   "puntaje": 0.841,
+   "textos": [
+    "CALYMAG"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CA",
+   "similitud": 0.6871,
+   "margen_grupo": 0.0542,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 34,
+   "caja": [
+    0.0,
+    1295.7,
+    63.1,
+    1545.1
+   ],
+   "puntaje": 0.693,
+   "textos": [
+    "m",
+    "S"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7227,
+   "margen_grupo": 0.0402,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 35,
+   "caja": [
+    0.1,
+    1008.3,
+    67.7,
+    1275.1
+   ],
+   "puntaje": 0.642,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7161,
+   "margen_grupo": 0.0351,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 36,
+   "caja": [
+    75.1,
+    1388.4,
+    301.8,
+    1555.6
+   ],
+   "puntaje": 0.749,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6699,
+   "margen_grupo": 0.032,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 37,
+   "caja": [
+    87.3,
+    1294.2,
+    323.6,
+    1379.9
+   ],
+   "puntaje": 0.373,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7948,
+   "margen_grupo": 0.0051,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 38,
+   "caja": [
+    93.2,
+    1213.5,
+    326.1,
+    1373.9
+   ],
+   "puntaje": 0.463,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6648,
+   "margen_grupo": 0.0056,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 39,
+   "caja": [
+    312.4,
+    1387.9,
+    444.0,
+    1567.4
+   ],
+   "puntaje": 0.685,
+   "textos": [
+    "ACIDOrdLICo"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "FO",
+   "similitud": 0.6741,
+   "margen_grupo": 0.0062,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 40,
+   "caja": [
+    454.5,
+    1289.7,
+    579.6,
+    1574.3
+   ],
+   "puntaje": 0.774,
+   "textos": [
+    "TIAMINA",
+    "300mg",
+    "secar",
+    "250Table"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CA",
+   "similitud": 0.671,
+   "margen_grupo": 0.0092,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 41,
+   "caja": [
+    585.9,
+    1344.9,
+    694.3,
+    1579.3
+   ],
+   "puntaje": 0.745,
+   "textos": [
+    "ecar"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6779,
+   "margen_grupo": 0.0096,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 42,
+   "caja": [
+    613.0,
+    1112.8,
+    714.7,
+    1336.1
+   ],
+   "puntaje": 0.485,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6197,
+   "margen_grupo": 0.0073,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 43,
+   "caja": [
+    709.7,
+    1422.7,
+    911.6,
+    1560.2
+   ],
+   "puntaje": 0.406,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6728,
+   "margen_grupo": 0.0107,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 44,
+   "caja": [
+    724.3,
+    1125.8,
+    948.0,
+    1416.3
+   ],
+   "puntaje": 0.596,
+   "textos": [
+    "DURACELL"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "TD_PG",
+   "similitud": 0.6578,
+   "margen_grupo": 0.0099,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 45,
+   "caja": [
+    994.0,
+    1072.6,
+    1284.3,
+    1520.8
+   ],
+   "puntaje": 0.87,
+   "textos": [
+    "dolex",
+    "Rapida",
+    "accion",
+    "Avanzado"
+   ],
+   "propuesta_texto": "RA",
+   "propuesta_imagen": "RA",
+   "similitud": 0.9608,
+   "margen_grupo": 0.1228,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 46,
+   "caja": [
+    1292.3,
+    1095.1,
+    1575.1,
+    1534.4
+   ],
+   "puntaje": 0.873,
+   "textos": [
+    "dolex",
+    "Rapida",
+    "accion",
+    "Ssuvecnsueltapo",
+    "Dslor-flbe",
+    "opezuey"
+   ],
+   "propuesta_texto": "RA",
+   "propuesta_imagen": "RA",
+   "similitud": 0.9688,
+   "margen_grupo": 0.1239,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 47,
+   "caja": [
+    1581.3,
+    1330.1,
+    1861.4,
+    1547.9
+   ],
+   "puntaje": 0.843,
+   "textos": [
+    "dolex",
+    "ActivGEL",
+    "Rliplde alvlodel deler"
+   ],
+   "propuesta_texto": "AG",
+   "propuesta_imagen": "AG",
+   "similitud": 0.9601,
+   "margen_grupo": 0.1549,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 48,
+   "caja": [
+    1870.2,
+    1325.0,
+    2065.3,
+    1564.7
+   ],
+   "puntaje": 0.85,
+   "textos": [
+    "dolex",
+    "Forte'"
+   ],
+   "propuesta_texto": "FO",
+   "propuesta_imagen": "FO",
+   "similitud": 0.9508,
+   "margen_grupo": 0.1233,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 49,
+   "caja": [
+    2072.7,
+    1333.7,
+    2258.8,
+    1571.2
+   ],
+   "puntaje": 0.867,
+   "textos": [
+    "dolex",
+    "Forte'"
+   ],
+   "propuesta_texto": "FO",
+   "propuesta_imagen": "FO",
+   "similitud": 0.9494,
+   "margen_grupo": 0.1261,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 50,
+   "caja": [
+    2265.4,
+    1283.7,
+    2403.7,
+    1583.9
+   ],
+   "puntaje": 0.821,
+   "textos": [
+    "dolex",
+    "s",
+    "-24"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "BB",
+   "similitud": 0.9383,
+   "margen_grupo": 0.1602,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 51,
+   "caja": [
+    2410.3,
+    1295.0,
+    2551.0,
+    1590.9
+   ],
+   "puntaje": 0.834,
+   "textos": [
+    "dolex",
+    "24"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "BB",
+   "similitud": 0.9552,
+   "margen_grupo": 0.1502,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 52,
+   "caja": [
+    2557.8,
+    1304.7,
+    2695.7,
+    1597.3
+   ],
+   "puntaje": 0.818,
+   "textos": [
+    "dolex",
+    "Ninos"
+   ],
+   "propuesta_texto": "G:ninos",
+   "propuesta_imagen": "N2",
+   "similitud": 0.9481,
+   "margen_grupo": 0.1611,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 53,
+   "caja": [
+    2704.0,
+    1316.3,
+    2838.2,
+    1598.6
+   ],
+   "puntaje": 0.826,
+   "textos": [
+    "dolex",
+    "Ninos"
+   ],
+   "propuesta_texto": "G:ninos",
+   "propuesta_imagen": "N2",
+   "similitud": 0.9462,
+   "margen_grupo": 0.1803,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 54,
+   "caja": [
+    2845.6,
+    1203.3,
+    3033.9,
+    1616.3
+   ],
+   "puntaje": 0.805,
+   "textos": [
+    "dolex",
+    "Ninos",
+    "cetaminofen"
+   ],
+   "propuesta_texto": "G:ninos",
+   "propuesta_imagen": "N2C",
+   "similitud": 0.9395,
+   "margen_grupo": 0.1294,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 55,
+   "caja": [
+    3041.4,
+    1287.7,
+    3210.4,
+    1633.8
+   ],
+   "puntaje": 0.828,
+   "textos": [
+    "Advil",
+    "C",
+    "hildren",
+    "Suspension",
+    "FIERE",
+    "-32a/os"
+   ],
+   "propuesta_texto": "CH",
+   "propuesta_imagen": "CH",
+   "similitud": 0.9647,
+   "margen_grupo": 0.1979,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 56,
+   "caja": [
+    3218.8,
+    1297.4,
+    3400.0,
+    1642.3
+   ],
+   "puntaje": 0.801,
+   "textos": [
+    "Advil",
+    "Children",
+    "FIERE",
+    "8"
+   ],
+   "propuesta_texto": "CH",
+   "propuesta_imagen": "CH",
+   "similitud": 0.9482,
+   "margen_grupo": 0.1743,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 57,
+   "caja": [
+    3677.3,
+    1240.5,
+    3939.6,
+    1288.6
+   ],
+   "puntaje": 0.486,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.76,
+   "margen_grupo": 0.0045,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 58,
+   "caja": [
+    3678.3,
+    1292.8,
+    3944.3,
+    1341.2
+   ],
+   "puntaje": 0.593,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.7892,
+   "margen_grupo": 0.0334,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 59,
+   "caja": [
+    3681.8,
+    1346.4,
+    3944.4,
+    1397.1
+   ],
+   "puntaje": 0.579,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.7561,
+   "margen_grupo": 0.0423,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 60,
+   "caja": [
+    3940.5,
+    1218.8,
+    3994.7,
+    1408.1
+   ],
+   "puntaje": 0.698,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7064,
+   "margen_grupo": 0.0168,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 61,
+   "caja": [
+    3999.2,
+    1216.6,
+    4059.4,
+    1410.3
+   ],
+   "puntaje": 0.553,
+   "textos": [
+    "ICRAL"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6673,
+   "margen_grupo": 0.0087,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 62,
+   "caja": [
+    926.4,
+    1693.7,
+    1287.8,
+    1923.7
+   ],
+   "puntaje": 0.818,
+   "textos": [
+    "Advil",
+    "ULTRA",
+    "rofeno-Cafeina"
+   ],
+   "propuesta_texto": "UL",
+   "propuesta_imagen": "UL",
+   "similitud": 0.8963,
+   "margen_grupo": 0.0942,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 63,
+   "caja": [
+    1299.5,
+    1718.4,
+    1645.6,
+    1941.6
+   ],
+   "puntaje": 0.824,
+   "textos": [
+    "Advil",
+    "ULTRA"
+   ],
+   "propuesta_texto": "UL",
+   "propuesta_imagen": "UL",
+   "similitud": 0.9499,
+   "margen_grupo": 0.1428,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 64,
+   "caja": [
+    1654.7,
+    1779.1,
+    1912.6,
+    1976.8
+   ],
+   "puntaje": 0.825,
+   "textos": [
+    "Advil",
+    "SPALOR",
+    "LUNSAYDECU"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "EC",
+   "similitud": 0.9422,
+   "margen_grupo": 0.1492,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 65,
+   "caja": [
+    3658.1,
+    1576.1,
+    3812.8,
+    1843.5
+   ],
+   "puntaje": 0.786,
+   "textos": [
+    "smecta"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6833,
+   "margen_grupo": 0.0384,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 66,
+   "caja": [
+    3820.8,
+    1540.1,
+    4040.0,
+    1856.2
+   ],
+   "puntaje": 0.809,
+   "textos": [
+    "Genfar",
+    "Diosmectitaag",
+    "ANTIDIARREICO",
+    "10"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "AV",
+   "similitud": 0.6676,
+   "margen_grupo": 0.0074,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 67,
+   "caja": [
+    4048.6,
+    1567.6,
+    4079.9,
+    1855.8
+   ],
+   "puntaje": 0.398,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7399,
+   "margen_grupo": 0.0063,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 68,
+   "caja": [
+    0.0,
+    2078.6,
+    79.6,
+    2271.9
+   ],
+   "puntaje": 0.62,
+   "textos": [
+    "litalNF"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.6852,
+   "margen_grupo": 0.0225,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 69,
+   "caja": [
+    94.0,
+    1922.9,
+    304.3,
+    2290.5
+   ],
+   "puntaje": 0.514,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "VO",
+   "similitud": 0.6703,
+   "margen_grupo": 0.0117,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 70,
+   "caja": [
+    306.2,
+    1926.9,
+    401.2,
+    2301.7
+   ],
+   "puntaje": 0.361,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6482,
+   "margen_grupo": 0.0107,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 71,
+   "caja": [
+    414.5,
+    1801.7,
+    667.5,
+    2308.1
+   ],
+   "puntaje": 0.669,
+   "textos": [
+    "VITAMINA",
+    "E",
+    "PROCAPS",
+    "150",
+    "ILANDAS",
+    "ped",
+    "CARE",
+    "400 0"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CA",
+   "similitud": 0.6964,
+   "margen_grupo": 0.0204,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 72,
+   "caja": [
+    918.2,
+    1936.2,
+    1270.3,
+    2156.2
+   ],
+   "puntaje": 0.825,
+   "textos": [
+    "Advil",
+    "ULTRA"
+   ],
+   "propuesta_texto": "UL",
+   "propuesta_imagen": "UL",
+   "similitud": 0.9506,
+   "margen_grupo": 0.1509,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 73,
+   "caja": [
+    1278.7,
+    1955.6,
+    1625.8,
+    2173.9
+   ],
+   "puntaje": 0.82,
+   "textos": [
+    "Advil",
+    "ULTRRO",
+    "Dol"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "UL",
+   "similitud": 0.9459,
+   "margen_grupo": 0.1356,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 74,
+   "caja": [
+    1635.7,
+    1988.4,
+    1896.1,
+    2189.9
+   ],
+   "puntaje": 0.848,
+   "textos": [
+    "Advil"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "EC",
+   "similitud": 0.9436,
+   "margen_grupo": 0.1591,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 75,
+   "caja": [
+    1912.5,
+    2000.0,
+    2176.4,
+    2203.7
+   ],
+   "puntaje": 0.836,
+   "textos": [
+    "Advil",
+    "YUIMBARYDECE",
+    "Dolor"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "EC",
+   "similitud": 0.9495,
+   "margen_grupo": 0.1574,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 76,
+   "caja": [
+    2188.2,
+    2011.0,
+    2445.1,
+    2218.3
+   ],
+   "puntaje": 0.839,
+   "textos": [
+    "Advil",
+    "YCUELLO",
+    "ESPALOR"
+   ],
+   "propuesta_texto": "EC",
+   "propuesta_imagen": "EC",
+   "similitud": 0.9522,
+   "margen_grupo": 0.1564,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 77,
+   "caja": [
+    2457.4,
+    2002.8,
+    2808.5,
+    2234.8
+   ],
+   "puntaje": 0.845,
+   "textos": [
+    "Advil",
+    "MAX",
+    "amlcpul"
+   ],
+   "propuesta_texto": "MX",
+   "propuesta_imagen": "MX",
+   "similitud": 0.9618,
+   "margen_grupo": 0.1273,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 78,
+   "caja": [
+    2819.6,
+    2027.8,
+    3088.2,
+    2258.0
+   ],
+   "puntaje": 0.817,
+   "textos": [
+    "Advil",
+    "FEM",
+    "AllviodelDolor",
+    "Menstrual"
+   ],
+   "propuesta_texto": "FE",
+   "propuesta_imagen": "FE",
+   "similitud": 0.9616,
+   "margen_grupo": 0.1785,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 79,
+   "caja": [
+    3096.6,
+    1890.2,
+    3204.6,
+    2269.3
+   ],
+   "puntaje": 0.774,
+   "textos": [
+    "Voltaren"
+   ],
+   "propuesta_texto": "VO",
+   "propuesta_imagen": "VO",
+   "similitud": 0.9164,
+   "margen_grupo": 0.2385,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 80,
+   "caja": [
+    3213.5,
+    1842.7,
+    3354.7,
+    2274.8
+   ],
+   "puntaje": 0.712,
+   "textos": [
+    "loltaren"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "VO",
+   "similitud": 0.9111,
+   "margen_grupo": 0.2469,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 81,
+   "caja": [
+    3644.4,
+    1939.7,
+    3825.5,
+    2391.0
+   ],
+   "puntaje": 0.707,
+   "textos": [
+    "CITROME"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.744,
+   "margen_grupo": 0.0395,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 82,
+   "caja": [
+    3840.1,
+    2089.7,
+    4000.7,
+    2409.2
+   ],
+   "puntaje": 0.772,
+   "textos": [
+    "ENEMATROL",
+    "ORAL"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6773,
+   "margen_grupo": 0.0102,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 83,
+   "caja": [
+    0.1,
+    2690.9,
+    267.0,
+    3042.5
+   ],
+   "puntaje": 0.8,
+   "textos": [
+    "SOLHIDREX"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "RA",
+   "similitud": 0.6577,
+   "margen_grupo": 0.0063,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 84,
+   "caja": [
+    277.5,
+    2700.8,
+    550.5,
+    3056.7
+   ],
+   "puntaje": 0.734,
+   "textos": [
+    "SOLHIDREX"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "RA",
+   "similitud": 0.6828,
+   "margen_grupo": 0.0247,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 85,
+   "caja": [
+    301.4,
+    2376.2,
+    607.4,
+    2566.1
+   ],
+   "puntaje": 0.348,
+   "textos": [
+    "SOLHIDREX"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.7279,
+   "margen_grupo": 0.0012,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 86,
+   "caja": [
+    838.5,
+    2436.6,
+    1003.2,
+    3057.7
+   ],
+   "puntaje": 0.71,
+   "textos": [
+    "FLEMALIS!",
+    "JARADE",
+    "FLEMALIS",
+    "C"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6655,
+   "margen_grupo": 0.0071,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 87,
+   "caja": [
+    1011.5,
+    2440.4,
+    1169.4,
+    3058.3
+   ],
+   "puntaje": 0.769,
+   "textos": [
+    "FLEMALIS.",
+    "JARADE",
+    "UCOUTCOYEPCTOANTE",
+    "FLEMALIS.",
+    "JARADE"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.7134,
+   "margen_grupo": 0.0151,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 88,
+   "caja": [
+    1175.1,
+    2790.3,
+    1311.3,
+    3059.3
+   ],
+   "puntaje": 0.339,
+   "textos": [
+    "120mL",
+    "RETOSFLEM"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.664,
+   "margen_grupo": 0.0293,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 89,
+   "caja": [
+    1184.3,
+    2428.3,
+    1326.8,
+    3036.1
+   ],
+   "puntaje": 0.547,
+   "textos": [
+    "120ml",
+    "RETOSFLEM",
+    "120mL",
+    "RETOSFLEM"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "VO",
+   "similitud": 0.6197,
+   "margen_grupo": 0.0048,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 90,
+   "caja": [
+    1321.1,
+    2779.2,
+    1471.1,
+    3059.5
+   ],
+   "puntaje": 0.742,
+   "textos": [
+    "Mucosina",
+    "TOS"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6745,
+   "margen_grupo": 0.0113,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 91,
+   "caja": [
+    1342.7,
+    2415.0,
+    1490.3,
+    2769.1
+   ],
+   "puntaje": 0.747,
+   "textos": [
+    "Mucosina",
+    "rOs",
+    "Suspensidn",
+    "120ml"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CH",
+   "similitud": 0.6694,
+   "margen_grupo": 0.0313,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 92,
+   "caja": [
+    1479.6,
+    2789.2,
+    1628.8,
+    3059.5
+   ],
+   "puntaje": 0.787,
+   "textos": [
+    "N"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6598,
+   "margen_grupo": 0.0012,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 93,
+   "caja": [
+    1500.6,
+    2430.1,
+    1649.4,
+    2780.6
+   ],
+   "puntaje": 0.778,
+   "textos": [
+    "FLEMOXIN"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2",
+   "similitud": 0.6615,
+   "margen_grupo": 0.0283,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 94,
+   "caja": [
+    1640.4,
+    2809.6,
+    1790.2,
+    3060.0
+   ],
+   "puntaje": 0.699,
+   "textos": [
+    "MUCOZIP",
+    "JARABE"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.5303,
+   "margen_grupo": 0.0177,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 95,
+   "caja": [
+    1661.4,
+    2456.7,
+    1811.8,
+    2792.8
+   ],
+   "puntaje": 0.673,
+   "textos": [
+    "MUCOZIP",
+    "IARABE",
+    "-pecraranr"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.569,
+   "margen_grupo": 0.0242,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 96,
+   "caja": [
+    1803.2,
+    2823.8,
+    1958.5,
+    3060.0
+   ],
+   "puntaje": 0.519,
+   "textos": [
+    "Hedera Helix",
+    "+Propoleo",
+    "SOWOONCRA"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "RA",
+   "similitud": 0.7156,
+   "margen_grupo": 0.0207,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 97,
+   "caja": [
+    1809.4,
+    2457.3,
+    1959.6,
+    3055.8
+   ],
+   "puntaje": 0.378,
+   "textos": [
+    "Hedera Helix",
+    "+Prcpoleo",
+    "SOUOONCRA",
+    "122",
+    "aom",
+    "ecar",
+    "Hedera Helix",
+    "+Propoleo",
+    "SOWOONCRA"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "BB",
+   "similitud": 0.6969,
+   "margen_grupo": 0.0078,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 98,
+   "caja": [
+    1821.8,
+    2448.2,
+    1968.3,
+    2793.7
+   ],
+   "puntaje": 0.648,
+   "textos": [
+    "Hedera Helix",
+    "+Prcpoleo",
+    "SOUOONCRA",
+    "122",
+    "aom",
+    "ecar"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "BB",
+   "similitud": 0.6763,
+   "margen_grupo": 0.0245,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 99,
+   "caja": [
+    1965.4,
+    2685.8,
+    2121.5,
+    3059.6
+   ],
+   "puntaje": 0.348,
+   "textos": [
+    "昌",
+    "Brontol",
+    "Bheaa"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CA",
+   "similitud": 0.6646,
+   "margen_grupo": 0.0023,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 100,
+   "caja": [
+    1978.1,
+    2439.5,
+    2136.3,
+    2808.3
+   ],
+   "puntaje": 0.634,
+   "textos": [
+    "Bisolvon",
+    "ADULTOS",
+    "AyudaaExpulsar",
+    "Aliviarlatos",
+    "lasflemasy",
+    "昌"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CH",
+   "similitud": 0.7058,
+   "margen_grupo": 0.0142,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 101,
+   "caja": [
+    1990.6,
+    2426.5,
+    2148.2,
+    2557.1
+   ],
+   "puntaje": 0.348,
+   "textos": [
+    "Bisolvon",
+    "ADULTOS",
+    "AyudaaExpulsar"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.7104,
+   "margen_grupo": 0.0125,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 102,
+   "caja": [
+    2131.0,
+    2784.8,
+    2300.3,
+    3057.9
+   ],
+   "puntaje": 0.697,
+   "textos": [
+    "Mieltertas'",
+    "Ninos"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2",
+   "similitud": 0.6573,
+   "margen_grupo": 0.1023,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 103,
+   "caja": [
+    2146.3,
+    2436.1,
+    2308.4,
+    2771.6
+   ],
+   "puntaje": 0.771,
+   "textos": [
+    "Dihidrocodeina",
+    "SolucionOral",
+    "120ml"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CH",
+   "similitud": 0.7261,
+   "margen_grupo": 0.0136,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 104,
+   "caja": [
+    2308.0,
+    2975.1,
+    2481.9,
+    3060.0
+   ],
+   "puntaje": 0.332,
+   "textos": [
+    "Expectorante"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6536,
+   "margen_grupo": 0.0364,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 105,
+   "caja": [
+    2313.1,
+    2756.3,
+    2483.9,
+    3059.3
+   ],
+   "puntaje": 0.585,
+   "textos": [
+    "Mieltertos",
+    "on SdcEalga",
+    "kel Propito",
+    "Expectorante"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CA",
+   "similitud": 0.5792,
+   "margen_grupo": 0.0029,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 106,
+   "caja": [
+    2319.8,
+    2339.6,
+    2486.8,
+    2445.0
+   ],
+   "puntaje": 0.597,
+   "textos": [
+    "Bisolvon",
+    "Pora ninos"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6865,
+   "margen_grupo": 0.0249,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 107,
+   "caja": [
+    2318.9,
+    2342.6,
+    2487.8,
+    2723.7
+   ],
+   "puntaje": 0.782,
+   "textos": [
+    "Bisolvon",
+    "Pora ninos",
+    "Ayudaa Expulsar",
+    "Aliviarlatos",
+    "lasflemasy"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CH",
+   "similitud": 0.6875,
+   "margen_grupo": 0.037,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 108,
+   "caja": [
+    2318.9,
+    2732.5,
+    2492.5,
+    2849.7
+   ],
+   "puntaje": 0.304,
+   "textos": [
+    "Mieltertos"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "FO",
+   "similitud": 0.6278,
+   "margen_grupo": 0.0023,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 109,
+   "caja": [
+    2500.1,
+    2520.4,
+    2643.1,
+    3057.0
+   ],
+   "puntaje": 0.782,
+   "textos": [
+    "JarabeNies",
+    "国",
+    "Broncochem'F",
+    "Janbe Adultes"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "VO",
+   "similitud": 0.6225,
+   "margen_grupo": 0.0169,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 110,
+   "caja": [
+    2653.2,
+    2516.0,
+    2795.3,
+    3059.3
+   ],
+   "puntaje": 0.789,
+   "textos": [
+    "Jarnbe Nihes",
+    "Broncochem'F",
+    "Jarabe Niles"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6747,
+   "margen_grupo": 0.0008,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 111,
+   "caja": [
+    2659.0,
+    2517.3,
+    2809.6,
+    2658.2
+   ],
+   "puntaje": 0.544,
+   "textos": [
+    "Jarnbe Nihes"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6472,
+   "margen_grupo": 0.0163,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 112,
+   "caja": [
+    2802.4,
+    2700.8,
+    2909.4,
+    3059.4
+   ],
+   "puntaje": 0.723,
+   "textos": [
+    "Tukol-D"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2C",
+   "similitud": 0.652,
+   "margen_grupo": 0.0292,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 113,
+   "caja": [
+    2919.6,
+    2822.1,
+    3059.1,
+    3058.0
+   ],
+   "puntaje": 0.685,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7435,
+   "margen_grupo": 0.035,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 114,
+   "caja": [
+    3067.8,
+    2847.4,
+    3203.1,
+    3058.3
+   ],
+   "puntaje": 0.624,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.8301,
+   "margen_grupo": 0.0811,
+   "estado": "duda",
+   "conflicto": false
+  },
+  {
+   "n": 115,
+   "caja": [
+    3210.2,
+    2855.5,
+    3346.0,
+    3060.0
+   ],
+   "puntaje": 0.423,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.8051,
+   "margen_grupo": 0.0729,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 116,
+   "caja": [
+    3609.3,
+    2606.4,
+    3739.0,
+    2950.4
+   ],
+   "puntaje": 0.74,
+   "textos": [
+    "RFENIRAMINA",
+    "ecar"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6546,
+   "margen_grupo": 0.0115,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 117,
+   "caja": [
+    3746.5,
+    2709.9,
+    3841.9,
+    2958.0
+   ],
+   "puntaje": 0.681,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7275,
+   "margen_grupo": 0.0263,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 118,
+   "caja": [
+    3848.3,
+    2688.0,
+    3957.1,
+    2964.2
+   ],
+   "puntaje": 0.737,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7774,
+   "margen_grupo": 0.0482,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 119,
+   "caja": [
+    3963.9,
+    2667.2,
+    4080.0,
+    2972.3
+   ],
+   "puntaje": 0.775,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.7775,
+   "margen_grupo": 0.0014,
+   "estado": "no-haleon",
+   "conflicto": false
+  }
+ ]
+}

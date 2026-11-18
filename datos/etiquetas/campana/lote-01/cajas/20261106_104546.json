@@ -1,0 +1,250 @@
+{
+ "foto": "20261106_104546",
+ "archivo": "00003160-20261106_104546.jpg",
+ "lote": "lote-01",
+ "visita": "L1-V65",
+ "ancho": 4080,
+ "alto": 3060,
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    3243.4,
+    786.1,
+    3672.6,
+    1469.0
+   ],
+   "estado": "haleon",
+   "propuesta": "CH",
+   "etiqueta": "CH",
+   "fuente": "claude",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 2,
+   "caja": [
+    52.5,
+    1198.8,
+    243.1,
+    1626.1
+   ],
+   "estado": "no-haleon",
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "fuente": "maquina",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 3,
+   "caja": [
+    431.5,
+    1298.4,
+    786.6,
+    1548.3
+   ],
+   "estado": "duda",
+   "propuesta": "GR",
+   "etiqueta": "GR",
+   "fuente": "claude",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 4,
+   "caja": [
+    803.2,
+    1264.6,
+    1143.3,
+    1530.6
+   ],
+   "estado": "haleon",
+   "propuesta": "UL",
+   "etiqueta": "UL",
+   "fuente": "claude",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 5,
+   "caja": [
+    1157.8,
+    1263.1,
+    1499.7,
+    1519.5
+   ],
+   "estado": "haleon",
+   "propuesta": "EC",
+   "etiqueta": "EC",
+   "fuente": "claude",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 6,
+   "caja": [
+    1514.3,
+    1198.6,
+    1998.5,
+    1502.9
+   ],
+   "estado": "haleon",
+   "propuesta": "MX",
+   "etiqueta": "MX",
+   "fuente": "claude",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 7,
+   "caja": [
+    2009.4,
+    1163.5,
+    2482.3,
+    1489.7
+   ],
+   "estado": "haleon",
+   "propuesta": "FE",
+   "etiqueta": "FE",
+   "fuente": "claude",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 8,
+   "caja": [
+    2479.3,
+    1115.9,
+    3233.8,
+    1481.6
+   ],
+   "estado": "duda",
+   "propuesta": "TE",
+   "etiqueta": "TE",
+   "fuente": "claude",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 9,
+   "caja": [
+    49.2,
+    2357.4,
+    229.7,
+    2693.9
+   ],
+   "estado": "no-haleon",
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "fuente": "maquina",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 10,
+   "caja": [
+    653.9,
+    2309.9,
+    931.3,
+    2677.3
+   ],
+   "estado": "no-haleon",
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "fuente": "maquina",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 11,
+   "caja": [
+    951.9,
+    2383.6,
+    1315.4,
+    2727.7
+   ],
+   "estado": "no-haleon",
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "fuente": "maquina",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 12,
+   "caja": [
+    1322.1,
+    1880.4,
+    1714.8,
+    2784.7
+   ],
+   "estado": "no-haleon",
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "fuente": "maquina",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 13,
+   "caja": [
+    1666.7,
+    2646.2,
+    2083.5,
+    2889.8
+   ],
+   "estado": "no-haleon",
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "fuente": "maquina",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 14,
+   "caja": [
+    2101.5,
+    2683.0,
+    2464.0,
+    2952.3
+   ],
+   "estado": "no-haleon",
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "fuente": "maquina",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 15,
+   "caja": [
+    2486.2,
+    2331.5,
+    2808.0,
+    3023.1
+   ],
+   "estado": "no-haleon",
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "fuente": "maquina",
+   "nota": "",
+   "fecha": "2026-11-18"
+  },
+  {
+   "n": 16,
+   "caja": [
+    2821.7,
+    2511.3,
+    3302.6,
+    3058.8
+   ],
+   "estado": "no-haleon",
+   "propuesta": "NH",
+   "etiqueta": "NH",
+   "fuente": "maquina",
+   "nota": "",
+   "fecha": "2026-11-18"
+  }
+ ]
+}

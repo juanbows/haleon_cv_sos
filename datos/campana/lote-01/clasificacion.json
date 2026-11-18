@@ -1,0 +1,1810 @@
+{
+ "lote": "lote-01",
+ "fotos": {
+  "00003086-20261019_125004.heic": {
+   "original": "20261019_125004.heic",
+   "visita": "L1-V05",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": [
+     "colgate_sensibilidad"
+    ]
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003087-20261019_115441.heic": {
+   "original": "20261019_115441.heic",
+   "visita": "L1-V04",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "aviso de mostrador de AdviTabs con HALEON: no es riel",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003088-20261019_125129.heic": {
+   "original": "20261019_125129.heic",
+   "visita": "L1-V05",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003089-20261019_125256.heic": {
+   "original": "20261019_125256.heic",
+   "visita": "L1-V05",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003091-20261019_152445.jpg": {
+   "original": "20261019_152445.jpg",
+   "visita": "L1-V22",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003092-20261019_152312.jpg": {
+   "original": "20261019_152312.jpg",
+   "visita": "L1-V22",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003093-20261019_092146.jpg": {
+   "original": "20261019_092146.jpg",
+   "visita": "L1-V20",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003094-20261013_115736.jpg": {
+   "original": "20261013_115736.jpg",
+   "visita": "L1-V55",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003095-20261019_145308.jpg": {
+   "original": "20261019_145308.jpg",
+   "visita": "L1-V21",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "aviso de mostrador de AdviTabs con HALEON: no es riel",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003096-20261021_090611.jpg": {
+   "original": "20261021_090611.jpg",
+   "visita": "L1-V23",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003097-20261021_120056.jpg": {
+   "original": "20261021_120056.jpg",
+   "visita": "L1-V24",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003098-20261021_114819.jpg": {
+   "original": "20261021_114819.jpg",
+   "visita": "L1-V24",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003099-20261021_113713.jpg": {
+   "original": "20261021_113713.jpg",
+   "visita": "L1-V24",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "productos Haleon sueltos, sin riel",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003100-20261023_085001.jpg": {
+   "original": "20261023_085001.jpg",
+   "visita": "L1-V25",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003101-20261023_084453.jpg": {
+   "original": "20261023_084453.jpg",
+   "visita": "L1-V25",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003103-1000057709.jpg": {
+   "original": "1000057709.jpg",
+   "visita": "L1-V54",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "productos Haleon (Niños) sin riel visible: el encuadre lo corta",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003104-20260727_144247.jpg": {
+   "original": "20260727_144247.jpg",
+   "visita": "L1-V56",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "dolex_ninos"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "foto de julio de 2026: fuera del período",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003105-20261023_101158.jpg": {
+   "original": "20261023_101158.jpg",
+   "visita": "L1-V59",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "Today"
+    ],
+    "rieles": [
+     "today"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "Today"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003108-20261024_090354.jpg": {
+   "original": "20261024_090354.jpg",
+   "visita": "L1-V26",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003109-20261024_085931.jpg": {
+   "original": "20261024_085931.jpg",
+   "visita": "L1-V26",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "Today"
+    ],
+    "rieles": [
+     "today"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "Today"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003110-20261026_101714.jpg": {
+   "original": "20261026_101714.jpg",
+   "visita": "L1-V29",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003111-20261026_100001.jpg": {
+   "original": "20261026_100001.jpg",
+   "visita": "L1-V28",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003112-20261026_082913.jpg": {
+   "original": "20261026_082913.jpg",
+   "visita": "L1-V27",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs",
+     "centrum",
+     "dolex",
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003113-20261026_082859.jpg": {
+   "original": "20261026_082859.jpg",
+   "visita": "L1-V27",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "Cuidado Oral"
+    ],
+    "rieles": [
+     "sensodyne"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "Cuidado Oral"
+    ],
+    "notas": "riel Sensodyne en vitrina",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003114-20261026_082842.jpg": {
+   "original": "20261026_082842.jpg",
+   "visita": "L1-V27",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "Today"
+    ],
+    "rieles": [
+     "today"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "Today"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003116-20261026_122508.jpg": {
+   "original": "20261026_122508.jpg",
+   "visita": "L1-V60",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "dolex",
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003117-20261027_101137.heic": {
+   "original": "20261027_101137.heic",
+   "visita": "L1-V06",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003118-20261027_101007.heic": {
+   "original": "20261027_101007.heic",
+   "visita": "L1-V06",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003119-20261027_123515.heic": {
+   "original": "20261027_123515.heic",
+   "visita": "L1-V70",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003120-20261027_100555.heic": {
+   "original": "20261027_100555.heic",
+   "visita": "L1-V69",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "dolex",
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "rieles dentro de un mueble con vitrina; marca de agua con nombre de persona",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003121-20261027_091909.jpg": {
+   "original": "20261027_091909.jpg",
+   "visita": "L1-V61",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs",
+     "dolex",
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003122-20261027_095644.jpg": {
+   "original": "20261027_095644.jpg",
+   "visita": "L1-V31",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003123-20261027_085836.jpg": {
+   "original": "20261027_085836.jpg",
+   "visita": "L1-V30",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "aviso de mostrador de AdviTabs con HALEON: no es riel",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003124-20261027_085819.jpg": {
+   "original": "20261027_085819.jpg",
+   "visita": "L1-V30",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "Today"
+    ],
+    "rieles": [
+     "today"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "Today"
+    ],
+    "notas": "dudosa: tarjetas Today pequeñas dentro de una vitrina",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003125-20261027_154937.jpg": {
+   "original": "20261027_154937.jpg",
+   "visita": "L1-V63",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs",
+     "dolex",
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003126-20261027_144714.jpg": {
+   "original": "20261027_144714.jpg",
+   "visita": "L1-V62",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs",
+     "dolex",
+     "dolex_ninos",
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003127-20261028_090946.jpg": {
+   "original": "20261028_090946.jpg",
+   "visita": "L1-V33",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs",
+     "dolex",
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003128-20261028_090941.jpg": {
+   "original": "20261028_090941.jpg",
+   "visita": "L1-V33",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC",
+     "Cuidado Oral"
+    ],
+    "rieles": [
+     "espalda_cuello",
+     "sensodyne"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC",
+     "Cuidado Oral"
+    ],
+    "notas": "vista general: las zonas quedan lejos",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003129-20261028_091723.jpg": {
+   "original": "20261028_091723.jpg",
+   "visita": "L1-V33",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "Today"
+    ],
+    "rieles": [
+     "today"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "Today"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003130-20261028_082241.jpg": {
+   "original": "20261028_082241.jpg",
+   "visita": "L1-V32",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003131-20261028_082727.jpg": {
+   "original": "20261028_082727.jpg",
+   "visita": "L1-V32",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003132-20261029_090033.heic": {
+   "original": "20261029_090033.heic",
+   "visita": "L1-V07",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs",
+     "dolex"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003133-20261029_090956.heic": {
+   "original": "20261029_090956.heic",
+   "visita": "L1-V07",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC",
+     "Cuidado Oral"
+    ],
+    "rieles": [
+     "dolex",
+     "sensodyne"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "Cuidado Oral"
+    ],
+    "notas": "el \"Dolex\" del OCR es un aviso, no un riel",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003134-20261030_104432.jpg": {
+   "original": "20261030_104432.jpg",
+   "visita": "L1-V35",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003135-20261030_104421.jpg": {
+   "original": "20261030_104421.jpg",
+   "visita": "L1-V35",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs",
+     "dolex"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "repisa de pared, toma en ángulo",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003136-20261030_092646.jpg": {
+   "original": "20261030_092646.jpg",
+   "visita": "L1-V34",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "Cuidado Oral"
+    ],
+    "rieles": [
+     "sensodyne"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "Cuidado Oral"
+    ],
+    "notas": "riel Sensodyne en vitrina",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003137-20261030_092129.jpg": {
+   "original": "20261030_092129.jpg",
+   "visita": "L1-V34",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs",
+     "dolex",
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003138-20261030_103651.jpg": {
+   "original": "20261030_103651.jpg",
+   "visita": "L1-V35",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003139-20261103_092840.jpg": {
+   "original": "20261103_092840.jpg",
+   "visita": "L1-V38",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003140-20261103_090757.jpg": {
+   "original": "20261103_090757.jpg",
+   "visita": "L1-V37",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "dolex"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "exhibidor de piso visto de lejos",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003141-20261103_110138.heic": {
+   "original": "20261103_110138.heic",
+   "visita": "L1-V08",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003142-20261103_081911.jpg": {
+   "original": "20261103_081911.jpg",
+   "visita": "L1-V36",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "Cuidado Oral"
+    ],
+    "rieles": [
+     "sensodyne"
+    ],
+    "competencia": [
+     "colgate_sensibilidad"
+    ]
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "Cuidado Oral"
+    ],
+    "notas": "riel Sensodyne tras vidrio y reja",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003143-20261103_081923.jpg": {
+   "original": "20261103_081923.jpg",
+   "visita": "L1-V36",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003144-20261103_081938.jpg": {
+   "original": "20261103_081938.jpg",
+   "visita": "L1-V36",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003145-069d974e-069a-416b-b8a7-93deb2ba76cd.jpg": {
+   "original": "069d974e-069a-416b-b8a7-93deb2ba76cd.jpg",
+   "visita": "L1-V71",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003146-1b9589ef-7e95-41c5-b9cd-44a8c652e9ef.jpg": {
+   "original": "1b9589ef-7e95-41c5-b9cd-44a8c652e9ef.jpg",
+   "visita": "L1-V71",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "comprimida (enviada como foto, app con sello)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003148-20261104_114657.jpg": {
+   "original": "20261104_114657.jpg",
+   "visita": "L1-V41",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003150-20261104_104342.jpg": {
+   "original": "20261104_104342.jpg",
+   "visita": "L1-V40",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "productos Haleon sueltos, sin riel",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003151-20261104_104438.jpg": {
+   "original": "20261104_104438.jpg",
+   "visita": "L1-V40",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003152-20261104_084844.jpg": {
+   "original": "20261104_084844.jpg",
+   "visita": "L1-V39",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003153-20261105_152232.heic": {
+   "original": "20261105_152232.heic",
+   "visita": "L1-V09",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003154-20261105_152014.heic": {
+   "original": "20261105_152014.heic",
+   "visita": "L1-V09",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003155-20261105_094053.jpg": {
+   "original": "20261105_094053.jpg",
+   "visita": "L1-V42",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003156-20261105_093813.jpg": {
+   "original": "20261105_093813.jpg",
+   "visita": "L1-V42",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003157-20261105_100902.jpg": {
+   "original": "20261105_100902.jpg",
+   "visita": "L1-V64",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": [
+     "colgate_sensibilidad"
+    ]
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "Cuidado Oral sin riel Sensodyne; riel de Colgate",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003158-c5785978-1367-4c38-93a1-dfa422110487.jpg": {
+   "original": "c5785978-1367-4c38-93a1-dfa422110487.jpg",
+   "visita": "L1-V73",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "centrum",
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "comprimida (enviada como foto, app con sello)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003159-20261105_150602.heic": {
+   "original": "20261105_150602.heic",
+   "visita": "L1-V72",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs",
+     "dolex",
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003160-20261106_104546.jpg": {
+   "original": "20261106_104546.jpg",
+   "visita": "L1-V65",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003161-20261106_114917.jpg": {
+   "original": "20261106_114917.jpg",
+   "visita": "L1-V45",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003162-20261106_095856.jpg": {
+   "original": "20261106_095856.jpg",
+   "visita": "L1-V44",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003163-20261106_093812.jpg": {
+   "original": "20261106_093812.jpg",
+   "visita": "L1-V43",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003164-20261109_123525.heic": {
+   "original": "20261109_123525.heic",
+   "visita": "L1-V10",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003165-20261109_092217.jpg": {
+   "original": "20261109_092217.jpg",
+   "visita": "L1-V47",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": [
+     "colgate_sensibilidad"
+    ]
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003166-20261109_083147.jpg": {
+   "original": "20261109_083147.jpg",
+   "visita": "L1-V46",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003167-20261110_111601.jpg": {
+   "original": "20261110_111601.jpg",
+   "visita": "L1-V49",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003168-20261110_103654.jpg": {
+   "original": "20261110_103654.jpg",
+   "visita": "L1-V48",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "aviso de mostrador de AdviTabs con HALEON: no es riel",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003169-20261110_125621.heic": {
+   "original": "20261110_125621.heic",
+   "visita": "L1-V12",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003170-20261110_111653.heic": {
+   "original": "20261110_111653.heic",
+   "visita": "L1-V11",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003171-IMG-20261110-WA0040.jpg": {
+   "original": "IMG-20261110-WA0040.jpg",
+   "visita": "L1-V74",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "productos Haleon sueltos, sin riel",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003172-f7054216-e17f-47d1-b92b-5bc2dbd77a77.jpg": {
+   "original": "f7054216-e17f-47d1-b92b-5bc2dbd77a77.jpg",
+   "visita": "L1-V68",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs",
+     "dolex",
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "comprimida (enviada como foto, app con sello)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003173-20261110_111520.jpg": {
+   "original": "20261110_111520.jpg",
+   "visita": "L1-V66",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "Cuidado Oral"
+    ],
+    "rieles": [
+     "sensodyne"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "Cuidado Oral"
+    ],
+    "notas": "riel Sensodyne tras vidrio",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003174-20261110_142117.jpg": {
+   "original": "20261110_142117.jpg",
+   "visita": "L1-V67",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs",
+     "centrum",
+     "dolex",
+     "dolex_ninos",
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003175-20261111_124156.heic": {
+   "original": "20261111_124156.heic",
+   "visita": "L1-V14",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003176-20261111_120319.heic": {
+   "original": "20261111_120319.heic",
+   "visita": "L1-V13",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003177-20261111_120452.heic": {
+   "original": "20261111_120452.heic",
+   "visita": "L1-V13",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003178-20261111_120905.heic": {
+   "original": "20261111_120905.heic",
+   "visita": "L1-V13",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "aviso Dolex 5X con HALEON en vitrina: no es riel",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003179-20261111_094350.jpg": {
+   "original": "20261111_094350.jpg",
+   "visita": "L1-V52",
+   "propuesta_ocr": {
+    "zona_haleon": false,
+    "secciones": [],
+    "rieles": [],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": false,
+    "secciones": [],
+    "notas": "sin zona Haleon (vista general, vitrina u otra sección)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003180-20261111_083525.jpg": {
+   "original": "20261111_083525.jpg",
+   "visita": "L1-V51",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "Cuidado Oral"
+    ],
+    "rieles": [
+     "sensodyne"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "Cuidado Oral"
+    ],
+    "notas": "riel Sensodyne en vitrina",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003181-20261111_083500.jpg": {
+   "original": "20261111_083500.jpg",
+   "visita": "L1-V51",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs",
+     "centrum",
+     "dolex"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003182-20261111_074933.jpg": {
+   "original": "20261111_074933.jpg",
+   "visita": "L1-V50",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "Today"
+    ],
+    "rieles": [
+     "today"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "Today"
+    ],
+    "notas": "",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  },
+  "00003183-cc3cf683-70ec-482d-812f-7ad13514eadd.jpg": {
+   "original": "cc3cf683-70ec-482d-812f-7ad13514eadd.jpg",
+   "visita": "L1-V75",
+   "propuesta_ocr": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "rieles": [
+     "advitabs",
+     "dolex",
+     "espalda_cuello"
+    ],
+    "competencia": []
+   },
+   "revision": {
+    "zona_haleon": true,
+    "secciones": [
+     "OTC"
+    ],
+    "notas": "comprimida (enviada como foto, app con sello)",
+    "fuente": "claude",
+    "fecha": "2026-11-12"
+   }
+  }
+ }
+}

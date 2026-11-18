@@ -964,3 +964,185 @@ Cuenta **cajas visibles**, no caras válidas (E7). Sirve también para la **vali
 | Frente o fondo **no se le pregunta con el recorte**; o se le da la repisa completa con la caja marcada | El recorte no muestra la profundidad |
 | `UNK` de Claude en una caja que la cadena aceptó → se marca para el auditor y no se cuenta | Así se comportó en las 4 aceptadas por error |
 | Criterios de E8 (a fijar con la validación humana) | Errores corregidos ≥ 50 % de los de la cadena en las cajas revisadas; errores nuevos ≤ 1 por cada 50 cajas revisadas; dictamen de caras válidas con revisión ≥ 95 % |
+
+---
+
+## 11. Campaña: lote 01 (2026-11-12)
+
+**Origen:** exportación del grupo de WhatsApp del equipo de campo, entre el 2 de octubre y el 11 de noviembre de 2026, descomprimida en `datos/campana/lote-01/`. Herramientas en [ml/revision/](../ml/revision/).
+
+### 11.1 Inventario (`inventario.json`)
+
+| Medida | Resultado |
+|---|---|
+| Fotos | 103: **91 nuevas** y 12 que ya estaban en el banco |
+| Capturadores | 5 (código anónimo); uno aporta 52 de las 91 |
+| Visitas | 64 (mismo capturador, mismo día, < 15 minutos entre fotos) |
+| Formato y resolución | 70 JPEG y 21 HEIC; 9,4 y 12,5 MP casi todas; **teléfonos nuevos** de 37,5 y 49,9 MP |
+| Comprimidas | **6** enviadas como foto (0,8–1,9 MP, sin EXIF), 4 de ellas de una app con sello que imprime nombre, dirección y GPS |
+| EXIF y GPS | 85 con fecha de toma; **ninguna con GPS** en el EXIF |
+| Marca de agua | Frecuente ("Samsung Galaxy A05" y la fecha); en 3 aparece el nombre de una persona |
+| Fuera del período | 1 foto de julio de 2026 |
+| Faltantes | Unas 35 fotos del 13 al 17 de octubre aparecen en el chat como "document omitted": no venían en la exportación |
+
+### 11.2 Zona Haleon por foto (`clasificacion.json`)
+
+La máquina propuso con el OCR de las frases de riel (`rieles_lote.py`, `clasificar.py`); Claude revisó cada propuesta en el chat (fuente `claude`).
+
+| | Fotos |
+|---|---|
+| Con zona Haleon | **33**: 21 de OTC, 7 de Cuidado Oral (riel Sensodyne), 6 de Today (una dudosa); una tiene OTC y Cuidado Oral |
+| Sin zona Haleon | 58: vistas generales, vitrinas, estanterías sin riel, productos Haleon sueltos |
+| Propuestas del OCR correctas | **33 de 37** |
+| Falsas del OCR | **4 avisos de mostrador de AdviTabs** con el logo de HALEON (el mismo error de DC-13) y una sección de más (un aviso "Prueba Dolex 5X") |
+| Omisiones del OCR (6 sospechosas revisadas) | 0 |
+
+**Lo que muestra el lote para el protocolo (MODELO §2.5):**
+- El envío como documento funciona para la mayoría, pero un capturador sigue enviando como foto o desde una app con sello.
+- La marca de agua de la cámara sigue activada y tapa partes de la foto.
+- La ubicación sigue apagada: la droguería solo se sabe por el sello impreso (3 fotos) o por la visita.
+- Más de la mitad de las fotos no muestran una zona Haleon: sirven para entrenar el detector y como negativos, no para el dictamen.
+
+### 11.3 Cadena sin entrenar sobre las 33 fotos (`cadena_lote.py`)
+
+La misma cadena de E6b, sin entrenar nada:
+- detector SKU-110K en modo combinado;
+- texto del OCR del lote dentro de cada caja;
+- SigLIP2 congelado contra la galería de las 338 cajas Haleon con producto del banco;
+- zonas automáticas por la frase del riel.
+
+Los umbrales se calibraron con todo el banco (ninguna visita del lote está en él): similitud 0,808 (recall Haleon del 95 % en el banco) y margen de grupo 0,085 (el 10 % de menor margen queda en duda, §8.10).
+
+| Medida | Resultado |
+|---|---|
+| Cajas detectadas | **3.913** en 33 fotos (~1 minuto en GPU) |
+| Aceptadas como Haleon | 674, más 223 en duda |
+| Rechazos cercanos (a menos de 0,03 del umbral) | 312 |
+| Rechazos lejanos | 2.704 |
+| Texto e imagen en desacuerdo | 4 |
+| Zonas propuestas | 69 |
+
+Las 33 fotos se ordenaron por fecha y se partieron en dos tandas: **tanda 1 (17 fotos)** y **tanda 2 (16)**, con códigos F01–F33 en `datos/campana/lote-01/tandas.json`.
+
+### 11.4 Revisión de la tanda 1 por Claude en el chat
+
+**Cómo se hizo** (MODELO §16.2):
+- **Hojas de identidad (`paquetes.py`):** 476 recortes aceptados o en duda, agrupados por producto propuesto, en 8 hojas.
+- **Rechazos cercanos:** 130 recortes en 2 hojas.
+- **Rechazos lejanos:** una muestra al azar de 48 de 1.475.
+- **Mapas numerados de las 17 fotos**, para cajas omitidas y zonas.
+- **`lupa.py`**, para las dudas: contexto, caja a resolución completa, pie de la caja y regiones del mapa con regla.
+
+Las etiquetas quedan en `datos/etiquetas/campana/lote-01/cajas/`: 2.102 cajas (2.081 detectadas y 21 agregadas a mano), cada una con su fuente:
+- `claude`: 649, revisadas una por una o en su hoja, incluidas las agregadas;
+- `maquina`: 1.453 rechazos lejanos aceptados sin mirarlos uno por uno.
+
+**Qué tan bien propuso la cadena sin entrenar:**
+
+| Estado propuesto | Cajas | Tras la revisión |
+|---|---|---|
+| Aceptada | 364 | **Producto correcto 335 (92,0 %)**; mismo grupo, otro producto 10; no Haleon 5 (1,4 %); caja mal hecha 12 (3,3 %); no identificable 2 |
+| En duda | 112 | Producto correcto 54 (48 %); otro producto 3; **no Haleon 42 (37,5 %)**; caja mal hecha 6; no identificable 7 |
+| Rechazo cercano | 130 | **13 eran Haleon (10 %)**; 1 caja mal hecha |
+| Rechazo lejano | 1.475 | 20 Haleon encontrados al revisar los mapas (1,4 %). La muestra al azar de 48 no tenía ninguno: error ≤ 6 % con 95 % de confianza |
+| Sin caja | — | **21 productos Haleon que el detector no encontró**, agregados a mano |
+
+- **De las 456 cajas Haleon de la tanda, la cadena aceptó 402 (88 %).** No vio 21 (4,6 %) y rechazó 33 por identidad (7,2 %).
+- **La duda funciona como se diseñó:** concentra los errores (el 38 % de lo que marca no es Haleon), y lo aceptado sin duda acierta el grupo en el 94,8 %.
+- Son cajas, no caras ni dictámenes. El dictamen por grupo necesita la zona confirmada y E7.
+
+**Dónde falla y qué enseña:**
+
+| Causa | Casos | Consecuencia |
+|---|---|---|
+| **Variantes con pocos ejemplos en la galería** | Dolex Niños masticables tomados por jarabe (4; el banco tenía 4 masticables). Sensodyne Sensibilidad & Encías tomado por Protección Completa (2; el banco tenía 2). Cubo AdviTabs tomado por la caja (el banco no tenía ninguno, DC-17) | Mismo grupo: no cambia el conteo, pero sí el orden y el apilado. La tanda 1 aporta 7 masticables, 3 Sensibilidad & Encías y el primer cubo |
+| **Cajas mal hechas por el detector** | 7 pilas unidas en una caja (Centrum, Gripa Max, Advil Gripa); una Corega partida en dos y una caja duplicada en su mitad de arriba | Caras de menos o de más por pila. Son el primer objetivo del ajuste del detector (E3) |
+| **Fotos impresas de producto** | 3: el aviso "Prueba dolex 5X" (Rápida Acción y Forte) y el logo de Advil del riel | Caras falsas. Regla nueva DC-16 |
+| **Today** | 4 tiras "Nueva imagen" tomadas por tarjetas; 5 tarjetas sin detectar (3 tras un vidrio); 1 reflejo en el vidrio | Today necesita detector ajustado (tarjetas colgadas, vidrio) |
+| **Cajas giradas o al revés** | 4 cajas de Advil (dos apiladas al revés, dos de lado), todas rechazadas | Pregunta para el plan (DC-18) y aumento de datos con giros al entrenar |
+| **Foto de lejos** | En una foto general del mostrador se rechazaron 9 Haleon y se unieron 4 pilas (cajas de ~40 px) | Refuerza el protocolo: una foto por entrepaño |
+| **Advil Teens** (TE, fuera de la galería) | 3 rechazadas. Una está dentro del riel de Espalda y Cuello | Sería una **falsa alerta de intruso** (riesgo D1): la galería necesita el portafolio Haleon completo |
+| **Confusiones de forma** | Cajas blancas propuestas como Centrum, frascos como Scott, Colgate Sensitive como Sensodyne | Casi todas en duda o rechazo cercano: la revisión las atrapa |
+| **Corega parada** | 11 cajas en 3 fotos | Confirma que DC-14 importa: el motor debe marcarlas (quedan con nota "parada") |
+
+**Zonas automáticas vistas en los mapas:** en una foto no encontró el riel de Espalda y Cuello. En otra la zona de Sensodyne subió hasta las repisas de atrás del vidrio, y en otra la de AdviTabs se extendió más allá del riel. Confirma §7.1: la zona la propone la máquina y la confirma el auditor.
+
+**Hallazgos de catálogo:** se vio Today Hot Sensation (la tarjeta existe en Today, no solo en Dexex), Advil Teens en 3 fotos y una góndola con la variante "con cubo AdviTabs".
+
+**Lo que queda para entrenar:**
+- **2.102 cajas** con etiqueta para el detector: 456 son Haleon con producto y 20 son cajas mal hechas (X), que se descartan o sirven como negativos;
+- los recortes Haleon para la galería y el clasificador;
+- 1.453 rechazos lejanos con fuente `maquina`.
+
+Falta la validación humana del 10–20 % (MODELO §16.3) antes de usarlas como verdad para medir.
+
+### 11.5 Tanda 2 y galería ampliada con la tanda 1
+
+**Pregunta:** ¿sumar a la galería las cajas Haleon revisadas en la tanda 1 mejora las propuestas de la tanda 2?
+
+**Cómo se midió:**
+- **Mismas cajas:** las 16 fotos de la tanda 2 se corrieron con las mismas cajas del detector y tres galerías (`cadena_lote.py --reusar-cajas`):
+  1. solo el banco (338 cajas Haleon);
+  2. el banco más las 452 cajas Haleon con producto de la tanda 1;
+  3. la misma, **curada**.
+- **Mismos umbrales:** en las tres, los del banco (similitud 0,808, margen de grupo 0,085).
+- **Revisión:** Claude revisó la tanda 2 sobre la corrida 2, con el método de §11.4:
+  - 11 hojas de identidad;
+  - 3 de rechazos cercanos;
+  - una muestra de 48 rechazos lejanos;
+  - los 16 mapas con `lupa.py`.
+- **Medida:** las tres corridas se compararon caja a caja con esas etiquetas (`medir_tanda.py`).
+- **Separación:** la curación usa solo el banco y la tanda 1, así que la tanda 2 no influyó en ella.
+
+**Curación** (`cadena_lote.py --curar 3`, ahora por defecto):
+- Se quita de la galería toda caja de la campaña que sea la vecina más cercana, por encima del umbral, de 3 o más cajas que ya se sabe que no son Haleon (las NH del banco y de la tanda 1).
+- Salieron 7 de 452.
+- Dos de ellas explicaban casi todo el daño:
+  - un recorte pequeño y lejano de Dolex Gripa: vecino más cercano de 193 de los 258 falsos;
+  - un Dolex Bebés de 57 px: 24 falsos.
+
+| Tanda 2 (458 cajas Haleon, 26 sin detectar) | Solo banco | Banco + tanda 1 | Banco + tanda 1, curada |
+|---|---|---|---|
+| Cajas Haleon aceptadas (con o sin duda) | 359 (78,4 %) | 394 (86,0 %) | **387 (84,5 %)** |
+| Grupo correcto entre lo aceptado | 84,1 % | 58,8 % | **84,5 %** |
+| No Haleon aceptados **sin** duda | 4 | 38 | **4** |
+| No Haleon en duda | 54 | 220 | 57 |
+| Haleon en rechazos cercanos | 31 | 25 | 24 |
+| Haleon en rechazos lejanos | 42 | 13 | 21 |
+| Cajas por revisar (aceptadas, duda y cercanas) | 603 | 869 | 644 |
+
+**Lectura:**
+- **La galería ampliada y curada mejora sin costo de precisión:** 6 puntos más de cajas Haleon encontradas, la mitad de Haleon perdidos entre los rechazos lejanos y un 7 % más de revisión.
+- **Sin curar, la galería empeora:** basta un recorte malo para que la cadena acepte cientos de cajas genéricas. La curación es obligatoria cada vez que la galería crece.
+- **La tanda 2 es más difícil que la tanda 1** (78 % frente a 88 % con solo el banco):
+  - dos góndolas con todas las cajas de Advil puestas de lado;
+  - dos fotos comprimidas con sello;
+  - una foto con la exhibición tras un vidrio.
+- Los "Haleon en rechazos lejanos" de la columna sin curar están subestimados: sus rechazos lejanos no se miraron uno por uno.
+
+**Lo que mostró la revisión de la tanda 2:**
+
+| Hallazgo | Casos | Consecuencia |
+|---|---|---|
+| **Cajas de Advil puestas de lado** en góndolas enteras | 18 cajas giradas en 4 fotos; el detector partió varias en dos mitades (logo y franja de color) | Confirma DC-18 como pregunta para el plan y pide aumento de datos con giros en E3 |
+| **Cajas sin detectar** | 26, sobre todo cajas grandes en el borde de la repisa (Dolex Gripa, Advil Gripa, Econo Pack de Sensodyne) y cajas giradas | Primer objetivo del ajuste del detector (E3), junto con las mitades y las pilas unidas |
+| **Corega parada** | En las 4 fotos de Cuidado Oral de la tanda | DC-14 aplica en casi todas las droguerías: la regla del motor no es un caso raro |
+| **Advil Teens** | Visto en 3 fotos más, dos dentro del riel de Espalda y Cuello; la galería ampliada reconoció uno | La galería con el portafolio completo evita la falsa alerta de intruso (D1) |
+| **Variantes** | Masticables tomados por jarabe y al revés (4); variantes de Sensodyne cruzadas entre Sensibilidad & Encías, Repara y Protección Completa (4) | Siguen siendo pocas en la galería: la tanda 2 aporta 4 masticables y 3 Sensibilidad & Encías |
+| **Cubo AdviTabs** | La misma góndola de la tanda 1, con cubo, en otra visita | Segundo ejemplo de CUBO_AT |
+| **Diseño nuevo de Advil Max** ("Rápido y efectivo contra el dolor fuerte") y riel nuevo de Espalda y Cuello ("Máxima potencia") | 2 fotos y 1 foto | La galería los absorbe; el diccionario del OCR debe sumar la frase nueva del riel |
+
+**Etiquetas de la tanda 2:**
+- **1.858 cajas**, de ellas 26 agregadas a mano:
+  - 916 con fuente `claude`;
+  - 942 rechazos lejanos con fuente `maquina`.
+- **Correcciones:** quedan en `datos/etiquetas/campana/lote-01/correcciones/tanda-2.json`; las notas de la revisión, en `ml/.salidas/revision/lote-01/tanda-2/notas_revision.md`.
+
+**Total del lote 01:**
+- 3.960 cajas etiquetadas en 33 fotos;
+- 914 cajas Haleon con producto o grupo.
+
+**Siguiente:**
+1. Exportar a los formatos de entrenamiento: cajas para E3 y recortes para la galería.
+2. Validación humana del 10–20 % (MODELO §16.3).
+3. Los lotes siguientes se corren con la galería ampliada y curada (`--galeria tanda-1 tanda-2`).

@@ -1,0 +1,1293 @@
+{
+ "foto": "20261026_082842",
+ "archivo": "00003114-20261026_082842.jpg",
+ "lote": "lote-01",
+ "visita": "L1-V27",
+ "ancho": 2296,
+ "alto": 4080,
+ "umbral_sim": 0.8084,
+ "umbral_margen": 0.085,
+ "zonas_propuestas": [
+  {
+   "tipo": "today",
+   "caja": [
+    840.8,
+    620.5499999999997,
+    1879.6,
+    1782.9
+   ]
+  },
+  {
+   "tipo": "today",
+   "caja": [
+    908.1,
+    1782.9,
+    1816.2,
+    2550.0
+   ]
+  }
+ ],
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    1.1,
+    0.0,
+    73.8,
+    30.9
+   ],
+   "puntaje": 0.364,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7216,
+   "margen_grupo": 0.0289,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 2,
+   "caja": [
+    48.0,
+    82.2,
+    176.7,
+    291.7
+   ],
+   "puntaje": 0.316,
+   "textos": [
+    "Roxidil"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6712,
+   "margen_grupo": 0.0255,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 3,
+   "caja": [
+    77.3,
+    0.0,
+    156.4,
+    36.9
+   ],
+   "puntaje": 0.409,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.6762,
+   "margen_grupo": 0.028,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 4,
+   "caja": [
+    54.4,
+    72.5,
+    185.2,
+    558.7
+   ],
+   "puntaje": 0.302,
+   "textos": [
+    "Roxidil"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.689,
+   "margen_grupo": 0.0097,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 5,
+   "caja": [
+    93.7,
+    300.6,
+    187.9,
+    508.2
+   ],
+   "puntaje": 0.386,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7298,
+   "margen_grupo": 0.0463,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 6,
+   "caja": [
+    161.6,
+    0.0,
+    271.2,
+    43.1
+   ],
+   "puntaje": 0.536,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.6774,
+   "margen_grupo": 0.0273,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 7,
+   "caja": [
+    188.8,
+    299.6,
+    302.5,
+    517.0
+   ],
+   "puntaje": 0.422,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7397,
+   "margen_grupo": 0.0195,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 8,
+   "caja": [
+    189.5,
+    93.9,
+    306.1,
+    291.0
+   ],
+   "puntaje": 0.461,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7856,
+   "margen_grupo": 0.0482,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 9,
+   "caja": [
+    276.1,
+    0.0,
+    360.3,
+    48.5
+   ],
+   "puntaje": 0.528,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7393,
+   "margen_grupo": 0.0354,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 10,
+   "caja": [
+    316.3,
+    183.2,
+    439.9,
+    296.8
+   ],
+   "puntaje": 0.438,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.721,
+   "margen_grupo": 0.027,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 11,
+   "caja": [
+    367.9,
+    0.1,
+    484.8,
+    51.3
+   ],
+   "puntaje": 0.409,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6831,
+   "margen_grupo": 0.0053,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 12,
+   "caja": [
+    381.0,
+    308.8,
+    502.6,
+    518.6
+   ],
+   "puntaje": 0.46,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7882,
+   "margen_grupo": 0.0663,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 13,
+   "caja": [
+    449.8,
+    185.4,
+    579.4,
+    302.0
+   ],
+   "puntaje": 0.414,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7251,
+   "margen_grupo": 0.032,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 14,
+   "caja": [
+    490.3,
+    0.0,
+    609.6,
+    56.9
+   ],
+   "puntaje": 0.528,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6659,
+   "margen_grupo": 0.0168,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 15,
+   "caja": [
+    511.0,
+    317.8,
+    623.1,
+    520.6
+   ],
+   "puntaje": 0.532,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7645,
+   "margen_grupo": 0.0563,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 16,
+   "caja": [
+    627.4,
+    322.0,
+    700.2,
+    496.1
+   ],
+   "puntaje": 0.59,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7879,
+   "margen_grupo": 0.0476,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 17,
+   "caja": [
+    613.8,
+    0.0,
+    741.7,
+    66.1
+   ],
+   "puntaje": 0.545,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.768,
+   "margen_grupo": 0.0513,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 18,
+   "caja": [
+    754.8,
+    0.0,
+    843.1,
+    78.8
+   ],
+   "puntaje": 0.345,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7348,
+   "margen_grupo": 0.0723,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 19,
+   "caja": [
+    849.7,
+    0.3,
+    982.5,
+    83.7
+   ],
+   "puntaje": 0.32,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6773,
+   "margen_grupo": 0.0357,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 20,
+   "caja": [
+    865.8,
+    168.3,
+    1079.0,
+    319.0
+   ],
+   "puntaje": 0.54,
+   "textos": [
+    "Vitamina"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.7526,
+   "margen_grupo": 0.0187,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 21,
+   "caja": [
+    983.5,
+    332.3,
+    1045.3,
+    382.5
+   ],
+   "puntaje": 0.327,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.64,
+   "margen_grupo": 0.0183,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 22,
+   "caja": [
+    985.4,
+    387.1,
+    1079.0,
+    446.8
+   ],
+   "puntaje": 0.342,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6563,
+   "margen_grupo": 0.0249,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 23,
+   "caja": [
+    985.4,
+    449.5,
+    1079.3,
+    515.3
+   ],
+   "puntaje": 0.3,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.668,
+   "margen_grupo": 0.0207,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 24,
+   "caja": [
+    993.4,
+    0.0,
+    1096.2,
+    17.0
+   ],
+   "puntaje": 0.343,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6813,
+   "margen_grupo": 0.0013,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 25,
+   "caja": [
+    1001.9,
+    0.0,
+    1101.8,
+    90.7
+   ],
+   "puntaje": 0.303,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7447,
+   "margen_grupo": 0.0575,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 26,
+   "caja": [
+    1325.0,
+    70.3,
+    1355.3,
+    177.8
+   ],
+   "puntaje": 0.305,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7043,
+   "margen_grupo": 0.0395,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 27,
+   "caja": [
+    1357.1,
+    149.1,
+    1410.2,
+    180.8
+   ],
+   "puntaje": 0.301,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7397,
+   "margen_grupo": 0.0208,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 28,
+   "caja": [
+    1358.5,
+    118.0,
+    1412.9,
+    146.9
+   ],
+   "puntaje": 0.358,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7127,
+   "margen_grupo": 0.0287,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 29,
+   "caja": [
+    1361.2,
+    80.5,
+    1418.6,
+    114.7
+   ],
+   "puntaje": 0.43,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7144,
+   "margen_grupo": 0.0272,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 30,
+   "caja": [
+    1541.5,
+    72.5,
+    1592.8,
+    115.5
+   ],
+   "puntaje": 0.403,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6853,
+   "margen_grupo": 0.0216,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 31,
+   "caja": [
+    1592.0,
+    170.7,
+    1670.3,
+    197.0
+   ],
+   "puntaje": 0.479,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6715,
+   "margen_grupo": 0.0021,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 32,
+   "caja": [
+    1594.8,
+    140.3,
+    1672.9,
+    166.0
+   ],
+   "puntaje": 0.487,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6738,
+   "margen_grupo": 0.0139,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 33,
+   "caja": [
+    1596.6,
+    107.9,
+    1674.0,
+    136.5
+   ],
+   "puntaje": 0.461,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6644,
+   "margen_grupo": 0.0013,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 34,
+   "caja": [
+    1712.5,
+    136.6,
+    1749.6,
+    204.9
+   ],
+   "puntaje": 0.33,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6827,
+   "margen_grupo": 0.003,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 35,
+   "caja": [
+    1752.6,
+    162.1,
+    1787.5,
+    207.2
+   ],
+   "puntaje": 0.411,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7309,
+   "margen_grupo": 0.0579,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 36,
+   "caja": [
+    1817.5,
+    73.9,
+    1858.6,
+    141.5
+   ],
+   "puntaje": 0.378,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7079,
+   "margen_grupo": 0.0369,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 37,
+   "caja": [
+    1863.1,
+    86.5,
+    1897.6,
+    139.7
+   ],
+   "puntaje": 0.316,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7224,
+   "margen_grupo": 0.0235,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 38,
+   "caja": [
+    1.0,
+    769.8,
+    70.5,
+    1029.7
+   ],
+   "puntaje": 0.388,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "BB",
+   "similitud": 0.7327,
+   "margen_grupo": 0.0074,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 39,
+   "caja": [
+    241.4,
+    779.6,
+    365.1,
+    1033.3
+   ],
+   "puntaje": 0.31,
+   "textos": [
+    "HASPIRINA"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "CE",
+   "similitud": 0.7016,
+   "margen_grupo": 0.0384,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 40,
+   "caja": [
+    380.6,
+    782.6,
+    566.6,
+    1026.3
+   ],
+   "puntaje": 0.58,
+   "textos": [
+    "APRONAX",
+    "550-"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "GX",
+   "similitud": 0.6815,
+   "margen_grupo": 0.0286,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 41,
+   "caja": [
+    579.1,
+    776.8,
+    753.7,
+    1029.1
+   ],
+   "puntaje": 0.394,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6682,
+   "margen_grupo": 0.0236,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 42,
+   "caja": [
+    835.9,
+    867.8,
+    928.9,
+    1042.5
+   ],
+   "puntaje": 0.31,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.744,
+   "margen_grupo": 0.014,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 43,
+   "caja": [
+    929.5,
+    792.2,
+    1084.2,
+    1041.4
+   ],
+   "puntaje": 0.422,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.7154,
+   "margen_grupo": 0.0156,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 44,
+   "caja": [
+    7.5,
+    1142.5,
+    102.1,
+    1490.7
+   ],
+   "puntaje": 0.363,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7395,
+   "margen_grupo": 0.0247,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 45,
+   "caja": [
+    106.6,
+    1101.5,
+    189.4,
+    1491.4
+   ],
+   "puntaje": 0.311,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.83,
+   "margen_grupo": 0.052,
+   "estado": "duda",
+   "conflicto": false
+  },
+  {
+   "n": 46,
+   "caja": [
+    840.8,
+    1205.1,
+    1169.1,
+    1629.4
+   ],
+   "puntaje": 0.552,
+   "textos": [
+    "Today",
+    "CONDOMS",
+    "SHOONOO",
+    "REALSENSATION"
+   ],
+   "propuesta_texto": "TD_RS",
+   "propuesta_imagen": "TD_RS",
+   "similitud": 0.8866,
+   "margen_grupo": 0.2532,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 47,
+   "caja": [
+    1192.0,
+    1186.2,
+    1523.0,
+    1624.0
+   ],
+   "puntaje": 0.605,
+   "textos": [
+    "Today",
+    "CONDOMS",
+    "100Ntesteadoselectrdnicamene",
+    "PUNTOG"
+   ],
+   "propuesta_texto": "TD_PG",
+   "propuesta_imagen": "TD_PG",
+   "similitud": 0.9198,
+   "margen_grupo": 0.2873,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 48,
+   "caja": [
+    1550.1,
+    1177.0,
+    1879.6,
+    1605.3
+   ],
+   "puntaje": 0.662,
+   "textos": [
+    "Today",
+    "CONDOMS",
+    "100%Terte",
+    "TRIPLEPLEASURE"
+   ],
+   "propuesta_texto": "TD_TP",
+   "propuesta_imagen": "TD_TP",
+   "similitud": 0.8625,
+   "margen_grupo": 0.2209,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 49,
+   "caja": [
+    75.0,
+    1565.4,
+    172.2,
+    1794.3
+   ],
+   "puntaje": 0.631,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2",
+   "similitud": 0.6897,
+   "margen_grupo": 0.0184,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 50,
+   "caja": [
+    407.8,
+    1421.7,
+    595.9,
+    1924.0
+   ],
+   "puntaje": 0.702,
+   "textos": [
+    "GEL LUBRICANTE",
+    "COLD/FRIO"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "TD_LU",
+   "similitud": 0.6762,
+   "margen_grupo": 0.0448,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 51,
+   "caja": [
+    605.4,
+    1381.2,
+    779.5,
+    1911.3
+   ],
+   "puntaje": 0.708,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6641,
+   "margen_grupo": 0.038,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 52,
+   "caja": [
+    908.1,
+    2110.8,
+    1219.7,
+    2447.0
+   ],
+   "puntaje": 0.526,
+   "textos": [
+    "Today"
+   ],
+   "propuesta_texto": "G:today",
+   "propuesta_imagen": "TD_LU",
+   "similitud": 0.9086,
+   "margen_grupo": 0.2688,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 53,
+   "caja": [
+    1234.7,
+    2007.8,
+    1501.4,
+    2415.1
+   ],
+   "puntaje": 0.641,
+   "textos": [
+    "Today",
+    "CONDOMS",
+    "LUBRICADO"
+   ],
+   "propuesta_texto": "TD_LU",
+   "propuesta_imagen": "TD_LU",
+   "similitud": 0.8912,
+   "margen_grupo": 0.2303,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 54,
+   "caja": [
+    1531.2,
+    1973.9,
+    1816.2,
+    2377.8
+   ],
+   "puntaje": 0.672,
+   "textos": [
+    "Today",
+    "CONDOMS",
+    "LONGACTION"
+   ],
+   "propuesta_texto": "TD_LA",
+   "propuesta_imagen": "TD_LA",
+   "similitud": 0.8762,
+   "margen_grupo": 0.2027,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 55,
+   "caja": [
+    671.3,
+    2115.5,
+    853.5,
+    2650.9
+   ],
+   "puntaje": 0.345,
+   "textos": [
+    "SIO",
+    "LIPOSPRAY",
+    "SHUNGA"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6508,
+   "margen_grupo": 0.0222,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 56,
+   "caja": [
+    440.3,
+    2986.9,
+    607.9,
+    3322.4
+   ],
+   "puntaje": 0.323,
+   "textos": [
+    "Ludikca"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "TD_LU",
+   "similitud": 0.7039,
+   "margen_grupo": 0.0488,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 57,
+   "caja": [
+    622.1,
+    2861.9,
+    750.7,
+    3295.8
+   ],
+   "puntaje": 0.708,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.658,
+   "margen_grupo": 0.0157,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 58,
+   "caja": [
+    765.4,
+    2799.9,
+    930.9,
+    3267.4
+   ],
+   "puntaje": 0.764,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "TD_LU",
+   "similitud": 0.7207,
+   "margen_grupo": 0.1132,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 59,
+   "caja": [
+    944.1,
+    2781.8,
+    1073.2,
+    3244.7
+   ],
+   "puntaje": 0.786,
+   "textos": [
+    "LUBRICANTE"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "TD_LU",
+   "similitud": 0.6889,
+   "margen_grupo": 0.0469,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 60,
+   "caja": [
+    1083.8,
+    2782.2,
+    1248.0,
+    3216.2
+   ],
+   "puntaje": 0.769,
+   "textos": [
+    "IOM",
+    "dexex",
+    "Lubricante",
+    "Gel",
+    "0口"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "AG",
+   "similitud": 0.7452,
+   "margen_grupo": 0.0301,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 61,
+   "caja": [
+    1261.0,
+    2925.3,
+    1370.5,
+    3188.1
+   ],
+   "puntaje": 0.447,
+   "textos": [
+    "xaxep",
+    "dexex",
+    "dexex",
+    "cexex",
+    "dexex"
+   ],
+   "propuesta_texto": "NH",
+   "propuesta_imagen": "GM",
+   "similitud": 0.7556,
+   "margen_grupo": 0.028,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 62,
+   "caja": [
+    1289.4,
+    2880.4,
+    1398.3,
+    2955.5
+   ],
+   "puntaje": 0.322,
+   "textos": [
+    "xaxep"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "BB",
+   "similitud": 0.6871,
+   "margen_grupo": 0.0135,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 63,
+   "caja": [
+    1387.5,
+    2902.1,
+    1612.4,
+    3148.9
+   ],
+   "puntaje": 0.437,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7608,
+   "margen_grupo": 0.0523,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 64,
+   "caja": [
+    1629.4,
+    2576.5,
+    1840.7,
+    3089.1
+   ],
+   "puntaje": 0.438,
+   "textos": [
+    "Fisiomax"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6343,
+   "margen_grupo": 0.0162,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 65,
+   "caja": [
+    2078.0,
+    2639.3,
+    2291.9,
+    2879.5
+   ],
+   "puntaje": 0.343,
+   "textos": [
+    "ALMOLIVE"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "RA",
+   "similitud": 0.6376,
+   "margen_grupo": 0.0109,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 66,
+   "caja": [
+    483.8,
+    3343.8,
+    789.9,
+    3719.2
+   ],
+   "puntaje": 0.316,
+   "textos": [
+    "ceno",
+    "cero",
+    "Copitos"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6363,
+   "margen_grupo": 0.0128,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 67,
+   "caja": [
+    810.8,
+    3301.7,
+    1107.6,
+    3540.6
+   ],
+   "puntaje": 0.322,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.77,
+   "margen_grupo": 0.0439,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 68,
+   "caja": [
+    1128.4,
+    3251.7,
+    1295.8,
+    3582.7
+   ],
+   "puntaje": 0.63,
+   "textos": [
+    "medice"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6896,
+   "margen_grupo": 0.036,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 69,
+   "caja": [
+    1318.4,
+    3345.2,
+    1508.4,
+    3550.9
+   ],
+   "puntaje": 0.409,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7564,
+   "margen_grupo": 0.0611,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 70,
+   "caja": [
+    1525.9,
+    3141.6,
+    1727.1,
+    3514.6
+   ],
+   "puntaje": 0.637,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.6537,
+   "margen_grupo": 0.0183,
+   "estado": "no-haleon",
+   "conflicto": false
+  }
+ ]
+}

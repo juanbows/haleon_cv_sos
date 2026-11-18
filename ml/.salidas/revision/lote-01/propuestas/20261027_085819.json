@@ -1,0 +1,1656 @@
+{
+ "foto": "20261027_085819",
+ "archivo": "00003124-20261027_085819.jpg",
+ "lote": "lote-01",
+ "visita": "L1-V30",
+ "ancho": 2296,
+ "alto": 4080,
+ "umbral_sim": 0.8084,
+ "umbral_margen": 0.085,
+ "zonas_propuestas": [
+  {
+   "tipo": "today",
+   "caja": [
+    604.8,
+    2209.7999999999997,
+    1102.9,
+    3057.9
+   ]
+  }
+ ],
+ "cajas": [
+  {
+   "n": 1,
+   "caja": [
+    2.2,
+    117.1,
+    105.8,
+    394.1
+   ],
+   "puntaje": 0.654,
+   "textos": [
+    "AGENO"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7493,
+   "margen_grupo": 0.0603,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 2,
+   "caja": [
+    138.4,
+    215.0,
+    296.6,
+    413.0
+   ],
+   "puntaje": 0.76,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7545,
+   "margen_grupo": 0.0342,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 3,
+   "caja": [
+    299.1,
+    83.2,
+    483.0,
+    238.4
+   ],
+   "puntaje": 0.725,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6752,
+   "margen_grupo": 0.0047,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 4,
+   "caja": [
+    306.9,
+    249.6,
+    487.9,
+    426.9
+   ],
+   "puntaje": 0.763,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CA",
+   "similitud": 0.618,
+   "margen_grupo": 0.0558,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 5,
+   "caja": [
+    498.8,
+    292.0,
+    598.8,
+    443.4
+   ],
+   "puntaje": 0.657,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7677,
+   "margen_grupo": 0.0218,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 6,
+   "caja": [
+    519.6,
+    159.8,
+    596.2,
+    280.8
+   ],
+   "puntaje": 0.461,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7296,
+   "margen_grupo": 0.0307,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 7,
+   "caja": [
+    604.3,
+    296.6,
+    690.6,
+    448.6
+   ],
+   "puntaje": 0.537,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "BB",
+   "similitud": 0.7299,
+   "margen_grupo": 0.0062,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 8,
+   "caja": [
+    700.7,
+    326.1,
+    851.7,
+    389.9
+   ],
+   "puntaje": 0.453,
+   "textos": [
+    "YMORROIDA"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6548,
+   "margen_grupo": 0.0357,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 9,
+   "caja": [
+    700.9,
+    398.1,
+    870.6,
+    460.4
+   ],
+   "puntaje": 0.424,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6493,
+   "margen_grupo": 0.0081,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 10,
+   "caja": [
+    1093.9,
+    139.7,
+    1160.5,
+    449.6
+   ],
+   "puntaje": 0.311,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7906,
+   "margen_grupo": 0.0055,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 11,
+   "caja": [
+    1163.4,
+    145.5,
+    1217.0,
+    455.5
+   ],
+   "puntaje": 0.375,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7284,
+   "margen_grupo": 0.0105,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 12,
+   "caja": [
+    1207.3,
+    0.0,
+    1278.8,
+    105.6
+   ],
+   "puntaje": 0.342,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7273,
+   "margen_grupo": 0.0051,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 13,
+   "caja": [
+    1222.0,
+    153.8,
+    1283.1,
+    475.0
+   ],
+   "puntaje": 0.422,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7457,
+   "margen_grupo": 0.0001,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 14,
+   "caja": [
+    1519.1,
+    281.3,
+    1577.5,
+    536.6
+   ],
+   "puntaje": 0.377,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7277,
+   "margen_grupo": 0.0075,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 15,
+   "caja": [
+    1557.2,
+    0.0,
+    1604.6,
+    179.9
+   ],
+   "puntaje": 0.399,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7211,
+   "margen_grupo": 0.0001,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 16,
+   "caja": [
+    1579.5,
+    288.8,
+    1631.9,
+    540.1
+   ],
+   "puntaje": 0.505,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7849,
+   "margen_grupo": 0.0723,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 17,
+   "caja": [
+    1608.5,
+    0.0,
+    1657.7,
+    189.3
+   ],
+   "puntaje": 0.539,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7326,
+   "margen_grupo": 0.0033,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 18,
+   "caja": [
+    1636.0,
+    301.3,
+    1684.1,
+    548.3
+   ],
+   "puntaje": 0.57,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.8114,
+   "margen_grupo": 0.0678,
+   "estado": "duda",
+   "conflicto": false
+  },
+  {
+   "n": 19,
+   "caja": [
+    1660.8,
+    0.4,
+    1712.3,
+    199.2
+   ],
+   "puntaje": 0.523,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6935,
+   "margen_grupo": 0.0038,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 20,
+   "caja": [
+    1688.8,
+    312.9,
+    1736.8,
+    553.1
+   ],
+   "puntaje": 0.402,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.789,
+   "margen_grupo": 0.0464,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 21,
+   "caja": [
+    1714.7,
+    0.4,
+    1766.5,
+    212.1
+   ],
+   "puntaje": 0.481,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7187,
+   "margen_grupo": 0.0132,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 22,
+   "caja": [
+    1739.7,
+    328.2,
+    1782.2,
+    558.7
+   ],
+   "puntaje": 0.636,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7675,
+   "margen_grupo": 0.0118,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 23,
+   "caja": [
+    1768.6,
+    0.0,
+    1813.6,
+    224.7
+   ],
+   "puntaje": 0.432,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7775,
+   "margen_grupo": 0.0239,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 24,
+   "caja": [
+    1785.8,
+    334.5,
+    1829.6,
+    566.7
+   ],
+   "puntaje": 0.328,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7647,
+   "margen_grupo": 0.0169,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 25,
+   "caja": [
+    1818.2,
+    0.0,
+    1867.0,
+    243.3
+   ],
+   "puntaje": 0.503,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7748,
+   "margen_grupo": 0.0168,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 26,
+   "caja": [
+    1834.6,
+    345.4,
+    1879.3,
+    576.0
+   ],
+   "puntaje": 0.47,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7829,
+   "margen_grupo": 0.0082,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 27,
+   "caja": [
+    1869.4,
+    3.6,
+    1912.4,
+    251.9
+   ],
+   "puntaje": 0.41,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.753,
+   "margen_grupo": 0.0113,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 28,
+   "caja": [
+    1880.9,
+    353.8,
+    1931.5,
+    582.1
+   ],
+   "puntaje": 0.305,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7861,
+   "margen_grupo": 0.0004,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 29,
+   "caja": [
+    1912.1,
+    19.8,
+    1946.6,
+    255.7
+   ],
+   "puntaje": 0.368,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7126,
+   "margen_grupo": 0.0063,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 30,
+   "caja": [
+    1935.9,
+    366.2,
+    1978.9,
+    584.9
+   ],
+   "puntaje": 0.581,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7695,
+   "margen_grupo": 0.0152,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 31,
+   "caja": [
+    1949.2,
+    32.1,
+    2008.6,
+    270.5
+   ],
+   "puntaje": 0.53,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.8117,
+   "margen_grupo": 0.0869,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 32,
+   "caja": [
+    1976.2,
+    371.2,
+    2026.6,
+    590.0
+   ],
+   "puntaje": 0.394,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.76,
+   "margen_grupo": 0.0041,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 33,
+   "caja": [
+    2012.8,
+    48.7,
+    2054.9,
+    282.6
+   ],
+   "puntaje": 0.395,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7207,
+   "margen_grupo": 0.0162,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 34,
+   "caja": [
+    2056.2,
+    57.7,
+    2092.7,
+    292.7
+   ],
+   "puntaje": 0.449,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7159,
+   "margen_grupo": 0.021,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 35,
+   "caja": [
+    2064.0,
+    387.2,
+    2102.8,
+    599.5
+   ],
+   "puntaje": 0.313,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7716,
+   "margen_grupo": 0.0357,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 36,
+   "caja": [
+    2093.7,
+    396.8,
+    2136.5,
+    604.2
+   ],
+   "puntaje": 0.353,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7467,
+   "margen_grupo": 0.0086,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 37,
+   "caja": [
+    2094.8,
+    68.0,
+    2137.0,
+    301.5
+   ],
+   "puntaje": 0.431,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7549,
+   "margen_grupo": 0.0002,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 38,
+   "caja": [
+    2135.7,
+    405.8,
+    2177.9,
+    610.0
+   ],
+   "puntaje": 0.3,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7549,
+   "margen_grupo": 0.006,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 39,
+   "caja": [
+    2138.6,
+    77.7,
+    2183.2,
+    309.8
+   ],
+   "puntaje": 0.36,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7311,
+   "margen_grupo": 0.0066,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 40,
+   "caja": [
+    2148.8,
+    406.1,
+    2193.5,
+    614.9
+   ],
+   "puntaje": 0.303,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7685,
+   "margen_grupo": 0.0131,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 41,
+   "caja": [
+    2187.4,
+    84.1,
+    2224.7,
+    321.0
+   ],
+   "puntaje": 0.315,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7367,
+   "margen_grupo": 0.0224,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 42,
+   "caja": [
+    2187.3,
+    409.4,
+    2228.4,
+    612.7
+   ],
+   "puntaje": 0.376,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7389,
+   "margen_grupo": 0.0194,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 43,
+   "caja": [
+    2222.6,
+    82.8,
+    2258.6,
+    329.1
+   ],
+   "puntaje": 0.404,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7032,
+   "margen_grupo": 0.0284,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 44,
+   "caja": [
+    2229.2,
+    411.2,
+    2274.7,
+    621.6
+   ],
+   "puntaje": 0.325,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7464,
+   "margen_grupo": 0.0335,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 45,
+   "caja": [
+    2249.1,
+    85.6,
+    2293.5,
+    330.6
+   ],
+   "puntaje": 0.303,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7243,
+   "margen_grupo": 0.0382,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 46,
+   "caja": [
+    379.4,
+    548.2,
+    498.2,
+    745.8
+   ],
+   "puntaje": 0.33,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6328,
+   "margen_grupo": 0.0379,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 47,
+   "caja": [
+    503.5,
+    554.8,
+    607.4,
+    751.4
+   ],
+   "puntaje": 0.419,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6833,
+   "margen_grupo": 0.0297,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 48,
+   "caja": [
+    719.1,
+    532.1,
+    782.6,
+    764.0
+   ],
+   "puntaje": 0.307,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7821,
+   "margen_grupo": 0.1294,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 49,
+   "caja": [
+    806.6,
+    543.7,
+    884.1,
+    771.5
+   ],
+   "puntaje": 0.336,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7938,
+   "margen_grupo": 0.0837,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 50,
+   "caja": [
+    1475.9,
+    641.5,
+    1524.4,
+    766.5
+   ],
+   "puntaje": 0.317,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.793,
+   "margen_grupo": 0.0646,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 51,
+   "caja": [
+    1526.0,
+    644.3,
+    1578.5,
+    777.7
+   ],
+   "puntaje": 0.388,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7941,
+   "margen_grupo": 0.0662,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 52,
+   "caja": [
+    1584.4,
+    654.1,
+    1637.4,
+    827.0
+   ],
+   "puntaje": 0.672,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7526,
+   "margen_grupo": 0.0031,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 53,
+   "caja": [
+    1640.2,
+    652.1,
+    1690.1,
+    812.3
+   ],
+   "puntaje": 0.486,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.8021,
+   "margen_grupo": 0.0227,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 54,
+   "caja": [
+    1692.0,
+    661.9,
+    1740.1,
+    814.9
+   ],
+   "puntaje": 0.353,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7788,
+   "margen_grupo": 0.0033,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 55,
+   "caja": [
+    1747.7,
+    671.8,
+    1792.3,
+    811.5
+   ],
+   "puntaje": 0.659,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7849,
+   "margen_grupo": 0.0362,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 56,
+   "caja": [
+    1789.6,
+    671.2,
+    1833.7,
+    818.4
+   ],
+   "puntaje": 0.405,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7352,
+   "margen_grupo": 0.0087,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 57,
+   "caja": [
+    1837.3,
+    676.7,
+    1877.8,
+    820.3
+   ],
+   "puntaje": 0.49,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7812,
+   "margen_grupo": 0.0134,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 58,
+   "caja": [
+    1881.2,
+    686.2,
+    1924.5,
+    823.4
+   ],
+   "puntaje": 0.464,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.764,
+   "margen_grupo": 0.0234,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 59,
+   "caja": [
+    1927.1,
+    692.5,
+    1968.7,
+    825.8
+   ],
+   "puntaje": 0.435,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7881,
+   "margen_grupo": 0.01,
+   "estado": "cerca",
+   "conflicto": false
+  },
+  {
+   "n": 60,
+   "caja": [
+    1969.7,
+    694.0,
+    2011.0,
+    825.0
+   ],
+   "puntaje": 0.45,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7735,
+   "margen_grupo": 0.0295,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 61,
+   "caja": [
+    2013.4,
+    697.6,
+    2053.7,
+    825.7
+   ],
+   "puntaje": 0.332,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7437,
+   "margen_grupo": 0.0111,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 62,
+   "caja": [
+    15.4,
+    1098.3,
+    134.7,
+    1259.9
+   ],
+   "puntaje": 0.336,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6404,
+   "margen_grupo": 0.0216,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 63,
+   "caja": [
+    141.9,
+    1098.2,
+    241.0,
+    1253.4
+   ],
+   "puntaje": 0.378,
+   "textos": [
+    "Complex"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7409,
+   "margen_grupo": 0.0118,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 64,
+   "caja": [
+    246.5,
+    1097.3,
+    340.0,
+    1249.9
+   ],
+   "puntaje": 0.39,
+   "textos": [
+    "Cerebryl"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7291,
+   "margen_grupo": 0.0033,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 65,
+   "caja": [
+    348.1,
+    1097.3,
+    450.3,
+    1244.8
+   ],
+   "puntaje": 0.329,
+   "textos": [
+    "Cerebryl"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.7172,
+   "margen_grupo": 0.0085,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 66,
+   "caja": [
+    459.0,
+    1098.3,
+    558.5,
+    1239.5
+   ],
+   "puntaje": 0.34,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7351,
+   "margen_grupo": 0.0565,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 67,
+   "caja": [
+    560.7,
+    1096.0,
+    647.5,
+    1234.7
+   ],
+   "puntaje": 0.448,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7287,
+   "margen_grupo": 0.0703,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 68,
+   "caja": [
+    652.8,
+    1093.5,
+    735.9,
+    1232.3
+   ],
+   "puntaje": 0.539,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7393,
+   "margen_grupo": 0.0043,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 69,
+   "caja": [
+    2053.8,
+    1167.8,
+    2183.0,
+    1362.5
+   ],
+   "puntaje": 0.329,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6603,
+   "margen_grupo": 0.0333,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 70,
+   "caja": [
+    75.9,
+    1556.4,
+    218.3,
+    1872.0
+   ],
+   "puntaje": 0.572,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7603,
+   "margen_grupo": 0.0496,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 71,
+   "caja": [
+    230.9,
+    1459.8,
+    542.7,
+    1829.2
+   ],
+   "puntaje": 0.749,
+   "textos": [
+    "kaloe",
+    "SPF20",
+    "kaloe"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2C",
+   "similitud": 0.635,
+   "margen_grupo": 0.0029,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 72,
+   "caja": [
+    560.2,
+    1438.2,
+    850.9,
+    1784.5
+   ],
+   "puntaje": 0.757,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.622,
+   "margen_grupo": 0.0022,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 73,
+   "caja": [
+    876.2,
+    1417.0,
+    1112.7,
+    1693.4
+   ],
+   "puntaje": 0.763,
+   "textos": [
+    "ANA MARIA",
+    "POLVOCOMP"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CG_CR",
+   "similitud": 0.5988,
+   "margen_grupo": 0.0232,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 74,
+   "caja": [
+    1122.3,
+    1530.9,
+    1307.4,
+    1686.9
+   ],
+   "puntaje": 0.407,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7552,
+   "margen_grupo": 0.0238,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 75,
+   "caja": [
+    1327.9,
+    1537.8,
+    1489.3,
+    1620.3
+   ],
+   "puntaje": 0.353,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7153,
+   "margen_grupo": 0.0133,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 76,
+   "caja": [
+    18.8,
+    2369.6,
+    201.5,
+    2710.7
+   ],
+   "puntaje": 0.738,
+   "textos": [
+    "POND'S"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SD_RP",
+   "similitud": 0.6625,
+   "margen_grupo": 0.0337,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 77,
+   "caja": [
+    216.4,
+    2307.6,
+    377.1,
+    2660.7
+   ],
+   "puntaje": 0.759,
+   "textos": [
+    "POND'S"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SD_RP",
+   "similitud": 0.6343,
+   "margen_grupo": 0.0088,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 78,
+   "caja": [
+    388.1,
+    2226.7,
+    558.7,
+    2597.1
+   ],
+   "puntaje": 0.756,
+   "textos": [
+    "Cicatricure\"",
+    "GELCICATRICES"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CA",
+   "similitud": 0.7033,
+   "margen_grupo": 0.0309,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 79,
+   "caja": [
+    570.9,
+    2155.8,
+    780.1,
+    2542.5
+   ],
+   "puntaje": 0.728,
+   "textos": [
+    "ARAWAR",
+    "Ant-edod",
+    "ev"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "UL",
+   "similitud": 0.6228,
+   "margen_grupo": 0.0011,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 80,
+   "caja": [
+    786.4,
+    2110.1,
+    885.4,
+    2477.3
+   ],
+   "puntaje": 0.494,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6802,
+   "margen_grupo": 0.005,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 81,
+   "caja": [
+    892.1,
+    2022.3,
+    1273.9,
+    2398.9
+   ],
+   "puntaje": 0.391,
+   "textos": [
+    "babaria",
+    "VitaminC"
+   ],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CA",
+   "similitud": 0.6845,
+   "margen_grupo": 0.0365,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 82,
+   "caja": [
+    1196.8,
+    2607.5,
+    1405.5,
+    2842.3
+   ],
+   "puntaje": 0.411,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7118,
+   "margen_grupo": 0.0319,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 83,
+   "caja": [
+    1280.4,
+    1899.6,
+    1355.6,
+    2311.1
+   ],
+   "puntaje": 0.389,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7448,
+   "margen_grupo": 0.0814,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 84,
+   "caja": [
+    1351.7,
+    1914.5,
+    1432.3,
+    2273.1
+   ],
+   "puntaje": 0.331,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.8133,
+   "margen_grupo": 0.0294,
+   "estado": "duda",
+   "conflicto": false
+  },
+  {
+   "n": 85,
+   "caja": [
+    1438.8,
+    1909.5,
+    1554.4,
+    2266.2
+   ],
+   "puntaje": 0.527,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.7466,
+   "margen_grupo": 0.0241,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 86,
+   "caja": [
+    1451.6,
+    2538.4,
+    1609.0,
+    2752.0
+   ],
+   "puntaje": 0.399,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "N2",
+   "similitud": 0.7756,
+   "margen_grupo": 0.0276,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 87,
+   "caja": [
+    1577.6,
+    1997.6,
+    1690.4,
+    2222.5
+   ],
+   "puntaje": 0.508,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.6273,
+   "margen_grupo": 0.0306,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 88,
+   "caja": [
+    1690.5,
+    1989.4,
+    1793.2,
+    2204.6
+   ],
+   "puntaje": 0.472,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "SC",
+   "similitud": 0.7544,
+   "margen_grupo": 0.0621,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 89,
+   "caja": [
+    265.9,
+    2855.7,
+    395.3,
+    3287.6
+   ],
+   "puntaje": 0.632,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "AG",
+   "similitud": 0.6853,
+   "margen_grupo": 0.0107,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 90,
+   "caja": [
+    406.6,
+    2784.4,
+    520.7,
+    3235.3
+   ],
+   "puntaje": 0.717,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GX",
+   "similitud": 0.6487,
+   "margen_grupo": 0.0009,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 91,
+   "caja": [
+    528.5,
+    2912.0,
+    616.1,
+    3194.6
+   ],
+   "puntaje": 0.399,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "TD_LU",
+   "similitud": 0.6578,
+   "margen_grupo": 0.0087,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 92,
+   "caja": [
+    540.5,
+    2675.4,
+    766.0,
+    3132.0
+   ],
+   "puntaje": 0.317,
+   "textos": [
+    "Today",
+    "JUEVA IMAGEN",
+    "Today "
+   ],
+   "propuesta_texto": "G:today",
+   "propuesta_imagen": "TD_LU",
+   "similitud": 0.8564,
+   "margen_grupo": 0.2039,
+   "estado": "haleon",
+   "conflicto": false
+  },
+  {
+   "n": 93,
+   "caja": [
+    8.2,
+    3115.4,
+    145.5,
+    3408.3
+   ],
+   "puntaje": 0.505,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "CE",
+   "similitud": 0.7547,
+   "margen_grupo": 0.0204,
+   "estado": "no-haleon",
+   "conflicto": false
+  },
+  {
+   "n": 94,
+   "caja": [
+    154.1,
+    3019.8,
+    254.6,
+    3358.4
+   ],
+   "puntaje": 0.636,
+   "textos": [],
+   "propuesta_texto": null,
+   "propuesta_imagen": "GM",
+   "similitud": 0.6859,
+   "margen_grupo": 0.0498,
+   "estado": "no-haleon",
+   "conflicto": false
+  }
+ ]
+}
