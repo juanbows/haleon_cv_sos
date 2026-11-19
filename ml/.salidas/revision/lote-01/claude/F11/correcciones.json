@@ -1,0 +1,165 @@
+{
+ "foto": "20261027_144714",
+ "codigo": "F11",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 79.4,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.4982042,
+ "turnos": 24,
+ "recortes": 9,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg",
+  "region_j.jpg",
+  "region_k.jpg",
+  "region_l.jpg"
+ ],
+ "ventana": [
+  221,
+  33,
+  3060,
+  3545
+ ],
+ "cajas": {
+  "23": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cara blanca con texto pequeño ilegible, sin marca visible; puede ser el costado de una caja o un papel. No se puede identificar",
+   "confianza": "baja",
+   "texto_leido": [
+    "Suplemento Dietario (borroso)"
+   ]
+  },
+  "53": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja de Advil Max de 16 cápsulas, en la parte de atrás junto a genéricos (Azitromicina, Cefalexina), detrás de las cajas grandes de Advil Max",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "Dolor Severo y Alivio Hasta por 8 Horas",
+    "16 Cápsulas Líquidas"
+   ]
+  },
+  "62": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y gris de Advil Gripa sin MAX, apoyada en la repisa; la caja 61 va encima de ella",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA",
+    "Multisíntomas",
+    "Efectiva combinación para el alivio de los MÚLTIPLES SÍNTOMAS DE LA GRIPA"
+   ]
+  },
+  "65": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco ámbar de tapa blanca de Trimetoprim Sulfa (Ecar), no es Scott",
+   "confianza": "media",
+   "texto_leido": [
+    "TRIMETOPRIM SULFA",
+    "ecar"
+   ]
+  },
+  "66": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco ámbar genérico de Trimetoprim, igual a los vecinos; no es Haleon",
+   "confianza": "media",
+   "texto_leido": [
+    "TRIMETOPRIM SULFA"
+   ]
+  },
+  "68": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco ámbar de Trimetoprim Sulfa de Ecar; no es Haleon",
+   "confianza": "media",
+   "texto_leido": [
+    "TRIMETOPRIM SULFA",
+    "ecar"
+   ]
+  },
+  "70": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja de Trimetoprim de Ecar, detrás de las AdviTabs",
+   "confianza": "alta",
+   "texto_leido": [
+    "TRIMETOPRIM SULFA",
+    "ecar"
+   ]
+  },
+  "71": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro de Advil Gripa Max de frente sobre la repisa; el rectángulo corta un poco la base, pero encierra la caja",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX",
+    "Potente alivio de los síntomas de la GRIPA y la TOS",
+    "HALEON"
+   ]
+  },
+  "72": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja de Trimetoprim de Ecar, al fondo y en sombra",
+   "confianza": "media",
+   "texto_leido": [
+    "TRIMETOPRIM",
+    "ecar"
+   ]
+  }
+ },
+ "nuevas": [],
+ "avisos": []
+}

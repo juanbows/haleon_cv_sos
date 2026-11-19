@@ -1,0 +1,271 @@
+{
+ "foto": "20261110_142117",
+ "codigo": "F28",
+ "propuestas": "propuestas-curada",
+ "duracion_s": 93.6,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.529032,
+ "turnos": 35,
+ "recortes": 20,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg",
+  "region_j.jpg",
+  "region_k.jpg",
+  "region_l.jpg"
+ ],
+ "ventana": [
+  83,
+  285,
+  2806,
+  3411
+ ],
+ "cajas": {
+  "38": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca pequeña con texto verde ilegible (caja 38), detrás de Dolex Forte y junto a Clavulec; no tiene arte de ninguna marca Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "47": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca con logo azul pequeño (caja 47), detrás del Advil Max apilado; es un medicamento genérico de la droguería",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "48": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja de Advil Max (caja 48) puesta encima de la caja 85 de Advil Max",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "Dolor Severo y Alivio Hasta por 8 Horas"
+   ]
+  },
+  "49": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja verde borrosa en el estante vecino, a la izquierda del exhibidor; tiene el mismo diseño genérico que las cajas de Amoxicilina, no es Dolex",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "50": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul de Amoxicilina genérica en el estante vecino",
+   "confianza": "media",
+   "texto_leido": [
+    "Amoxicilina"
+   ]
+  },
+  "51": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul de Amoxicilina genérica en el estante vecino",
+   "confianza": "media",
+   "texto_leido": [
+    "Amoxicilina"
+   ]
+  },
+  "52": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul de Amoxicilina genérica en el estante vecino",
+   "confianza": "media",
+   "texto_leido": [
+    "Amoxicilina"
+   ]
+  },
+  "53": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja verde borrosa en el estante vecino, con el diseño genérico de las Amoxicilinas; no es Dolex",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "56": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja verde borrosa en el estante vecino, con el diseño genérico; no es Dolex",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "57": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja verde borrosa en el estante vecino, con el diseño genérico; no es Dolex",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "59": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul de Amoxicilina genérica en el estante vecino",
+   "confianza": "media",
+   "texto_leido": [
+    "Amoxicilina"
+   ]
+  },
+  "60": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul de Amoxicilina genérica en el estante vecino",
+   "confianza": "media",
+   "texto_leido": [
+    "Amoxicilina"
+   ]
+  },
+  "77": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro angosta (caja 77) detrás de las Advil Gripa Max; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "82": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja de trimetoprim sulfametoxazol genérico (caja 82) detrás de la Gripa Max",
+   "confianza": "alta",
+   "texto_leido": [
+    "TRIMETOPRIM SULFAMETOXAZOL"
+   ]
+  },
+  "87": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca genérica (caja 87) detrás de la Gripa Max, encima de otra igual; junto a Kroxic Compuesto",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "88": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca genérica debajo de la caja 87, en el fondo",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "89": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro genérica (caja 89) detrás de AdviTabs; texto ilegible, no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "104": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa Max (caja 104) en la fila inferior, apoyada en la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX",
+    "Potente alivio de los síntomas de la GRIPA y la TOS",
+    "40"
+   ]
+  },
+  "105": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa Max (caja 105) en la fila inferior, apoyada en la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX",
+    "Potente alivio de los síntomas de la GRIPA y la TOS",
+    "40"
+   ]
+  },
+  "106": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja gris con logo AG encima de cajas de ibuprofeno genérico, en el fondo",
+   "confianza": "media",
+   "texto_leido": [
+    "Ibuprofeno"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    2085,
+    1570,
+    2340,
+    1945
+   ],
+   "codigo": "MX",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja grande de Advil Max de 72 cápsulas, de pie y girada (dice 'Advil', 'MAX', 'Dolor Severo y Alivio' en vertical), entre la caja 85 y Advil Fem 91; no tiene caja verde"
+  }
+ ],
+ "avisos": [
+  "caja 38: el recorte (NH) reemplaza a la región (NH)",
+  "caja 47: el recorte (NH) reemplaza a la región (NH)",
+  "caja 77: el recorte (NH) reemplaza a la región (NH)",
+  "caja 82: el recorte (NH) reemplaza a la región (NH)",
+  "caja 87: el recorte (NH) reemplaza a la región (NH)",
+  "caja 89: el recorte (NH) reemplaza a la región (NH)"
+ ]
+}

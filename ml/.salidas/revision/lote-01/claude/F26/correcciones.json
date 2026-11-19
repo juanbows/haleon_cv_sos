@@ -1,0 +1,69 @@
+{
+ "foto": "20261106_104546",
+ "codigo": "F26",
+ "propuestas": "propuestas-curada",
+ "version": 3,
+ "duracion_s": 24.0,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.24296299999999998,
+ "turnos": 13,
+ "recortes": 2,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg"
+ ],
+ "ventana": [
+  279,
+  633,
+  3824,
+  1700
+ ],
+ "cajas": {
+  "3": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja Advil gris con burbuja azul clara y 'GRIPA'; no se ve 'MAX' y el tono gris claro es el de Advil Gripa, no el azul oscuro de Gripa Max",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "8": {
+   "productos": [
+    "TE"
+   ],
+   "codigo": "TE",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde Advil Teens, otro Haleon; acostada de frente sobre la repisa del riel de Espalda y Cuello",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "TEENS",
+    "Ideal para adolescentes y jóvenes",
+    "Alivio efectivo en una mini cápsula",
+    "Fácil de pasar",
+    "Minis",
+    "HALEON"
+   ]
+  }
+ },
+ "nuevas": [],
+ "avisos": []
+}

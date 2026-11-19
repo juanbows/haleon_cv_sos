@@ -1,0 +1,86 @@
+{
+ "foto": "f7054216-e17f-47d1-b92b-5bc2dbd77a77",
+ "ventana": [
+  16,
+  148,
+  900,
+  833
+ ],
+ "imagenes": [
+  "region.jpg"
+ ],
+ "recortes": [
+  {
+   "recorte": "r01.jpg",
+   "n": 8,
+   "cadena": "GR",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r02.jpg",
+   "n": 9,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r03.jpg",
+   "n": 10,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r04.jpg",
+   "n": 11,
+   "cadena": "AT",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r05.jpg",
+   "n": 12,
+   "cadena": "AT",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r06.jpg",
+   "n": 13,
+   "cadena": "AT",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r07.jpg",
+   "n": 14,
+   "cadena": "AT",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r08.jpg",
+   "n": 28,
+   "cadena": "BB",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r09.jpg",
+   "n": 38,
+   "cadena": "EC",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r10.jpg",
+   "n": 39,
+   "cadena": "EC",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r11.jpg",
+   "n": 40,
+   "cadena": "MX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r12.jpg",
+   "n": 41,
+   "cadena": "FE",
+   "motivo": "duda"
+  }
+ ]
+}

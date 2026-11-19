@@ -1,0 +1,581 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 184.9,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 183773,
+  "stop_reason": "tool_use",
+  "session_id": "f9617c66-deec-41ed-91ab-ddd5f0ba787d",
+  "total_cost_usd": 0.6365457999999999,
+  "usage": {
+   "input_tokens": 16,
+   "cache_creation_input_tokens": 28748,
+   "cache_read_input_tokens": 154989,
+   "output_tokens": 18775,
+   "output_tokens_details": {
+    "thinking_tokens": 11226
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 28748,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 16053,
+     "cache_read_input_tokens": 26999,
+     "cache_creation_input_tokens": 4449,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 4449
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 16,
+    "outputTokens": 18775,
+    "cacheReadInputTokens": 154989,
+    "cacheCreationInputTokens": 28748,
+    "webSearchRequests": 0,
+    "costUSD": 0.6365457999999999,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 11226,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 28748,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 40,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca y naranja, muy borrosa y tapada por la canasta verde. No se lee la marca.\"},{\"recorte\":\"r02.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca con franja azul arriba y letras de colores, en la zona de jarabes infantiles. El diseño no coincide con ningún Haleon de la lista (Dolex Niños es verde y Advil Children es celeste).\"},{\"recorte\":\"r03.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja amarilla, naranja y roja con código de barras (se ve de lado). No se lee la marca.\"},{\"recorte\":\"r04.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja celeste con un niño dibujado y una marca oscura arriba que no es el logo de Advil. Está demasiado borrosa para confirmarla.\"},{\"recorte\":\"r05.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Noxpirin\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja azul con 'Noxpirin' en amarillo y vertical, sobre el riel de Noxpirin.\"},{\"recorte\":\"r06.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja celeste igual a la vecina (r04). La marca no se lee.\"},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con franjas azul oscuro arriba y abajo. Borrosa, sin marca legible.\"},{\"recorte\":\"r08.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul con gráficos celestes, en la zona de jarabes respiratorios. No se lee la marca y no se ve 'Advil' ni 'Gripa Max'.\"},{\"recorte\":\"r09.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca, roja y celeste. Muy borrosa.\"},{\"recorte\":\"r10.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Frasco de jarabe oscuro con tapa blanca y etiqueta turquesa. No es el frasco de Scott y la marca no se lee.\"},{\"recorte\":\"r11.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja amarilla y verde con dibujos animados. El diseño no corresponde a ningún producto de la lista.\"},{\"recorte\":\"r12.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Frasco atomizador blanco y verde, delgado y borroso.\"},{\"recorte\":\"r13.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja verde y blanca muy borrosa. Sin texto legible.\"},{\"recorte\":\"r14.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja magenta y morada con detalle amarillo. No coincide con ningún producto Haleon de la lista.\"},{\"recorte\":\"r15.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja amarilla con pulmones naranjas (producto respiratorio). No es de la lista.\"},{\"recorte\":\"r16.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja roja con parte superior blanca, sin el triángulo verde de Dolex Forte. La marca no se lee.\"},{\"recorte\":\"r17.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja amarilla y verde con hojas (producto natural). No coincide con AdviTabs (turquesa) ni con otro Haleon.\"},{\"recorte\":\"r18.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Frasco atomizador verde con etiqueta azul. Marca ilegible.\"},{\"recorte\":\"r19.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Envase rosado alto, borroso, junto al parante.\"},{\"recorte\":\"r20.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con detalle naranja arriba. Sin texto legible.\"},{\"recorte\":\"r21.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con gráficos rosados y un logo en cursiva. No se ve 'Advil' ni 'FEM', y el color no es el rosado plano de Advil Fem.\"},{\"recorte\":\"r22.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con rojo y azul, muy borrosa.\"},{\"recorte\":\"r23.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja magenta con texto blanco ilegible. Podría ser cualquier producto rosado y la marca no se ve.\"},{\"recorte\":\"r24.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Noxpirin\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja azul con 'Noxpirin' vertical en amarillo, sobre el riel de Adorem.\"},{\"recorte\":\"r25.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja celeste con figura rosada y texto vertical amarillo, de la misma línea Noxpirin que sus vecinas.\"},{\"recorte\":\"r26.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Empaque blanco y dorado con dos figuras blancas. Borroso, marca ilegible.\"},{\"recorte\":\"r27.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Mitad derecha del mismo empaque de r26. Borroso.\"},{\"recorte\":\"r28.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con texto azul y raya verde, junto al exhibidor PAX. No se lee la marca.\"},{\"recorte\":\"r29.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"LeGrip plus\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de LeGrip Plus, antigripal de la competencia.\"},{\"recorte\":\"r30.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja verde vista a través del vidrio de la vitrina, con reflejos encima. No se reconoce.\"},{\"recorte\":\"r31.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco blanco de cuidado personal en la zona de productos Dove. No es Haleon.\"}],\"faltantes\":[{\"x1\":1765,\"y1\":1630,\"x2\":1835,\"y2\":1960,\"codigo\":\"CG_CR\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Caja de Corega crema de pie con 'COREGA' vertical, entre la 124 (Corega Tabs) y la 125, sin caja verde.\"},{\"x1\":2022,\"y1\":1680,\"x2\":2088,\"y2\":1920,\"codigo\":\"CG_CR\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Corega crema de pie a la derecha de la 127. Solo tiene caja gris.\"},{\"x1\":2090,\"y1\":1680,\"x2\":2155,\"y2\":1920,\"codigo\":\"CG_CR\",\"posicion\":\"frente\",\"confianza\":\"baja\",\"razon\":\"Otra Corega crema de pie, cortada por el borde derecho y detrás de reflejos del vidrio.\"},{\"x1\":510,\"y1\":1955,\"x2\":855,\"y2\":2230,\"codigo\":\"SD_PC\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Caja horizontal de Sensodyne Econo Pack 180 g ('ECONO PACK 180g', 'SENSODYNE') acostada sobre la repisa, sin caja.\"},{\"x1\":510,\"y1\":1785,\"x2\":845,\"y2\":1958,\"codigo\":\"SD_PC\",\"posicion\":\"apilada\",\"confianza\":\"media\",\"razon\":\"Caja de Sensodyne Protección Completa+ acostada (logo arcoíris, 'YNE' en el borde) encima del Econo Pack, sin caja.\"}],\"mal_cortadas\":[{\"caja\":117,\"productos\":0,\"codigos\":[\"SD_RP\"],\"razon\":\"Solo la mitad inferior del tubo de Sensodyne que ya encierra entera la caja 118: lo cuenta dos veces.\"},{\"caja\":119,\"productos\":0,\"codigos\":[\"SD_RP\"],\"razon\":\"Solo la mitad inferior del tubo de Sensodyne que ya encierra entera la caja 120: lo cuenta dos veces.\"},{\"caja\":115,\"productos\":1,\"codigos\":[\"SD_RP\"],\"razon\":\"Encierra solo la mitad inferior ('SENSODYNE') de un tubo de pie cuyo logo de Repara está arriba (y≈1700-1900). Es la única caja de ese tubo, así que sí corresponde a 1 producto.\"},{\"caja\":116,\"productos\":1,\"codigos\":[\"SD_RP\"],\"razon\":\"Igual que la 115: mitad inferior de un tubo de pie sin otra caja. Corresponde a 1 producto.\"}],\"no_haleon\":[{\"caja\":9,\"codigo\":\"NH\",\"razon\":\"Caja blanca con franja azul y letras de colores, en la zona de jarabes. No es ningún Haleon de la lista.\"},{\"caja\":14,\"codigo\":\"UNK\",\"razon\":\"Caja celeste con un niño dibujado y una marca que no es Advil. Demasiado borrosa para confirmarla.\"},{\"caja\":22,\"codigo\":\"UNK\",\"razon\":\"Caja blanca con franjas azul oscuro, sin marca legible.\"},{\"caja\":28,\"codigo\":\"UNK\",\"razon\":\"Caja azul de jarabe respiratorio, sin marca legible. No se ve 'Advil' ni 'Gripa'.\"},{\"caja\":12,\"codigo\":\"UNK\",\"razon\":\"Caja amarilla, naranja y roja vista de lado, con código de barras. No se reconoce.\"},{\"caja\":67,\"codigo\":\"UNK\",\"razon\":\"Caja blanca con gráficos rosados y logo en cursiva. No se lee 'Advil FEM'.\"},{\"caja\":107,\"codigo\":\"UNK\",\"razon\":\"Caja blanca con texto azul y verde junto al exhibidor PAX. No se reconoce.\"}]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca y naranja, muy borrosa y tapada por la canasta verde. No se lee la marca."
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca con franja azul arriba y letras de colores, en la zona de jarabes infantiles. El diseño no coincide con ningún Haleon de la lista (Dolex Niños es verde y Advil Children es celeste)."
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja amarilla, naranja y roja con código de barras (se ve de lado). No se lee la marca."
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja celeste con un niño dibujado y una marca oscura arriba que no es el logo de Advil. Está demasiado borrosa para confirmarla."
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Noxpirin"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja azul con 'Noxpirin' en amarillo y vertical, sobre el riel de Noxpirin."
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja celeste igual a la vecina (r04). La marca no se lee."
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con franjas azul oscuro arriba y abajo. Borrosa, sin marca legible."
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul con gráficos celestes, en la zona de jarabes respiratorios. No se lee la marca y no se ve 'Advil' ni 'Gripa Max'."
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca, roja y celeste. Muy borrosa."
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Frasco de jarabe oscuro con tapa blanca y etiqueta turquesa. No es el frasco de Scott y la marca no se lee."
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja amarilla y verde con dibujos animados. El diseño no corresponde a ningún producto de la lista."
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Frasco atomizador blanco y verde, delgado y borroso."
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja verde y blanca muy borrosa. Sin texto legible."
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja magenta y morada con detalle amarillo. No coincide con ningún producto Haleon de la lista."
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja amarilla con pulmones naranjas (producto respiratorio). No es de la lista."
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja roja con parte superior blanca, sin el triángulo verde de Dolex Forte. La marca no se lee."
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja amarilla y verde con hojas (producto natural). No coincide con AdviTabs (turquesa) ni con otro Haleon."
+    },
+    {
+     "recorte": "r18.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Frasco atomizador verde con etiqueta azul. Marca ilegible."
+    },
+    {
+     "recorte": "r19.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Envase rosado alto, borroso, junto al parante."
+    },
+    {
+     "recorte": "r20.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con detalle naranja arriba. Sin texto legible."
+    },
+    {
+     "recorte": "r21.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con gráficos rosados y un logo en cursiva. No se ve 'Advil' ni 'FEM', y el color no es el rosado plano de Advil Fem."
+    },
+    {
+     "recorte": "r22.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con rojo y azul, muy borrosa."
+    },
+    {
+     "recorte": "r23.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja magenta con texto blanco ilegible. Podría ser cualquier producto rosado y la marca no se ve."
+    },
+    {
+     "recorte": "r24.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Noxpirin"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja azul con 'Noxpirin' vertical en amarillo, sobre el riel de Adorem."
+    },
+    {
+     "recorte": "r25.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja celeste con figura rosada y texto vertical amarillo, de la misma línea Noxpirin que sus vecinas."
+    },
+    {
+     "recorte": "r26.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Empaque blanco y dorado con dos figuras blancas. Borroso, marca ilegible."
+    },
+    {
+     "recorte": "r27.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Mitad derecha del mismo empaque de r26. Borroso."
+    },
+    {
+     "recorte": "r28.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con texto azul y raya verde, junto al exhibidor PAX. No se lee la marca."
+    },
+    {
+     "recorte": "r29.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "LeGrip plus"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de LeGrip Plus, antigripal de la competencia."
+    },
+    {
+     "recorte": "r30.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja verde vista a través del vidrio de la vitrina, con reflejos encima. No se reconoce."
+    },
+    {
+     "recorte": "r31.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco blanco de cuidado personal en la zona de productos Dove. No es Haleon."
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 1765,
+     "y1": 1630,
+     "x2": 1835,
+     "y2": 1960,
+     "codigo": "CG_CR",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Caja de Corega crema de pie con 'COREGA' vertical, entre la 124 (Corega Tabs) y la 125, sin caja verde."
+    },
+    {
+     "x1": 2022,
+     "y1": 1680,
+     "x2": 2088,
+     "y2": 1920,
+     "codigo": "CG_CR",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Corega crema de pie a la derecha de la 127. Solo tiene caja gris."
+    },
+    {
+     "x1": 2090,
+     "y1": 1680,
+     "x2": 2155,
+     "y2": 1920,
+     "codigo": "CG_CR",
+     "posicion": "frente",
+     "confianza": "baja",
+     "razon": "Otra Corega crema de pie, cortada por el borde derecho y detrás de reflejos del vidrio."
+    },
+    {
+     "x1": 510,
+     "y1": 1955,
+     "x2": 855,
+     "y2": 2230,
+     "codigo": "SD_PC",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Caja horizontal de Sensodyne Econo Pack 180 g ('ECONO PACK 180g', 'SENSODYNE') acostada sobre la repisa, sin caja."
+    },
+    {
+     "x1": 510,
+     "y1": 1785,
+     "x2": 845,
+     "y2": 1958,
+     "codigo": "SD_PC",
+     "posicion": "apilada",
+     "confianza": "media",
+     "razon": "Caja de Sensodyne Protección Completa+ acostada (logo arcoíris, 'YNE' en el borde) encima del Econo Pack, sin caja."
+    }
+   ],
+   "mal_cortadas": [
+    {
+     "caja": 117,
+     "productos": 0,
+     "codigos": [
+      "SD_RP"
+     ],
+     "razon": "Solo la mitad inferior del tubo de Sensodyne que ya encierra entera la caja 118: lo cuenta dos veces."
+    },
+    {
+     "caja": 119,
+     "productos": 0,
+     "codigos": [
+      "SD_RP"
+     ],
+     "razon": "Solo la mitad inferior del tubo de Sensodyne que ya encierra entera la caja 120: lo cuenta dos veces."
+    },
+    {
+     "caja": 115,
+     "productos": 1,
+     "codigos": [
+      "SD_RP"
+     ],
+     "razon": "Encierra solo la mitad inferior ('SENSODYNE') de un tubo de pie cuyo logo de Repara está arriba (y≈1700-1900). Es la única caja de ese tubo, así que sí corresponde a 1 producto."
+    },
+    {
+     "caja": 116,
+     "productos": 1,
+     "codigos": [
+      "SD_RP"
+     ],
+     "razon": "Igual que la 115: mitad inferior de un tubo de pie sin otra caja. Corresponde a 1 producto."
+    }
+   ],
+   "no_haleon": [
+    {
+     "caja": 9,
+     "codigo": "NH",
+     "razon": "Caja blanca con franja azul y letras de colores, en la zona de jarabes. No es ningún Haleon de la lista."
+    },
+    {
+     "caja": 14,
+     "codigo": "UNK",
+     "razon": "Caja celeste con un niño dibujado y una marca que no es Advil. Demasiado borrosa para confirmarla."
+    },
+    {
+     "caja": 22,
+     "codigo": "UNK",
+     "razon": "Caja blanca con franjas azul oscuro, sin marca legible."
+    },
+    {
+     "caja": 28,
+     "codigo": "UNK",
+     "razon": "Caja azul de jarabe respiratorio, sin marca legible. No se ve 'Advil' ni 'Gripa'."
+    },
+    {
+     "caja": 12,
+     "codigo": "UNK",
+     "razon": "Caja amarilla, naranja y roja vista de lado, con código de barras. No se reconoce."
+    },
+    {
+     "caja": 67,
+     "codigo": "UNK",
+     "razon": "Caja blanca con gráficos rosados y logo en cursiva. No se lee 'Advil FEM'."
+    },
+    {
+     "caja": 107,
+     "codigo": "UNK",
+     "razon": "Caja blanca con texto azul y verde junto al exhibidor PAX. No se reconoce."
+    }
+   ]
+  },
+  "ttft_ms": 2283,
+  "type": "result",
+  "duration_ms": 183953,
+  "uuid": "f1a45a0f-b810-4bbe-a0c5-0939ba644557",
+  "ttft_stream_ms": 2119,
+  "time_to_request_ms": 104,
+  "first_content_frame_ms": 2119,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

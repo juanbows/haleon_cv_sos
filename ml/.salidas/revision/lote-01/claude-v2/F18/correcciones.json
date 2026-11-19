@@ -1,0 +1,175 @@
+{
+ "foto": "20261030_092129",
+ "codigo": "F18",
+ "propuestas": "propuestas-curada",
+ "duracion_s": 63.0,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.3179082,
+ "turnos": 13,
+ "recortes": 6,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg"
+ ],
+ "ventana": [
+  42,
+  1182,
+  1698,
+  3126
+ ],
+ "cajas": {
+  "25": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y gris de Advil Gripa con burbuja azul, sin MAX; apoyada en la repisa y con otra Gripa encima (caja 25)",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA",
+    "Multisíntomas"
+   ]
+  },
+  "26": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa sin MAX, puesta encima de otra caja de Advil Gripa (caja 26)",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA",
+    "Multisíntomas"
+   ]
+  },
+  "27": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro de Advil Gripa Max apoyada en la repisa, con otras Gripa Max encima (caja 27)",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX"
+   ]
+  },
+  "47": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "motivo": "región: mal cortada",
+   "razon": "Encierra solo la mitad inferior ('Rápida acción') de la misma caja de Dolex Rápida Acción que ya tiene la caja 48"
+  },
+  "72": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja de Advil Max sin GRIPA, apoyada en la repisa con otra Max encima (caja 72)",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "Dolor Severo y Alivio",
+    "Hasta por 8 Horas"
+   ]
+  },
+  "83": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Solo se ve el costado de una caja con código de barras y texto ilegible; no se ve la marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "84": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Costado blanco de una caja con código de barras; no hay marca legible",
+   "confianza": "baja",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    80,
+    2825,
+    310,
+    2970
+   ],
+   "codigo": "UL",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja de Advil Ultra en la repisa inferior, a la izquierda de la caja 68 y debajo de la 66; no tiene caja verde"
+  },
+  {
+   "caja": [
+    1090,
+    2680,
+    1340,
+    2720
+   ],
+   "codigo": "MX",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Parte de arriba de otra caja roja de Advil Max detrás de la 67; se lee parte de 'Advil'"
+  },
+  {
+   "caja": [
+    525,
+    2815,
+    590,
+    2970
+   ],
+   "codigo": "UL",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Caja naranja de Advil Ultra detrás de la 68; asoma por la derecha"
+  },
+  {
+   "caja": [
+    235,
+    2655,
+    460,
+    2680
+   ],
+   "codigo": "UL",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Borde superior de otra caja naranja de Advil Ultra detrás de la 66"
+  },
+  {
+   "caja": [
+    850,
+    2195,
+    885,
+    2350
+   ],
+   "codigo": "FO",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Caja roja de Dolex Forte detrás de la 54; asoma por arriba y por la derecha"
+  }
+ ],
+ "avisos": []
+}

@@ -1,0 +1,69 @@
+{
+ "foto": "20261110_111520",
+ "codigo": "F27",
+ "propuestas": "propuestas-curada",
+ "duracion_s": 234.1,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.2538492,
+ "turnos": 14,
+ "recortes": 3,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg"
+ ],
+ "ventana": [
+  0,
+  586,
+  3095,
+  2202
+ ],
+ "cajas": {
+  "25": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Paquete verde con mariposa y franja azul, del grupo de toallas higiénicas detrás del vidrio; no es empaque Haleon. Texto ilegible",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "53": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Crema dental Colgate Triple Acción Xtra Blancura: competencia",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate",
+    "Triple Acción",
+    "XTRA BLANCURA"
+   ]
+  },
+  "54": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Crema dental Colgate Máxima Protección Anticaries: competencia",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate",
+    "Crema Dental con Flúor",
+    "Anticaries",
+    "con CALCI-PRO"
+   ]
+  }
+ },
+ "nuevas": [],
+ "avisos": []
+}

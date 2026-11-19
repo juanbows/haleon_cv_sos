@@ -1,0 +1,182 @@
+{
+ "foto": "20261029_090033",
+ "codigo": "F16",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 42.0,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.3186974,
+ "turnos": 19,
+ "recortes": 10,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg"
+ ],
+ "ventana": [
+  167,
+  908,
+  2834,
+  2405
+ ],
+ "cajas": {
+  "8": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Borde lateral oscuro de un frasco con código de barras; no se ve marca ni arte reconocible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "12": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y gris de Advil Gripa Multisíntomas sin MAX, apoyada en la repisa con otra igual (13) encima",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA",
+    "Multisíntomas"
+   ]
+  },
+  "14": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro de Advil Gripa Max, abajo de la pila (la 15 está encima)",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX",
+    "HALEON"
+   ]
+  },
+  "31": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Franja vertical de un aviso o impreso morado; no es una caja",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "55": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Logo de Advil Espalda y Cuello impreso en el riel morado, no es una caja (DC-16)",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ESPALDA Y CUELLO"
+   ]
+  },
+  "59": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja de Advil Max sin GRIPA, en la primera fila",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "Dolor Severo y Alivio",
+    "Hasta por 8 Horas",
+    "Potente acción analgésica en 1 cápsula"
+   ]
+  },
+  "60": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja de Advil Max, al lado de Advil Fem",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "Dolor Severo y Alivio",
+    "Hasta por 8 Horas"
+   ]
+  },
+  "86": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Costado de una caja amarilla con texto ilegible; no se ve la marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "104": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Dolivium Forte, de la competencia",
+   "confianza": "alta",
+   "texto_leido": [
+    "Dolivium",
+    "FORTE",
+    "Ibuprofeno"
+   ]
+  },
+  "106": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Dolofen Forte, de la competencia",
+   "confianza": "alta",
+   "texto_leido": [
+    "DOLOFEN",
+    "FORTE"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    1650,
+    1060,
+    1850,
+    1110
+   ],
+   "codigo": "CE",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Por encima de la caja 21 asoma la parte superior de otra caja de Centrum con franja arcoíris, detrás"
+  }
+ ],
+ "avisos": []
+}

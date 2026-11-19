@@ -1,0 +1,116 @@
+{
+ "foto": "20261111_074933",
+ "codigo": "F30",
+ "propuestas": "propuestas-curada",
+ "duracion_s": 44.0,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.3194094,
+ "turnos": 17,
+ "recortes": 8,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg"
+ ],
+ "ventana": [
+  784,
+  245,
+  2092,
+  3077
+ ],
+ "cajas": {
+  "4": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca y azul con un nombre borroso parecido a 'Maclcaps'. No coincide con ningún producto Haleon de la lista",
+   "confianza": "media",
+   "texto_leido": [
+    "Maclcaps"
+   ]
+  },
+  "5": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Se ve solo el costado estrecho de una caja, borroso y sin texto legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "11": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca y naranja con 'PACK AHORRO'. No tiene marca ni diseño Haleon",
+   "confianza": "media",
+   "texto_leido": [
+    "PACK",
+    "AHORRO"
+   ]
+  },
+  "23": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja turquesa de pie con texto vertical. Está junto a Engystol, Traumeel y Neurexan (Heel) y no es AdviTabs: no se lee 'ADVITABS' ni se ve su arte. Es la caja naranja 23",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "30": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Es la parte de arriba de la caja de Traumeel (Heel), junto a Sedatif PC. No es Haleon",
+   "confianza": "media",
+   "texto_leido": [
+    "el"
+   ]
+  },
+  "32": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Solo se ve un código de barras sobre una caja azul encima de Nikzon. No se puede leer la marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "86": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Objeto verde y blanco detrás del vidrio de la vitrina, borroso y con reflejos. No se reconoce",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "91": {
+   "productos": [
+    "TE"
+   ],
+   "codigo": "TE",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde con el logo 'Advil' en vertical: Advil Teens de pie o de lado, detrás del vidrio de la vitrina. Es la caja naranja 91",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil"
+   ]
+  }
+ },
+ "nuevas": [],
+ "avisos": [
+  "caja 23: el recorte (NH) reemplaza a la región (NH)"
+ ]
+}

@@ -1,0 +1,357 @@
+{
+ "foto": "20261103_081911",
+ "codigo": "F21",
+ "propuestas": "propuestas-curada",
+ "duracion_s": 268.0,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.4952134,
+ "turnos": 35,
+ "recortes": 28,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg"
+ ],
+ "ventana": [
+  148,
+  1670,
+  2013,
+  2681
+ ],
+ "cajas": {
+  "1": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco blanco de tapa blanca con etiqueta de colores, detrás de vidrio; ningún producto de la lista es un frasco así",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "2": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Mismo frasco blanco que r01; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "3": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco blanco de la misma fila que r01 y r02, cortado por el borde",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "5": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco oscuro con etiqueta roja, muy pequeño y borroso; no se lee la marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "6": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco oscuro con etiqueta blanca y roja, sin marca legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "9": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (duda)",
+   "razon": "Cajita blanca con franja turquesa detrás de vidrio (vitrina superior); el texto no se lee",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "14": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Franja clara horizontal sin forma de caja, con aspecto de reflejo o borde detrás del vidrio",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "18": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco de enjuague bucal con etiqueta amarilla y azul detrás del aviso de Dolpack; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "19": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco de enjuague Colgate de color verde azulado",
+   "confianza": "media",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "28": {
+   "productos": [
+    "SD_PC"
+   ],
+   "codigo": "SD_PC",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja de Sensodyne Protección Completa de pie (Sensodyne puede ir parado)",
+   "confianza": "alta",
+   "texto_leido": [
+    "SENSODYNE",
+    "COMPLETA"
+   ]
+  },
+  "36": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Franja tapada por el reflejo entre dos Corega Sin Sabor de pie; no se distingue si es otra caja",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "37": {
+   "productos": [
+    "CG_CR"
+   ],
+   "codigo": "CG_CR",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja de crema Corega de pie, junto a la crema Colgate negra (Corega parada no vale, DC-14)",
+   "confianza": "media",
+   "texto_leido": [
+    "REGA"
+   ]
+  },
+  "52": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajas blancas de crema dental Colgate con logo rojo, del bloque de Colgate",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "53": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca de Colgate del mismo bloque",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "54": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca de Colgate de la fila de arriba",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "55": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajas de Colgate blancas y rojas",
+   "confianza": "media",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "56": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca de Colgate de la fila de arriba",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "58": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Cajas Colgate rojas y blancas",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "61": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja verde muy pequeña y borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "70": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja roja de Colgate",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "76": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Crema Colgate Triple Acción",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate",
+    "Triple Acción"
+   ]
+  },
+  "81": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja Colgate roja y amarilla",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "97": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja Colgate celeste",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "101": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja Colgate celeste",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "122": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja Colgate azul",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "123": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja Colgate azul",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "125": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja de crema Colgate roja, sobre otra igual",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "126": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja de crema Colgate roja",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    133,
+    2405,
+    178,
+    2600
+   ],
+   "codigo": "SD_PC",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Sensodyne Protección Completa de pie en el borde izquierdo (se lee SENSODYNE vertical y el logo circular), sin caja verde; es el mismo producto de r10"
+  },
+  {
+   "caja": [
+    928,
+    2440,
+    965,
+    2600
+   ],
+   "codigo": "CG_CR",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Crema Corega Sin Sabor de pie, a la derecha de la caja 35, sin caja verde (se ve en r11)"
+  },
+  {
+   "caja": [
+    970,
+    2440,
+    1012,
+    2600
+   ],
+   "codigo": "CG_CR",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Otra crema Corega Sin Sabor de pie, entre la anterior y la caja 37, sin caja verde (se ve en r11 y r12)"
+  }
+ ],
+ "avisos": [
+  "caja 9: el recorte (UNK) reemplaza a la región (UNK)",
+  "caja 54: el recorte (NH) reemplaza a la región (NH)",
+  "caja 56: el recorte (NH) reemplaza a la región (NH)",
+  "caja 58: el recorte (NH) reemplaza a la región (NH)"
+ ]
+}

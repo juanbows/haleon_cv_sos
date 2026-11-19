@@ -1,0 +1,209 @@
+{
+ "foto": "c5785978-1367-4c38-93a1-dfa422110487",
+ "codigo": "F25",
+ "propuestas": "propuestas-curada",
+ "version": 3,
+ "duracion_s": 88.8,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.32275760000000003,
+ "turnos": 16,
+ "recortes": 10,
+ "imagenes_region": [
+  "region.jpg"
+ ],
+ "ventana": [
+  55,
+  157,
+  496,
+  629
+ ],
+ "cajas": {
+  "4": {
+   "productos": [
+    "UL"
+   ],
+   "codigo": "UL",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja naranja de Advil Ultra apoyada en la repisa; encima tiene otra Ultra (caja 3).",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ULTRA"
+   ]
+  },
+  "6": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja roja de Advil Max puesta de lado (DC-18). No dice GRIPA. El rectángulo incluye la franja de Advil.",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX"
+   ]
+  },
+  "8": {
+   "productos": [
+    "FE"
+   ],
+   "codigo": "FE",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja rosada de Advil Fem puesta de lado. El rectángulo deja por fuera la franja azul de Advil (a su derecha, x~360-375), pero encierra la cara principal y ninguna otra caja cubre esa franja.",
+   "confianza": "media",
+   "texto_leido": [
+    "FEM",
+    "Advil"
+   ]
+  },
+  "10": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Parte blanca y gris con burbuja azul clara de una Advil Gripa puesta de lado. La franja de Advil de la misma caja quedó en r05. Este rectángulo tiene la cara que la identifica, así que cuenta la caja.",
+   "confianza": "media",
+   "texto_leido": [
+    "GRIPA"
+   ]
+  },
+  "11": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Solo encierra la franja azul con el logo Advil de la misma caja de Advil Gripa de r04: tiene la misma altura y está pegada a ella. Es parte de una caja.",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil"
+   ]
+  },
+  "17": {
+   "productos": [
+    "AG"
+   ],
+   "codigo": "AG",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde de Dolex ActivGel puesta de lado. Se lee 'Activ' bajo el logo.",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "Activ"
+   ]
+  },
+  "18": {
+   "productos": [
+    "BB"
+   ],
+   "codigo": "BB",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde de Dolex con '1-24' y la foto de un niño pequeño: Dolex Bebés 1-24.",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "1-24"
+   ]
+  },
+  "19": {
+   "productos": [
+    "N2"
+   ],
+   "codigo": "N2",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Niños 2+ en caja pequeña, igual a la caja 20. La franja inferior roja indica el jarabe; la caja 21, más grande, sería otra presentación.",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "Niños",
+    "2+"
+   ]
+  },
+  "34": {
+   "productos": [
+    "CE"
+   ],
+   "codigo": "CE",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja de Centrum Women (magenta) acostada en la repisa.",
+   "confianza": "alta",
+   "texto_leido": [
+    "Centrum",
+    "WOMEN"
+   ]
+  },
+  "35": {
+   "productos": [
+    "CA"
+   ],
+   "codigo": "CA",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja de Caltrate (otro Haleon) junto a Centrum.",
+   "confianza": "alta",
+   "texto_leido": [
+    "Caltrate"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    179,
+    243,
+    221,
+    287
+   ],
+   "codigo": "EC",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja morada de Advil Espalda y Cuello puesta de lado ('ESPALDA Y CUELLO', 'Advil'). Solo tiene una caja gris."
+  },
+  {
+   "caja": [
+    277,
+    219,
+    327,
+    287
+   ],
+   "codigo": "TE",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja verde de Advil Teens puesta de lado ('TEENS', 'Advil'). Solo tiene una caja gris."
+  },
+  {
+   "caja": [
+    432,
+    221,
+    466,
+    286
+   ],
+   "codigo": "GX",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Caja azul oscuro de Advil Gripa Max puesta de lado ('GRIPA MAX', 'Advil'), junto al borde derecho. Solo tiene una caja gris."
+  }
+ ],
+ "avisos": []
+}

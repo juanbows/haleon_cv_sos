@@ -1,0 +1,363 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 302.4,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 301460,
+  "stop_reason": "tool_use",
+  "session_id": "cf02afae-e469-4652-85e3-76114f7f00e2",
+  "total_cost_usd": 0.39676659999999997,
+  "usage": {
+   "input_tokens": 14,
+   "cache_creation_input_tokens": 28115,
+   "cache_read_input_tokens": 119453,
+   "output_tokens": 7395,
+   "output_tokens_details": {
+    "thinking_tokens": 3139
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 28115,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 5266,
+     "cache_read_input_tokens": 23844,
+     "cache_creation_input_tokens": 6971,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6971
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 14,
+    "outputTokens": 7395,
+    "cacheReadInputTokens": 119453,
+    "cacheCreationInputTokens": 28115,
+    "webSearchRequests": 0,
+    "costUSD": 0.39676659999999997,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 3139,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 28115,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 29,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Amoxicilina\",\"AG\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja azul de Amoxicilina genérica AG, no Haleon\"},{\"recorte\":\"r02.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco ámbar de suspensión con etiqueta azul y blanca de la línea genérica AG (la caja de al lado es igual). No es Scott: no tiene el pescador ni la etiqueta de color\"},{\"recorte\":\"r03.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de suspensión genérica con etiqueta azul y blanca, no Haleon\"},{\"recorte\":\"r04.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de suspensión genérica igual a los vecinos, no Haleon\"},{\"recorte\":\"r05.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Cajita azul de la línea genérica AG (Ibuprofeno o Amoxicilina), borrosa\"},{\"recorte\":\"r06.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Cajita azul borrosa con el mismo diseño de los genéricos AG\"},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Cajita azul de los genéricos AG, encima de otra igual\"},{\"recorte\":\"r08.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul oscuro con curva verde y blanca de otra marca. No es ningún diseño de Haleon\"},{\"recorte\":\"r09.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Igual que la caja vecina: caja oscura con curva verde, no Haleon\"},{\"recorte\":\"r10.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Bronquisol\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de Bronquisol, otra marca\"},{\"recorte\":\"r11.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Codiar\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja oscura con curva de otra marca (Codiar), no Haleon\"},{\"recorte\":\"r12.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja oscura con curva blanca de la misma línea no Haleon de sus vecinas\"},{\"recorte\":\"r13.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"FLUIMUCIL\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja turquesa de Fluimucil, otra marca\"},{\"recorte\":\"r14.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Dolivium\",\"FORTE\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolivium Forte, confusor de Dolex Forte: se lee la marca Dolivium\"},{\"recorte\":\"r15.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul y verde de otra marca, igual a la vecina (Nebu…), tapada en parte por un trapo rojo\"},{\"recorte\":\"r16.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul y verde de otra marca, tapada en parte por un trapo rojo\"},{\"recorte\":\"r17.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\",\"Total\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Crema dental Colgate Total, competencia\"},{\"recorte\":\"r18.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Frasco blanco con franja verde (parece enjuague) y sin marca legible. No corresponde a ningún producto de la lista\"}],\"faltantes\":[],\"mal_cortadas\":[],\"no_haleon\":[{\"caja\":4,\"codigo\":\"NH\",\"razon\":\"Frasco de suspensión genérica AG con etiqueta azul y blanca\"},{\"caja\":22,\"codigo\":\"NH\",\"razon\":\"Cajita azul de los genéricos AG\"},{\"caja\":27,\"codigo\":\"NH\",\"razon\":\"Caja oscura con curva verde de otra marca\"},{\"caja\":28,\"codigo\":\"NH\",\"razon\":\"Caja oscura con curva verde de otra marca\"},{\"caja\":34,\"codigo\":\"NH\",\"razon\":\"Caja oscura con curva blanca de otra marca\"},{\"caja\":51,\"codigo\":\"NH\",\"razon\":\"Colgate Sensitive Branqueador: competencia de Sensodyne\"},{\"caja\":77,\"codigo\":\"UNK\",\"razon\":\"Frasco blanco con franja verde y sin marca legible, en la repisa de enjuagues de otras marcas\"}]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Amoxicilina",
+      "AG"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja azul de Amoxicilina genérica AG, no Haleon"
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco ámbar de suspensión con etiqueta azul y blanca de la línea genérica AG (la caja de al lado es igual). No es Scott: no tiene el pescador ni la etiqueta de color"
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de suspensión genérica con etiqueta azul y blanca, no Haleon"
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de suspensión genérica igual a los vecinos, no Haleon"
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Cajita azul de la línea genérica AG (Ibuprofeno o Amoxicilina), borrosa"
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Cajita azul borrosa con el mismo diseño de los genéricos AG"
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Cajita azul de los genéricos AG, encima de otra igual"
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul oscuro con curva verde y blanca de otra marca. No es ningún diseño de Haleon"
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Igual que la caja vecina: caja oscura con curva verde, no Haleon"
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Bronquisol"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de Bronquisol, otra marca"
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Codiar"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja oscura con curva de otra marca (Codiar), no Haleon"
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja oscura con curva blanca de la misma línea no Haleon de sus vecinas"
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "FLUIMUCIL"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja turquesa de Fluimucil, otra marca"
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Dolivium",
+      "FORTE"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolivium Forte, confusor de Dolex Forte: se lee la marca Dolivium"
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul y verde de otra marca, igual a la vecina (Nebu…), tapada en parte por un trapo rojo"
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul y verde de otra marca, tapada en parte por un trapo rojo"
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate",
+      "Total"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Crema dental Colgate Total, competencia"
+    },
+    {
+     "recorte": "r18.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Frasco blanco con franja verde (parece enjuague) y sin marca legible. No corresponde a ningún producto de la lista"
+    }
+   ],
+   "faltantes": [],
+   "mal_cortadas": [],
+   "no_haleon": [
+    {
+     "caja": 4,
+     "codigo": "NH",
+     "razon": "Frasco de suspensión genérica AG con etiqueta azul y blanca"
+    },
+    {
+     "caja": 22,
+     "codigo": "NH",
+     "razon": "Cajita azul de los genéricos AG"
+    },
+    {
+     "caja": 27,
+     "codigo": "NH",
+     "razon": "Caja oscura con curva verde de otra marca"
+    },
+    {
+     "caja": 28,
+     "codigo": "NH",
+     "razon": "Caja oscura con curva verde de otra marca"
+    },
+    {
+     "caja": 34,
+     "codigo": "NH",
+     "razon": "Caja oscura con curva blanca de otra marca"
+    },
+    {
+     "caja": 51,
+     "codigo": "NH",
+     "razon": "Colgate Sensitive Branqueador: competencia de Sensodyne"
+    },
+    {
+     "caja": 77,
+     "codigo": "UNK",
+     "razon": "Frasco blanco con franja verde y sin marca legible, en la repisa de enjuagues de otras marcas"
+    }
+   ]
+  },
+  "ttft_ms": 2133,
+  "type": "result",
+  "duration_ms": 301676,
+  "uuid": "82924884-baf4-4f48-b3c3-f85796e72ef2",
+  "ttft_stream_ms": 1739,
+  "time_to_request_ms": 132,
+  "first_content_frame_ms": 1739,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.866Z"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "foto": "20261030_104421",
+ "ventana": [
+  0,
+  1403,
+  1927,
+  2749
+ ],
+ "imagenes": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg"
+ ],
+ "recortes": [
+  {
+   "recorte": "r01.jpg",
+   "n": 52,
+   "cadena": "GR",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r02.jpg",
+   "n": 56,
+   "cadena": "MX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r03.jpg",
+   "n": 58,
+   "cadena": "BB",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r04.jpg",
+   "n": 82,
+   "cadena": "SC",
+   "motivo": "rechazo cercano"
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "foto": "20261026_122508",
+ "ventana": [
+  123,
+  0,
+  3423,
+  2855
+ ],
+ "imagenes": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg",
+  "region_j.jpg",
+  "region_k.jpg",
+  "region_l.jpg"
+ ],
+ "recortes": [
+  {
+   "recorte": "r01.jpg",
+   "n": 2,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r02.jpg",
+   "n": 11,
+   "cadena": "N2C",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r03.jpg",
+   "n": 36,
+   "cadena": "UL",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r04.jpg",
+   "n": 38,
+   "cadena": "MX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r05.jpg",
+   "n": 40,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r06.jpg",
+   "n": 48,
+   "cadena": "RA",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r07.jpg",
+   "n": 56,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r08.jpg",
+   "n": 57,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r09.jpg",
+   "n": 58,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  }
+ ]
+}

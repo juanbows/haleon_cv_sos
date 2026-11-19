@@ -1,0 +1,169 @@
+{
+ "foto": "20261026_122508",
+ "codigo": "F07",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 54.1,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.43751539999999994,
+ "turnos": 24,
+ "recortes": 9,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg",
+  "region_j.jpg",
+  "region_k.jpg",
+  "region_l.jpg"
+ ],
+ "ventana": [
+  123,
+  0,
+  3423,
+  2855
+ ],
+ "cajas": {
+  "2": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja turquesa de Viscon, vista de lado con código de barras; no es Haleon",
+   "confianza": "alta",
+   "texto_leido": [
+    "VISCON"
+   ]
+  },
+  "11": {
+   "productos": [
+    "N2C"
+   ],
+   "codigo": "N2C",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Niños 2+ con el texto de lado: es una caja horizontal puesta de pie. Tiene franja magenta y círculos rosados, distinta de las cajas de jarabe vecinas; parece la de masticables",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "Niños",
+    "2+",
+    "Para niños de",
+    "Alivio efectivo de FIEBRE Y DOLOR",
+    "acetaminofén",
+    "20"
+   ]
+  },
+  "36": {
+   "productos": [
+    "UL"
+   ],
+   "codigo": "UL",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja naranja de Advil Ultra puesta encima de otra caja de Advil Ultra (la caja 35)",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ULTRA",
+    "72",
+    "Cápsulas líquidas"
+   ]
+  },
+  "38": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja de Advil Max en la primera fila, sin la palabra GRIPA",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "Dolor Severo y Alivio",
+    "Hasta por 8 Horas",
+    "Potente acción analgésica en 1 cápsula"
+   ]
+  },
+  "40": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro de Advil Gripa Max en la primera fila",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX",
+    "HALEON"
+   ]
+  },
+  "48": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Xialox es de otra marca",
+   "confianza": "alta",
+   "texto_leido": [
+    "Xialox",
+    "DEXIBUPROFENO 400 mg",
+    "Vía Oral",
+    "10 Tabletas Recubiertas"
+   ]
+  },
+  "56": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca genérica con el logo Q de Tecnoquímicas y una palabra que termina en '...feno' (probablemente ibuprofeno); no es Haleon",
+   "confianza": "media",
+   "texto_leido": [
+    "Q",
+    "...feno"
+   ]
+  },
+  "57": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde y blanca vista desde un costado (solo código de barras), encima de otra igual, junto a cajas de X-Ray Dol. Seguramente es de otra marca, pero no se lee la marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "58": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja verde y blanca vista desde un costado, junto a cajas de X-Ray Dol; no se lee la marca",
+   "confianza": "baja",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [],
+ "avisos": []
+}

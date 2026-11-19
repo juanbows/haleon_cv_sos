@@ -1,0 +1,146 @@
+{
+ "foto": "20261110_142117",
+ "ventana": [
+  83,
+  285,
+  2806,
+  3411
+ ],
+ "imagenes": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg",
+  "region_j.jpg",
+  "region_k.jpg",
+  "region_l.jpg"
+ ],
+ "recortes": [
+  {
+   "recorte": "r01.jpg",
+   "n": 38,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r02.jpg",
+   "n": 47,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r03.jpg",
+   "n": 48,
+   "cadena": "MX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r04.jpg",
+   "n": 49,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r05.jpg",
+   "n": 50,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r06.jpg",
+   "n": 51,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r07.jpg",
+   "n": 52,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r08.jpg",
+   "n": 53,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r09.jpg",
+   "n": 56,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r10.jpg",
+   "n": 57,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r11.jpg",
+   "n": 59,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r12.jpg",
+   "n": 60,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r13.jpg",
+   "n": 77,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r14.jpg",
+   "n": 82,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r15.jpg",
+   "n": 87,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r16.jpg",
+   "n": 88,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r17.jpg",
+   "n": 89,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r18.jpg",
+   "n": 104,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r19.jpg",
+   "n": 105,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r20.jpg",
+   "n": 106,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  }
+ ]
+}

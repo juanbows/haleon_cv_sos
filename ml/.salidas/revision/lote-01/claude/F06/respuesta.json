@@ -1,0 +1,806 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 118.3,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 117177,
+  "stop_reason": "tool_use",
+  "session_id": "982e6b8d-2975-4bbe-8fc4-389e1d4df8e2",
+  "total_cost_usd": 0.5539854,
+  "usage": {
+   "input_tokens": 20,
+   "cache_creation_input_tokens": 30882,
+   "cache_read_input_tokens": 221147,
+   "output_tokens": 13131,
+   "output_tokens_details": {
+    "thinking_tokens": 4276
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 30882,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 9621,
+     "cache_read_input_tokens": 30882,
+     "cache_creation_input_tokens": 2797,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2797
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 20,
+    "outputTokens": 13131,
+    "cacheReadInputTokens": 221147,
+    "cacheCreationInputTokens": 30882,
+    "webSearchRequests": 0,
+    "costUSD": 0.5539854,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 4276,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 30882,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 48,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":true,\"codigo\":\"FO\",\"texto_leido\":[\"dolex\",\"Forte\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja roja de Dolex Forte puesta encima de la caja de Tarrito Rojo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja verde de Dolex Bebés 1-24 con mamá y bebé\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Bebés 1-24 en la primera fila\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Bebés 1-24\",\"productos_en_rectangulo\":1},{\"recorte\":\"r05.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Bebés 1-24\",\"productos_en_rectangulo\":1},{\"recorte\":\"r06.jpg\",\"es_haleon\":true,\"codigo\":\"N2\",\"texto_leido\":[\"dolex\",\"Niños\",\"2+\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Dolex Niños 2+ con franja inferior roja (jarabe), igual a las vecinas\",\"productos_en_rectangulo\":1},{\"recorte\":\"r07.jpg\",\"es_haleon\":true,\"codigo\":\"RA\",\"texto_leido\":[\"dolex\",\"Rápida acción\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja grande verde de Dolex Rápida Acción\",\"productos_en_rectangulo\":1},{\"recorte\":\"r08.jpg\",\"es_haleon\":true,\"codigo\":\"AV\",\"texto_leido\":[\"dolex\",\"Avanzado\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja verde pequeña con banda azul 'Avanzado', sin 'Rápida acción'\",\"productos_en_rectangulo\":1},{\"recorte\":\"r09.jpg\",\"es_haleon\":true,\"codigo\":\"UL\",\"texto_leido\":[\"Advil\",\"ULTRA\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Ultra naranja encima de otra caja de Advil Ultra\",\"productos_en_rectangulo\":1},{\"recorte\":\"r10.jpg\",\"es_haleon\":true,\"codigo\":\"UL\",\"texto_leido\":[\"Advil\",\"ULTRA\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Ultra encima de otra Advil Ultra\",\"productos_en_rectangulo\":1},{\"recorte\":\"r11.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\",\"ESPALDA Y CUELLO\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja morada Advil Espalda y Cuello en la fila de abajo, sobre el riel\",\"productos_en_rectangulo\":1},{\"recorte\":\"r12.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\",\"ESPALDA Y CUELLO\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Espalda y Cuello encima de otra caja igual\",\"productos_en_rectangulo\":1},{\"recorte\":\"r13.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\",\"ESPALDA Y CUELLO\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Espalda y Cuello en la fila de abajo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r14.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\",\"ESPALDA Y CUELLO\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Espalda y Cuello apilada sobre otra\",\"productos_en_rectangulo\":1},{\"recorte\":\"r15.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\",\"ESPALDA Y CUELLO\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Espalda y Cuello fila de abajo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r16.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja roja Advil Max sin 'Gripa', fila de abajo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r17.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\",\"72\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Max roja encima de otra Advil Max\",\"productos_en_rectangulo\":1},{\"recorte\":\"r18.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Max fila de abajo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r19.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Max apilada\",\"productos_en_rectangulo\":1},{\"recorte\":\"r20.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Max fila de abajo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r21.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Max apilada sobre otra\",\"productos_en_rectangulo\":1},{\"recorte\":\"r22.jpg\",\"es_haleon\":true,\"codigo\":\"FE\",\"texto_leido\":[\"Advil\",\"FEM\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja rosada Advil Fem\",\"productos_en_rectangulo\":1},{\"recorte\":\"r23.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Healthy America\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de vitaminas Healthy America, no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r24.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja azul oscuro Advil Gripa Max encima de otra\",\"productos_en_rectangulo\":1},{\"recorte\":\"r25.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa Max fila de abajo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r26.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa Max apilada\",\"productos_en_rectangulo\":1},{\"recorte\":\"r27.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa Max fila de abajo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r28.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja blanca y gris con burbuja azul clara, sin MAX; encima de otra Advil Gripa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r29.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa fila de abajo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r30.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa apoyada en la repisa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r31.jpg\",\"es_haleon\":true,\"codigo\":\"GM\",\"texto_leido\":[\"dolex\",\"GRIPA\",\"MULTI SÍNTOMAS\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja grande azul Dolex Gripa Multi Síntomas\",\"productos_en_rectangulo\":1},{\"recorte\":\"r32.jpg\",\"es_haleon\":true,\"codigo\":\"DG\",\"texto_leido\":[\"dolex\",\"GRIPA\",\"MULTI SÍNTOMAS\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Misma caja de Dolex Gripa en tamaño pequeño, acostada\",\"productos_en_rectangulo\":1},{\"recorte\":\"r33.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"CoQ-10\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Lateral de una caja de CoQ-10 (Healthy America) encima de otras cajas; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r34.jpg\",\"es_haleon\":true,\"codigo\":\"SC\",\"texto_leido\":[\"Scott\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Frasco ámbar de Scott emulsión con etiqueta morada\",\"productos_en_rectangulo\":1},{\"recorte\":\"r35.jpg\",\"es_haleon\":true,\"codigo\":\"CE\",\"texto_leido\":[\"Centrum\",\"ADVANCE\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Frasco/caja Centrum Advance\",\"productos_en_rectangulo\":1},{\"recorte\":\"r36.jpg\",\"es_haleon\":true,\"codigo\":\"CE\",\"texto_leido\":[\"Centrum\",\"MEN\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Centrum Men\",\"productos_en_rectangulo\":1},{\"recorte\":\"r37.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca con logo de Healthy America, otra marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r38.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de vitaminas Healthy America\",\"productos_en_rectangulo\":1},{\"recorte\":\"r39.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca y morada de otra marca de suplementos\",\"productos_en_rectangulo\":1},{\"recorte\":\"r40.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco oscuro de suplemento con tapa blanca, no Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r41.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de suplemento igual al vecino, no Haleon\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":392,\"y1\":2196,\"x2\":505,\"y2\":2282,\"codigo\":\"AT\",\"posicion\":\"apilada\",\"confianza\":\"alta\",\"razon\":\"Caja AdviTabs Garganta a la derecha del cubo 90, encima de otra caja, sin caja verde\"},{\"x1\":392,\"y1\":2282,\"x2\":505,\"y2\":2340,\"codigo\":\"AT\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Caja AdviTabs en la fila de abajo, apoyada en la repisa, sin caja\"},{\"x1\":507,\"y1\":2118,\"x2\":626,\"y2\":2196,\"codigo\":\"AT\",\"posicion\":\"apilada\",\"confianza\":\"alta\",\"razon\":\"Caja AdviTabs arriba de la pila derecha, solo caja gris\"},{\"x1\":507,\"y1\":2198,\"x2\":626,\"y2\":2280,\"codigo\":\"AT\",\"posicion\":\"apilada\",\"confianza\":\"alta\",\"razon\":\"Caja AdviTabs en el medio de la pila derecha, sin caja\"},{\"x1\":507,\"y1\":2280,\"x2\":626,\"y2\":2337,\"codigo\":\"AT\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Caja AdviTabs abajo de la pila derecha, apoyada en la repisa\"},{\"x1\":1291,\"y1\":2502,\"x2\":1356,\"y2\":2613,\"codigo\":\"CE\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Centrum Women 50+ entre 129 y 132, sin caja\"},{\"x1\":1359,\"y1\":2502,\"x2\":1425,\"y2\":2613,\"codigo\":\"CE\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Segundo Centrum Women 50+ sin caja, junto a 132\"},{\"x1\":345,\"y1\":2610,\"x2\":460,\"y2\":2655,\"codigo\":\"CE\",\"posicion\":\"frente\",\"confianza\":\"baja\",\"razon\":\"Caja con 'Centrum' cortada por el borde inferior, en la repisa de abajo del riel\"}],\"mal_cortadas\":[{\"caja\":123,\"productos\":2,\"codigos\":[\"CE\",\"CE\"],\"razon\":\"Caja muy alta: parecen dos cajas de Centrum Women, una encima de la otra (hay una franja magenta en el medio)\"}],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": true,
+     "codigo": "FO",
+     "texto_leido": [
+      "dolex",
+      "Forte"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja roja de Dolex Forte puesta encima de la caja de Tarrito Rojo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja verde de Dolex Bebés 1-24 con mamá y bebé",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Bebés 1-24 en la primera fila",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Bebés 1-24",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Bebés 1-24",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": true,
+     "codigo": "N2",
+     "texto_leido": [
+      "dolex",
+      "Niños",
+      "2+"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Dolex Niños 2+ con franja inferior roja (jarabe), igual a las vecinas",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": true,
+     "codigo": "RA",
+     "texto_leido": [
+      "dolex",
+      "Rápida acción"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja grande verde de Dolex Rápida Acción",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": true,
+     "codigo": "AV",
+     "texto_leido": [
+      "dolex",
+      "Avanzado"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja verde pequeña con banda azul 'Avanzado', sin 'Rápida acción'",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": true,
+     "codigo": "UL",
+     "texto_leido": [
+      "Advil",
+      "ULTRA"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Ultra naranja encima de otra caja de Advil Ultra",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": true,
+     "codigo": "UL",
+     "texto_leido": [
+      "Advil",
+      "ULTRA"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Ultra encima de otra Advil Ultra",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil",
+      "ESPALDA Y CUELLO"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja morada Advil Espalda y Cuello en la fila de abajo, sobre el riel",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil",
+      "ESPALDA Y CUELLO"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Espalda y Cuello encima de otra caja igual",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil",
+      "ESPALDA Y CUELLO"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Espalda y Cuello en la fila de abajo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil",
+      "ESPALDA Y CUELLO"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Espalda y Cuello apilada sobre otra",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil",
+      "ESPALDA Y CUELLO"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Espalda y Cuello fila de abajo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja roja Advil Max sin 'Gripa', fila de abajo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX",
+      "72"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Max roja encima de otra Advil Max",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r18.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Max fila de abajo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r19.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Max apilada",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r20.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Max fila de abajo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r21.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Max apilada sobre otra",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r22.jpg",
+     "es_haleon": true,
+     "codigo": "FE",
+     "texto_leido": [
+      "Advil",
+      "FEM"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja rosada Advil Fem",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r23.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Healthy America"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de vitaminas Healthy America, no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r24.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja azul oscuro Advil Gripa Max encima de otra",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r25.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa Max fila de abajo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r26.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa Max apilada",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r27.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa Max fila de abajo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r28.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja blanca y gris con burbuja azul clara, sin MAX; encima de otra Advil Gripa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r29.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa fila de abajo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r30.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa apoyada en la repisa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r31.jpg",
+     "es_haleon": true,
+     "codigo": "GM",
+     "texto_leido": [
+      "dolex",
+      "GRIPA",
+      "MULTI SÍNTOMAS"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja grande azul Dolex Gripa Multi Síntomas",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r32.jpg",
+     "es_haleon": true,
+     "codigo": "DG",
+     "texto_leido": [
+      "dolex",
+      "GRIPA",
+      "MULTI SÍNTOMAS"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Misma caja de Dolex Gripa en tamaño pequeño, acostada",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r33.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "CoQ-10"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Lateral de una caja de CoQ-10 (Healthy America) encima de otras cajas; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r34.jpg",
+     "es_haleon": true,
+     "codigo": "SC",
+     "texto_leido": [
+      "Scott"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Frasco ámbar de Scott emulsión con etiqueta morada",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r35.jpg",
+     "es_haleon": true,
+     "codigo": "CE",
+     "texto_leido": [
+      "Centrum",
+      "ADVANCE"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Frasco/caja Centrum Advance",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r36.jpg",
+     "es_haleon": true,
+     "codigo": "CE",
+     "texto_leido": [
+      "Centrum",
+      "MEN"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Centrum Men",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r37.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca con logo de Healthy America, otra marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r38.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de vitaminas Healthy America",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r39.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca y morada de otra marca de suplementos",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r40.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco oscuro de suplemento con tapa blanca, no Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r41.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de suplemento igual al vecino, no Haleon",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 392,
+     "y1": 2196,
+     "x2": 505,
+     "y2": 2282,
+     "codigo": "AT",
+     "posicion": "apilada",
+     "confianza": "alta",
+     "razon": "Caja AdviTabs Garganta a la derecha del cubo 90, encima de otra caja, sin caja verde"
+    },
+    {
+     "x1": 392,
+     "y1": 2282,
+     "x2": 505,
+     "y2": 2340,
+     "codigo": "AT",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Caja AdviTabs en la fila de abajo, apoyada en la repisa, sin caja"
+    },
+    {
+     "x1": 507,
+     "y1": 2118,
+     "x2": 626,
+     "y2": 2196,
+     "codigo": "AT",
+     "posicion": "apilada",
+     "confianza": "alta",
+     "razon": "Caja AdviTabs arriba de la pila derecha, solo caja gris"
+    },
+    {
+     "x1": 507,
+     "y1": 2198,
+     "x2": 626,
+     "y2": 2280,
+     "codigo": "AT",
+     "posicion": "apilada",
+     "confianza": "alta",
+     "razon": "Caja AdviTabs en el medio de la pila derecha, sin caja"
+    },
+    {
+     "x1": 507,
+     "y1": 2280,
+     "x2": 626,
+     "y2": 2337,
+     "codigo": "AT",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Caja AdviTabs abajo de la pila derecha, apoyada en la repisa"
+    },
+    {
+     "x1": 1291,
+     "y1": 2502,
+     "x2": 1356,
+     "y2": 2613,
+     "codigo": "CE",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Centrum Women 50+ entre 129 y 132, sin caja"
+    },
+    {
+     "x1": 1359,
+     "y1": 2502,
+     "x2": 1425,
+     "y2": 2613,
+     "codigo": "CE",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Segundo Centrum Women 50+ sin caja, junto a 132"
+    },
+    {
+     "x1": 345,
+     "y1": 2610,
+     "x2": 460,
+     "y2": 2655,
+     "codigo": "CE",
+     "posicion": "frente",
+     "confianza": "baja",
+     "razon": "Caja con 'Centrum' cortada por el borde inferior, en la repisa de abajo del riel"
+    }
+   ],
+   "mal_cortadas": [
+    {
+     "caja": 123,
+     "productos": 2,
+     "codigos": [
+      "CE",
+      "CE"
+     ],
+     "razon": "Caja muy alta: parecen dos cajas de Centrum Women, una encima de la otra (hay una franja magenta en el medio)"
+    }
+   ],
+   "no_haleon": []
+  },
+  "ttft_ms": 3793,
+  "type": "result",
+  "duration_ms": 117453,
+  "uuid": "d23c026e-2944-4b6d-a779-12782f66b74e",
+  "ttft_stream_ms": 3401,
+  "time_to_request_ms": 182,
+  "first_content_frame_ms": 3402,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

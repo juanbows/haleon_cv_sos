@@ -1,0 +1,180 @@
+{
+ "foto": "20261103_090757",
+ "codigo": "F22",
+ "propuestas": "propuestas-curada",
+ "version": 3,
+ "duracion_s": 53.6,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.34819999999999995,
+ "turnos": 19,
+ "recortes": 10,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg"
+ ],
+ "ventana": [
+  30,
+  1464,
+  1715,
+  4080
+ ],
+ "cajas": {
+  "25": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y gris de Advil Gripa con burbuja azul clara, sin MAX",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "67": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja Advil Max diseño nuevo, sin GRIPA",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "Rápido y efectivo contra el dolor fuerte"
+   ]
+  },
+  "68": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Encierra solo la franja superior de una caja Advil Children que ya tiene caja verde 69",
+   "confianza": "alta",
+   "texto_leido": [
+    "Suspensión",
+    "Advil"
+   ]
+  },
+  "70": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Encierra solo la franja superior de una caja Advil Children que ya tiene caja verde 71",
+   "confianza": "alta",
+   "texto_leido": [
+    "Suspensión",
+    "Advil"
+   ]
+  },
+  "106": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja Cronofen, otra marca",
+   "confianza": "media",
+   "texto_leido": [
+    "Cronofen"
+   ]
+  },
+  "111": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja Cronofen L detrás de las Cronofen del frente",
+   "confianza": "media",
+   "texto_leido": [
+    "Cronofen L"
+   ]
+  },
+  "133": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja Forz (Omnilife) apilada, no es Haleon",
+   "confianza": "media",
+   "texto_leido": [
+    "FO"
+   ]
+  },
+  "142": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco plástico blanco con tapa azul (alcohol/solución), no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "143": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco plástico blanco con tapa azul, no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "144": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco plástico blanco con tapa roja, no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    1225,
+    1620,
+    1295,
+    1890
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Frasco ámbar con la forma de Scott detrás de las Scott 27 y de Advil Gripa; no se ve la etiqueta"
+  },
+  {
+   "caja": [
+    1250,
+    1990,
+    1315,
+    2300
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Frasco ámbar con la forma de Scott detrás de la Scott 75; no se ve la etiqueta"
+  }
+ ],
+ "avisos": []
+}

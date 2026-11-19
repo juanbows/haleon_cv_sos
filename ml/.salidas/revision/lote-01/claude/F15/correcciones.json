@@ -1,0 +1,36 @@
+{
+ "foto": "20261028_091723",
+ "codigo": "F15",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 15.2,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.16096939999999998,
+ "turnos": 5,
+ "recortes": 1,
+ "imagenes_region": [
+  "region.jpg"
+ ],
+ "ventana": [
+  1324,
+  2474,
+  2083,
+  2944
+ ],
+ "cajas": {
+  "84": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Recorte muy pequeño y borroso: el rectángulo encierra una franja vertical gris clara, al parecer el borde de una caja; no se lee marca ni texto",
+   "confianza": "baja",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [],
+ "avisos": []
+}

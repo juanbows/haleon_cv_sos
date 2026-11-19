@@ -25,5 +25,10 @@ Se versionan desde el 2026-10-26 por pedido del usuario (el repositorio es priva
 | `revision/<lote>/ocr.json` | Rieles leídos por OCR en cada foto del lote | `ml/revision/rieles_lote.py` |
 | `revision/<lote>/propuestas/` | Cadena sin entrenar por foto: cajas, estado, producto propuesto, embeddings (`<foto>_emb.npy`) y galería usada | `ml/revision/cadena_lote.py` |
 | `revision/<lote>/propuestas-banco/`, `propuestas-curada/` | Corridas de comparación de la tanda 2 con las mismas cajas: solo galería del banco y galería ampliada y curada (PRUEBAS_MODELO §11.5) | `cadena_lote.py --reusar-cajas --destino …` |
+| `revision/<lote>/fichas/` | Ficha de una foto de la campaña (`<código>_ficha.jpg`) y sus errores frente a las etiquetas (`<código>_errores.jpg`); con `_claude`, tras la revisión de Claude Code | `ml/revision/ficha_lote.py` |
+| `revision/<lote>/claude/<código>/` | Revisión con Claude Code en consola: recortes y región enviados, instrucciones, esquema, índice, respuesta completa y `correcciones.json` | `ml/revision/revision_claude_lote.py` |
+| `revision/<lote>/claude/resumen-<tanda>.md`, `.json`, `corrida-<tanda>.log` | Medida de la revisión de Claude en la tanda y registro de la corrida | `ml/revision/medir_claude.py` |
+| `revision/<lote>/claude-v2/` | Copia de las revisiones de Claude Code antes de la versión 3 (tanda 2: F20 y F31 en la versión 1, las comprimidas en la 2), con su resumen y sus hojas de validación | copia a mano (2026-11-19) |
+| `revision/<lote>/claude/validacion-<tanda>/` | Hojas numeradas con la muestra de cambios de Claude para la validación humana, e `items.json` | `ml/revision/validacion_claude.py` |
 | `revision/<lote>/tanda-N/` | Hojas de revisión para el chat (identidad, cercanas, muestra de rechazos, mapas numerados) y las notas de la revisión | `ml/revision/paquetes.py` |
 | `revision/<lote>/lupa/` | Vistas a resolución completa de las dudas | `ml/revision/lupa.py` |

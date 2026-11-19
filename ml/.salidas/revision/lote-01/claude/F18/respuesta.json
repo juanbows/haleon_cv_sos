@@ -1,0 +1,223 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 52.7,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 51806,
+  "stop_reason": "tool_use",
+  "session_id": "b2061601-1462-4777-a2df-888e64607e37",
+  "total_cost_usd": 0.292678,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 23283,
+   "cache_read_input_tokens": 37850,
+   "output_tokens": 4941,
+   "output_tokens_details": {
+    "thinking_tokens": 3004
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 23283,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 4004,
+     "cache_read_input_tokens": 18240,
+     "cache_creation_input_tokens": 7840,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 7840
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 6,
+    "outputTokens": 4941,
+    "cacheReadInputTokens": 37850,
+    "cacheCreationInputTokens": 23283,
+    "webSearchRequests": 0,
+    "costUSD": 0.292678,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 3004,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 23283,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\",\"Multisíntomas\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja gris de Advil Gripa sin MAX, apoyada en la repisa, con otra Advil Gripa encima\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\",\"Multisíntomas\",\"Efectiva combinación para el alivio de\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa (gris, burbuja azul clara, sin MAX) puesta encima de otra Advil Gripa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja azul oscuro Advil Gripa Max apoyada en la repisa, con dos Gripa Max encima\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\",\"Dolor Severo y Alivio Hasta por 8 Horas\",\"Potente acción analgésica en 1 cápsula\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja roja Advil Max sin GRIPA, en la repisa, con otra Advil Max encima\",\"productos_en_rectangulo\":1},{\"recorte\":\"r05.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Solo se ve el costado blanco de una caja con código de barras y texto ilegible; no se reconoce la marca (al lado hay un producto de otra marca)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r06.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Costado blanco de una caja con código de barras; texto ilegible, no se puede saber la marca\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":100,\"y1\":2843,\"x2\":328,\"y2\":2988,\"codigo\":\"UL\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Caja naranja Advil Ultra en la repisa inferior a la izquierda de la caja 68, sin caja verde\"}],\"mal_cortadas\":[{\"caja\":47,\"productos\":0,\"codigos\":[\"RA\"],\"razon\":\"Encierra solo la mitad inferior ('Rápida acción') de la misma caja de Dolex Rápida Acción que ya tiene la caja 48\"}],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA",
+      "Multisíntomas"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja gris de Advil Gripa sin MAX, apoyada en la repisa, con otra Advil Gripa encima",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA",
+      "Multisíntomas",
+      "Efectiva combinación para el alivio de"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa (gris, burbuja azul clara, sin MAX) puesta encima de otra Advil Gripa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja azul oscuro Advil Gripa Max apoyada en la repisa, con dos Gripa Max encima",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX",
+      "Dolor Severo y Alivio Hasta por 8 Horas",
+      "Potente acción analgésica en 1 cápsula"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja roja Advil Max sin GRIPA, en la repisa, con otra Advil Max encima",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Solo se ve el costado blanco de una caja con código de barras y texto ilegible; no se reconoce la marca (al lado hay un producto de otra marca)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Costado blanco de una caja con código de barras; texto ilegible, no se puede saber la marca",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 100,
+     "y1": 2843,
+     "x2": 328,
+     "y2": 2988,
+     "codigo": "UL",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Caja naranja Advil Ultra en la repisa inferior a la izquierda de la caja 68, sin caja verde"
+    }
+   ],
+   "mal_cortadas": [
+    {
+     "caja": 47,
+     "productos": 0,
+     "codigos": [
+      "RA"
+     ],
+     "razon": "Encierra solo la mitad inferior ('Rápida acción') de la misma caja de Dolex Rápida Acción que ya tiene la caja 48"
+    }
+   ],
+   "no_haleon": []
+  },
+  "ttft_ms": 2923,
+  "type": "result",
+  "duration_ms": 51934,
+  "uuid": "f2651a07-a378-4f1b-ac96-421059a1634d",
+  "ttft_stream_ms": 2467,
+  "time_to_request_ms": 104,
+  "first_content_frame_ms": 2467,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

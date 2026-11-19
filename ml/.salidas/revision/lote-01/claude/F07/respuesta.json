@@ -1,0 +1,255 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 54.1,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 53179,
+  "stop_reason": "tool_use",
+  "session_id": "ce798a4b-243f-48ab-9add-fd77f9594803",
+  "total_cost_usd": 0.43751539999999994,
+  "usage": {
+   "input_tokens": 12,
+   "cache_creation_input_tokens": 37968,
+   "cache_read_input_tokens": 131917,
+   "output_tokens": 5367,
+   "output_tokens_details": {
+    "thinking_tokens": 2330
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 37968,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2448,
+     "cache_read_input_tokens": 35526,
+     "cache_creation_input_tokens": 5239,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 5239
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 12,
+    "outputTokens": 5367,
+    "cacheReadInputTokens": 131917,
+    "cacheCreationInputTokens": 37968,
+    "webSearchRequests": 0,
+    "costUSD": 0.43751539999999994,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 2330,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 37968,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 24,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"VISCON\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja turquesa de Viscon, vista de lado con código de barras; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"N2C\",\"texto_leido\":[\"dolex\",\"Niños\",\"2+\",\"Para niños de\",\"Alivio efectivo de FIEBRE Y DOLOR\",\"acetaminofén\",\"20\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":true,\"confianza\":\"media\",\"razon\":\"Dolex Niños 2+ con el texto de lado: es una caja horizontal puesta de pie. Tiene franja magenta y círculos rosados, distinta de las cajas de jarabe vecinas; parece la de masticables\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":true,\"codigo\":\"UL\",\"texto_leido\":[\"Advil\",\"ULTRA\",\"72\",\"Cápsulas líquidas\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja naranja de Advil Ultra puesta encima de otra caja de Advil Ultra (la caja 35)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\",\"Dolor Severo y Alivio\",\"Hasta por 8 Horas\",\"Potente acción analgésica en 1 cápsula\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja roja de Advil Max en la primera fila, sin la palabra GRIPA\",\"productos_en_rectangulo\":1},{\"recorte\":\"r05.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\",\"HALEON\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja azul oscuro de Advil Gripa Max en la primera fila\",\"productos_en_rectangulo\":1},{\"recorte\":\"r06.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Xialox\",\"DEXIBUPROFENO 400 mg\",\"Vía Oral\",\"10 Tabletas Recubiertas\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Xialox es de otra marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Q\",\"...feno\"],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca genérica con el logo Q de Tecnoquímicas y una palabra que termina en '...feno' (probablemente ibuprofeno); no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r08.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja verde y blanca vista desde un costado (solo código de barras), encima de otra igual, junto a cajas de X-Ray Dol. Seguramente es de otra marca, pero no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r09.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja verde y blanca vista desde un costado, junto a cajas de X-Ray Dol; no se lee la marca\",\"productos_en_rectangulo\":1}],\"faltantes\":[],\"mal_cortadas\":[],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "VISCON"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja turquesa de Viscon, vista de lado con código de barras; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "N2C",
+     "texto_leido": [
+      "dolex",
+      "Niños",
+      "2+",
+      "Para niños de",
+      "Alivio efectivo de FIEBRE Y DOLOR",
+      "acetaminofén",
+      "20"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": true,
+     "confianza": "media",
+     "razon": "Dolex Niños 2+ con el texto de lado: es una caja horizontal puesta de pie. Tiene franja magenta y círculos rosados, distinta de las cajas de jarabe vecinas; parece la de masticables",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": true,
+     "codigo": "UL",
+     "texto_leido": [
+      "Advil",
+      "ULTRA",
+      "72",
+      "Cápsulas líquidas"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja naranja de Advil Ultra puesta encima de otra caja de Advil Ultra (la caja 35)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX",
+      "Dolor Severo y Alivio",
+      "Hasta por 8 Horas",
+      "Potente acción analgésica en 1 cápsula"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja roja de Advil Max en la primera fila, sin la palabra GRIPA",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX",
+      "HALEON"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja azul oscuro de Advil Gripa Max en la primera fila",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Xialox",
+      "DEXIBUPROFENO 400 mg",
+      "Vía Oral",
+      "10 Tabletas Recubiertas"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Xialox es de otra marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Q",
+      "...feno"
+     ],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca genérica con el logo Q de Tecnoquímicas y una palabra que termina en '...feno' (probablemente ibuprofeno); no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja verde y blanca vista desde un costado (solo código de barras), encima de otra igual, junto a cajas de X-Ray Dol. Seguramente es de otra marca, pero no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja verde y blanca vista desde un costado, junto a cajas de X-Ray Dol; no se lee la marca",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [],
+   "mal_cortadas": [],
+   "no_haleon": []
+  },
+  "ttft_ms": 3464,
+  "type": "result",
+  "duration_ms": 53385,
+  "uuid": "3c7325b4-3f16-4ca8-a96a-a23f5d36d1a0",
+  "ttft_stream_ms": 3187,
+  "time_to_request_ms": 98,
+  "first_content_frame_ms": 3187,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

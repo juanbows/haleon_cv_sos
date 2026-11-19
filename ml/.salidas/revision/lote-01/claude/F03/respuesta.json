@@ -1,0 +1,230 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 57.4,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 56553,
+  "stop_reason": "tool_use",
+  "session_id": "932d82ad-3c6c-42b4-8d5e-1808f2337d42",
+  "total_cost_usd": 0.3696328,
+  "usage": {
+   "input_tokens": 12,
+   "cache_creation_input_tokens": 29408,
+   "cache_read_input_tokens": 112204,
+   "output_tokens": 5594,
+   "output_tokens_details": {
+    "thinking_tokens": 3153
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 29408,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3844,
+     "cache_read_input_tokens": 28559,
+     "cache_creation_input_tokens": 3646,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3646
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 12,
+    "outputTokens": 5594,
+    "cacheReadInputTokens": 112204,
+    "cacheCreationInputTokens": 29408,
+    "webSearchRequests": 0,
+    "costUSD": 0.3696328,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 3153,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 29408,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 18,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"CILUS02\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca con un círculo morado y una figura; no es ningún producto de la lista. Está entre Redoxon y Dayamineral.\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Alivia dolor de cabeza y muscular a la regla\",\"40\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja roja de Dolivium Forte (competencia). Encima tiene otras cajas Dolivium Forte.\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja verde de Dolex con 1-24 y franja roja: Dolex Bebés.\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Segunda caja de Dolex Bebés 1-24, al lado de r03.\",\"productos_en_rectangulo\":1},{\"recorte\":\"r05.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul y blanca cortada por el borde de la foto, puesta encima de la caja de r06. No se parece a ningún producto de la lista.\",\"productos_en_rectangulo\":1},{\"recorte\":\"r06.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Flavor, Lactic Acid,\",\"Potassium Sorbate.\",\"Gestion S.A.S.\",\"Colombia\",\"www.raycol.com\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Lateral blanco de una caja con ingredientes y datos de un fabricante o distribuidor que no es Haleon. Está cortada por el borde izquierdo de la foto.\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":915,\"y1\":2280,\"x2\":1085,\"y2\":2560,\"codigo\":\"TD_PG\",\"posicion\":\"fondo\",\"confianza\":\"baja\",\"razon\":\"Tarjeta amarilla de Today colgada detrás de la Punto G (caja 102). Parece el empaque anterior de Punto G (DC-10). Solo se ven sus bordes.\"}],\"mal_cortadas\":[],\"no_haleon\":[{\"caja\":103,\"codigo\":\"X\",\"razon\":\"Tira impresa 'Nueva imagen · Today #1': es material de exhibición, no una tarjeta de producto.\"},{\"caja\":106,\"codigo\":\"X\",\"razon\":\"Tira impresa 'Nueva imagen · Today #1': es material de exhibición, no una tarjeta de producto.\"},{\"caja\":108,\"codigo\":\"X\",\"razon\":\"Tira impresa 'Nueva imagen · Today #1': es material de exhibición, no una tarjeta de producto.\"}]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "CILUS02"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca con un círculo morado y una figura; no es ningún producto de la lista. Está entre Redoxon y Dayamineral.",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Alivia dolor de cabeza y muscular a la regla",
+      "40"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja roja de Dolivium Forte (competencia). Encima tiene otras cajas Dolivium Forte.",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja verde de Dolex con 1-24 y franja roja: Dolex Bebés.",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Segunda caja de Dolex Bebés 1-24, al lado de r03.",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul y blanca cortada por el borde de la foto, puesta encima de la caja de r06. No se parece a ningún producto de la lista.",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Flavor, Lactic Acid,",
+      "Potassium Sorbate.",
+      "Gestion S.A.S.",
+      "Colombia",
+      "www.raycol.com"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Lateral blanco de una caja con ingredientes y datos de un fabricante o distribuidor que no es Haleon. Está cortada por el borde izquierdo de la foto.",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 915,
+     "y1": 2280,
+     "x2": 1085,
+     "y2": 2560,
+     "codigo": "TD_PG",
+     "posicion": "fondo",
+     "confianza": "baja",
+     "razon": "Tarjeta amarilla de Today colgada detrás de la Punto G (caja 102). Parece el empaque anterior de Punto G (DC-10). Solo se ven sus bordes."
+    }
+   ],
+   "mal_cortadas": [],
+   "no_haleon": [
+    {
+     "caja": 103,
+     "codigo": "X",
+     "razon": "Tira impresa 'Nueva imagen · Today #1': es material de exhibición, no una tarjeta de producto."
+    },
+    {
+     "caja": 106,
+     "codigo": "X",
+     "razon": "Tira impresa 'Nueva imagen · Today #1': es material de exhibición, no una tarjeta de producto."
+    },
+    {
+     "caja": 108,
+     "codigo": "X",
+     "razon": "Tira impresa 'Nueva imagen · Today #1': es material de exhibición, no una tarjeta de producto."
+    }
+   ]
+  },
+  "ttft_ms": 2322,
+  "type": "result",
+  "duration_ms": 56755,
+  "uuid": "dcbdd0aa-7b5b-40a9-9c6f-50c29542b87c",
+  "ttft_stream_ms": 1884,
+  "time_to_request_ms": 97,
+  "first_content_frame_ms": 1884,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

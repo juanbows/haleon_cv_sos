@@ -1,0 +1,347 @@
+{
+ "foto": "20261103_081911",
+ "codigo": "F21",
+ "propuestas": "propuestas-curada",
+ "version": 3,
+ "duracion_s": 146.8,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.5621604,
+ "turnos": 36,
+ "recortes": 28,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg"
+ ],
+ "ventana": [
+  148,
+  1670,
+  2013,
+  2681
+ ],
+ "cajas": {
+  "1": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco blanco con etiqueta de bandas amarilla, verde y azul; muy pequeño, no se lee marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "2": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Mismo frasco blanco que r01; sin texto legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "3": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco blanco igual a r01-r02, cortado y borroso",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "5": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco vino tinto con etiqueta blanca; no se lee marca ni se ve el pescador de Scott",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "6": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco oscuro con etiqueta blanca, igual a r04; ilegible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "9": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca con franja turquesa dentro de la vitrina, detrás del vidrio; texto ilegible, no coincide con ningún arte Haleon",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "14": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Franja clara y borrosa sobre la caja de Halls: reflejo o borde, no es una caja",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "18": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco blanco de enjuague con etiqueta amarilla y azul detrás del vidrio, en zona de Colgate/Dolpack; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "19": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco de enjuague Colgate Plax con reflejo",
+   "confianza": "media",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "28": {
+   "productos": [
+    "SD_PC"
+   ],
+   "codigo": "SD_PC",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja Sensodyne de pie con el logo circular de Protección Completa; cortada por el borde izquierdo",
+   "confianza": "media",
+   "texto_leido": [
+    "SENSODYNE",
+    "COMPLETA"
+   ]
+  },
+  "36": {
+   "productos": [
+    "CG_CR"
+   ],
+   "codigo": "CG_CR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Crema Corega sin sabor de pie, igual a las cajas 32-35; parada no es cara válida para Corega",
+   "confianza": "media",
+   "texto_leido": [
+    "Sin Sabor",
+    "REGA"
+   ]
+  },
+  "37": {
+   "productos": [
+    "CG_CR"
+   ],
+   "codigo": "CG_CR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Otra crema Corega de pie, en parte detrás de la caja negra de Colgate",
+   "confianza": "media",
+   "texto_leido": [
+    "REGA"
+   ]
+  },
+  "52": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Extremos de cajas blancas y rojas de crema Colgate; el rectángulo encierra dos cajas, una sobre otra",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "53": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Dos extremos de cajas Colgate apiladas dentro del rectángulo",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "54": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Extremo de una caja de crema Colgate encima de la pila",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "55": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Dos cajas Colgate apiladas (una blanca y una roja) dentro del rectángulo",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "56": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Extremo de una caja Colgate encima de la pila",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "58": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dos extremos rojos de cajas Colgate, uno sobre otro",
+   "confianza": "media",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "61": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Fragmento verde y dorado cortado en el borde inferior, bajo la caja negra de Colgate; no es una caja completa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "70": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Extremo rojo de una caja Colgate",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "76": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja de Colgate Triple Acción acostada en pila",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate",
+    "Triple Acción"
+   ]
+  },
+  "81": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Extremo de una caja Colgate roja y amarilla",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "97": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Extremo de una caja Colgate celeste en pila",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "101": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Extremo de una caja Colgate celeste en pila",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "122": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Extremo de una caja Colgate celeste",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "123": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Extremo de una caja Colgate celeste en pila",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "125": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja grande roja de crema Colgate acostada",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "126": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja grande roja de crema Colgate acostada, debajo de otra",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  }
+ },
+ "nuevas": [],
+ "avisos": []
+}

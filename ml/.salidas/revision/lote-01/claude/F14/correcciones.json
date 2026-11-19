@@ -1,0 +1,332 @@
+{
+ "foto": "20261028_090946",
+ "codigo": "F14",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 65.1,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.3755292,
+ "turnos": 25,
+ "recortes": 18,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg"
+ ],
+ "ventana": [
+  441,
+  1537,
+  2296,
+  3233
+ ],
+ "cajas": {
+  "24": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y gris de Advil Gripa con burbuja azul clara, sin MAX",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "26": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro de Advil Gripa Max puesta encima de otra Gripa Max",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX"
+   ]
+  },
+  "27": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa Max apoyada en la repisa, con otra encima",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX"
+   ]
+  },
+  "33": {
+   "productos": [
+    "CE",
+    "CE"
+   ],
+   "codigo": "CE+CE",
+   "revisar": false,
+   "motivo": "región: mal cortada",
+   "razon": "Encierra dos cajas de Centrum apiladas: Men arriba y Women abajo"
+  },
+  "40": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca borrosa en la góndola vecina; no se lee la marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "42": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca con rojo y verde en la góndola vecina, borrosa; la marca no se lee",
+   "confianza": "baja",
+   "texto_leido": [
+    "Plus"
+   ]
+  },
+  "57": {
+   "productos": [
+    "RA"
+   ],
+   "codigo": "RA",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja verde pequeña de Dolex Rápida Acción",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Rápida acción"
+   ]
+  },
+  "65": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja de Advil Max, sin GRIPA",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX"
+   ]
+  },
+  "67": {
+   "productos": [
+    "N2"
+   ],
+   "codigo": "N2",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde de Dolex Niños 2+ con niños; parece la del jarabe",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "Niños",
+    "2+"
+   ]
+  },
+  "72": {
+   "productos": [
+    "VO"
+   ],
+   "codigo": "VO",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca alargada de Voltaren Emulgel acostada sobre el riel",
+   "confianza": "alta",
+   "texto_leido": [
+    "Voltaren"
+   ]
+  },
+  "78": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja angosta borrosa en la góndola vecina; no se reconoce",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "79": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca con puntos oscuros en la góndola vecina, borrosa; no se ve la marca",
+   "confianza": "baja",
+   "texto_leido": [
+    "COL AD"
+   ]
+  },
+  "80": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca y turquesa borrosa en la góndola vecina",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "81": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja pequeña verde y blanca, muy borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "83": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja pequeña verde y blanca, muy borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "88": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de suero tipo Electrolit, no es Haleon",
+   "confianza": "media",
+   "texto_leido": [
+    "olit"
+   ]
+  },
+  "94": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja verde y blanca vista por detrás (tabla nutricional), junto a Mieltertos; no parece Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "105": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de Electrolit",
+   "confianza": "alta",
+   "texto_leido": [
+    "Electrolit",
+    "olit"
+   ]
+  },
+  "126": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "región: no Haleon",
+   "razon": "Botella de Pedialyte (Abbott), no es Haleon"
+  },
+  "129": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco gotero pequeño blanco y azul de otra marca",
+   "confianza": "media",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    900,
+    1651,
+    1048,
+    1749
+   ],
+   "codigo": "AT",
+   "posicion": "apilada",
+   "confianza": "alta",
+   "razon": "Caja turquesa de AdviTabs encima de las Gripa Max (r02); solo tiene caja gris"
+  },
+  {
+   "caja": [
+    805,
+    2187,
+    917,
+    2260
+   ],
+   "codigo": "RA",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja pequeña de Dolex Rápida Acción acostada de lado junto a r06; solo tiene caja gris"
+  },
+  {
+   "caja": [
+    940,
+    2421,
+    1038,
+    2478
+   ],
+   "codigo": "UL",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja pequeña naranja de Advil Ultra entre la 58 y la 62, sin caja"
+  },
+  {
+   "caja": [
+    1387,
+    2364,
+    1582,
+    2476
+   ],
+   "codigo": "TE",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja verde de Advil Teens junto a r07; solo tiene caja gris"
+  },
+  {
+   "caja": [
+    1737,
+    1700,
+    1772,
+    1960
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Frasco de Scott detrás de la 36 y la 37, sin caja propia"
+  }
+ ],
+ "avisos": []
+}

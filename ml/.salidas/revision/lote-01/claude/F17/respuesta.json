@@ -1,0 +1,444 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 113.0,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 111790,
+  "stop_reason": "tool_use",
+  "session_id": "aa8e9f6a-f226-48a0-8ed5-fd5d8bb3f758",
+  "total_cost_usd": 0.5275756000000001,
+  "usage": {
+   "input_tokens": 14,
+   "cache_creation_input_tokens": 34175,
+   "cache_read_input_tokens": 142898,
+   "output_tokens": 11277,
+   "output_tokens_details": {
+    "thinking_tokens": 6127
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 34175,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 8066,
+     "cache_read_input_tokens": 32867,
+     "cache_creation_input_tokens": 4105,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 4105
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 14,
+    "outputTokens": 11277,
+    "cacheReadInputTokens": 142898,
+    "cacheCreationInputTokens": 34175,
+    "webSearchRequests": 0,
+    "costUSD": 0.5275756000000001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 6127,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 34175,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 29,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":true,\"codigo\":\"RA\",\"texto_leido\":[\"dolex\",\"Rápida acción\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja verde Dolex con título Rápida acción, igual a la caja 5 de al lado\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\",\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja blanca y gris con burbuja azul clara, sin MAX. El rectángulo encierra dos cajas de Advil Gripa, una encima de la otra\",\"productos_en_rectangulo\":2},{\"recorte\":\"r03.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Frasco plástico blanco y azul cortado por el borde superior; la marca no se lee. No se parece a ningún producto de la lista\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[\"...NA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Frasco blanco y azul cortado; la marca no se lee. No se parece a ningún producto Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r05.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco ámbar genérico de tapa blanca con etiqueta blanca y morada; no es Scott ni otro producto de la lista\",\"productos_en_rectangulo\":1},{\"recorte\":\"r06.jpg\",\"es_haleon\":true,\"codigo\":\"SC\",\"texto_leido\":[\"Scott\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Frasco de emulsión Scott con etiqueta amarilla y naranja, junto a las cajas 13 y 15\",\"productos_en_rectangulo\":1},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"FUERZA M\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Botella de Ensure (Abbott) en la repisa Fuerza Muscular\",\"productos_en_rectangulo\":1},{\"recorte\":\"r08.jpg\",\"es_haleon\":true,\"codigo\":\"UL\",\"texto_leido\":[\"Advil\",\"ULTRA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de Advil Ultra; tiene otra caja de Advil encima, fuera del rectángulo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r09.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"ME\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Frasco ámbar de aceite de marca León (IME/ANIME), igual a los de al lado\",\"productos_en_rectangulo\":1},{\"recorte\":\"r10.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja amarilla y verde de producto natural, al lado de Ali-Gar; no se parece a ningún producto de la lista\",\"productos_en_rectangulo\":1},{\"recorte\":\"r11.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Redoxon\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja naranja y azul que parece Redoxon (Bayer), entre Tarrito Rojo y otro frasco\",\"productos_en_rectangulo\":1},{\"recorte\":\"r12.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja oscura con franja naranja y código de barras, a contraluz; no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r13.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul, roja y amarilla a contraluz, sin marca legible; no corresponde a ningún arte Haleon conocido\",\"productos_en_rectangulo\":1},{\"recorte\":\"r14.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"PD\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Reverso de una caja con el logo PD, la misma marca de la Tintura de Árnica de al lado\",\"productos_en_rectangulo\":1},{\"recorte\":\"r15.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja detrás del vidrio, entre Noraver y Strepsils; borrosa y sin marca legible\",\"productos_en_rectangulo\":1},{\"recorte\":\"r16.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\",\"Total\",\"PREVENCIÓN ACTIVA\",\"ORIGINAL MINT\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Crema dental Colgate Total\",\"productos_en_rectangulo\":1},{\"recorte\":\"r17.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\",\"SENSITIVE\",\"PRO ALIVIO\",\"INMEDIATO\",\"ORIGINAL\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Colgate Sensitive Pro-Alivio, confusor de Sensodyne\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":44,\"y1\":61,\"x2\":142,\"y2\":136,\"codigo\":\"DG\",\"posicion\":\"apilada\",\"confianza\":\"media\",\"razon\":\"Caja pequeña de Dolex Gripa Multi Síntomas encima de otra; solo tiene caja gris\"},{\"x1\":49,\"y1\":143,\"x2\":149,\"y2\":222,\"codigo\":\"DG\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Caja pequeña de Dolex Gripa Multi Síntomas; solo tiene caja gris\"},{\"x1\":293,\"y1\":30,\"x2\":378,\"y2\":118,\"codigo\":\"GX\",\"posicion\":\"apilada\",\"confianza\":\"alta\",\"razon\":\"Advil Gripa Max azul oscuro, con 'GRIPA MAX' visible, encima de otra; sin caja\"},{\"x1\":293,\"y1\":118,\"x2\":378,\"y2\":206,\"codigo\":\"GX\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Advil Gripa Max azul oscuro, con 'GRIPA MAX' visible; sin caja\"},{\"x1\":260,\"y1\":529,\"x2\":359,\"y2\":590,\"codigo\":\"UL\",\"posicion\":\"apilada\",\"confianza\":\"baja\",\"razon\":\"Caja de Advil naranja y café encima del Advil Ultra r08; el título casi no se lee\"},{\"x1\":348,\"y1\":597,\"x2\":406,\"y2\":662,\"codigo\":\"EC\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Advil Espalda y Cuello a la derecha de r08, cortado por el lateral del mueble; se lee 'ESPALDA Y CUELLO'\"}],\"mal_cortadas\":[{\"caja\":50,\"productos\":2,\"codigos\":[\"VO\",\"VO\"],\"razon\":\"Se ven dos logos de Voltaren a distinta altura: una caja adelante y otra detrás o encima, dentro del mismo rectángulo\"}],\"no_haleon\":[{\"caja\":51,\"codigo\":\"X\",\"razon\":\"Caja de Dolex Rápida Acción impresa en el aviso 'Prueba dolex 5X' (DC-16)\"},{\"caja\":52,\"codigo\":\"X\",\"razon\":\"Caja de Dolex Forte impresa en el aviso 'Prueba dolex 5X' (DC-16)\"},{\"caja\":57,\"codigo\":\"UNK\",\"razon\":\"Frasco naranja con tapa dorada junto a Tarrito Rojo; no se ve el logo Scott ni ninguna marca legible\"},{\"caja\":109,\"codigo\":\"NH\",\"razon\":\"Colgate Sensitive Blanqueador, no es Sensodyne\"}]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": true,
+     "codigo": "RA",
+     "texto_leido": [
+      "dolex",
+      "Rápida acción"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja verde Dolex con título Rápida acción, igual a la caja 5 de al lado",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA",
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja blanca y gris con burbuja azul clara, sin MAX. El rectángulo encierra dos cajas de Advil Gripa, una encima de la otra",
+     "productos_en_rectangulo": 2
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Frasco plástico blanco y azul cortado por el borde superior; la marca no se lee. No se parece a ningún producto de la lista",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [
+      "...NA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Frasco blanco y azul cortado; la marca no se lee. No se parece a ningún producto Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco ámbar genérico de tapa blanca con etiqueta blanca y morada; no es Scott ni otro producto de la lista",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": true,
+     "codigo": "SC",
+     "texto_leido": [
+      "Scott"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Frasco de emulsión Scott con etiqueta amarilla y naranja, junto a las cajas 13 y 15",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "FUERZA M"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Botella de Ensure (Abbott) en la repisa Fuerza Muscular",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": true,
+     "codigo": "UL",
+     "texto_leido": [
+      "Advil",
+      "ULTRA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de Advil Ultra; tiene otra caja de Advil encima, fuera del rectángulo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "ME"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Frasco ámbar de aceite de marca León (IME/ANIME), igual a los de al lado",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja amarilla y verde de producto natural, al lado de Ali-Gar; no se parece a ningún producto de la lista",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Redoxon"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja naranja y azul que parece Redoxon (Bayer), entre Tarrito Rojo y otro frasco",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja oscura con franja naranja y código de barras, a contraluz; no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul, roja y amarilla a contraluz, sin marca legible; no corresponde a ningún arte Haleon conocido",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "PD"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Reverso de una caja con el logo PD, la misma marca de la Tintura de Árnica de al lado",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja detrás del vidrio, entre Noraver y Strepsils; borrosa y sin marca legible",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate",
+      "Total",
+      "PREVENCIÓN ACTIVA",
+      "ORIGINAL MINT"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Crema dental Colgate Total",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate",
+      "SENSITIVE",
+      "PRO ALIVIO",
+      "INMEDIATO",
+      "ORIGINAL"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Colgate Sensitive Pro-Alivio, confusor de Sensodyne",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 44,
+     "y1": 61,
+     "x2": 142,
+     "y2": 136,
+     "codigo": "DG",
+     "posicion": "apilada",
+     "confianza": "media",
+     "razon": "Caja pequeña de Dolex Gripa Multi Síntomas encima de otra; solo tiene caja gris"
+    },
+    {
+     "x1": 49,
+     "y1": 143,
+     "x2": 149,
+     "y2": 222,
+     "codigo": "DG",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Caja pequeña de Dolex Gripa Multi Síntomas; solo tiene caja gris"
+    },
+    {
+     "x1": 293,
+     "y1": 30,
+     "x2": 378,
+     "y2": 118,
+     "codigo": "GX",
+     "posicion": "apilada",
+     "confianza": "alta",
+     "razon": "Advil Gripa Max azul oscuro, con 'GRIPA MAX' visible, encima de otra; sin caja"
+    },
+    {
+     "x1": 293,
+     "y1": 118,
+     "x2": 378,
+     "y2": 206,
+     "codigo": "GX",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Advil Gripa Max azul oscuro, con 'GRIPA MAX' visible; sin caja"
+    },
+    {
+     "x1": 260,
+     "y1": 529,
+     "x2": 359,
+     "y2": 590,
+     "codigo": "UL",
+     "posicion": "apilada",
+     "confianza": "baja",
+     "razon": "Caja de Advil naranja y café encima del Advil Ultra r08; el título casi no se lee"
+    },
+    {
+     "x1": 348,
+     "y1": 597,
+     "x2": 406,
+     "y2": 662,
+     "codigo": "EC",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Advil Espalda y Cuello a la derecha de r08, cortado por el lateral del mueble; se lee 'ESPALDA Y CUELLO'"
+    }
+   ],
+   "mal_cortadas": [
+    {
+     "caja": 50,
+     "productos": 2,
+     "codigos": [
+      "VO",
+      "VO"
+     ],
+     "razon": "Se ven dos logos de Voltaren a distinta altura: una caja adelante y otra detrás o encima, dentro del mismo rectángulo"
+    }
+   ],
+   "no_haleon": [
+    {
+     "caja": 51,
+     "codigo": "X",
+     "razon": "Caja de Dolex Rápida Acción impresa en el aviso 'Prueba dolex 5X' (DC-16)"
+    },
+    {
+     "caja": 52,
+     "codigo": "X",
+     "razon": "Caja de Dolex Forte impresa en el aviso 'Prueba dolex 5X' (DC-16)"
+    },
+    {
+     "caja": 57,
+     "codigo": "UNK",
+     "razon": "Frasco naranja con tapa dorada junto a Tarrito Rojo; no se ve el logo Scott ni ninguna marca legible"
+    },
+    {
+     "caja": 109,
+     "codigo": "NH",
+     "razon": "Colgate Sensitive Blanqueador, no es Sensodyne"
+    }
+   ]
+  },
+  "ttft_ms": 2363,
+  "type": "result",
+  "duration_ms": 112021,
+  "uuid": "9b7e4a09-f20d-434d-a7a2-ed5337617f80",
+  "ttft_stream_ms": 1946,
+  "time_to_request_ms": 93,
+  "first_content_frame_ms": 1946,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

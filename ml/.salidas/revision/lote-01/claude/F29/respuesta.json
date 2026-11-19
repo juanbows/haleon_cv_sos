@@ -1,0 +1,327 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 49.0,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 48093,
+  "stop_reason": "tool_use",
+  "session_id": "8e9f592b-ee7d-4145-a1cd-11c05dfe5360",
+  "total_cost_usd": 0.27630659999999996,
+  "usage": {
+   "input_tokens": 14,
+   "cache_creation_input_tokens": 18971,
+   "cache_read_input_tokens": 116513,
+   "output_tokens": 5059,
+   "output_tokens_details": {
+    "thinking_tokens": 2130
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 18971,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3466,
+     "cache_read_input_tokens": 21659,
+     "cache_creation_input_tokens": 109,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 109
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 14,
+    "outputTokens": 5059,
+    "cacheReadInputTokens": 116513,
+    "cacheCreationInputTokens": 18971,
+    "webSearchRequests": 0,
+    "costUSD": 0.27630659999999996,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 2130,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 18971,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja blanca y gris con burbuja azul clara, dice GRIPA sin MAX: Advil Gripa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\",\"40\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja azul oscuro Advil Gripa Max apoyada en la repisa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\",\"40\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa Max encima de otra caja de Gripa Max (r02)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":true,\"codigo\":\"AT\",\"texto_leido\":[\"AdviTabs\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja AdviTabs Garganta apoyada en la repisa sobre el riel\",\"productos_en_rectangulo\":1},{\"recorte\":\"r05.jpg\",\"es_haleon\":true,\"codigo\":\"AT\",\"texto_leido\":[\"AdviTabs\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja AdviTabs encima de otra AdviTabs (r04)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r06.jpg\",\"es_haleon\":true,\"codigo\":\"AT\",\"texto_leido\":[\"AdviTabs\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja AdviTabs apoyada en la repisa, sobre el riel ALIVIO AL INSTANTE\",\"productos_en_rectangulo\":1},{\"recorte\":\"r07.jpg\",\"es_haleon\":true,\"codigo\":\"AT\",\"texto_leido\":[\"AdviTabs\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja AdviTabs encima de otra AdviTabs (r06)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r08.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"Bebés\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja verde Dolex con mamá y bebé, 1-24 meses\",\"productos_en_rectangulo\":1},{\"recorte\":\"r09.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\",\"ESPALDA Y CUELLO\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja morada Advil Espalda y Cuello\",\"productos_en_rectangulo\":1},{\"recorte\":\"r10.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\",\"ESPALDA Y CUELLO\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja morada Advil Espalda y Cuello\",\"productos_en_rectangulo\":1},{\"recorte\":\"r11.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\",\"Dolor Severo y Agudo\",\"72\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja roja Advil Max sin GRIPA\",\"productos_en_rectangulo\":1},{\"recorte\":\"r12.jpg\",\"es_haleon\":true,\"codigo\":\"FE\",\"texto_leido\":[\"Advil\",\"FEM\",\"Alivio del Dolor Menstrual\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja rosada Advil Fem\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":655,\"y1\":210,\"x2\":700,\"y2\":400,\"codigo\":\"SC\",\"posicion\":\"fondo\",\"confianza\":\"media\",\"razon\":\"Frasco ámbar de Scott detrás y a la izquierda de la caja 19, sin caja propia\"},{\"x1\":543,\"y1\":252,\"x2\":600,\"y2\":300,\"codigo\":\"CE\",\"posicion\":\"fondo\",\"confianza\":\"media\",\"razon\":\"Caja blanca de Centrum con franja de colores asomando detrás de la caja 16\"},{\"x1\":200,\"y1\":700,\"x2\":330,\"y2\":730,\"codigo\":\"UL\",\"posicion\":\"fondo\",\"confianza\":\"baja\",\"razon\":\"Caja naranja de Advil detrás de la 36; solo se ve la parte de arriba\"}],\"mal_cortadas\":[],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja blanca y gris con burbuja azul clara, dice GRIPA sin MAX: Advil Gripa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX",
+      "40"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja azul oscuro Advil Gripa Max apoyada en la repisa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX",
+      "40"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa Max encima de otra caja de Gripa Max (r02)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": true,
+     "codigo": "AT",
+     "texto_leido": [
+      "AdviTabs"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja AdviTabs Garganta apoyada en la repisa sobre el riel",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": true,
+     "codigo": "AT",
+     "texto_leido": [
+      "AdviTabs"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja AdviTabs encima de otra AdviTabs (r04)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": true,
+     "codigo": "AT",
+     "texto_leido": [
+      "AdviTabs"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja AdviTabs apoyada en la repisa, sobre el riel ALIVIO AL INSTANTE",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": true,
+     "codigo": "AT",
+     "texto_leido": [
+      "AdviTabs"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja AdviTabs encima de otra AdviTabs (r06)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "Bebés",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja verde Dolex con mamá y bebé, 1-24 meses",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil",
+      "ESPALDA Y CUELLO"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja morada Advil Espalda y Cuello",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil",
+      "ESPALDA Y CUELLO"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja morada Advil Espalda y Cuello",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX",
+      "Dolor Severo y Agudo",
+      "72"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja roja Advil Max sin GRIPA",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": true,
+     "codigo": "FE",
+     "texto_leido": [
+      "Advil",
+      "FEM",
+      "Alivio del Dolor Menstrual"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja rosada Advil Fem",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 655,
+     "y1": 210,
+     "x2": 700,
+     "y2": 400,
+     "codigo": "SC",
+     "posicion": "fondo",
+     "confianza": "media",
+     "razon": "Frasco ámbar de Scott detrás y a la izquierda de la caja 19, sin caja propia"
+    },
+    {
+     "x1": 543,
+     "y1": 252,
+     "x2": 600,
+     "y2": 300,
+     "codigo": "CE",
+     "posicion": "fondo",
+     "confianza": "media",
+     "razon": "Caja blanca de Centrum con franja de colores asomando detrás de la caja 16"
+    },
+    {
+     "x1": 200,
+     "y1": 700,
+     "x2": 330,
+     "y2": 730,
+     "codigo": "UL",
+     "posicion": "fondo",
+     "confianza": "baja",
+     "razon": "Caja naranja de Advil detrás de la 36; solo se ve la parte de arriba"
+    }
+   ],
+   "mal_cortadas": [],
+   "no_haleon": []
+  },
+  "ttft_ms": 2333,
+  "type": "result",
+  "duration_ms": 48251,
+  "uuid": "02a2602f-739b-4743-afdb-8ea05dc3c27d",
+  "ttft_stream_ms": 1939,
+  "time_to_request_ms": 96,
+  "first_content_frame_ms": 1939,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

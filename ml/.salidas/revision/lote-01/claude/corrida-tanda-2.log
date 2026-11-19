@@ -1,0 +1,862 @@
+inicio 2026-11-18T22:14:46-05:00
+--- F18 22:14:46
+F18: 6 recortes y 5 imágenes de la región; llamando a claude -p…
+{"foto": "20261030_092129", "codigo": "F18", "propuestas": "propuestas-curada", "duracion_s": 63.0, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.3179082, "turnos": 13, "recortes": 6, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg"], "ventana": [42, 1182, 1698, 3126], "avisos": []}
+correcciones por caja: 7 · cajas nuevas: 5
+  #25: GR (recorte (duda)) · Caja blanca y gris de Advil Gripa con burbuja azul, sin MAX; apoyada en la repisa y con otra Gripa encima (caja 25)
+  #26: GR (recorte (duda)) · Advil Gripa sin MAX, puesta encima de otra caja de Advil Gripa (caja 26)
+  #27: GX (recorte (duda)) · Caja azul oscuro de Advil Gripa Max apoyada en la repisa, con otras Gripa Max encima (caja 27)
+  #47: X (región: mal cortada) · Encierra solo la mitad inferior ('Rápida acción') de la misma caja de Dolex Rápida Acción que ya tiene la caja 48
+  #72: MX (recorte (duda)) · Caja roja de Advil Max sin GRIPA, apoyada en la repisa con otra Max encima (caja 72)
+  #83: UNK (recorte (rechazo cercano)) · Solo se ve el costado de una caja con código de barras y texto ilegible; no se ve la marca
+  #84: UNK (recorte (rechazo cercano)) · Costado blanco de una caja con código de barras; no hay marca legible
+  nueva UL [80, 2825, 310, 2970] (frente, alta) · Caja de Advil Ultra en la repisa inferior, a la izquierda de la caja 68 y debajo de la 66; no tiene caja verde
+  nueva MX [1090, 2680, 1340, 2720] (fondo, media) · Parte de arriba de otra caja roja de Advil Max detrás de la 67; se lee parte de 'Advil'
+  nueva UL [525, 2815, 590, 2970] (fondo, media) · Caja naranja de Advil Ultra detrás de la 68; asoma por la derecha
+  nueva UL [235, 2655, 460, 2680] (fondo, baja) · Borde superior de otra caja naranja de Advil Ultra detrás de la 66
+  nueva FO [850, 2195, 885, 2350] (fondo, media) · Caja roja de Dolex Forte detrás de la 54; asoma por arriba y por la derecha
+--- F19 22:15:55
+F19: 18 recortes y 9 imágenes de la región; llamando a claude -p…
+{"foto": "20261030_092646", "codigo": "F19", "propuestas": "propuestas-curada", "duracion_s": 302.4, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.39676659999999997, "turnos": 29, "recortes": 18, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg", "region_g.jpg", "region_h.jpg"], "ventana": [0, 0, 1716, 3115], "avisos": ["caja 4: el recorte (NH) reemplaza a la región (NH)", "caja 22: el recorte (NH) reemplaza a la región (NH)", "caja 27: el recorte (NH) reemplaza a la región (NH)", "caja 28: el recorte (NH) reemplaza a la región (NH)", "caja 34: el recorte (NH) reemplaza a la región (NH)", "caja 77: el recorte (UNK) reemplaza a la región (UNK)"]}
+correcciones por caja: 19 · cajas nuevas: 0
+  #3: NH (recorte (rechazo cercano)) · Caja azul de Amoxicilina genérica AG, no Haleon
+  #4: NH (recorte (duda)) · Frasco ámbar de suspensión con etiqueta azul y blanca de la línea genérica AG (la caja de al lado es igual). No es Scott: no tiene el pescador ni la etiqueta de color
+  #5: NH (recorte (rechazo cercano)) · Frasco de suspensión genérica con etiqueta azul y blanca, no Haleon
+  #6: NH (recorte (rechazo cercano)) · Frasco de suspensión genérica igual a los vecinos, no Haleon
+  #19: NH (recorte (rechazo cercano)) · Cajita azul de la línea genérica AG (Ibuprofeno o Amoxicilina), borrosa
+  #21: NH (recorte (rechazo cercano)) · Cajita azul borrosa con el mismo diseño de los genéricos AG
+  #22: NH (recorte (duda)) · Cajita azul de los genéricos AG, encima de otra igual
+  #27: NH (recorte (duda)) · Caja azul oscuro con curva verde y blanca de otra marca. No es ningún diseño de Haleon
+  #28: NH (recorte (duda)) · Igual que la caja vecina: caja oscura con curva verde, no Haleon
+  #29: NH (recorte (rechazo cercano)) · Caja de Bronquisol, otra marca
+  #33: NH (recorte (rechazo cercano)) · Caja oscura con curva de otra marca (Codiar), no Haleon
+  #34: NH (recorte (duda)) · Caja oscura con curva blanca de la misma línea no Haleon de sus vecinas
+  #35: NH (recorte (rechazo cercano)) · Caja turquesa de Fluimucil, otra marca
+  #36: NH (recorte (rechazo cercano)) · Dolivium Forte, confusor de Dolex Forte: se lee la marca Dolivium
+  #41: NH (recorte (rechazo cercano)) · Caja azul y verde de otra marca, igual a la vecina (Nebu…), tapada en parte por un trapo rojo
+  #42: NH (recorte (rechazo cercano)) · Caja azul y verde de otra marca, tapada en parte por un trapo rojo
+  #51: NH (región: no Haleon) · Colgate Sensitive Branqueador: competencia de Sensodyne
+  #54: NH (recorte (rechazo cercano)) · Crema dental Colgate Total, competencia
+  #77: UNK (recorte (duda)) · Frasco blanco con franja verde (parece enjuague) y sin marca legible. No corresponde a ningún producto de la lista
+F20: ya revisada, se salta
+--- F21 22:21:00
+F21: 28 recortes y 5 imágenes de la región; llamando a claude -p…
+{"foto": "20261103_081911", "codigo": "F21", "propuestas": "propuestas-curada", "duracion_s": 268.0, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.4952134, "turnos": 35, "recortes": 28, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg"], "ventana": [148, 1670, 2013, 2681], "avisos": ["caja 9: el recorte (UNK) reemplaza a la región (UNK)", "caja 54: el recorte (NH) reemplaza a la región (NH)", "caja 56: el recorte (NH) reemplaza a la región (NH)", "caja 58: el recorte (NH) reemplaza a la región (NH)"]}
+correcciones por caja: 28 · cajas nuevas: 3
+  #1: NH (recorte (rechazo cercano)) · Frasco blanco de tapa blanca con etiqueta de colores, detrás de vidrio; ningún producto de la lista es un frasco así
+  #2: NH (recorte (rechazo cercano)) · Mismo frasco blanco que r01; no es Haleon
+  #3: NH (recorte (rechazo cercano)) · Frasco blanco de la misma fila que r01 y r02, cortado por el borde
+  #5: UNK (recorte (rechazo cercano)) · Frasco oscuro con etiqueta roja, muy pequeño y borroso; no se lee la marca
+  #6: UNK (recorte (rechazo cercano)) · Frasco oscuro con etiqueta blanca y roja, sin marca legible
+  #9: UNK (recorte (duda)) · Cajita blanca con franja turquesa detrás de vidrio (vitrina superior); el texto no se lee
+  #14: X (recorte (rechazo cercano)) · Franja clara horizontal sin forma de caja, con aspecto de reflejo o borde detrás del vidrio
+  #18: NH (recorte (rechazo cercano)) · Frasco de enjuague bucal con etiqueta amarilla y azul detrás del aviso de Dolpack; no es Haleon
+  #19: NH (recorte (rechazo cercano)) · Frasco de enjuague Colgate de color verde azulado
+  #28: SD_PC (recorte (rechazo cercano)) · Caja de Sensodyne Protección Completa de pie (Sensodyne puede ir parado)
+  #36: UNK (recorte (rechazo cercano)) · Franja tapada por el reflejo entre dos Corega Sin Sabor de pie; no se distingue si es otra caja
+  #37: CG_CR (recorte (duda)) · Caja de crema Corega de pie, junto a la crema Colgate negra (Corega parada no vale, DC-14)
+  #52: NH (recorte (rechazo cercano)) · Cajas blancas de crema dental Colgate con logo rojo, del bloque de Colgate
+  #53: NH (recorte (rechazo cercano)) · Caja blanca de Colgate del mismo bloque
+  #54: NH (recorte (duda)) · Caja blanca de Colgate de la fila de arriba
+  #55: NH (recorte (rechazo cercano)) · Cajas de Colgate blancas y rojas
+  #56: NH (recorte (duda)) · Caja blanca de Colgate de la fila de arriba
+  #58: NH (recorte (duda)) · Cajas Colgate rojas y blancas
+  #61: UNK (recorte (rechazo cercano)) · Caja verde muy pequeña y borrosa
+  #70: NH (recorte (rechazo cercano)) · Caja roja de Colgate
+  #76: NH (recorte (rechazo cercano)) · Crema Colgate Triple Acción
+  #81: NH (recorte (rechazo cercano)) · Caja Colgate roja y amarilla
+  #97: NH (recorte (rechazo cercano)) · Caja Colgate celeste
+  #101: NH (recorte (rechazo cercano)) · Caja Colgate celeste
+  #122: NH (recorte (rechazo cercano)) · Caja Colgate azul
+  #123: NH (recorte (rechazo cercano)) · Caja Colgate azul
+  #125: NH (recorte (rechazo cercano)) · Caja de crema Colgate roja, sobre otra igual
+  #126: NH (recorte (rechazo cercano)) · Caja de crema Colgate roja
+  nueva SD_PC [133, 2405, 178, 2600] (frente, alta) · Sensodyne Protección Completa de pie en el borde izquierdo (se lee SENSODYNE vertical y el logo circular), sin caja verde; es el mismo producto de r10
+  nueva CG_CR [928, 2440, 965, 2600] (frente, media) · Crema Corega Sin Sabor de pie, a la derecha de la caja 35, sin caja verde (se ve en r11)
+  nueva CG_CR [970, 2440, 1012, 2600] (frente, media) · Otra crema Corega Sin Sabor de pie, entre la anterior y la caja 37, sin caja verde (se ve en r11 y r12)
+--- F22 22:25:31
+F22: 10 recortes y 7 imágenes de la región; llamando a claude -p…
+{"foto": "20261103_090757", "codigo": "F22", "propuestas": "propuestas-curada", "duracion_s": 66.3, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.3585952, "turnos": 19, "recortes": 10, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg"], "ventana": [30, 1464, 1715, 4080], "avisos": ["caja 70: el recorte (X) reemplaza a la región (X)", "caja 144: el recorte (NH) reemplaza a la región (NH)"]}
+correcciones por caja: 10 · cajas nuevas: 2
+  #25: GR (recorte (duda)) · Caja blanca y gris de Advil Gripa con burbuja azul clara, sin MAX
+  #67: MX (recorte (duda)) · Caja roja de Advil Max, diseño nuevo, sin GRIPA
+  #68: X (recorte (rechazo cercano)) · El rectángulo encierra solo la parte superior (logo Advil) de una caja de Advil Children; 'Children' queda debajo, fuera del rectángulo: es media caja
+  #70: X (recorte (duda)) · Solo la franja superior de una caja de Advil Children (la caja completa sigue debajo): media caja
+  #106: NH (recorte (rechazo cercano)) · Caja de Cronofen, otra marca
+  #111: NH (recorte (rechazo cercano)) · Caja de Cronofen L encima de otras cajas, otra marca
+  #133: NH (recorte (rechazo cercano)) · Caja de Forz (al revés), otra marca
+  #142: NH (recorte (rechazo cercano)) · Frasco plástico blanco con tapa azul (alcohol o similar), no Haleon
+  #143: NH (recorte (rechazo cercano)) · Frasco plástico blanco con tapa azul, no Haleon
+  #144: NH (recorte (duda)) · Frasco plástico blanco con tapa roja, no Haleon
+  nueva SC [1335, 1975, 1400, 2100] (fondo, baja) · Frasco ámbar con tapa oscura como las de Scott, detrás de la caja 75; la etiqueta no se ve
+  nueva SC [1215, 1580, 1300, 1870] (fondo, baja) · Frasco ámbar detrás de la caja 27, entre Dolex Gripa y Scott; forma de Scott, la etiqueta no se ve
+--- F23 22:26:41
+F23: 18 recortes y 1 imágenes de la región; llamando a claude -p…
+{"foto": "1b9589ef-7e95-41c5-b9cd-44a8c652e9ef", "codigo": "F23", "propuestas": "propuestas-curada", "duracion_s": 130.7, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.42704980000000003, "turnos": 23, "recortes": 18, "imagenes_region": ["region.jpg"], "ventana": [89, 222, 653, 842], "avisos": ["caja 44: el recorte (CA) reemplaza a la región (CA+CA)", "caja 88: el recorte (NH) reemplaza a la región (NH)", "caja 114: el recorte (NH) reemplaza a la región (NH)", "caja 115: el recorte (NH) reemplaza a la región (NH)", "caja 117: el recorte (NH) reemplaza a la región (NH)", "caja 120: el recorte (NH) reemplaza a la región (NH)"]}
+correcciones por caja: 19 · cajas nuevas: 15
+  #44: CA (recorte (duda)) · Caltrate Plus morado arriba y Caltrate abajo. El rectángulo encierra las dos cajas apiladas, no una sola
+  #53: GM (recorte (duda)) · Caja grande azul y blanca de Dolex Gripa Multisíntomas
+  #60: BB (recorte (duda)) · Caja verde de Dolex, cortada y tapada, al lado de una Dolex Bebés 1-24. No se lee su propio texto
+  #71: GX (recorte (rechazo cercano)) · Caja azul oscuro de Advil Gripa Max acostada de lado, entre cajas de Advil giradas
+  #72: AT (recorte (rechazo cercano)) · Caja turquesa de AdviTabs girada de lado, en la repisa del riel de garganta
+  #73: AT (recorte (rechazo cercano)) · Caja turquesa de AdviTabs girada de lado, encima de otras cajas
+  #88: NH (recorte (duda)) · Parece la caja de Vick VapoRub (otra marca), cortada
+  #91: NH (región: no Haleon) · Frasco oscuro entre productos Vick; no tiene el arte de Scott. Confianza baja
+  #109: UNK (recorte (rechazo cercano)) · Caja pequeña y borrosa; no se lee la marca
+  #110: UNK (recorte (rechazo cercano)) · Recorte muy pequeño: caja blanca con franja roja sin marca legible
+  #111: X (recorte (rechazo cercano)) · Solo encierra una esquina de una caja, no un producto completo
+  #114: NH (recorte (duda)) · Caja blanca con franja roja acostada en pila, en la repisa de vitaminas (Neurobion/Bion3); no es Haleon
+  #115: NH (recorte (duda)) · Igual que r11: caja blanca y roja de otra marca, apilada
+  #116: NH (recorte (rechazo cercano)) · Caja blanca con franja roja de la pila de la repisa de vitaminas; otra marca
+  #117: NH (recorte (duda)) · Caja blanca con franja roja de la misma pila; otra marca
+  #119: NH (recorte (rechazo cercano)) · Caja blanca acostada junto a Bion3; no es Haleon
+  #120: NH (recorte (duda)) · Caja blanca y roja acostada junto a Bion3; otra marca
+  #121: NH (recorte (rechazo cercano)) · Caja blanca y roja acostada de la misma pila; otra marca
+  #143: X (recorte (rechazo cercano)) · Franja muy angosta que no encierra un producto completo
+  nueva CE [120, 262, 146, 315] (apilada, baja) · Caja de Centrum (franja de color) a la izquierda de la 41, sin caja verde
+  nueva CE [120, 315, 146, 370] (frente, baja) · Caja de Centrum abajo a la izquierda de la 41, sin caja verde
+  nueva UL [285, 443, 313, 512] (frente, media) · Caja naranja de Advil Ultra ('ULTRA'), sin caja
+  nueva EC [313, 445, 337, 512] (frente, baja) · Caja de Advil girada de lado, tono morado
+  nueva EC [337, 445, 362, 512] (frente, baja) · Caja de Advil girada de lado, tono morado
+  nueva EC [362, 445, 385, 512] (frente, baja) · Caja de Advil girada de lado; no se distingue bien la variante
+  nueva MX [385, 445, 433, 512] (frente, media) · Caja roja de Advil de frente (Advil Max), sin caja
+  nueva FE [433, 447, 460, 512] (frente, media) · Caja rosada de Advil Fem ('FEM'), sin caja
+  nueva MX [460, 447, 485, 512] (frente, baja) · Caja de Advil girada de lado; no se distingue bien la variante
+  nueva GR [485, 445, 515, 512] (frente, media) · Caja blanca y gris de Advil Gripa ('GRIPA'), sin caja
+  nueva GX [515, 447, 540, 512] (frente, baja) · Caja de Advil azul oscuro girada de lado, junto a la Gripa Max
+  nueva GX [540, 447, 565, 512] (frente, media) · Advil Gripa Max acostada de lado ('GRIPA MAX'), la del recorte r04, sin caja verde
+  nueva GX [565, 447, 585, 512] (frente, baja) · Caja de Advil azul oscuro girada de lado
+  nueva AT [585, 450, 622, 512] (frente, media) · Caja de AdviTabs girada de lado (recorte r05), sin caja verde
+  nueva AT [580, 415, 622, 450] (apilada, media) · Caja de AdviTabs girada de lado, encima de otras (recorte r06), sin caja verde
+--- F24 22:28:56
+F24: 59 recortes y 10 imágenes de la región; llamando a claude -p…
+{"foto": "20261105_150602", "codigo": "F24", "propuestas": "propuestas-curada", "duracion_s": 276.1, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.7395670000000001, "turnos": 71, "recortes": 59, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg", "region_g.jpg", "region_h.jpg", "region_i.jpg"], "ventana": [446, 1087, 3060, 4080], "avisos": ["caja 75: el recorte (NH) reemplaza a la región (NH)", "caja 108: el recorte (NH) reemplaza a la región (NH)", "caja 120: el recorte (NH) reemplaza a la región (NH)", "caja 121: el recorte (NH) reemplaza a la región (NH)", "caja 122: el recorte (NH) reemplaza a la región (NH)", "caja 123: el recorte (NH) reemplaza a la región (NH)", "caja 135: el recorte (NH) reemplaza a la región (NH)", "caja 136: el recorte (NH) reemplaza a la región (NH)", "caja 138: el recorte (NH) reemplaza a la región (NH)", "caja 140: el recorte (NH) reemplaza a la región (NH)", "caja 144: el recorte (UNK) reemplaza a la región (UNK)", "caja 157: el recorte (NH) reemplaza a la región (NH)", "caja 158: el recorte (NH) reemplaza a la región (NH)", "caja 166: el recorte (NH) reemplaza a la región (NH)", "caja 180: el recorte (NH) reemplaza a la región (NH)", "caja 193: el recorte (NH) reemplaza a la región (NH)", "caja 200: el recorte (NH) reemplaza a la región (NH)"]}
+correcciones por caja: 60 · cajas nuevas: 5
+  #20: NH (recorte (rechazo cercano)) · Caja blanca genérica encima de Cronofen, en la vitrina de genéricos
+  #22: GX (recorte (duda)) · Caja azul oscuro de Advil Gripa Max
+  #53: NH (recorte (rechazo cercano)) · Reverso de caja verde con código de barras junto a Aspirina (Bayer)
+  #62: MX (recorte (duda)) · Advil Max roja apilada sobre otra Advil Max
+  #68: MX (recorte (duda)) · Advil Max diseño nuevo apoyada en la repisa
+  #75: NH (recorte (duda)) · Dos cajas blancas genéricas apiladas en la vitrina de la derecha; no es Haleon
+  #88: NH (región: no Haleon) · Frasco oscuro de jarabe genérico, no es Scott
+  #90: NH (recorte (rechazo cercano)) · Dolivium Forte, competencia
+  #95: NH (recorte (rechazo cercano)) · Caja Tutos al revés encima de otras cajas
+  #104: NH (recorte (rechazo cercano)) · Caja de antimareo detrás de Pasedol
+  #107: NH (recorte (rechazo cercano)) · Caja genérica borrosa en vitrina de la derecha
+  #108: NH (recorte (duda)) · Frasco de jarabe rosado genérico, no es Scott
+  #117: NH (recorte (rechazo cercano)) · Caja pequeña MK en pila
+  #118: NH (recorte (rechazo cercano)) · Caja pequeña MK en pila
+  #119: NH (recorte (rechazo cercano)) · Caja pequeña MK en pila
+  #120: NH (recorte (duda)) · Caja pequeña MK en pila
+  #121: NH (recorte (duda)) · Caja pequeña MK en pila
+  #122: NH (recorte (duda)) · Caja pequeña MK en pila
+  #123: NH (recorte (duda)) · Dos cajas blancas y azules genéricas apiladas
+  #124: NH (recorte (rechazo cercano)) · Valcote, otra marca
+  #128: NH (recorte (rechazo cercano)) · Ácido fólico genérico
+  #131: X (recorte (rechazo cercano)) · Solo la parte superior de la caja de Aciclovir
+  #134: NH (recorte (rechazo cercano)) · Caja blanca genérica junto a Aciclovir
+  #135: NH (recorte (duda)) · Caja blanca genérica en pila, borrosa
+  #136: NH (recorte (duda)) · Caja blanca genérica en pila, borrosa
+  #138: NH (recorte (duda)) · Caja turquesa genérica detrás, borrosa
+  #139: UNK (recorte (rechazo cercano)) · Fragmento turquesa muy pequeño y borroso
+  #140: NH (recorte (duda)) · Cajas blancas genéricas junto a Azitromicina
+  #143: UNK (recorte (rechazo cercano)) · Borde de caja blanca muy pequeño
+  #144: UNK (recorte (duda)) · Borde de caja blanca muy pequeño
+  #157: NH (recorte (duda)) · Caja blanca genérica de pie en pila
+  #158: NH (recorte (duda)) · Caja blanca genérica
+  #160: NH (recorte (rechazo cercano)) · Caja azul y beige genérica
+  #161: NH (recorte (rechazo cercano)) · Caja azul Eclosynt, otra marca
+  #162: NH (recorte (rechazo cercano)) · Caja azul genérica de la misma marca que Eclosynt
+  #163: NH (recorte (rechazo cercano)) · Caja blanca genérica en pila, borrosa
+  #164: NH (recorte (rechazo cercano)) · Caja blanca genérica en pila, borrosa
+  #165: NH (recorte (rechazo cercano)) · Caja blanca genérica en pila, borrosa
+  #166: NH (recorte (duda)) · Caja blanca genérica en pila, borrosa
+  #167: NH (recorte (rechazo cercano)) · Caja blanca genérica en pila, borrosa
+  #168: NH (recorte (rechazo cercano)) · Caja blanca genérica en pila, borrosa
+  #171: NH (recorte (rechazo cercano)) · Caja azul genérica en pila
+  #172: NH (recorte (rechazo cercano)) · Caja azul genérica en pila
+  #173: NH (recorte (rechazo cercano)) · Caja azul genérica en pila
+  #175: NH (recorte (rechazo cercano)) · Caja roja genérica con etiqueta de precio
+  #176: NH (recorte (rechazo cercano)) · Caja roja genérica en pila
+  #177: NH (recorte (rechazo cercano)) · Caja roja genérica junto a Benlic
+  #180: NH (recorte (duda)) · Caja blanca genérica borrosa
+  #181: NH (recorte (rechazo cercano)) · Caja blanca y verde genérica con estrella
+  #185: NH (recorte (rechazo cercano)) · Caja blanca genérica de pie, borrosa
+  #187: NH (recorte (rechazo cercano)) · Caja blanca genérica borrosa
+  #188: NH (recorte (rechazo cercano)) · Caja azul oscura genérica
+  #189: NH (recorte (rechazo cercano)) · Caja azul oscura genérica en pila
+  #190: NH (recorte (rechazo cercano)) · Bisacodilo genérico
+  #193: NH (recorte (duda)) · Caja roja y blanca genérica en repisa inferior
+  #196: NH (recorte (rechazo cercano)) · Caja MK
+  #198: UNK (recorte (rechazo cercano)) · Caja blanca cortada por el borde y borrosa
+  #199: NH (recorte (rechazo cercano)) · Caja con logo MK
+  #200: NH (recorte (duda)) · Caja blanca y verde genérica
+  #201: NH (recorte (rechazo cercano)) · Caja azul con logo MK
+  nueva GM [525, 1130, 740, 1435] (fondo, media) · Caja grande Dolex Gripa Multi Síntomas de pie, detrás de la Advil Gripa, sin caja
+  nueva GR [740, 1405, 1000, 1545] (frente, media) · Advil Gripa acostada junto a la Gripa Max (22), sin MAX visible, sin caja
+  nueva UL [820, 2175, 945, 2295] (apilada, media) · Advil Ultra al revés ('livbA', 'ULTRA' invertido), encima de otras cajas detrás de la 64; solo caja gris
+  nueva UL [950, 2170, 1140, 2295] (apilada, media) · Segunda Advil Ultra al revés, solo caja gris
+  nueva MX [1650, 2140, 1880, 2200] (fondo, baja) · Parte superior de caja roja Advil detrás de la 62, probablemente Advil Max
+--- F25 22:33:36
+F25: 10 recortes y 1 imágenes de la región; llamando a claude -p…
+{"foto": "c5785978-1367-4c38-93a1-dfa422110487", "codigo": "F25", "propuestas": "propuestas-curada", "duracion_s": 102.7, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.2764626, "turnos": 15, "recortes": 10, "imagenes_region": ["region.jpg"], "ventana": [55, 157, 496, 629], "avisos": []}
+correcciones por caja: 10 · cajas nuevas: 9
+  #4: UL (recorte (duda)) · Caja naranja de Advil Ultra acostada sobre la repisa; otra Ultra encima
+  #6: MX (recorte (rechazo cercano)) · Caja roja de Advil Max girada de lado (DC-18)
+  #8: FE (recorte (rechazo cercano)) · Caja rosada de Advil Fem girada de lado, en la fila de Advil; marca poco legible
+  #10: GR (recorte (rechazo cercano)) · Caja gris con azul claro de Advil Gripa girada de lado entre cajas Advil
+  #11: EC (recorte (rechazo cercano)) · Caja Advil de lado, tono morado-azul; probablemente Espalda y Cuello, variante no legible
+  #17: AG (recorte (duda)) · Caja verde oscura de Dolex con ActivGel
+  #18: BB (recorte (duda)) · Dolex Bebés 1-24 meses, caja verde con mamá y bebé
+  #19: N2 (recorte (duda)) · Dolex Niños 2+ con franja inferior roja (jarabe)
+  #34: CE (recorte (rechazo cercano)) · Caja Centrum Women acostada en la repisa
+  #35: CA (recorte (rechazo cercano)) · Caja rosada Caltrate 600+D, otro Haleon
+  nueva MX [205, 205, 257, 280] (frente, media) · Advil Max roja de lado sin caja verde (r02)
+  nueva TE [260, 205, 313, 280] (frente, baja) · Caja verde Advil de lado, parece Advil Teens
+  nueva FE [314, 205, 340, 280] (frente, media) · Advil Fem rosada de lado sin caja verde (r03)
+  nueva EC [340, 205, 362, 280] (frente, baja) · Caja Advil morada de lado
+  nueva GR [362, 205, 390, 280] (frente, media) · Advil Gripa gris de lado sin caja verde (r04)
+  nueva EC [390, 205, 415, 280] (frente, baja) · Caja Advil oscura de lado (r05)
+  nueva GX [415, 205, 452, 280] (frente, baja) · Caja Advil azul oscuro, se lee GRIPA MAX
+  nueva CE [110, 555, 172, 585] (frente, alta) · Centrum Women acostada sin caja verde (r09)
+  nueva CA [175, 540, 207, 580] (frente, alta) · Caltrate sin caja verde (r10)
+--- F26 22:35:23
+F26: 2 recortes y 9 imágenes de la región; llamando a claude -p…
+{"foto": "20261106_104546", "codigo": "F26", "propuestas": "propuestas-curada", "duracion_s": 18.2, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.23157879999999997, "turnos": 13, "recortes": 2, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg", "region_g.jpg", "region_h.jpg"], "ventana": [279, 633, 3824, 1700], "avisos": []}
+correcciones por caja: 2 · cajas nuevas: 0
+  #3: GR (recorte (duda)) · Caja blanca y gris con burbuja azul clara, marca Advil y 'GRIPA' sin 'MAX': Advil Gripa en la primera fila sobre el riel
+  #8: TE (recorte (duda)) · Caja verde de Advil Teens, otro Haleon, acostada de frente en la primera fila
+--- F27 22:35:44
+F27: 3 recortes y 9 imágenes de la región; llamando a claude -p…
+{"foto": "20261110_111520", "codigo": "F27", "propuestas": "propuestas-curada", "duracion_s": 234.1, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.2538492, "turnos": 14, "recortes": 3, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg", "region_g.jpg", "region_h.jpg"], "ventana": [0, 586, 3095, 2202], "avisos": []}
+correcciones por caja: 3 · cajas nuevas: 0
+  #25: NH (recorte (rechazo cercano)) · Paquete verde con mariposa y franja azul, del grupo de toallas higiénicas detrás del vidrio; no es empaque Haleon. Texto ilegible
+  #53: NH (recorte (rechazo cercano)) · Crema dental Colgate Triple Acción Xtra Blancura: competencia
+  #54: NH (recorte (rechazo cercano)) · Crema dental Colgate Máxima Protección Anticaries: competencia
+--- F28 22:39:42
+F28: 20 recortes y 13 imágenes de la región; llamando a claude -p…
+{"foto": "20261110_142117", "codigo": "F28", "propuestas": "propuestas-curada", "duracion_s": 93.6, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.529032, "turnos": 35, "recortes": 20, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg", "region_g.jpg", "region_h.jpg", "region_i.jpg", "region_j.jpg", "region_k.jpg", "region_l.jpg"], "ventana": [83, 285, 2806, 3411], "avisos": ["caja 38: el recorte (NH) reemplaza a la región (NH)", "caja 47: el recorte (NH) reemplaza a la región (NH)", "caja 77: el recorte (NH) reemplaza a la región (NH)", "caja 82: el recorte (NH) reemplaza a la región (NH)", "caja 87: el recorte (NH) reemplaza a la región (NH)", "caja 89: el recorte (NH) reemplaza a la región (NH)"]}
+correcciones por caja: 20 · cajas nuevas: 1
+  #38: NH (recorte (duda)) · Caja blanca pequeña con texto verde ilegible (caja 38), detrás de Dolex Forte y junto a Clavulec; no tiene arte de ninguna marca Haleon
+  #47: NH (recorte (duda)) · Caja blanca con logo azul pequeño (caja 47), detrás del Advil Max apilado; es un medicamento genérico de la droguería
+  #48: MX (recorte (duda)) · Caja roja de Advil Max (caja 48) puesta encima de la caja 85 de Advil Max
+  #49: NH (recorte (rechazo cercano)) · Caja verde borrosa en el estante vecino, a la izquierda del exhibidor; tiene el mismo diseño genérico que las cajas de Amoxicilina, no es Dolex
+  #50: NH (recorte (rechazo cercano)) · Caja azul de Amoxicilina genérica en el estante vecino
+  #51: NH (recorte (rechazo cercano)) · Caja azul de Amoxicilina genérica en el estante vecino
+  #52: NH (recorte (rechazo cercano)) · Caja azul de Amoxicilina genérica en el estante vecino
+  #53: NH (recorte (rechazo cercano)) · Caja verde borrosa en el estante vecino, con el diseño genérico de las Amoxicilinas; no es Dolex
+  #56: NH (recorte (rechazo cercano)) · Caja verde borrosa en el estante vecino, con el diseño genérico; no es Dolex
+  #57: NH (recorte (rechazo cercano)) · Caja verde borrosa en el estante vecino, con el diseño genérico; no es Dolex
+  #59: NH (recorte (rechazo cercano)) · Caja azul de Amoxicilina genérica en el estante vecino
+  #60: NH (recorte (rechazo cercano)) · Caja azul de Amoxicilina genérica en el estante vecino
+  #77: NH (recorte (duda)) · Caja azul oscuro angosta (caja 77) detrás de las Advil Gripa Max; no es Haleon
+  #82: NH (recorte (duda)) · Caja de trimetoprim sulfametoxazol genérico (caja 82) detrás de la Gripa Max
+  #87: NH (recorte (duda)) · Caja blanca genérica (caja 87) detrás de la Gripa Max, encima de otra igual; junto a Kroxic Compuesto
+  #88: NH (recorte (rechazo cercano)) · Caja blanca genérica debajo de la caja 87, en el fondo
+  #89: NH (recorte (duda)) · Caja azul oscuro genérica (caja 89) detrás de AdviTabs; texto ilegible, no es Haleon
+  #104: GX (recorte (duda)) · Advil Gripa Max (caja 104) en la fila inferior, apoyada en la repisa
+  #105: GX (recorte (duda)) · Advil Gripa Max (caja 105) en la fila inferior, apoyada en la repisa
+  #106: NH (recorte (rechazo cercano)) · Caja gris con logo AG encima de cajas de ibuprofeno genérico, en el fondo
+  nueva MX [2085, 1570, 2340, 1945] (frente, alta) · Caja grande de Advil Max de 72 cápsulas, de pie y girada (dice 'Advil', 'MAX', 'Dolor Severo y Alivio' en vertical), entre la caja 85 y Advil Fem 91; no tiene caja verde
+--- F29 22:41:20
+F29: 12 recortes y 1 imágenes de la región; llamando a claude -p…
+{"foto": "f7054216-e17f-47d1-b92b-5bc2dbd77a77", "codigo": "F29", "propuestas": "propuestas-curada", "duracion_s": 62.1, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.2819334, "turnos": 17, "recortes": 12, "imagenes_region": ["region.jpg"], "ventana": [16, 148, 900, 833], "avisos": []}
+correcciones por caja: 12 · cajas nuevas: 4
+  #8: GR (recorte (duda)) · Caja blanca y gris con burbuja azul clara, dice GRIPA sin MAX: Advil Gripa, apoyada en la repisa sobre el riel
+  #9: GX (recorte (duda)) · Caja azul oscuro Advil Gripa Max apoyada en la repisa; tiene otra Gripa Max encima
+  #10: GX (recorte (duda)) · Caja azul oscuro Advil Gripa Max encima de otra Gripa Max
+  #11: AT (recorte (rechazo cercano)) · Caja AdviTabs Garganta apoyada en la repisa sobre el riel 'Alivio al instante', con otra AdviTabs encima
+  #12: AT (recorte (duda)) · Caja AdviTabs encima de otra caja AdviTabs
+  #13: AT (recorte (duda)) · Caja AdviTabs apoyada en la repisa junto a Centrum, sobre el riel 'Alivio al instante'
+  #14: AT (recorte (rechazo cercano)) · Caja AdviTabs encima de otra AdviTabs, al lado de Centrum
+  #28: BB (recorte (duda)) · Caja Dolex con '1-24' y mamá con bebé: Dolex Bebés; el tono se ve rojizo pero marca y texto coinciden
+  #38: EC (recorte (duda)) · Caja morada Advil Espalda y Cuello en la repisa
+  #39: EC (recorte (duda)) · Caja morada Advil Espalda y Cuello en la repisa
+  #40: MX (recorte (duda)) · Caja roja Advil Max sin GRIPA, 72 cápsulas
+  #41: FE (recorte (duda)) · Caja rosada Advil Fem con marca Advil legible
+  nueva AT [340, 188, 416, 242] (frente, media) · Caja AdviTabs apoyada en la repisa debajo de la caja 12, sin caja verde ni naranja propia visible
+  nueva AT [420, 130, 496, 186] (apilada, media) · Caja AdviTabs encima de la caja 13, sin caja verde ni naranja propia visible
+  nueva CE [500, 118, 578, 150] (apilada, baja) · Parte superior de otra caja Centrum (franja arcoíris) encima de la caja 16, sin caja propia
+  nueva SC [640, 70, 680, 240] (fondo, baja) · Frasco ámbar de Scott detrás y a la izquierda de la caja 19, parcialmente visible
+--- F30 22:42:26
+F30: 8 recortes y 7 imágenes de la región; llamando a claude -p…
+La revisión falló (código 1); ver /home/haleon_cv_sos/ml/.salidas/revision/lote-01/claude/F30/respuesta.json
+F30: FALLÓ (código 1)
+F31: ya revisada, se salta
+--- F32 22:42:31
+F32: 31 recortes y 7 imágenes de la región; llamando a claude -p…
+La revisión falló (código 1); ver /home/haleon_cv_sos/ml/.salidas/revision/lote-01/claude/F32/respuesta.json
+F32: FALLÓ (código 1)
+--- F33 22:42:35
+F33: 20 recortes y 1 imágenes de la región; llamando a claude -p…
+La revisión falló (código 1); ver /home/haleon_cv_sos/ml/.salidas/revision/lote-01/claude/F33/respuesta.json
+F33: FALLÓ (código 1)
+fin 2026-11-18T22:42:40-05:00
+reintento 2026-11-19T09:28:31-05:00 (F30, F32 y F33 fallaron por el límite de 5 horas de la suscripción)
+--- F30 09:28:31
+F30: 8 recortes y 7 imágenes de la región; llamando a claude -p…
+{"foto": "20261111_074933", "codigo": "F30", "propuestas": "propuestas-curada", "duracion_s": 44.0, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.3194094, "turnos": 17, "recortes": 8, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg"], "ventana": [784, 245, 2092, 3077], "avisos": ["caja 23: el recorte (NH) reemplaza a la región (NH)"]}
+correcciones por caja: 8 · cajas nuevas: 0
+  #4: NH (recorte (rechazo cercano)) · Caja blanca y azul con un nombre borroso parecido a 'Maclcaps'. No coincide con ningún producto Haleon de la lista
+  #5: UNK (recorte (rechazo cercano)) · Se ve solo el costado estrecho de una caja, borroso y sin texto legible
+  #11: NH (recorte (rechazo cercano)) · Caja blanca y naranja con 'PACK AHORRO'. No tiene marca ni diseño Haleon
+  #23: NH (recorte (duda)) · Caja turquesa de pie con texto vertical. Está junto a Engystol, Traumeel y Neurexan (Heel) y no es AdviTabs: no se lee 'ADVITABS' ni se ve su arte. Es la caja naranja 23
+  #30: NH (recorte (rechazo cercano)) · Es la parte de arriba de la caja de Traumeel (Heel), junto a Sedatif PC. No es Haleon
+  #32: UNK (recorte (rechazo cercano)) · Solo se ve un código de barras sobre una caja azul encima de Nikzon. No se puede leer la marca
+  #86: UNK (recorte (rechazo cercano)) · Objeto verde y blanco detrás del vidrio de la vitrina, borroso y con reflejos. No se reconoce
+  #91: TE (recorte (duda)) · Caja verde con el logo 'Advil' en vertical: Advil Teens de pie o de lado, detrás del vidrio de la vitrina. Es la caja naranja 91
+--- F32 09:29:19
+F32: 31 recortes y 7 imágenes de la región; llamando a claude -p…
+{"foto": "20261111_083525", "codigo": "F32", "propuestas": "propuestas-curada", "duracion_s": 184.9, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.6365457999999999, "turnos": 40, "recortes": 31, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg"], "ventana": [528, 21, 2177, 2340], "avisos": ["caja 9: el recorte (NH) reemplaza a la región (NH)", "caja 12: el recorte (UNK) reemplaza a la región (UNK)", "caja 14: el recorte (UNK) reemplaza a la región (UNK)", "caja 22: el recorte (UNK) reemplaza a la región (UNK)", "caja 28: el recorte (UNK) reemplaza a la región (UNK)", "caja 67: el recorte (UNK) reemplaza a la región (UNK)", "caja 107: el recorte (UNK) reemplaza a la región (UNK)"]}
+correcciones por caja: 35 · cajas nuevas: 5
+  #4: UNK (recorte (rechazo cercano)) · Caja blanca y naranja, muy borrosa y tapada por la canasta verde. No se lee la marca.
+  #9: NH (recorte (duda)) · Caja blanca con franja azul arriba y letras de colores, en la zona de jarabes infantiles. El diseño no coincide con ningún Haleon de la lista (Dolex Niños es verde y Advil Children es celeste).
+  #12: UNK (recorte (duda)) · Caja amarilla, naranja y roja con código de barras (se ve de lado). No se lee la marca.
+  #14: UNK (recorte (duda)) · Caja celeste con un niño dibujado y una marca oscura arriba que no es el logo de Advil. Está demasiado borrosa para confirmarla.
+  #15: NH (recorte (rechazo cercano)) · Caja azul con 'Noxpirin' en amarillo y vertical, sobre el riel de Noxpirin.
+  #18: UNK (recorte (rechazo cercano)) · Caja celeste igual a la vecina (r04). La marca no se lee.
+  #22: UNK (recorte (duda)) · Caja blanca con franjas azul oscuro arriba y abajo. Borrosa, sin marca legible.
+  #28: UNK (recorte (duda)) · Caja azul con gráficos celestes, en la zona de jarabes respiratorios. No se lee la marca y no se ve 'Advil' ni 'Gripa Max'.
+  #29: UNK (recorte (rechazo cercano)) · Caja blanca, roja y celeste. Muy borrosa.
+  #30: UNK (recorte (rechazo cercano)) · Frasco de jarabe oscuro con tapa blanca y etiqueta turquesa. No es el frasco de Scott y la marca no se lee.
+  #36: NH (recorte (rechazo cercano)) · Caja amarilla y verde con dibujos animados. El diseño no corresponde a ningún producto de la lista.
+  #39: UNK (recorte (rechazo cercano)) · Frasco atomizador blanco y verde, delgado y borroso.
+  #41: UNK (recorte (rechazo cercano)) · Caja verde y blanca muy borrosa. Sin texto legible.
+  #42: NH (recorte (rechazo cercano)) · Caja magenta y morada con detalle amarillo. No coincide con ningún producto Haleon de la lista.
+  #43: NH (recorte (rechazo cercano)) · Caja amarilla con pulmones naranjas (producto respiratorio). No es de la lista.
+  #47: UNK (recorte (rechazo cercano)) · Caja roja con parte superior blanca, sin el triángulo verde de Dolex Forte. La marca no se lee.
+  #49: NH (recorte (rechazo cercano)) · Caja amarilla y verde con hojas (producto natural). No coincide con AdviTabs (turquesa) ni con otro Haleon.
+  #52: UNK (recorte (rechazo cercano)) · Frasco atomizador verde con etiqueta azul. Marca ilegible.
+  #54: UNK (recorte (rechazo cercano)) · Envase rosado alto, borroso, junto al parante.
+  #58: UNK (recorte (rechazo cercano)) · Caja blanca con detalle naranja arriba. Sin texto legible.
+  #67: UNK (recorte (duda)) · Caja blanca con gráficos rosados y un logo en cursiva. No se ve 'Advil' ni 'FEM', y el color no es el rosado plano de Advil Fem.
+  #68: UNK (recorte (rechazo cercano)) · Caja blanca con rojo y azul, muy borrosa.
+  #78: UNK (recorte (rechazo cercano)) · Caja magenta con texto blanco ilegible. Podría ser cualquier producto rosado y la marca no se ve.
+  #96: NH (recorte (rechazo cercano)) · Caja azul con 'Noxpirin' vertical en amarillo, sobre el riel de Adorem.
+  #99: NH (recorte (rechazo cercano)) · Caja celeste con figura rosada y texto vertical amarillo, de la misma línea Noxpirin que sus vecinas.
+  #105: UNK (recorte (rechazo cercano)) · Empaque blanco y dorado con dos figuras blancas. Borroso, marca ilegible.
+  #106: UNK (recorte (rechazo cercano)) · Mitad derecha del mismo empaque de r26. Borroso.
+  #107: UNK (recorte (duda)) · Caja blanca con texto azul y raya verde, junto al exhibidor PAX. No se lee la marca.
+  #110: NH (recorte (rechazo cercano)) · Caja de LeGrip Plus, antigripal de la competencia.
+  #114: UNK (recorte (rechazo cercano)) · Caja verde vista a través del vidrio de la vitrina, con reflejos encima. No se reconoce.
+  #115: SD_RP (región: mal cortada) · Encierra solo la mitad inferior ('SENSODYNE') de un tubo de pie cuyo logo de Repara está arriba (y≈1700-1900). Es la única caja de ese tubo, así que sí corresponde a 1 producto.
+  #116: SD_RP (región: mal cortada) · Igual que la 115: mitad inferior de un tubo de pie sin otra caja. Corresponde a 1 producto.
+  #117: X (región: mal cortada) · Solo la mitad inferior del tubo de Sensodyne que ya encierra entera la caja 118: lo cuenta dos veces.
+  #119: X (región: mal cortada) · Solo la mitad inferior del tubo de Sensodyne que ya encierra entera la caja 120: lo cuenta dos veces.
+  #164: NH (recorte (rechazo cercano)) · Frasco blanco de cuidado personal en la zona de productos Dove. No es Haleon.
+  nueva CG_CR [1765, 1630, 1835, 1960] (frente, media) · Caja de Corega crema de pie con 'COREGA' vertical, entre la 124 (Corega Tabs) y la 125, sin caja verde.
+  nueva CG_CR [2022, 1680, 2088, 1920] (frente, media) · Corega crema de pie a la derecha de la 127. Solo tiene caja gris.
+  nueva CG_CR [2090, 1680, 2155, 1920] (frente, baja) · Otra Corega crema de pie, cortada por el borde derecho y detrás de reflejos del vidrio.
+  nueva SD_PC [510, 1955, 855, 2230] (frente, media) · Caja horizontal de Sensodyne Econo Pack 180 g ('ECONO PACK 180g', 'SENSODYNE') acostada sobre la repisa, sin caja.
+  nueva SD_PC [510, 1785, 845, 1958] (apilada, media) · Caja de Sensodyne Protección Completa+ acostada (logo arcoíris, 'YNE' en el borde) encima del Econo Pack, sin caja.
+--- F33 09:32:27
+F33: 20 recortes y 1 imágenes de la región; llamando a claude -p…
+{"foto": "cc3cf683-70ec-482d-812f-7ad13514eadd", "codigo": "F33", "propuestas": "propuestas-curada", "duracion_s": 90.5, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.3578506, "turnos": 25, "recortes": 20, "imagenes_region": ["region.jpg"], "ventana": [161, 230, 800, 694], "avisos": []}
+correcciones por caja: 20 · cajas nuevas: 2
+  #14: UNK (recorte (rechazo cercano)) · Lateral angosto y borroso junto a una caja Noxpirin; no se lee marca
+  #21: NH (recorte (rechazo cercano)) · Se lee Noxpirin en el lateral: competencia
+  #27: UNK (recorte (duda)) · Caja azul pequeña dentro de una pila, texto ilegible
+  #28: MX (recorte (duda)) · Caja roja de Advil Max, sin GRIPA
+  #30: UNK (recorte (rechazo cercano)) · Lateral blanco con curva verde detrás de otras cajas; no se ve marca
+  #31: FE (recorte (duda)) · Advil Fem, se lee marca y variante
+  #32: NH (recorte (rechazo cercano)) · Caja roja con texto vertical de otra marca; no coincide con ningún Haleon
+  #38: CE (recorte (duda)) · Caja blanca de Centrum puesta encima de otra caja Centrum
+  #54: BB (recorte (duda)) · Dolex Bebés 1-24, caja verde con niño
+  #59: UNK (recorte (rechazo cercano)) · Caja rosada con cápsulas rojas debajo de un Dolivium Fem; no se lee la marca
+  #67: UNK (recorte (rechazo cercano)) · Caja pálida detrás del vidrio, ilegible
+  #69: UNK (recorte (duda)) · Caja blanca y roja tras el vidrio, texto ilegible
+  #70: UNK (recorte (rechazo cercano)) · Caja pequeña borrosa tras el vidrio
+  #76: UNK (recorte (rechazo cercano)) · Frasco de jarabe rojo con tapa blanca; no se lee la marca (podría ser Scott u otro)
+  #77: UNK (recorte (rechazo cercano)) · Frasco rojo con tapa blanca, igual a r14; marca ilegible
+  #78: UNK (recorte (rechazo cercano)) · Frasco rojo con tapa blanca; marca ilegible
+  #79: UNK (recorte (rechazo cercano)) · Frasco rojo con tapa blanca; marca ilegible
+  #80: UNK (recorte (rechazo cercano)) · Frasco rojo con tapa blanca; marca ilegible
+  #101: UNK (recorte (rechazo cercano)) · Frasco con etiqueta naranja entre productos Aspirina; no se lee la marca
+  #103: SC (recorte (rechazo cercano)) · Frasco de Scott emulsión, se lee la marca en la etiqueta
+  nueva CE [601, 285, 631, 314] (frente, media) · Caja Centrum (se lee 'Centrum') debajo de r08, sin caja verde ni morada propia
+  nueva EC [263, 307, 295, 319] (fondo, baja) · Caja Advil detrás de la caja 25 (Espalda y Cuello); solo se ve el borde superior con 'Advil', variante no confirmada
+fin 2026-11-19T09:34:00-05:00
+v2 2026-11-19T09:34:10-05:00: F23, F25 y F29 de nuevo con la región ampliada y las cajas de los recortes en morado (las correcciones de la v1 quedan en v1-baja-resolucion/)
+--- F23 09:34:10
+F23: 18 recortes y 1 imágenes de la región; llamando a claude -p…
+{"foto": "1b9589ef-7e95-41c5-b9cd-44a8c652e9ef", "codigo": "F23", "propuestas": "propuestas-curada", "duracion_s": 83.2, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.3397382, "turnos": 22, "recortes": 18, "imagenes_region": ["region.jpg"], "ventana": [89, 222, 653, 842], "avisos": []}
+correcciones por caja: 20 · cajas nuevas: 8
+  #41: CE+CE (región: mal cortada) · Encierra dos Centrum Women, una encima de la otra
+  #44: CA (recorte (duda)) · Caltrate Plus (morada) arriba y Caltrate abajo; el rectángulo encierra las dos cajas, una encima de la otra
+  #53: GM (recorte (duda)) · Caja azul y blanca grande de Dolex Gripa Multi Síntomas
+  #60: BB (recorte (duda)) · Caja verde de Dolex con '1-24', cortada por el borde izquierdo
+  #71: GX (recorte (rechazo cercano)) · Caja azul oscuro de Advil Gripa Max puesta de lado (texto vertical, DC-18)
+  #72: AT (recorte (rechazo cercano)) · Caja turquesa de AdviTabs de lado, apoyada en la repisa, debajo de otra AdviTabs
+  #73: AT (recorte (rechazo cercano)) · Caja turquesa de AdviTabs de lado, encima de la otra AdviTabs (r05)
+  #88: NH (recorte (duda)) · Caja de Vick VapoRub, tapada en parte
+  #91: UNK (región: no Haleon) · Frasco ámbar con tapa amarilla, entre los productos Vick, sin etiqueta legible; no es como los Scott de la repisa de arriba
+  #109: UNK (recorte (rechazo cercano)) · Caja blanca pequeña con texto ilegible; no se reconoce la marca
+  #110: UNK (recorte (rechazo cercano)) · Caja blanca pequeña junto a Neurobion; demasiado pequeña para leerla
+  #111: UNK (recorte (rechazo cercano)) · Caja blanca pequeña encima de r09; ilegible
+  #114: NH (recorte (duda)) · Caja blanca y roja acostada de la pila de Neurobion
+  #115: NH (recorte (duda)) · Caja blanca y roja de la pila de Neurobion
+  #116: NH (recorte (rechazo cercano)) · Caja blanca y roja de la pila de Neurobion
+  #117: NH (recorte (duda)) · Caja blanca y roja, la de arriba de la pila de Neurobion
+  #119: NH (recorte (rechazo cercano)) · Caja blanca y roja acostada, igual a la pila de Neurobion; no es ningún empaque Haleon
+  #120: NH (recorte (duda)) · Caja blanca y roja de la misma pila; no es ningún empaque Haleon
+  #121: NH (recorte (rechazo cercano)) · Caja blanca y roja de la misma pila; no es ningún empaque Haleon
+  #143: UNK (recorte (rechazo cercano)) · Caja blanca estrecha con texto ilegible; no se reconoce la marca
+  nueva CE [132, 270, 159, 327] (frente, media) · Caja de Centrum (ntrum) cortada por la izquierda, arriba; sin caja verde
+  nueva CE [132, 329, 159, 372] (apilada, media) · Caja de Centrum cortada por la izquierda, abajo; sin caja verde
+  nueva UL [300, 451, 350, 518] (frente, alta) · Advil Ultra naranja de lado; solo tiene caja gris
+  nueva EC [352, 455, 396, 519] (frente, media) · Advil Espalda y Cuello morada de lado; solo tiene caja gris
+  nueva MX [397, 452, 447, 519] (frente, alta) · Advil Max roja de lado; solo tiene caja gris
+  nueva FE [449, 468, 497, 520] (frente, alta) · Advil Fem rosada de lado; solo tiene caja gris
+  nueva GR [498, 454, 549, 525] (frente, media) · Advil Gripa blanca y gris con burbuja azul, de lado; solo tiene caja gris
+  nueva VO [553, 687, 588, 714] (apilada, media) · Caja pequeña de Voltaren Emulgel encima de la caja de Cebión
+--- F25 09:35:37
+F25: 10 recortes y 1 imágenes de la región; llamando a claude -p…
+{"foto": "c5785978-1367-4c38-93a1-dfa422110487", "codigo": "F25", "propuestas": "propuestas-curada", "duracion_s": 69.5, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.2986756, "turnos": 14, "recortes": 10, "imagenes_region": ["region.jpg"], "ventana": [55, 157, 496, 629], "avisos": []}
+correcciones por caja: 10 · cajas nuevas: 4
+  #4: UL (recorte (duda)) · Caja naranja de Advil Ultra acostada sobre la repisa, con la caja 3 encima
+  #6: MX (recorte (rechazo cercano)) · Caja roja de Advil Max sin 'GRIPA', puesta de lado (girada, DC-18)
+  #8: FE (recorte (rechazo cercano)) · Parte rosada de una caja de Advil Fem puesta de lado; la banda azul con 'Advil' queda justo a la derecha, fuera del rectángulo
+  #10: GR (recorte (rechazo cercano)) · Parte blanca y gris de una caja de Advil Gripa puesta de lado; su banda 'Advil' es la caja r05
+  #11: X (recorte (rechazo cercano)) · Solo la banda azul con 'Advil' de la misma caja de Advil Gripa de r04: es media caja
+  #17: AG (recorte (duda)) · Caja verde de Dolex ActivGel puesta de lado; se lee 'Activ' en vertical
+  #18: BB (recorte (duda)) · Caja verde de Dolex con mamá y bebé, se lee '1-24'
+  #19: N2 (recorte (duda)) · Dolex Niños 2+ con niños y franja inferior roja (jarabe)
+  #34: CE (recorte (rechazo cercano)) · Caja magenta de Centrum Women acostada en la repisa
+  #35: CA (recorte (rechazo cercano)) · Caja rosada de Caltrate 600+D en la primera fila
+  nueva EC [179, 239, 221, 283] (frente, alta) · Caja morada de Advil Espalda y Cuello puesta de lado; se lee 'ESPALDA Y CUELLO' y 'Advil'. Solo tiene caja gris
+  nueva TE [276, 215, 327, 283] (frente, alta) · Caja verde de Advil Teens puesta de lado; se lee 'TEENS' y 'Advil'. Solo tiene caja gris
+  nueva GX [432, 216, 465, 281] (frente, media) · Caja azul oscuro de Advil Gripa Max de lado; se lee 'GRIPA MAX' y 'Advil'. Solo tiene caja gris y la corta el borde derecho
+  nueva SC [350, 457, 363, 487] (fondo, baja) · Tapa y cuello de un frasco de Scott detrás de la caja 28; solo se ve la parte de arriba
+--- F29 09:36:48
+F29: 12 recortes y 1 imágenes de la región; llamando a claude -p…
+{"foto": "f7054216-e17f-47d1-b92b-5bc2dbd77a77", "codigo": "F29", "propuestas": "propuestas-curada", "duracion_s": 74.9, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.325023, "turnos": 18, "recortes": 12, "imagenes_region": ["region.jpg"], "ventana": [16, 148, 900, 833], "avisos": []}
+correcciones por caja: 12 · cajas nuevas: 2
+  #8: GR (recorte (duda)) · Caja blanca y gris con burbuja azul clara, dice Advil Gripa sin MAX
+  #9: GX (recorte (duda)) · Caja azul oscuro Advil Gripa Max apoyada en la repisa, con otra encima
+  #10: GX (recorte (duda)) · Advil Gripa Max azul oscuro puesta encima de otra Gripa Max
+  #11: AT (recorte (rechazo cercano)) · Caja AdviTabs Garganta apoyada en la repisa, con otra encima
+  #12: AT (recorte (duda)) · Caja AdviTabs (hojas verdes) encima de otra AdviTabs
+  #13: AT (recorte (duda)) · Caja AdviTabs apoyada en la repisa sobre el riel de AdviTabs
+  #14: AT (recorte (rechazo cercano)) · Caja AdviTabs encima de otra AdviTabs
+  #28: BB (recorte (duda)) · Caja verde Dolex Bebés 1-24 con mamá y bebé
+  #38: EC (recorte (duda)) · Caja morada Advil Espalda y Cuello
+  #39: EC (recorte (duda)) · Caja morada Advil Espalda y Cuello
+  #40: MX (recorte (duda)) · Caja roja Advil Max sin GRIPA
+  #41: FE (recorte (duda)) · Caja rosada Advil Fem
+  nueva SC [662, 207, 694, 390] (fondo, media) · Frasco ámbar de Scott visible detrás y a la izquierda de la caja 19, sin caja propia
+  nueva CE [513, 265, 594, 297] (fondo, baja) · Caja blanca con franja de colores y corazón detrás de la Centrum 16; parece otra Centrum, sin caja
+fin 2026-11-19T09:38:06-05:00
+v3 2026-11-19T10:44:15-05:00: tanda 2 de nuevo con la versión 3
+--- F18 10:44:18
+F18: 6 recortes y 5 imágenes de la región; llamando a claude -p…
+{"foto": "20261030_092129", "codigo": "F18", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 52.7, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.292678, "turnos": 13, "recortes": 6, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg"], "ventana": [42, 1182, 1698, 3126], "avisos": []}
+correcciones por caja: 7 · cajas nuevas: 1
+  #25: GR (recorte (duda)) · Caja gris de Advil Gripa sin MAX, apoyada en la repisa, con otra Advil Gripa encima
+  #26: GR (recorte (duda)) · Advil Gripa (gris, burbuja azul clara, sin MAX) puesta encima de otra Advil Gripa
+  #27: GX (recorte (duda)) · Caja azul oscuro Advil Gripa Max apoyada en la repisa, con dos Gripa Max encima
+  #47: X (región: mal cortada) · Encierra solo la mitad inferior ('Rápida acción') de la misma caja de Dolex Rápida Acción que ya tiene la caja 48
+  #72: MX (recorte (duda)) · Caja roja Advil Max sin GRIPA, en la repisa, con otra Advil Max encima
+  #83: UNK (recorte (rechazo cercano)) · Solo se ve el costado blanco de una caja con código de barras y texto ilegible; no se reconoce la marca (al lado hay un producto de otra marca)
+  #84: UNK (recorte (rechazo cercano)) · Costado blanco de una caja con código de barras; texto ilegible, no se puede saber la marca
+  nueva UL [100, 2843, 328, 2988] (frente, alta) · Caja naranja Advil Ultra en la repisa inferior a la izquierda de la caja 68, sin caja verde
+--- F19 10:45:11
+F19: 18 recortes y 9 imágenes de la región; llamando a claude -p…
+F19: se detiene la tanda. You've hit your 5-hour limit · resets 2:20pm (America/Bogota)
+fin 2026-11-19T10:45:19-05:00 (código 0)
+reanuda 2026-11-19T16:34:49-05:00 tras el límite de uso
+F18: ya revisada (versión 3), se salta
+--- F19 16:34:52
+F19: 18 recortes y 9 imágenes de la región; llamando a claude -p…
+{"foto": "20261030_092646", "codigo": "F19", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 50.2, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.400591, "turnos": 29, "recortes": 18, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg", "region_g.jpg", "region_h.jpg"], "ventana": [0, 0, 1716, 3115], "avisos": []}
+correcciones por caja: 19 · cajas nuevas: 0
+  #3: NH (recorte (rechazo cercano)) · Caja azul de Amoxicilina AG (genérico), no Haleon
+  #4: NH (recorte (duda)) · Frasco ámbar con tapa blanca y etiqueta azul y blanca de suspensión genérica, junto a cajas AG; no es Scott (no tiene pescador)
+  #5: NH (recorte (rechazo cercano)) · Frasco ámbar con etiqueta blanca y azul, suspensión genérica; no es Scott
+  #6: NH (recorte (rechazo cercano)) · Frasco ámbar igual al de r03, genérico, no Scott
+  #19: NH (recorte (rechazo cercano)) · Caja azul pequeña de la línea genérica AG (Ibuprofeno/Amoxicilina) apilada; no Haleon
+  #21: NH (recorte (rechazo cercano)) · Caja azul pequeña genérica AG, mismo diseño que las vecinas
+  #22: NH (recorte (duda)) · Caja azul genérica AG apilada sobre r06
+  #27: NH (recorte (duda)) · Caja azul oscuro de Tukol, otra marca
+  #28: NH (recorte (duda)) · Caja de Tukol, otra marca
+  #29: NH (recorte (rechazo cercano)) · Caja blanca y celeste de un jarabe para la tos de otra marca
+  #33: NH (recorte (rechazo cercano)) · Caja azul oscuro con curva blanca, mismo estilo que Tukol; otra marca
+  #34: NH (recorte (duda)) · Caja azul petróleo de la misma línea que r11, otra marca
+  #35: NH (recorte (rechazo cercano)) · Caja turquesa de Fluimucil, otra marca; no es AdviTabs
+  #36: NH (recorte (rechazo cercano)) · Dolivium Forte, confusor de la competencia
+  #41: NH (recorte (rechazo cercano)) · Caja azul y verde de otra marca, en parte tapada por un trapo rojo
+  #42: NH (recorte (rechazo cercano)) · Igual a r15, otra marca
+  #51: NH (región: no Haleon) · Colgate Sensitive Blanqueador (se lee 'SENSITIVE', 'Colgate'), no es Sensodyne
+  #54: NH (recorte (rechazo cercano)) · Crema dental Colgate Total, otra marca
+  #77: NH (recorte (duda)) · Frasco blanco con franja verde (enjuague/antiséptico) de otra marca, entre Whole Fresh, Farpag y Benzirin
+--- F20 16:35:43
+F20: 4 recortes y 5 imágenes de la región; llamando a claude -p…
+{"foto": "20261030_104421", "codigo": "F20", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 47.4, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.2838398, "turnos": 11, "recortes": 4, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg"], "ventana": [0, 1403, 1927, 2749], "avisos": []}
+correcciones por caja: 5 · cajas nuevas: 6
+  #52: GR (recorte (duda)) · Caja gris y blanca de Advil Gripa sin MAX, en la primera fila; detrás hay otra caja igual que no entra en el rectángulo
+  #56: MX (recorte (duda)) · Caja roja de Advil Max sin GRIPA, de frente sobre la repisa
+  #57: VO+VO (región: mal cortada) · Encierra dos cajas de Voltaren Emulgel acostadas, una encima de la otra
+  #58: BB (recorte (duda)) · Caja verde de Dolex Bebés 1-24 meses con mamá y bebé
+  #82: NH (recorte (rechazo cercano)) · Desodorante en aerosol rojo y plateado de otra marca, en el exhibidor de desodorantes
+  nueva GM [70, 2245, 265, 2720] (frente, alta) · Caja grande azul de Dolex Gripa Multi Síntomas (100 tabletas) de pie en el borde izquierdo, sin caja
+  nueva CE [1115, 1825, 1265, 1890] (frente, alta) · Caja de Centrum acostada en la repisa superior, a la derecha de la caja 42, sin caja
+  nueva GR [300, 2450, 510, 2505] (fondo, media) · Segunda caja de Advil Gripa detrás de r01; se ve la parte de arriba con el logo Advil
+  nueva UL [790, 2340, 1010, 2400] (fondo, media) · Caja naranja de Advil detrás de la caja 55 (Ultra); se ve la parte de arriba
+  nueva MX [1010, 2290, 1290, 2330] (fondo, media) · Caja roja de Advil Max detrás de r02; se ve solo la parte de arriba
+  nueva EC [655, 2445, 715, 2500] (fondo, baja) · Caja morada detrás de la caja 53 y a la izquierda de la 54; por el color parece Advil Espalda y Cuello
+--- F21 16:36:31
+F21: 28 recortes y 5 imágenes de la región; llamando a claude -p…
+{"foto": "20261103_081911", "codigo": "F21", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 146.8, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.5621604, "turnos": 36, "recortes": 28, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg"], "ventana": [148, 1670, 2013, 2681], "avisos": []}
+correcciones por caja: 28 · cajas nuevas: 0
+  #1: UNK (recorte (rechazo cercano)) · Frasco blanco con etiqueta de bandas amarilla, verde y azul; muy pequeño, no se lee marca
+  #2: UNK (recorte (rechazo cercano)) · Mismo frasco blanco que r01; sin texto legible
+  #3: UNK (recorte (rechazo cercano)) · Frasco blanco igual a r01-r02, cortado y borroso
+  #5: UNK (recorte (rechazo cercano)) · Frasco vino tinto con etiqueta blanca; no se lee marca ni se ve el pescador de Scott
+  #6: UNK (recorte (rechazo cercano)) · Frasco oscuro con etiqueta blanca, igual a r04; ilegible
+  #9: UNK (recorte (duda)) · Caja blanca con franja turquesa dentro de la vitrina, detrás del vidrio; texto ilegible, no coincide con ningún arte Haleon
+  #14: X (recorte (rechazo cercano)) · Franja clara y borrosa sobre la caja de Halls: reflejo o borde, no es una caja
+  #18: NH (recorte (rechazo cercano)) · Frasco blanco de enjuague con etiqueta amarilla y azul detrás del vidrio, en zona de Colgate/Dolpack; no es Haleon
+  #19: NH (recorte (rechazo cercano)) · Frasco de enjuague Colgate Plax con reflejo
+  #28: SD_PC (recorte (rechazo cercano)) · Caja Sensodyne de pie con el logo circular de Protección Completa; cortada por el borde izquierdo
+  #36: CG_CR (recorte (rechazo cercano)) · Crema Corega sin sabor de pie, igual a las cajas 32-35; parada no es cara válida para Corega
+  #37: CG_CR (recorte (duda)) · Otra crema Corega de pie, en parte detrás de la caja negra de Colgate
+  #52: NH (recorte (rechazo cercano)) · Extremos de cajas blancas y rojas de crema Colgate; el rectángulo encierra dos cajas, una sobre otra
+  #53: NH (recorte (rechazo cercano)) · Dos extremos de cajas Colgate apiladas dentro del rectángulo
+  #54: NH (recorte (duda)) · Extremo de una caja de crema Colgate encima de la pila
+  #55: NH (recorte (rechazo cercano)) · Dos cajas Colgate apiladas (una blanca y una roja) dentro del rectángulo
+  #56: NH (recorte (duda)) · Extremo de una caja Colgate encima de la pila
+  #58: NH (recorte (duda)) · Dos extremos rojos de cajas Colgate, uno sobre otro
+  #61: X (recorte (rechazo cercano)) · Fragmento verde y dorado cortado en el borde inferior, bajo la caja negra de Colgate; no es una caja completa
+  #70: NH (recorte (rechazo cercano)) · Extremo rojo de una caja Colgate
+  #76: NH (recorte (rechazo cercano)) · Caja de Colgate Triple Acción acostada en pila
+  #81: NH (recorte (rechazo cercano)) · Extremo de una caja Colgate roja y amarilla
+  #97: NH (recorte (rechazo cercano)) · Extremo de una caja Colgate celeste en pila
+  #101: NH (recorte (rechazo cercano)) · Extremo de una caja Colgate celeste en pila
+  #122: NH (recorte (rechazo cercano)) · Extremo de una caja Colgate celeste
+  #123: NH (recorte (rechazo cercano)) · Extremo de una caja Colgate celeste en pila
+  #125: NH (recorte (rechazo cercano)) · Caja grande roja de crema Colgate acostada
+  #126: NH (recorte (rechazo cercano)) · Caja grande roja de crema Colgate acostada, debajo de otra
+--- F22 16:38:58
+F22: 10 recortes y 7 imágenes de la región; llamando a claude -p…
+{"foto": "20261103_090757", "codigo": "F22", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 53.6, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.34819999999999995, "turnos": 19, "recortes": 10, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg"], "ventana": [30, 1464, 1715, 4080], "avisos": []}
+correcciones por caja: 10 · cajas nuevas: 2
+  #25: GR (recorte (duda)) · Caja blanca y gris de Advil Gripa con burbuja azul clara, sin MAX
+  #67: MX (recorte (duda)) · Caja roja Advil Max diseño nuevo, sin GRIPA
+  #68: X (recorte (rechazo cercano)) · Encierra solo la franja superior de una caja Advil Children que ya tiene caja verde 69
+  #70: X (recorte (duda)) · Encierra solo la franja superior de una caja Advil Children que ya tiene caja verde 71
+  #106: NH (recorte (rechazo cercano)) · Caja Cronofen, otra marca
+  #111: NH (recorte (rechazo cercano)) · Caja Cronofen L detrás de las Cronofen del frente
+  #133: NH (recorte (rechazo cercano)) · Caja Forz (Omnilife) apilada, no es Haleon
+  #142: NH (recorte (rechazo cercano)) · Frasco plástico blanco con tapa azul (alcohol/solución), no es Haleon
+  #143: NH (recorte (rechazo cercano)) · Frasco plástico blanco con tapa azul, no es Haleon
+  #144: NH (recorte (duda)) · Frasco plástico blanco con tapa roja, no es Haleon
+  nueva SC [1225, 1620, 1295, 1890] (fondo, baja) · Frasco ámbar con la forma de Scott detrás de las Scott 27 y de Advil Gripa; no se ve la etiqueta
+  nueva SC [1250, 1990, 1315, 2300] (fondo, baja) · Frasco ámbar con la forma de Scott detrás de la Scott 75; no se ve la etiqueta
+F23: ya revisada (versión 3), se salta
+--- F24 16:39:52
+F24: 59 recortes y 10 imágenes de la región; llamando a claude -p…
+{"foto": "20261105_150602", "codigo": "F24", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 164.9, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.7617606000000001, "turnos": 71, "recortes": 59, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg", "region_g.jpg", "region_h.jpg", "region_i.jpg"], "ventana": [446, 1087, 3060, 4080], "avisos": []}
+correcciones por caja: 60 · cajas nuevas: 4
+  #20: NH (recorte (rechazo cercano)) · Caja blanca de Novamed encima de la Cronofen, en la vitrina de genéricos
+  #22: GX (recorte (duda)) · Caja azul oscuro de Advil Gripa Max apoyada en la repisa
+  #53: NH (recorte (rechazo cercano)) · Lateral verde con código de barras, entre Aspirina y Alka-Seltzer (zona Bayer)
+  #62: MX (recorte (duda)) · Advil Max roja puesta encima de otra Advil Max (r05)
+  #68: MX (recorte (duda)) · Advil Max con el diseño nuevo, apoyada en la repisa
+  #75: NH (recorte (duda)) · Dos cajitas blancas con precio, una encima de la otra, en la vitrina de genéricos
+  #88: NH (región: no Haleon) · Frasco oscuro de tapa blanca con etiqueta '...plej' (complejo) en la repisa de jarabes genéricos; no es Scott
+  #90: NH (recorte (rechazo cercano)) · Dolivium Forte, competencia
+  #95: NH (recorte (rechazo cercano)) · Caja de Tutos al revés, atrás y encima de otras cajas
+  #104: NH (recorte (rechazo cercano)) · Caja contra el mareo encima de la Pasedol; no es Haleon
+  #107: NH (recorte (rechazo cercano)) · Caja cortada por el borde en la vitrina de genéricos; no se parece a ningún Haleon
+  #108: NH (recorte (duda)) · Frasco de jarabe rojo de vidrio claro; no es el frasco ámbar de Scott
+  #117: NH (recorte (rechazo cercano)) · Cajita genérica con logo MK, la de abajo de la pila
+  #118: NH (recorte (rechazo cercano)) · Cajita genérica con logo MK, dentro de una pila
+  #119: NH (recorte (rechazo cercano)) · Cajita genérica con logo MK, dentro de una pila
+  #120: NH (recorte (duda)) · Cajita genérica con logo MK, dentro de una pila
+  #121: NH (recorte (duda)) · Cajita genérica con logo MK, dentro de una pila
+  #122: NH (recorte (duda)) · Cajita genérica con logo MK, arriba de la pila
+  #123: NH (recorte (duda)) · Dos cajas Ferbin, una encima de la otra, dentro del mismo rectángulo
+  #124: NH (recorte (rechazo cercano)) · Valcote, de otra marca
+  #128: NH (recorte (rechazo cercano)) · Caja roja de ácido fólico, genérico
+  #131: NH (recorte (rechazo cercano)) · Caja blanca encima del Aciclovir, en la vitrina de genéricos
+  #134: NH (recorte (rechazo cercano)) · Caja de Aciclovir, la de abajo de la pila
+  #135: NH (recorte (duda)) · Caja de Aciclovir apilada
+  #136: NH (recorte (duda)) · Caja de Aciclovir apilada
+  #138: NH (recorte (duda)) · Caja turquesa borrosa en la vitrina de antibióticos
+  #139: NH (recorte (rechazo cercano)) · Caja turquesa borrosa en la vitrina de antibióticos
+  #140: NH (recorte (duda)) · Caja blanca genérica junto a la Azitromicina
+  #143: NH (recorte (rechazo cercano)) · Cajita cortada por el borde, en la vitrina de genéricos
+  #144: NH (recorte (duda)) · Cajita cortada por el borde, en la vitrina de genéricos
+  #157: NH (recorte (duda)) · Caja blanca de genérico, de pie
+  #158: NH (recorte (duda)) · Caja blanca igual a r30, puesta encima de ella
+  #160: NH (recorte (rechazo cercano)) · Caja azul y crema de un genérico
+  #161: NH (recorte (rechazo cercano)) · Caja azul de Eclosynt encima de otra
+  #162: NH (recorte (rechazo cercano)) · Caja azul de genérico, igual a r33
+  #163: NH (recorte (rechazo cercano)) · Cajita blanca con precio en una pila de genéricos; borrosa
+  #164: NH (recorte (rechazo cercano)) · Cajita blanca con precio, la de abajo de la pila; borrosa
+  #165: NH (recorte (rechazo cercano)) · Cajita blanca en una pila de genéricos; borrosa
+  #166: NH (recorte (duda)) · Cajita blanca en una pila de genéricos; borrosa
+  #167: NH (recorte (rechazo cercano)) · Cajita blanca en una pila de genéricos; borrosa
+  #168: NH (recorte (rechazo cercano)) · Cajita blanca arriba de una pila de genéricos; borrosa
+  #171: NH (recorte (rechazo cercano)) · Cajita azul en una pila de genéricos
+  #172: NH (recorte (rechazo cercano)) · Cajita azul en una pila de genéricos
+  #173: NH (recorte (rechazo cercano)) · Cajita azul arriba de una pila de genéricos
+  #175: NH (recorte (rechazo cercano)) · Cajita con precio en la repisa de genéricos
+  #176: NH (recorte (rechazo cercano)) · Cajita roja con precio encima de otra
+  #177: NH (recorte (rechazo cercano)) · Cajita con precio junto a Benlic, en la vitrina de genéricos
+  #180: NH (recorte (duda)) · Cajita blanca de genérico; borrosa
+  #181: NH (recorte (rechazo cercano)) · Caja blanca y verde con una estrella; genérico
+  #185: NH (recorte (rechazo cercano)) · Caja blanca de pie y borrosa, en la vitrina de genéricos
+  #187: NH (recorte (rechazo cercano)) · Caja blanca borrosa en la vitrina de genéricos
+  #188: NH (recorte (rechazo cercano)) · Cajita oscura con precio, cortada por el borde
+  #189: NH (recorte (rechazo cercano)) · Cajita oscura con precio en una pila, cortada por el borde
+  #190: NH (recorte (rechazo cercano)) · Cajita oscura con precio arriba de una pila
+  #193: NH (recorte (duda)) · Caja blanca y granate en la repisa inferior, cortada por la foto
+  #196: NH (recorte (rechazo cercano)) · Caja con logo MK, cortada por el borde inferior
+  #198: UNK (recorte (rechazo cercano)) · Caja muy cortada y borrosa en el borde inferior
+  #199: NH (recorte (rechazo cercano)) · Caja con logo redondo de MK, cortada por el borde
+  #200: NH (recorte (duda)) · Caja verde y blanca de genérico, cortada por el borde
+  #201: NH (recorte (rechazo cercano)) · Caja azul de genérico, cortada por el borde
+  nueva GM [528, 1132, 735, 1425] (frente, alta) · Caja grande Dolex Gripa Multi Síntomas en la esquina superior izquierda, sin caja verde
+  nueva GR [735, 1412, 955, 1545] (frente, media) · Caja Advil GRIPA sin MAX, a la izquierda de r02 y sin caja
+  nueva GM [805, 1215, 875, 1410] (fondo, baja) · Caja blanca detrás de la Dolex Gripa con la franja roja de 'GRIPA' arriba
+  nueva MX [1650, 2140, 1900, 2230] (fondo, media) · Advil roja detrás de r04; se ve el logo Advil arriba
+--- F25 16:42:38
+F25: 10 recortes y 1 imágenes de la región; llamando a claude -p…
+{"foto": "c5785978-1367-4c38-93a1-dfa422110487", "codigo": "F25", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 88.8, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.32275760000000003, "turnos": 16, "recortes": 10, "imagenes_region": ["region.jpg"], "ventana": [55, 157, 496, 629], "avisos": []}
+correcciones por caja: 10 · cajas nuevas: 3
+  #4: UL (recorte (duda)) · Caja naranja de Advil Ultra apoyada en la repisa; encima tiene otra Ultra (caja 3).
+  #6: MX (recorte (rechazo cercano)) · Caja roja de Advil Max puesta de lado (DC-18). No dice GRIPA. El rectángulo incluye la franja de Advil.
+  #8: FE (recorte (rechazo cercano)) · Caja rosada de Advil Fem puesta de lado. El rectángulo deja por fuera la franja azul de Advil (a su derecha, x~360-375), pero encierra la cara principal y ninguna otra caja cubre esa franja.
+  #10: GR (recorte (rechazo cercano)) · Parte blanca y gris con burbuja azul clara de una Advil Gripa puesta de lado. La franja de Advil de la misma caja quedó en r05. Este rectángulo tiene la cara que la identifica, así que cuenta la caja.
+  #11: X (recorte (rechazo cercano)) · Solo encierra la franja azul con el logo Advil de la misma caja de Advil Gripa de r04: tiene la misma altura y está pegada a ella. Es parte de una caja.
+  #17: AG (recorte (duda)) · Caja verde de Dolex ActivGel puesta de lado. Se lee 'Activ' bajo el logo.
+  #18: BB (recorte (duda)) · Caja verde de Dolex con '1-24' y la foto de un niño pequeño: Dolex Bebés 1-24.
+  #19: N2 (recorte (duda)) · Dolex Niños 2+ en caja pequeña, igual a la caja 20. La franja inferior roja indica el jarabe; la caja 21, más grande, sería otra presentación.
+  #34: CE (recorte (rechazo cercano)) · Caja de Centrum Women (magenta) acostada en la repisa.
+  #35: CA (recorte (rechazo cercano)) · Caja de Caltrate (otro Haleon) junto a Centrum.
+  nueva EC [179, 243, 221, 287] (frente, alta) · Caja morada de Advil Espalda y Cuello puesta de lado ('ESPALDA Y CUELLO', 'Advil'). Solo tiene una caja gris.
+  nueva TE [277, 219, 327, 287] (frente, alta) · Caja verde de Advil Teens puesta de lado ('TEENS', 'Advil'). Solo tiene una caja gris.
+  nueva GX [432, 221, 466, 286] (frente, media) · Caja azul oscuro de Advil Gripa Max puesta de lado ('GRIPA MAX', 'Advil'), junto al borde derecho. Solo tiene una caja gris.
+--- F26 16:44:07
+F26: 2 recortes y 9 imágenes de la región; llamando a claude -p…
+{"foto": "20261106_104546", "codigo": "F26", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 24.0, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.24296299999999998, "turnos": 13, "recortes": 2, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg", "region_g.jpg", "region_h.jpg"], "ventana": [279, 633, 3824, 1700], "avisos": []}
+correcciones por caja: 2 · cajas nuevas: 0
+  #3: GR (recorte (duda)) · Caja Advil gris con burbuja azul clara y 'GRIPA'; no se ve 'MAX' y el tono gris claro es el de Advil Gripa, no el azul oscuro de Gripa Max
+  #8: TE (recorte (duda)) · Caja verde Advil Teens, otro Haleon; acostada de frente sobre la repisa del riel de Espalda y Cuello
+--- F27 16:44:32
+F27: 3 recortes y 9 imágenes de la región; llamando a claude -p…
+{"foto": "20261110_111520", "codigo": "F27", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 23.5, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.278536, "turnos": 14, "recortes": 3, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg", "region_g.jpg", "region_h.jpg"], "ventana": [0, 586, 3095, 2202], "avisos": []}
+correcciones por caja: 3 · cajas nuevas: 0
+  #25: NH (recorte (rechazo cercano)) · Paquete verde con mariposa blanca y franja azul, igual que los vecinos (toallas higiénicas). Está detrás del vidrio en una repisa del fondo y no se ve ninguna marca Haleon.
+  #53: NH (recorte (rechazo cercano)) · Caja de crema dental Colgate Triple Acción Xtra Blancura, de pie entre otras cajas Colgate. Es competencia.
+  #54: NH (recorte (rechazo cercano)) · Caja roja de Colgate (anticaries con Calci-Prot), de pie. Es competencia.
+--- F28 16:44:56
+F28: 20 recortes y 13 imágenes de la región; llamando a claude -p…
+{"foto": "20261110_142117", "codigo": "F28", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 106.2, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.5674464, "turnos": 35, "recortes": 20, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg", "region_g.jpg", "region_h.jpg", "region_i.jpg", "region_j.jpg", "region_k.jpg", "region_l.jpg"], "ventana": [83, 285, 2806, 3411], "avisos": []}
+correcciones por caja: 20 · cajas nuevas: 3
+  #38: UNK (recorte (duda)) · Caja blanca angosta de pie detrás de los Dolex Forte, junto a un Clavutec; el texto no se lee. No tiene diseño Haleon visible
+  #47: UNK (recorte (duda)) · Caja blanca con un logo azul pequeño, en la fila de atrás encima de los Advil Max; no se lee la marca
+  #48: MX (recorte (duda)) · Caja roja de Advil Max sin GRIPA, en la fila de atrás encima de otra caja roja (Ibuprofeno); el rectángulo toca también un borde de una caja azul (Cefalexina), pero encierra un solo producto completo
+  #49: UNK (recorte (rechazo cercano)) · Caja verde borrosa en el mueble vecino, fuera del exhibidor Haleon; no se lee nada
+  #50: NH (recorte (rechazo cercano)) · Caja azul de Amoxicilina genérica en el mueble vecino
+  #51: NH (recorte (rechazo cercano)) · Caja azul de Amoxicilina genérica, pila del mueble vecino
+  #52: NH (recorte (rechazo cercano)) · Caja azul de Amoxicilina genérica en el mueble vecino
+  #53: UNK (recorte (rechazo cercano)) · Caja verde borrosa en el mueble vecino; no se lee la marca
+  #56: UNK (recorte (rechazo cercano)) · Caja verde borrosa en el mueble vecino; no se lee la marca
+  #57: UNK (recorte (rechazo cercano)) · Caja verde borrosa en el mueble vecino; no se lee la marca
+  #59: NH (recorte (rechazo cercano)) · Caja azul de Amoxicilina genérica en el mueble vecino
+  #60: NH (recorte (rechazo cercano)) · Caja azul de Amoxicilina genérica en el mueble vecino
+  #77: UNK (recorte (duda)) · Caja azul pequeña de pie detrás de los Gripa Max; no se lee la marca
+  #82: NH (recorte (duda)) · Caja genérica de trimetoprim sulfametoxazol detrás de los Gripa Max
+  #87: NH (recorte (duda)) · Caja blanca con un logo oscuro redondo, sin diseño Haleon, encima de otra igual en la fila de atrás
+  #88: NH (recorte (rechazo cercano)) · Caja blanca igual a r15, sin diseño Haleon, en la fila de atrás
+  #89: NH (recorte (duda)) · Caja azul oscura acostada detrás de los AdviTabs; el texto es ilegible y no tiene diseño Haleon
+  #104: GX (recorte (duda)) · Caja azul oscura de Advil Gripa Max apoyada en la repisa, con otra encima (76)
+  #105: GX (recorte (duda)) · Caja azul oscura de Advil Gripa Max apoyada en la repisa, con otra encima (81)
+  #106: NH (recorte (rechazo cercano)) · Caja azul genérica con logo AG, encima de unas cajas de Ibuprofeno detrás del riel de AdviTabs
+  nueva MX [2095, 1575, 2345, 1960] (frente, alta) · Caja grande de Advil Max acostada de lado: el logo Advil va vertical en la banda azul, con 'MAX Dolor Severo y Alivio Hasta por 8 Horas' y '72 Cápsulas Líquidas'. Está entre la caja 85 y la 91 y no tiene caja verde
+  nueva GR [1205, 2120, 1290, 2200] (fondo, media) · Caja gris de Advil Gripa en la fila de atrás, detrás de la 74; se ven el logo Advil y GRIPA
+  nueva GR [1290, 2120, 1360, 2200] (fondo, baja) · Otra caja gris con GRIPA al lado de la anterior, detrás de la 74; está muy tapada
+--- F29 16:46:43
+F29: 12 recortes y 1 imágenes de la región; llamando a claude -p…
+{"foto": "f7054216-e17f-47d1-b92b-5bc2dbd77a77", "codigo": "F29", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 49.0, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.27630659999999996, "turnos": 17, "recortes": 12, "imagenes_region": ["region.jpg"], "ventana": [16, 148, 900, 833], "avisos": []}
+correcciones por caja: 12 · cajas nuevas: 3
+  #8: GR (recorte (duda)) · Caja blanca y gris con burbuja azul clara, dice GRIPA sin MAX: Advil Gripa
+  #9: GX (recorte (duda)) · Caja azul oscuro Advil Gripa Max apoyada en la repisa
+  #10: GX (recorte (duda)) · Advil Gripa Max encima de otra caja de Gripa Max (r02)
+  #11: AT (recorte (rechazo cercano)) · Caja AdviTabs Garganta apoyada en la repisa sobre el riel
+  #12: AT (recorte (duda)) · Caja AdviTabs encima de otra AdviTabs (r04)
+  #13: AT (recorte (duda)) · Caja AdviTabs apoyada en la repisa, sobre el riel ALIVIO AL INSTANTE
+  #14: AT (recorte (rechazo cercano)) · Caja AdviTabs encima de otra AdviTabs (r06)
+  #28: BB (recorte (duda)) · Caja verde Dolex con mamá y bebé, 1-24 meses
+  #38: EC (recorte (duda)) · Caja morada Advil Espalda y Cuello
+  #39: EC (recorte (duda)) · Caja morada Advil Espalda y Cuello
+  #40: MX (recorte (duda)) · Caja roja Advil Max sin GRIPA
+  #41: FE (recorte (duda)) · Caja rosada Advil Fem
+  nueva SC [655, 210, 700, 400] (fondo, media) · Frasco ámbar de Scott detrás y a la izquierda de la caja 19, sin caja propia
+  nueva CE [543, 252, 600, 300] (fondo, media) · Caja blanca de Centrum con franja de colores asomando detrás de la caja 16
+  nueva UL [200, 700, 330, 730] (fondo, baja) · Caja naranja de Advil detrás de la 36; solo se ve la parte de arriba
+--- F30 16:47:32
+F30: 8 recortes y 7 imágenes de la región; llamando a claude -p…
+{"foto": "20261111_074933", "codigo": "F30", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 45.3, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.29978540000000004, "turnos": 17, "recortes": 8, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg"], "ventana": [784, 245, 2092, 3077], "avisos": []}
+correcciones por caja: 8 · cajas nuevas: 0
+  #4: NH (recorte (rechazo cercano)) · Caja azul y blanca con óvalo blanco y nombre borroso que no es de ninguna marca Haleon de la lista
+  #5: UNK (recorte (rechazo cercano)) · Caja angosta beige con un rombo azul, vista de canto y tapada a los lados; no se lee ninguna marca
+  #11: NH (recorte (rechazo cercano)) · Caja blanca y naranja 'Pack Ahorro' con onda azul y amarilla; no tiene el diseño de ningún producto Haleon de la lista
+  #23: NH (recorte (duda)) · Caja turquesa de pie con texto vertical, en la repisa de homeopáticos (Sedatif PC, Engystol); no tiene el logo de Advil ni el arte de AdviTabs
+  #30: NH (recorte (rechazo cercano)) · Caja pequeña encima de una caja de Traumeel; se ve 'el', probablemente otra caja de Traumeel
+  #32: NH (recorte (rechazo cercano)) · Caja azul con etiqueta blanca de código de barras, encima de una caja de Nikzon; mismo diseño azul que Nikzon y no es Haleon
+  #86: UNK (recorte (rechazo cercano)) · Caja verde y blanca detrás de un vidrio con reflejos; no se lee ninguna marca
+  #91: TE (recorte (duda)) · Caja verde con el logo 'Advil' en vertical (caja girada o de lado, DC-18); una caja de Advil verde es Advil Teens
+--- F31 16:48:18
+F31: 66 recortes y 10 imágenes de la región; llamando a claude -p…
+{"foto": "20261111_083500", "codigo": "F31", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 133.5, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.76209, "turnos": 78, "recortes": 66, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg", "region_g.jpg", "region_h.jpg", "region_i.jpg"], "ventana": [0, 1159, 2246, 3412], "avisos": []}
+correcciones por caja: 67 · cajas nuevas: 10
+  #5: NH (recorte (duda)) · Frasco rojo de Tarrito Rojo, competencia de Scott
+  #6: NH (recorte (rechazo cercano)) · Frasco de Tarrito Rojo
+  #16: BB (recorte (duda)) · Caja verde Dolex con mamá y bebé, 1-24
+  #17: BB (recorte (rechazo cercano)) · Dolex Bebés 1-24
+  #18: BB (recorte (rechazo cercano)) · Dolex Bebés 1-24
+  #19: BB (recorte (duda)) · Dolex Bebés 1-24
+  #21: N2 (recorte (rechazo cercano)) · Dolex Niños 2+ con franja inferior roja (jarabe); no se lee la presentación
+  #24: N2 (recorte (duda)) · Dolex Niños 2+, franja roja
+  #25: N2 (recorte (duda)) · Dolex Niños 2+, franja roja
+  #35: NH (recorte (rechazo cercano)) · Vitamina B Complex de Healthy America
+  #42: AV (recorte (rechazo cercano)) · Caja verde pequeña con banda azul 'Avanzado', sin Rápida Acción
+  #43: AG (recorte (duda)) · Dolex ActivGel
+  #44: FO (recorte (duda)) · Dolex Forte encima de r14
+  #45: FO (recorte (duda)) · Dolex Forte en la repisa
+  #46: FO (recorte (duda)) · Dolex Forte encima de r16
+  #47: FO (recorte (rechazo cercano)) · Dolex Forte en la repisa
+  #48: FO (recorte (duda)) · Dolex Forte encima de r18
+  #49: FO (recorte (duda)) · Dolex Forte en la repisa
+  #50: FO (recorte (duda)) · Dolex Forte encima de r20
+  #51: FO (recorte (rechazo cercano)) · Dolex Forte en la repisa
+  #64: NH (recorte (rechazo cercano)) · Energyton, otra marca
+  #68: UL (recorte (duda)) · Caja naranja Advil Ultra
+  #69: UL (recorte (rechazo cercano)) · Advil Ultra encima de r22
+  #70: EC (recorte (rechazo cercano)) · Caja morada Advil en el riel de Espalda y Cuello; el texto no se lee
+  #71: EC (recorte (duda)) · Caja morada Advil Espalda y Cuello, encima de r24
+  #72: EC (recorte (rechazo cercano)) · Caja morada Advil Espalda y Cuello
+  #73: EC (recorte (duda)) · Caja morada Advil Espalda y Cuello, encima de r26
+  #74: EC (recorte (rechazo cercano)) · Caja morada Advil Espalda y Cuello, encima de otra caja igual
+  #76: MX (recorte (duda)) · Caja roja Advil Max, encima de r30
+  #77: MX (recorte (duda)) · Caja roja Advil Max
+  #78: MX (recorte (duda)) · Advil Max encima de r32
+  #79: MX (recorte (duda)) · Advil Max
+  #80: MX (recorte (duda)) · Advil Max
+  #81: MX (recorte (duda)) · Advil Max encima de r33
+  #84: NH (recorte (rechazo cercano)) · Cal-Citrate de Healthy America, no es Caltrate
+  #87: NH (recorte (duda)) · Ginkgo Biloba de Healthy America
+  #96: GX (recorte (duda)) · Caja azul oscuro Advil Gripa Max, encima de r38
+  #97: GX (recorte (duda)) · Advil Gripa Max azul oscuro
+  #98: GX (recorte (duda)) · Advil Gripa Max encima de r40
+  #99: GX (recorte (duda)) · Advil Gripa Max
+  #100: GR (recorte (duda)) · Caja gris con burbuja azul clara, Advil Gripa, encima de r42
+  #101: GR (recorte (duda)) · Advil Gripa
+  #102: GR (recorte (duda)) · Advil Gripa
+  #103: GR (recorte (duda)) · Advil Gripa encima de r43
+  #104: GR (recorte (duda)) · Advil Gripa
+  #105: DG (recorte (duda)) · Dolex Gripa caja pequeña, encima de r45
+  #106: GM (recorte (duda)) · Dolex Gripa caja grande azul
+  #107: GM (recorte (duda)) · Dolex Gripa caja grande azul
+  #109: NH (recorte (duda)) · Caja blanca y azul de otra marca, puesta de lado encima de Nutralax
+  #121: CE (recorte (rechazo cercano)) · Centrum Advance verde
+  #123: CE (recorte (rechazo cercano)) · Centrum Women magenta
+  #124: CE (recorte (rechazo cercano)) · Centrum Men azul
+  #128: CE (recorte (rechazo cercano)) · Centrum Silver Women
+  #131: CE (recorte (rechazo cercano)) · Centrum Silver Men 50+
+  #139: NH (recorte (duda)) · Frasco NAC de otra marca, encima de una caja
+  #140: NH (recorte (rechazo cercano)) · Vitamina E de Healthy America
+  #141: NH (recorte (duda)) · Vitamina E de Healthy America
+  #143: NH (recorte (duda)) · Methyl B-12 de Healthy America
+  #152: NH (recorte (rechazo cercano)) · Vitamina E de Healthy America
+  #153: NH (recorte (rechazo cercano)) · Vitamina E de Healthy America
+  #154: NH (recorte (rechazo cercano)) · Vitamina E de Healthy America
+  #155: NH (recorte (rechazo cercano)) · Vitamina D3+K2 de Healthy America
+  #156: NH (recorte (duda)) · Frasco de vitamina de Healthy America
+  #161: NH (recorte (rechazo cercano)) · Methyl B-12 de Healthy America
+  #162: NH (recorte (rechazo cercano)) · Zinc de Healthy America
+  #164: NH (recorte (rechazo cercano)) · Frasco de gomitas de otra marca, sin franja de Centrum
+  #167: NH (región: no Haleon) · Frasco naranja de gomitas de otra marca, no es Centrum ni Caltrate
+  nueva N2 [494, 1627, 569, 1763] (frente, media) · Dolex Niños 2+ entre r06 y r07, solo con caja gris
+  nueva N2 [654, 1627, 728, 1760] (frente, media) · Dolex Niños 2+ a la derecha de r07, solo con caja gris
+  nueva N2 [730, 1628, 800, 1761] (frente, media) · Dolex Niños 2+ a la izquierda de r08, solo con caja gris
+  nueva EC [698, 2259, 823, 2334] (frente, media) · Caja morada Advil Espalda y Cuello debajo de r28, solo con caja gris
+  nueva AT [320, 2406, 453, 2491] (apilada, alta) · Caja AdviTabs Garganta arriba de la pila, solo con caja gris
+  nueva AT [320, 2495, 438, 2580] (apilada, alta) · Caja AdviTabs Garganta apilada, solo con caja gris
+  nueva AT [444, 2498, 564, 2580] (apilada, alta) · Caja AdviTabs Garganta apilada, solo con caja gris
+  nueva AT [320, 2585, 436, 2650] (frente, alta) · Caja AdviTabs Garganta en la repisa, solo con caja gris
+  nueva AT [444, 2585, 565, 2650] (frente, alta) · Caja AdviTabs Garganta en la repisa, solo con caja gris
+  nueva CE [807, 2825, 875, 2937] (frente, alta) · Centrum Women entre r50 y r51, solo con caja gris
+--- F32 16:50:32
+F32: 31 recortes y 7 imágenes de la región; llamando a claude -p…
+{"foto": "20261111_083525", "codigo": "F32", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 183.8, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.6558372, "turnos": 40, "recortes": 31, "imagenes_region": ["region.jpg", "region_a.jpg", "region_b.jpg", "region_c.jpg", "region_d.jpg", "region_e.jpg", "region_f.jpg"], "ventana": [528, 21, 2177, 2340], "avisos": []}
+correcciones por caja: 35 · cajas nuevas: 7
+  #4: UNK (recorte (rechazo cercano)) · Caja blanca y naranja tapada por el plástico del exhibidor verde y muy borrosa; no se lee la marca
+  #9: NH (recorte (duda)) · Caja blanca con franja azul arriba y letras de colores; no se parece a ningún producto Haleon de la lista
+  #12: UNK (recorte (duda)) · Caja naranja y amarilla con código de barras, borrosa; no se lee la marca
+  #14: NH (recorte (duda)) · Caja celeste con un niño de caricatura, igual a r06; producto de otra marca
+  #15: NH (recorte (rechazo cercano)) · Caja azul con texto amarillo vertical, del mismo estilo que las cajas Noxpirin de esa repisa
+  #18: NH (recorte (rechazo cercano)) · Caja celeste con niño de caricatura, igual a r04; no es Haleon
+  #22: NH (recorte (duda)) · Caja blanca con parte superior azul oscuro, borrosa; no coincide con ningún producto Haleon
+  #28: NH (recorte (duda)) · Caja azul y blanca, borrosa; el diseño no es de ningún producto de la lista
+  #29: UNK (recorte (rechazo cercano)) · Caja blanca y celeste en la repisa superior, cortada por arriba y muy borrosa
+  #30: NH (recorte (rechazo cercano)) · Frasco de jarabe oscuro con tapa blanca; no es el frasco de Scott con el pescador
+  #36: NH (recorte (rechazo cercano)) · Caja amarilla con dibujos; no se parece a ningún producto Haleon
+  #39: UNK (recorte (rechazo cercano)) · Frasco o atomizador blanco y verde, muy borroso
+  #41: UNK (recorte (rechazo cercano)) · Caja blanca y verde en la repisa superior, muy borrosa
+  #42: NH (recorte (rechazo cercano)) · Caja magenta y morada con letras amarillas; no es de ningún producto Haleon
+  #43: NH (recorte (rechazo cercano)) · Caja amarilla con dibujo de pulmones, en la zona de Noxpirin; no es Haleon
+  #47: UNK (recorte (rechazo cercano)) · Caja roja con parte superior blanca; no se ve el triángulo verde de Dolex Forte y no se lee la marca
+  #49: NH (recorte (rechazo cercano)) · Caja amarilla y verde con hojas; no es turquesa como AdviTabs, así que es de otra marca
+  #52: NH (recorte (rechazo cercano)) · Frasco verde con etiqueta azul y tapa blanca; no es un producto Haleon
+  #54: UNK (recorte (rechazo cercano)) · Caja angosta rosada y blanca, muy borrosa
+  #58: UNK (recorte (rechazo cercano)) · Caja blanca con detalle naranja, muy borrosa
+  #67: UNK (recorte (duda)) · Caja blanca y rosada con letra cursiva, borrosa; no se lee la marca
+  #68: UNK (recorte (rechazo cercano)) · Caja roja y rosada con parte superior blanca, borrosa
+  #78: UNK (recorte (rechazo cercano)) · Caja alta magenta, borrosa; no se lee la marca (sin franja arcoíris de Centrum)
+  #96: NH (recorte (rechazo cercano)) · Caja azul con texto amarillo vertical, del estilo Noxpirin, sobre el riel de Adorem
+  #99: UNK (recorte (rechazo cercano)) · Caja angosta celeste con figura rosada, entre cajas iguales de la zona Adorem y Noxpirin; no se lee la marca
+  #105: UNK (recorte (rechazo cercano)) · Caja amarilla con dos paneles blancos, borrosa; no se lee la marca
+  #106: UNK (recorte (rechazo cercano)) · Caja amarilla y blanca junto a r26, borrosa; podría ser parte de la misma caja
+  #107: UNK (recorte (duda)) · Caja blanca con texto morado y verde junto al exhibidor azul PAX, borrosa
+  #110: NH (recorte (rechazo cercano)) · Caja azul de LeGrip, marca de la competencia
+  #114: UNK (recorte (rechazo cercano)) · Rectángulo grande detrás del vidrio con reflejos; encierra varias cajas borrosas (una azul arriba, una verde abajo)
+  #115: X (región: mal cortada) · Solo cubre la mitad inferior de una caja Sensodyne de pie (la de arriba, con el logo, es la misma caja); la caja completa va en faltantes
+  #116: X (región: mal cortada) · Solo cubre la mitad inferior de una caja Sensodyne de pie; la caja completa va en faltantes
+  #117: X (región: mal cortada) · Es la mitad inferior de la misma caja Sensodyne que ya encierra la 118
+  #119: X (región: mal cortada) · Es la mitad inferior de la misma caja Sensodyne que ya encierra la 120
+  #164: NH (recorte (rechazo cercano)) · Frasco de cuidado personal con tapa morada en la zona Dove; no es Haleon
+  nueva SD_RP [874, 1700, 989, 2200] (frente, media) · Caja Sensodyne de pie completa (logo del diente arriba, 'SENSODYNE' vertical abajo); la caja verde 115 solo cubre su mitad inferior
+  nueva SD_RP [998, 1696, 1104, 2180] (frente, media) · Caja Sensodyne de pie completa; la caja verde 116 solo cubre su mitad inferior
+  nueva SD_PC [530, 1800, 866, 2003] (apilada, media) · Caja Sensodyne acostada con el anillo multicolor de Protección Completa, encima del Econo Pack, cortada por el borde izquierdo
+  nueva SD_PC [530, 1960, 874, 2340] (frente, alta) · Sensodyne Econo Pack 180 g acostado ('ECONO PACK 180g', 'SENSODYNE'), sin caja verde, cortado por el borde izquierdo
+  nueva CG_CR [1790, 1630, 1858, 1975] (frente, media) · Caja de crema Corega de pie ('COREGA' vertical) entre la caja verde 124 y la 125, sin caja propia
+  nueva CG_CR [2053, 1692, 2115, 1930] (frente, media) · Caja de crema Corega de pie a la derecha de la 127; solo tiene caja gris
+  nueva CG_CR [2117, 1685, 2176, 1925] (frente, baja) · Otra caja de crema Corega de pie, cortada por el borde derecho de la región
+--- F33 16:53:36
+F33: 20 recortes y 1 imágenes de la región; llamando a claude -p…
+{"foto": "cc3cf683-70ec-482d-812f-7ad13514eadd", "codigo": "F33", "propuestas": "propuestas-curada", "version": 3, "duracion_s": 70.5, "modelo": ["claude-opus-5-5"], "costo_equivalente_usd": 0.3326388, "turnos": 25, "recortes": 20, "imagenes_region": ["region.jpg"], "ventana": [161, 230, 800, 694], "avisos": []}
+correcciones por caja: 20 · cajas nuevas: 0
+  #14: UNK (recorte (rechazo cercano)) · Caja angosta gris/blanca, borrosa y sin texto legible; está junto a un Noxpirin
+  #21: NH (recorte (rechazo cercano)) · Caja de Noxpirin, de la competencia
+  #27: UNK (recorte (duda)) · Caja azul delgada y acostada en una pila de cajas azules junto a Movidol; no se lee la marca
+  #28: MX (recorte (duda)) · Caja roja de Advil con MAX y sin GRIPA
+  #30: NH (recorte (rechazo cercano)) · Caja blanca con una curva verde, de pie junto a Movidol; no tiene el arte de Voltaren (figura azul sobre círculo naranja)
+  #31: FE (recorte (duda)) · Caja de Advil FEM
+  #32: NH (recorte (rechazo cercano)) · Caja roja y blanca de Genfar, de pie
+  #38: CE (recorte (duda)) · Caja blanca de Centrum detrás del vidrio, encima de otra caja de Centrum
+  #54: BB (recorte (duda)) · Caja de Dolex con 1-24 y la foto de mamá y bebé; el tono se ve rojizo
+  #59: NH (recorte (rechazo cercano)) · Caja rosada con cápsulas debajo de Dolivium Fem; parece de Dolivium y no tiene la marca Advil
+  #67: UNK (recorte (rechazo cercano)) · Caja clara detrás del vidrio de la vitrina, sin texto legible
+  #69: UNK (recorte (duda)) · Caja angosta detrás del vidrio, con reflejos; no se reconoce
+  #70: UNK (recorte (rechazo cercano)) · Caja blanca pequeña y cortada en el borde, detrás del vidrio
+  #76: NH (recorte (rechazo cercano)) · Frasco de jarabe rojo con tapa blanca; no es el frasco ámbar con el pescador de Scott
+  #77: NH (recorte (rechazo cercano)) · Frasco de jarabe rojo con tapa blanca, igual a r14; no es Scott
+  #78: NH (recorte (rechazo cercano)) · Frasco de jarabe rojo con tapa blanca; ni frasco ni etiqueta son de Scott
+  #79: NH (recorte (rechazo cercano)) · Frasco de jarabe rojo con tapa blanca, igual a los vecinos; no es Scott
+  #80: NH (recorte (rechazo cercano)) · Frasco de jarabe rojo con tapa blanca; no es Scott
+  #101: UNK (recorte (rechazo cercano)) · Frasco con líquido rojo y etiqueta naranja; la etiqueta no se lee y no se confirma Scott
+  #103: SC (recorte (rechazo cercano)) · Frasco de emulsión con 'Scott' en la etiqueta, detrás del vidrio
+fin 2026-11-19T16:54:48-05:00 (código 0)

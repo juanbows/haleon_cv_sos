@@ -1,0 +1,147 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 18.2,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 17254,
+  "stop_reason": "tool_use",
+  "session_id": "e0e542d8-d8f2-44b5-a609-972d73856f76",
+  "total_cost_usd": 0.23157879999999997,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 23306,
+   "cache_read_input_tokens": 60494,
+   "output_tokens": 1650,
+   "output_tokens_details": {
+    "thinking_tokens": 448
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 23306,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 717,
+     "cache_read_input_tokens": 22525,
+     "cache_creation_input_tokens": 3481,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3481
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 8,
+    "outputTokens": 1650,
+    "cacheReadInputTokens": 60494,
+    "cacheCreationInputTokens": 23306,
+    "webSearchRequests": 0,
+    "costUSD": 0.23157879999999997,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 448,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 23306,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja blanca y gris con burbuja azul clara, marca Advil y 'GRIPA' sin 'MAX': Advil Gripa en la primera fila sobre el riel\"},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"TE\",\"texto_leido\":[\"Advil\",\"TEENS\",\"Ideal para adolescentes y jóvenes\",\"Alivio efectivo en una mini cápsula\",\"Fácil de pasar\",\"Minis\",\"HALEON\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja verde de Advil Teens, otro Haleon, acostada de frente en la primera fila\"}],\"faltantes\":[],\"mal_cortadas\":[],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja blanca y gris con burbuja azul clara, marca Advil y 'GRIPA' sin 'MAX': Advil Gripa en la primera fila sobre el riel"
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "TE",
+     "texto_leido": [
+      "Advil",
+      "TEENS",
+      "Ideal para adolescentes y jóvenes",
+      "Alivio efectivo en una mini cápsula",
+      "Fácil de pasar",
+      "Minis",
+      "HALEON"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja verde de Advil Teens, otro Haleon, acostada de frente en la primera fila"
+    }
+   ],
+   "faltantes": [],
+   "mal_cortadas": [],
+   "no_haleon": []
+  },
+  "ttft_ms": 1934,
+  "type": "result",
+  "duration_ms": 17386,
+  "uuid": "06b490ab-858d-4a87-a886-6e27911afa2a",
+  "ttft_stream_ms": 1486,
+  "time_to_request_ms": 104,
+  "first_content_frame_ms": 1487,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.866Z"
+ }
+}

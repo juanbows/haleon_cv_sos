@@ -1,0 +1,725 @@
+{
+ "foto": "20261105_150602",
+ "codigo": "F24",
+ "propuestas": "propuestas-curada",
+ "version": 3,
+ "duracion_s": 164.9,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.7617606000000001,
+ "turnos": 71,
+ "recortes": 59,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg"
+ ],
+ "ventana": [
+  446,
+  1087,
+  3060,
+  4080
+ ],
+ "cajas": {
+  "20": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca de Novamed encima de la Cronofen, en la vitrina de genéricos",
+   "confianza": "media",
+   "texto_leido": [
+    "novamed"
+   ]
+  },
+  "22": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro de Advil Gripa Max apoyada en la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX"
+   ]
+  },
+  "53": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Lateral verde con código de barras, entre Aspirina y Alka-Seltzer (zona Bayer)",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "62": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Max roja puesta encima de otra Advil Max (r05)",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "Dolor Severo y Alivio Hasta por 8 Horas",
+    "Ibuprofeno",
+    "72"
+   ]
+  },
+  "68": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Max con el diseño nuevo, apoyada en la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "Rápido y efectivo contra el dolor fuerte"
+   ]
+  },
+  "75": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dos cajitas blancas con precio, una encima de la otra, en la vitrina de genéricos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "88": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "región: no Haleon",
+   "razon": "Frasco oscuro de tapa blanca con etiqueta '...plej' (complejo) en la repisa de jarabes genéricos; no es Scott"
+  },
+  "90": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Dolivium Forte, competencia",
+   "confianza": "alta",
+   "texto_leido": [
+    "Dolivium",
+    "FORTE"
+   ]
+  },
+  "95": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja de Tutos al revés, atrás y encima de otras cajas",
+   "confianza": "alta",
+   "texto_leido": [
+    "TUTOS"
+   ]
+  },
+  "104": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja contra el mareo encima de la Pasedol; no es Haleon",
+   "confianza": "media",
+   "texto_leido": [
+    "sin mareos"
+   ]
+  },
+  "107": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja cortada por el borde en la vitrina de genéricos; no se parece a ningún Haleon",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "108": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco de jarabe rojo de vidrio claro; no es el frasco ámbar de Scott",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "117": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita genérica con logo MK, la de abajo de la pila",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "118": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita genérica con logo MK, dentro de una pila",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "119": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita genérica con logo MK, dentro de una pila",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "120": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Cajita genérica con logo MK, dentro de una pila",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "121": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Cajita genérica con logo MK, dentro de una pila",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "122": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Cajita genérica con logo MK, arriba de la pila",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "123": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dos cajas Ferbin, una encima de la otra, dentro del mismo rectángulo",
+   "confianza": "media",
+   "texto_leido": [
+    "FERBIN C.E."
+   ]
+  },
+  "124": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Valcote, de otra marca",
+   "confianza": "alta",
+   "texto_leido": [
+    "Valcote ER"
+   ]
+  },
+  "128": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja roja de ácido fólico, genérico",
+   "confianza": "alta",
+   "texto_leido": [
+    "ÁCIDO FÓLICO"
+   ]
+  },
+  "131": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca encima del Aciclovir, en la vitrina de genéricos",
+   "confianza": "media",
+   "texto_leido": [
+    "90 ml"
+   ]
+  },
+  "134": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja de Aciclovir, la de abajo de la pila",
+   "confianza": "media",
+   "texto_leido": [
+    "Aciclovir"
+   ]
+  },
+  "135": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja de Aciclovir apilada",
+   "confianza": "media",
+   "texto_leido": [
+    "Aciclovir"
+   ]
+  },
+  "136": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja de Aciclovir apilada",
+   "confianza": "media",
+   "texto_leido": [
+    "Aciclovir"
+   ]
+  },
+  "138": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja turquesa borrosa en la vitrina de antibióticos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "139": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja turquesa borrosa en la vitrina de antibióticos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "140": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca genérica junto a la Azitromicina",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "143": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita cortada por el borde, en la vitrina de genéricos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "144": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Cajita cortada por el borde, en la vitrina de genéricos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "157": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca de genérico, de pie",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "158": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca igual a r30, puesta encima de ella",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "160": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul y crema de un genérico",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "161": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul de Eclosynt encima de otra",
+   "confianza": "media",
+   "texto_leido": [
+    "Eclosynt"
+   ]
+  },
+  "162": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul de genérico, igual a r33",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "163": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita blanca con precio en una pila de genéricos; borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "164": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita blanca con precio, la de abajo de la pila; borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "165": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita blanca en una pila de genéricos; borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "166": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Cajita blanca en una pila de genéricos; borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "167": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita blanca en una pila de genéricos; borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "168": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita blanca arriba de una pila de genéricos; borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "171": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita azul en una pila de genéricos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "172": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita azul en una pila de genéricos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "173": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita azul arriba de una pila de genéricos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "175": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita con precio en la repisa de genéricos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "176": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita roja con precio encima de otra",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "177": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita con precio junto a Benlic, en la vitrina de genéricos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "180": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Cajita blanca de genérico; borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "181": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca y verde con una estrella; genérico",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "185": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca de pie y borrosa, en la vitrina de genéricos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "187": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca borrosa en la vitrina de genéricos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "188": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita oscura con precio, cortada por el borde",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "189": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita oscura con precio en una pila, cortada por el borde",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "190": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cajita oscura con precio arriba de una pila",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "193": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y granate en la repisa inferior, cortada por la foto",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "196": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja con logo MK, cortada por el borde inferior",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "198": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja muy cortada y borrosa en el borde inferior",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "199": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja con logo redondo de MK, cortada por el borde",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "200": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde y blanca de genérico, cortada por el borde",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "201": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul de genérico, cortada por el borde",
+   "confianza": "baja",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    528,
+    1132,
+    735,
+    1425
+   ],
+   "codigo": "GM",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja grande Dolex Gripa Multi Síntomas en la esquina superior izquierda, sin caja verde"
+  },
+  {
+   "caja": [
+    735,
+    1412,
+    955,
+    1545
+   ],
+   "codigo": "GR",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Caja Advil GRIPA sin MAX, a la izquierda de r02 y sin caja"
+  },
+  {
+   "caja": [
+    805,
+    1215,
+    875,
+    1410
+   ],
+   "codigo": "GM",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Caja blanca detrás de la Dolex Gripa con la franja roja de 'GRIPA' arriba"
+  },
+  {
+   "caja": [
+    1650,
+    2140,
+    1900,
+    2230
+   ],
+   "codigo": "MX",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Advil roja detrás de r04; se ve el logo Advil arriba"
+  }
+ ],
+ "avisos": []
+}

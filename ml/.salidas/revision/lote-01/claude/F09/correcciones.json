@@ -1,0 +1,196 @@
+{
+ "foto": "20261027_091909",
+ "codigo": "F09",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 61.2,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.398334,
+ "turnos": 18,
+ "recortes": 6,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg"
+ ],
+ "ventana": [
+  803,
+  247,
+  3545,
+  3060
+ ],
+ "cajas": {
+  "4": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Solo se ve el costado naranja de una caja con texto ilegible y código de barras; no se lee ninguna marca. La caja de al lado (naranja y azul con cápsula roja) no parece Haleon",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "14": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa Multisíntomas (caja blanca y gris con burbuja azul clara, sin MAX). Está apoyada en la repisa y la caja 15 está apilada encima",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA",
+    "Multisíntomas",
+    "72 Cápsulas Líquidas",
+    "Efectiva combinación para el alivio de los MÚLTIPLES SÍNTOMAS DE LA GRIPA"
+   ]
+  },
+  "37": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Complejo B de Procaps visto por el costado, entre dos cajas iguales apiladas. No es Haleon",
+   "confianza": "alta",
+   "texto_leido": [
+    "PROCAPS",
+    "60",
+    "COMPLEJO B"
+   ]
+  },
+  "58": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Omeprazol Genfar en una pila de cajas iguales. No es Haleon",
+   "confianza": "alta",
+   "texto_leido": [
+    "Genfar",
+    "Omeprazol",
+    "20 mg"
+   ]
+  },
+  "114": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco blanco con tapa blanca y etiqueta blanca y rosada, cortado por el borde inferior de la foto. No se parece a ningún producto Haleon de la lista (Scott es un frasco ámbar)",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "115": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco blanco igual al de r05, cortado por el borde inferior. No es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    2390,
+    630,
+    2620,
+    760
+   ],
+   "codigo": "CE",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Caja de Centrum Men ('Fórmula para Hombre', franja arcoíris) que asoma por encima y detrás de las cajas 20 y 21, sin caja propia"
+  },
+  {
+   "caja": [
+    2840,
+    580,
+    2900,
+    700
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Frasco ámbar de Scott con tapa blanca detrás del grupo de la caja 24; solo se ven la tapa y el cuello"
+  },
+  {
+   "caja": [
+    2880,
+    545,
+    2930,
+    700
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Frasco ámbar de Scott con tapa morada detrás de la caja 24"
+  },
+  {
+   "caja": [
+    2900,
+    500,
+    2960,
+    700
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Frasco ámbar de Scott con tapa roja justo detrás de la caja 24"
+  },
+  {
+   "caja": [
+    2945,
+    455,
+    3000,
+    600
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Otro frasco de Scott con tapa roja, detrás de la caja 24 y tapado casi del todo"
+  },
+  {
+   "caja": [
+    3080,
+    455,
+    3150,
+    620
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Frasco ámbar de Scott con tapa morada entre las cajas 24 y 25, detrás de ellas"
+  },
+  {
+   "caja": [
+    3255,
+    530,
+    3320,
+    700
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Frasco ámbar de Scott con tapa roja entre las cajas 25 y 26, detrás de ellas"
+  }
+ ],
+ "avisos": []
+}

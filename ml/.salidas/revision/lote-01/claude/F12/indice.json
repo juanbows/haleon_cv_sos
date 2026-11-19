@@ -1,0 +1,41 @@
+{
+ "foto": "20261027_154937",
+ "ventana": [
+  615,
+  0,
+  3276,
+  2389
+ ],
+ "imagenes": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg"
+ ],
+ "recortes": [
+  {
+   "recorte": "r01.jpg",
+   "n": 5,
+   "cadena": "GR",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r02.jpg",
+   "n": 6,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r03.jpg",
+   "n": 12,
+   "cadena": "CE",
+   "motivo": "duda"
+  }
+ ]
+}

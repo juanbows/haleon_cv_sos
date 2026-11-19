@@ -1,0 +1,238 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 33.1,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 32111,
+  "stop_reason": "tool_use",
+  "session_id": "b823141e-1424-485d-aa4c-eb61da167633",
+  "total_cost_usd": 0.2238368,
+  "usage": {
+   "input_tokens": 6,
+   "cache_creation_input_tokens": 18829,
+   "cache_read_input_tokens": 40704,
+   "output_tokens": 3252,
+   "output_tokens_details": {
+    "thinking_tokens": 1328
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 18829,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2364,
+     "cache_read_input_tokens": 21158,
+     "cache_creation_input_tokens": 468,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 468
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 6,
+    "outputTokens": 3252,
+    "cacheReadInputTokens": 40704,
+    "cacheCreationInputTokens": 18829,
+    "webSearchRequests": 0,
+    "costUSD": 0.2238368,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1328,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 18829,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"CEREBRIT\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja turquesa vista de lado, igual a las cajas de Cerebrit que la rodean; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\",\"Dolor Severo y Alivio\",\"Hasta por 8 Horas\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja roja de Advil Max, sin GRIPA\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja oscura, borrosa y con texto al revés ilegible; no se reconoce la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"DOLOFEN\",\"FORTE\",\"60\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolofen Forte, de la competencia\",\"productos_en_rectangulo\":1},{\"recorte\":\"r05.jpg\",\"es_haleon\":true,\"codigo\":\"AT\",\"texto_leido\":[\"AdviTabs\",\"GARGA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja de AdviTabs Garganta, se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r06.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Dolivium\",\"FORTE\",\"Alivio dolor de cabeza y asociado a la migraña\",\"48\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolivium Forte, confusor de la competencia\",\"productos_en_rectangulo\":1},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Paquete blando rosado de toallas higiénicas; no es Haleon\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":1445,\"y1\":2235,\"x2\":1630,\"y2\":2345,\"codigo\":\"MX\",\"posicion\":\"apilada\",\"confianza\":\"media\",\"razon\":\"Caja roja de Advil Max al revés (se lee 'Advil' y 'MAX' invertidos), encima de la Advil Max r02; solo tiene caja gris\"},{\"x1\":1635,\"y1\":2235,\"x2\":1810,\"y2\":2345,\"codigo\":\"UL\",\"posicion\":\"apilada\",\"confianza\":\"baja\",\"razon\":\"Caja de Advil al revés, banda azul oscura con base naranja, encima de la Advil Ultra 80; parece Ultra. Solo tiene caja gris\"}],\"mal_cortadas\":[],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "CEREBRIT"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja turquesa vista de lado, igual a las cajas de Cerebrit que la rodean; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX",
+      "Dolor Severo y Alivio",
+      "Hasta por 8 Horas"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja roja de Advil Max, sin GRIPA",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja oscura, borrosa y con texto al revés ilegible; no se reconoce la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "DOLOFEN",
+      "FORTE",
+      "60"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolofen Forte, de la competencia",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": true,
+     "codigo": "AT",
+     "texto_leido": [
+      "AdviTabs",
+      "GARGA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja de AdviTabs Garganta, se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Dolivium",
+      "FORTE",
+      "Alivio dolor de cabeza y asociado a la migraña",
+      "48"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolivium Forte, confusor de la competencia",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Paquete blando rosado de toallas higiénicas; no es Haleon",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 1445,
+     "y1": 2235,
+     "x2": 1630,
+     "y2": 2345,
+     "codigo": "MX",
+     "posicion": "apilada",
+     "confianza": "media",
+     "razon": "Caja roja de Advil Max al revés (se lee 'Advil' y 'MAX' invertidos), encima de la Advil Max r02; solo tiene caja gris"
+    },
+    {
+     "x1": 1635,
+     "y1": 2235,
+     "x2": 1810,
+     "y2": 2345,
+     "codigo": "UL",
+     "posicion": "apilada",
+     "confianza": "baja",
+     "razon": "Caja de Advil al revés, banda azul oscura con base naranja, encima de la Advil Ultra 80; parece Ultra. Solo tiene caja gris"
+    }
+   ],
+   "mal_cortadas": [],
+   "no_haleon": []
+  },
+  "ttft_ms": 2940,
+  "type": "result",
+  "duration_ms": 32278,
+  "uuid": "8f41d91d-d1df-464a-ab4c-e2f750e80fbe",
+  "ttft_stream_ms": 2494,
+  "time_to_request_ms": 92,
+  "first_content_frame_ms": 2494,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

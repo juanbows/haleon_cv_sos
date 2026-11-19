@@ -2206,9 +2206,9 @@
    ],
    "estado": "no-haleon",
    "propuesta": "NH",
-   "etiqueta": "NH",
-   "fuente": "maquina",
-   "nota": "",
+   "etiqueta": "CA",
+   "fuente": "claude",
+   "nota": "Caltrate 600+D: rechazo lejano aceptado sin mirar como NH, lo señaló la revisión de Claude Code en consola y se confirmó con la lupa",
    "fecha": "2026-11-18"
   },
   {

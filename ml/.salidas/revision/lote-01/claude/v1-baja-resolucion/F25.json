@@ -1,0 +1,271 @@
+{
+ "foto": "c5785978-1367-4c38-93a1-dfa422110487",
+ "codigo": "F25",
+ "propuestas": "propuestas-curada",
+ "duracion_s": 102.7,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.2764626,
+ "turnos": 15,
+ "recortes": 10,
+ "imagenes_region": [
+  "region.jpg"
+ ],
+ "ventana": [
+  55,
+  157,
+  496,
+  629
+ ],
+ "cajas": {
+  "4": {
+   "productos": [
+    "UL"
+   ],
+   "codigo": "UL",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja naranja de Advil Ultra acostada sobre la repisa; otra Ultra encima",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ULTRA"
+   ]
+  },
+  "6": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja roja de Advil Max girada de lado (DC-18)",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil",
+    "MAX"
+   ]
+  },
+  "8": {
+   "productos": [
+    "FE"
+   ],
+   "codigo": "FE",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja rosada de Advil Fem girada de lado, en la fila de Advil; marca poco legible",
+   "confianza": "media",
+   "texto_leido": [
+    "FEM"
+   ]
+  },
+  "10": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja gris con azul claro de Advil Gripa girada de lado entre cajas Advil",
+   "confianza": "media",
+   "texto_leido": [
+    "GRIPA"
+   ]
+  },
+  "11": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja Advil de lado, tono morado-azul; probablemente Espalda y Cuello, variante no legible",
+   "confianza": "baja",
+   "texto_leido": [
+    "Advil"
+   ]
+  },
+  "17": {
+   "productos": [
+    "AG"
+   ],
+   "codigo": "AG",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde oscura de Dolex con ActivGel",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "ActivGel"
+   ]
+  },
+  "18": {
+   "productos": [
+    "BB"
+   ],
+   "codigo": "BB",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Bebés 1-24 meses, caja verde con mamá y bebé",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "1-24"
+   ]
+  },
+  "19": {
+   "productos": [
+    "N2"
+   ],
+   "codigo": "N2",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Niños 2+ con franja inferior roja (jarabe)",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "NIÑOS",
+    "2+"
+   ]
+  },
+  "34": {
+   "productos": [
+    "CE"
+   ],
+   "codigo": "CE",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja Centrum Women acostada en la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Centrum",
+    "WOMEN"
+   ]
+  },
+  "35": {
+   "productos": [
+    "CA"
+   ],
+   "codigo": "CA",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja rosada Caltrate 600+D, otro Haleon",
+   "confianza": "alta",
+   "texto_leido": [
+    "Caltrate"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    205,
+    205,
+    257,
+    280
+   ],
+   "codigo": "MX",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Advil Max roja de lado sin caja verde (r02)"
+  },
+  {
+   "caja": [
+    260,
+    205,
+    313,
+    280
+   ],
+   "codigo": "TE",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Caja verde Advil de lado, parece Advil Teens"
+  },
+  {
+   "caja": [
+    314,
+    205,
+    340,
+    280
+   ],
+   "codigo": "FE",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Advil Fem rosada de lado sin caja verde (r03)"
+  },
+  {
+   "caja": [
+    340,
+    205,
+    362,
+    280
+   ],
+   "codigo": "EC",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Caja Advil morada de lado"
+  },
+  {
+   "caja": [
+    362,
+    205,
+    390,
+    280
+   ],
+   "codigo": "GR",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Advil Gripa gris de lado sin caja verde (r04)"
+  },
+  {
+   "caja": [
+    390,
+    205,
+    415,
+    280
+   ],
+   "codigo": "EC",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Caja Advil oscura de lado (r05)"
+  },
+  {
+   "caja": [
+    415,
+    205,
+    452,
+    280
+   ],
+   "codigo": "GX",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Caja Advil azul oscuro, se lee GRIPA MAX"
+  },
+  {
+   "caja": [
+    110,
+    555,
+    172,
+    585
+   ],
+   "codigo": "CE",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Centrum Women acostada sin caja verde (r09)"
+  },
+  {
+   "caja": [
+    175,
+    540,
+    207,
+    580
+   ],
+   "codigo": "CA",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caltrate sin caja verde (r10)"
+  }
+ ],
+ "avisos": []
+}

@@ -1,0 +1,371 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 70.5,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 69244,
+  "stop_reason": "tool_use",
+  "session_id": "3f435344-10b7-4e93-bc93-a9d4f7eaf6b6",
+  "total_cost_usd": 0.3326388,
+  "usage": {
+   "input_tokens": 14,
+   "cache_creation_input_tokens": 20007,
+   "cache_read_input_tokens": 116134,
+   "output_tokens": 7465,
+   "output_tokens_details": {
+    "thinking_tokens": 3291
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 20007,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 4761,
+     "cache_read_input_tokens": 22373,
+     "cache_creation_input_tokens": 431,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 431
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 14,
+    "outputTokens": 7465,
+    "cacheReadInputTokens": 116134,
+    "cacheCreationInputTokens": 20007,
+    "webSearchRequests": 0,
+    "costUSD": 0.3326388,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 3291,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 20007,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 25,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja angosta gris/blanca, borrosa y sin texto legible; está junto a un Noxpirin\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Noxpirin\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de Noxpirin, de la competencia\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul delgada y acostada en una pila de cajas azules junto a Movidol; no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja roja de Advil con MAX y sin GRIPA\",\"productos_en_rectangulo\":1},{\"recorte\":\"r05.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":true,\"confianza\":\"media\",\"razon\":\"Caja blanca con una curva verde, de pie junto a Movidol; no tiene el arte de Voltaren (figura azul sobre círculo naranja)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r06.jpg\",\"es_haleon\":true,\"codigo\":\"FE\",\"texto_leido\":[\"Advil\",\"FEM\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de Advil FEM\",\"productos_en_rectangulo\":1},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Genfar\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":true,\"confianza\":\"media\",\"razon\":\"Caja roja y blanca de Genfar, de pie\",\"productos_en_rectangulo\":1},{\"recorte\":\"r08.jpg\",\"es_haleon\":true,\"codigo\":\"CE\",\"texto_leido\":[\"Centrum\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca de Centrum detrás del vidrio, encima de otra caja de Centrum\",\"productos_en_rectangulo\":1},{\"recorte\":\"r09.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja de Dolex con 1-24 y la foto de mamá y bebé; el tono se ve rojizo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r10.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja rosada con cápsulas debajo de Dolivium Fem; parece de Dolivium y no tiene la marca Advil\",\"productos_en_rectangulo\":1},{\"recorte\":\"r11.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja clara detrás del vidrio de la vitrina, sin texto legible\",\"productos_en_rectangulo\":1},{\"recorte\":\"r12.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja angosta detrás del vidrio, con reflejos; no se reconoce\",\"productos_en_rectangulo\":1},{\"recorte\":\"r13.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca pequeña y cortada en el borde, detrás del vidrio\",\"productos_en_rectangulo\":1},{\"recorte\":\"r14.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de jarabe rojo con tapa blanca; no es el frasco ámbar con el pescador de Scott\",\"productos_en_rectangulo\":1},{\"recorte\":\"r15.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de jarabe rojo con tapa blanca, igual a r14; no es Scott\",\"productos_en_rectangulo\":1},{\"recorte\":\"r16.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de jarabe rojo con tapa blanca; ni frasco ni etiqueta son de Scott\",\"productos_en_rectangulo\":1},{\"recorte\":\"r17.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de jarabe rojo con tapa blanca, igual a los vecinos; no es Scott\",\"productos_en_rectangulo\":1},{\"recorte\":\"r18.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de jarabe rojo con tapa blanca; no es Scott\",\"productos_en_rectangulo\":1},{\"recorte\":\"r19.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Frasco con líquido rojo y etiqueta naranja; la etiqueta no se lee y no se confirma Scott\",\"productos_en_rectangulo\":1},{\"recorte\":\"r20.jpg\",\"es_haleon\":true,\"codigo\":\"SC\",\"texto_leido\":[\"Scott\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de emulsión con 'Scott' en la etiqueta, detrás del vidrio\",\"productos_en_rectangulo\":1}],\"faltantes\":[],\"mal_cortadas\":[],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja angosta gris/blanca, borrosa y sin texto legible; está junto a un Noxpirin",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Noxpirin"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de Noxpirin, de la competencia",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul delgada y acostada en una pila de cajas azules junto a Movidol; no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja roja de Advil con MAX y sin GRIPA",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": true,
+     "confianza": "media",
+     "razon": "Caja blanca con una curva verde, de pie junto a Movidol; no tiene el arte de Voltaren (figura azul sobre círculo naranja)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": true,
+     "codigo": "FE",
+     "texto_leido": [
+      "Advil",
+      "FEM"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de Advil FEM",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Genfar"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": true,
+     "confianza": "media",
+     "razon": "Caja roja y blanca de Genfar, de pie",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": true,
+     "codigo": "CE",
+     "texto_leido": [
+      "Centrum"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca de Centrum detrás del vidrio, encima de otra caja de Centrum",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja de Dolex con 1-24 y la foto de mamá y bebé; el tono se ve rojizo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja rosada con cápsulas debajo de Dolivium Fem; parece de Dolivium y no tiene la marca Advil",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja clara detrás del vidrio de la vitrina, sin texto legible",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja angosta detrás del vidrio, con reflejos; no se reconoce",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca pequeña y cortada en el borde, detrás del vidrio",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de jarabe rojo con tapa blanca; no es el frasco ámbar con el pescador de Scott",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de jarabe rojo con tapa blanca, igual a r14; no es Scott",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de jarabe rojo con tapa blanca; ni frasco ni etiqueta son de Scott",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de jarabe rojo con tapa blanca, igual a los vecinos; no es Scott",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r18.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de jarabe rojo con tapa blanca; no es Scott",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r19.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Frasco con líquido rojo y etiqueta naranja; la etiqueta no se lee y no se confirma Scott",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r20.jpg",
+     "es_haleon": true,
+     "codigo": "SC",
+     "texto_leido": [
+      "Scott"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de emulsión con 'Scott' en la etiqueta, detrás del vidrio",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [],
+   "mal_cortadas": [],
+   "no_haleon": []
+  },
+  "ttft_ms": 2847,
+  "type": "result",
+  "duration_ms": 69524,
+  "uuid": "ecd85ccd-6829-4e4a-9c6f-2705837666c0",
+  "ttft_stream_ms": 2455,
+  "time_to_request_ms": 117,
+  "first_content_frame_ms": 2455,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

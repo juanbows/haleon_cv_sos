@@ -1,0 +1,182 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 46.1,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 45228,
+  "stop_reason": "tool_use",
+  "session_id": "0648c3b9-79b2-47fe-8715-70665b0ee333",
+  "total_cost_usd": 0.30604640000000005,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 25924,
+   "cache_read_input_tokens": 83072,
+   "output_tokens": 4100,
+   "output_tokens_details": {
+    "thinking_tokens": 2488
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 25924,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 2350,
+     "cache_read_input_tokens": 24775,
+     "cache_creation_input_tokens": 3946,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3946
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 4100,
+    "cacheReadInputTokens": 83072,
+    "cacheCreationInputTokens": 25924,
+    "webSearchRequests": 0,
+    "costUSD": 0.30604640000000005,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 2488,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 25924,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Bonidil\",\"MASTICABLE\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja blanca con logo amarillo 'Bonidil masticable', igual a la vecina de la izquierda; marca de otra empresa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"SIN AZUCAR (texto en espejo)\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con texto invertido y borroso; no tiene ningún rasgo de un producto Haleon de la lista\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Ibuprofeno (girado, borroso)\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":true,\"confianza\":\"baja\",\"razon\":\"Caja blanca de pie con texto vertical genérico; no se ve ninguna marca Haleon ni el diseño de Advil\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"D\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul casi tapada por el parante blanco; está al lado de las cajas Dolivium (Max naranja), así que parece Dolivium Flash azul. No es Dolex Gripa (azul y blanca)\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":838,\"y1\":900,\"x2\":929,\"y2\":1035,\"codigo\":\"MX\",\"posicion\":\"frente\",\"confianza\":\"baja\",\"razon\":\"Caja roja con 'Advil' vertical en la repisa de arriba, cortada por el borde superior; solo tiene caja gris. Advil rojo = Max, pero no se lee la variante\"}],\"mal_cortadas\":[],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Bonidil",
+      "MASTICABLE"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja blanca con logo amarillo 'Bonidil masticable', igual a la vecina de la izquierda; marca de otra empresa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "SIN AZUCAR (texto en espejo)"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con texto invertido y borroso; no tiene ningún rasgo de un producto Haleon de la lista",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Ibuprofeno (girado, borroso)"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": true,
+     "confianza": "baja",
+     "razon": "Caja blanca de pie con texto vertical genérico; no se ve ninguna marca Haleon ni el diseño de Advil",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "D"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul casi tapada por el parante blanco; está al lado de las cajas Dolivium (Max naranja), así que parece Dolivium Flash azul. No es Dolex Gripa (azul y blanca)",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 838,
+     "y1": 900,
+     "x2": 929,
+     "y2": 1035,
+     "codigo": "MX",
+     "posicion": "frente",
+     "confianza": "baja",
+     "razon": "Caja roja con 'Advil' vertical en la repisa de arriba, cortada por el borde superior; solo tiene caja gris. Advil rojo = Max, pero no se lee la variante"
+    }
+   ],
+   "mal_cortadas": [],
+   "no_haleon": []
+  },
+  "ttft_ms": 2388,
+  "type": "result",
+  "duration_ms": 45418,
+  "uuid": "a5f0927f-dfea-4489-83b3-bb6358533e44",
+  "ttft_stream_ms": 1940,
+  "time_to_request_ms": 99,
+  "first_content_frame_ms": 1941,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

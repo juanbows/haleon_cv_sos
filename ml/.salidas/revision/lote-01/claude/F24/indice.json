@@ -1,0 +1,377 @@
+{
+ "foto": "20261105_150602",
+ "ventana": [
+  446,
+  1087,
+  3060,
+  4080
+ ],
+ "imagenes": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg"
+ ],
+ "recortes": [
+  {
+   "recorte": "r01.jpg",
+   "n": 20,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r02.jpg",
+   "n": 22,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r03.jpg",
+   "n": 53,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r04.jpg",
+   "n": 62,
+   "cadena": "MX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r05.jpg",
+   "n": 68,
+   "cadena": "MX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r06.jpg",
+   "n": 75,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r07.jpg",
+   "n": 90,
+   "cadena": "FO",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r08.jpg",
+   "n": 95,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r09.jpg",
+   "n": 104,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r10.jpg",
+   "n": 107,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r11.jpg",
+   "n": 108,
+   "cadena": "SC",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r12.jpg",
+   "n": 117,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r13.jpg",
+   "n": 118,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r14.jpg",
+   "n": 119,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r15.jpg",
+   "n": 120,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r16.jpg",
+   "n": 121,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r17.jpg",
+   "n": 122,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r18.jpg",
+   "n": 123,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r19.jpg",
+   "n": 124,
+   "cadena": "VO",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r20.jpg",
+   "n": 128,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r21.jpg",
+   "n": 131,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r22.jpg",
+   "n": 134,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r23.jpg",
+   "n": 135,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r24.jpg",
+   "n": 136,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r25.jpg",
+   "n": 138,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r26.jpg",
+   "n": 139,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r27.jpg",
+   "n": 140,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r28.jpg",
+   "n": 143,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r29.jpg",
+   "n": 144,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r30.jpg",
+   "n": 157,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r31.jpg",
+   "n": 158,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r32.jpg",
+   "n": 160,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r33.jpg",
+   "n": 161,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r34.jpg",
+   "n": 162,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r35.jpg",
+   "n": 163,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r36.jpg",
+   "n": 164,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r37.jpg",
+   "n": 165,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r38.jpg",
+   "n": 166,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r39.jpg",
+   "n": 167,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r40.jpg",
+   "n": 168,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r41.jpg",
+   "n": 171,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r42.jpg",
+   "n": 172,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r43.jpg",
+   "n": 173,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r44.jpg",
+   "n": 175,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r45.jpg",
+   "n": 176,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r46.jpg",
+   "n": 177,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r47.jpg",
+   "n": 180,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r48.jpg",
+   "n": 181,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r49.jpg",
+   "n": 185,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r50.jpg",
+   "n": 187,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r51.jpg",
+   "n": 188,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r52.jpg",
+   "n": 189,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r53.jpg",
+   "n": 190,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r54.jpg",
+   "n": 193,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r55.jpg",
+   "n": 196,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r56.jpg",
+   "n": 198,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r57.jpg",
+   "n": 199,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r58.jpg",
+   "n": 200,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r59.jpg",
+   "n": 201,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  }
+ ]
+}

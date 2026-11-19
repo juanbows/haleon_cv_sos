@@ -1,0 +1,239 @@
+{
+ "foto": "20261027_085819",
+ "codigo": "F08",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 62.9,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.40611600000000003,
+ "turnos": 27,
+ "recortes": 16,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg"
+ ],
+ "ventana": [
+  389,
+  0,
+  2160,
+  3283
+ ],
+ "cajas": {
+  "10": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cepillo dental Colgate en blíster colgado en gancho; no es Haleon",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate"
+   ]
+  },
+  "16": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco plástico rosado con fresa (cuidado personal/jabón líquido); no corresponde a ningún producto Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "18": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco plástico blanco y amarillo con tapa azul (cuidado personal); no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "20": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco plástico blanco y amarillo con tapa azul, igual a sus vecinos; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "26": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco plástico blanco y verde con tapa azul (cuidado personal); no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "28": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco plástico blanco y verde con tapa azul; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "31": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "región: no Haleon",
+   "razon": "Frasco plástico rosado con fresas (cuidado personal/jabón líquido) en la repisa superior; no es Haleon"
+  },
+  "48": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de vino (tapa verde, etiqueta 'Vino'); no es Haleon",
+   "confianza": "alta",
+   "texto_leido": [
+    "Vino",
+    "Ma..."
+   ]
+  },
+  "49": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella oscura de vidrio con etiqueta pequeña, tipo aceite/licor; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "50": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de suero tipo Electrolit (tapa azul, líquido amarillo), parcialmente tapada por el borde de la repisa; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "51": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de suero tipo Electrolit amarillo, igual a la fila; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "53": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de Electrolit (tapa azul); no es Haleon",
+   "confianza": "alta",
+   "texto_leido": [
+    "Electr..."
+   ]
+  },
+  "54": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de Electrolit; no es Haleon",
+   "confianza": "alta",
+   "texto_leido": [
+    "Electr..."
+   ]
+  },
+  "55": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de Electrolit; no es Haleon",
+   "confianza": "alta",
+   "texto_leido": [
+    "Electr..."
+   ]
+  },
+  "57": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de suero rojo tipo Electrolit (fresa), tapa azul; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "59": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de Electrolit rojo; no es Haleon",
+   "confianza": "media",
+   "texto_leido": [
+    "Electr..."
+   ]
+  },
+  "84": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco oscuro de jarabe con tapa marrón y etiqueta blanca de texto; no es un frasco Scott (sin pescador) ni otro producto Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    810,
+    2570,
+    1005,
+    2840
+   ],
+   "codigo": "TD_LU",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Tarjeta negra 'Today CONDOMS' con texto 'LUBRICADO' visible abajo, de pie en la vitrina detrás de la tira 'Nueva imagen'; sin caja verde ni gris"
+  },
+  {
+   "caja": [
+    450,
+    2595,
+    645,
+    2740
+   ],
+   "codigo": "TD_PG",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Tarjeta dorada/amarilla con 'Today' detrás de la Triple Pleasure (caja 92); parece el empaque anterior amarillo (DC-10), referencia no legible"
+  }
+ ],
+ "avisos": []
+}

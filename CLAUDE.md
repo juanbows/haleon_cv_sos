@@ -2,7 +2,7 @@
 
 Este archivo resume lo necesario para continuar el proyecto en una sesión nueva o en otra máquina. El detalle vive en los documentos enlazados; aquí está el estado, las reglas de trabajo, las decisiones tomadas y lo pendiente.
 
-**Última actualización:** 2026-11-18 (tandas 1 y 2 del lote 01; fusión de la rama `frontend`)
+**Última actualización:** 2026-11-19 (revisión con Claude Code, versión 3, en las 33 fotos; prueba ciega en la tanda 1; hojas de validación humana listas)
 
 ## Qué es
 
@@ -30,6 +30,7 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
   - **E6b** (dentro de la zona del riel): con zona marcada a mano pasa todo (dictamen 96,7 %, IC 95 % [94,0 %, 99,0 %] por visita); con zona automática por OCR no pasa (74 % de zonas).
   - **Revisión independiente** (PRUEBAS_MODELO §8, 2026-10-26): cifras reproducidas; **intruso = competencia dentro del tramo y al frente** (16 en el banco): recall 100 %, precisión 31 % con todas las rechazadas y 76 % con la regla exploratoria de primera fila. El banco tiene 11 visitas. **Ficha por foto** (`ml/experimentos/ficha.py`) y **duda por grupo** (exploratorio): carga de revisión de 20 % a 11 % con el mismo acierto.
   - **Opción guardada: Claude como revisor de dudas con Claude Code en consola** (`claude -p`, suscripción, sin API; MODELO §13.1). Prueba de humo (PRUEBAS_MODELO §10): funciona; 1 foto, 23 recortes, 53 s, ~US$ 0,40 equivalentes. Corrige variantes y Haleon falsos; no ve frente o fondo. E8 real pide validación humana.
+  - **Revisión con Claude Code sobre la cadena en fotos de campo** (PRUEBAS_MODELO §11.6, 2026-11-18/19): dudas con recortes más la región Haleon con cuadrícula (productos sin caja, cajas dobles, no Haleon); las reglas las aplica el código y **Claude identifica, el detector ubica**. **Versión 3 en las 33 fotos del lote 01:** dictamen igual a la verdad de 90,5 % a 98,9 %, grupos exactos de 58 % a 92 %, cajas por revisar de 557 a 29; 41 min y ~US$ 13,5 equivalentes. **Prueba ciega en la tanda 1** (no se usó para ajustar): de 93,6 % a 98,2 % (99,3 % tras corregir errores de la verdad que Claude encontró). Comparación circular: falta la validación humana (74 casillas listas). Una tanda cabe en una ventana de uso de 5 horas de la suscripción; dos seguidas, no.
   - **E7** (caras válidas, PRUEBAS_MODELO §9): estructura por geometría + `evaluarCaja` del motor (`web/scripts/evaluar-cajas.ts`). 83,3 % de celdas exactas (66,7 % con cajas visibles), estructura 92,1 %, dictamen 92,5 %: **no pasa** el 95 %. Con base de repisa inclinada (exploratorio): 88,5 %, 97,5 % y 95,1 %.
   - **Hoja de ruta de mejoras** (PRUEBAS_MODELO §7):
     1. zona del riel (detector de rieles E4, separar cabezotes y avisos, alto por sección);
@@ -206,6 +207,12 @@ ml/.venv/bin/python ml/revision/paquetes.py datos/campana/lote-01 --tanda 2   # 
 ml/.venv/bin/python ml/revision/lupa.py datos/campana/lote-01 contexto F20#15 # dudas a resolución completa
 ml/.venv/bin/python ml/revision/etiquetar_lote.py datos/campana/lote-01 F20 "15 RA; 16 X"   # o --archivo …json; y --aceptar tanda-N
 ml/.venv/bin/python ml/revision/medir_tanda.py datos/campana/lote-01 tanda-2   # qué tan bien propuso la cadena
+ml/.venv/bin/python ml/revision/ficha_lote.py datos/campana/lote-01 F20   # ficha de una foto: lo que vería el auditor y sus errores
+ml/.venv/bin/python ml/revision/revision_claude_lote.py datos/campana/lote-01 F20   # Claude Code en consola revisa la foto (suscripción)
+ml/.venv/bin/python ml/revision/revision_claude_lote.py datos/campana/lote-01 --tanda tanda-1 --propuestas propuestas   # una tanda; se detiene al agotar el límite
+ml/.venv/bin/python ml/revision/ficha_lote.py datos/campana/lote-01 F20 --claude   # la ficha con la revisión de Claude aplicada
+ml/.venv/bin/python ml/revision/medir_claude.py datos/campana/lote-01 tanda-2      # cadena sola frente a cadena + Claude en la tanda
+ml/.venv/bin/python ml/revision/validacion_claude.py datos/campana/lote-01 tanda-2 # hojas para validar a mano los cambios de Claude
 
 # SQL contra la base (desde web/; la CLI encuentra ../supabase)
 npx supabase db query --linked -o json "select …"
@@ -242,13 +249,15 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 - [ ] **Cargar los 11 PDV reales** con sus fichas: la base solo tiene las reglas del plan y la cuenta del administrador.
 - [ ] **Campaña, lote 01** (PRUEBAS_MODELO §11): 91 fotos nuevas inventariadas y clasificadas (33 con zona Haleon, revisadas por Claude).
   - La cadena sin entrenar corrió sobre las 33 (3.913 cajas).
-  - **Lote etiquetado por Claude:** tandas 1 y 2 (33 fotos, 3.960 cajas, 914 Haleon, en `datos/etiquetas/campana/lote-01/`).
+  - **Lote etiquetado por Claude:** tandas 1 y 2 (33 fotos, 3.962 cajas, 923 Haleon tras las correcciones que encontró la revisión de Claude Code: F31#147, F06 #91–95 y #130–131, F17 #50; en `datos/etiquetas/campana/lote-01/`, registro en `correcciones/revision-claude-code.json`).
   - **Tanda 1:** la cadena aceptó el 88 % de las cajas Haleon (§11.4).
   - **Tanda 2:** con la galería ampliada con la tanda 1 y **curada**, 84,5 % de Haleon aceptadas, frente a 78 % con solo el banco, con la misma precisión (§11.5).
+  - **Revisión con Claude Code, versión 3, en las dos tandas** (§11.6): dictamen igual a la verdad de 90,5 % a 98,9 %; prueba ciega en la tanda 1. Encontró errores de la verdad en la fuente `maquina`.
   - **Sigue:**
-    1. exportar a formatos de entrenamiento (cajas para E3, recortes para la galería);
-    2. validación humana del 10–20 %;
-    3. lotes nuevos con `--galeria tanda-1 tanda-2`.
+    1. **validación humana** de las 74 casillas de `ml/.salidas/revision/lote-01/claude/validacion-tanda-1/` y `validacion-tanda-2/` (A: muestra de cambios de Claude; B: 23 discrepancias con la verdad), respondiendo por tanda y número en el chat;
+    2. exportar a formatos de entrenamiento (cajas para E3, recortes para la galería);
+    3. validación humana del 10–20 %;
+    4. lotes nuevos con `--galeria tanda-1 tanda-2`.
   - Pedir al campo las ~35 fotos del 13 al 17 de octubre que la exportación omitió, desactivar la marca de agua y activar la ubicación.
   - Para el plan: ¿una caja apilada al revés o girada cuenta como cara? (CATALOGO DC-18)
 - [ ] **Modelo: construcción de la versión 1** (MODELO §15 y §16, 2026-11-12). Orden: fichas de las droguerías → motor ampliado (Cuidado Oral, Today, rieles, Corega parada) y `ml/cadena/` → `ml/revision/` → campaña → entrenamientos en GPU (E3 RF-DETR, E4 rieles) → E5 contra el auditor. El análisis de imágenes para entrenar y pulir lo hace **Claude en el chat** sobre propuestas de la máquina, con fuente registrada y validación humana del 10–20 %.

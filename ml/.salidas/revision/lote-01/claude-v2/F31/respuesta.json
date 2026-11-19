@@ -1,0 +1,1339 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 439.7,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 438339,
+  "stop_reason": "tool_use",
+  "session_id": "07f32e86-8958-49ed-aef2-7c9b4b92e7b4",
+  "total_cost_usd": 0.8036728,
+  "usage": {
+   "input_tokens": 26,
+   "cache_creation_input_tokens": 41794,
+   "cache_read_input_tokens": 345684,
+   "output_tokens": 20004,
+   "output_tokens_details": {
+    "thinking_tokens": 5583
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 41794,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 11717,
+     "cache_read_input_tokens": 41126,
+     "cache_creation_input_tokens": 3368,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3368
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 26,
+    "outputTokens": 20004,
+    "cacheReadInputTokens": 345684,
+    "cacheCreationInputTokens": 41794,
+    "webSearchRequests": 0,
+    "costUSD": 0.8036728,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 5583,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 41794,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 78,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"TARRITO ROJO\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Frasco rojo de Tarrito Rojo, competencia\"},{\"recorte\":\"r02.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"TARRITO ROJO\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Frasco de Tarrito Rojo, competencia\"},{\"recorte\":\"r03.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Bebés 1-24 con mamá y bebé\"},{\"recorte\":\"r04.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Bebés 1-24\"},{\"recorte\":\"r05.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Bebés 1-24\"},{\"recorte\":\"r06.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Bebés 1-24\"},{\"recorte\":\"r07.jpg\",\"es_haleon\":true,\"codigo\":\"N2\",\"texto_leido\":[\"dolex\",\"Niños\",\"2+\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Dolex Niños 2+ con franja inferior roja (jarabe)\"},{\"recorte\":\"r08.jpg\",\"es_haleon\":true,\"codigo\":\"N2\",\"texto_leido\":[\"dolex\",\"2+\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Dolex Niños 2+ franja roja\"},{\"recorte\":\"r09.jpg\",\"es_haleon\":true,\"codigo\":\"N2\",\"texto_leido\":[\"dolex\",\"Niños\",\"2+\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Dolex Niños 2+ franja roja\"},{\"recorte\":\"r10.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Healthy America\",\"B-Complex\",\"Complete\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Vitamina B-Complex de Healthy America\"},{\"recorte\":\"r11.jpg\",\"es_haleon\":true,\"codigo\":\"AV\",\"texto_leido\":[\"dolex\",\"Avanzado\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja verde pequeña con banda azul 'Avanzado', sin Rápida Acción\"},{\"recorte\":\"r12.jpg\",\"es_haleon\":true,\"codigo\":\"AG\",\"texto_leido\":[\"dolex\",\"ActivGEL\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex ActivGel\"},{\"recorte\":\"r13.jpg\",\"es_haleon\":true,\"codigo\":\"FO\",\"texto_leido\":[\"dolex\",\"Forte\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Forte en la fila de arriba, sobre otra Forte\"},{\"recorte\":\"r14.jpg\",\"es_haleon\":true,\"codigo\":\"FO\",\"texto_leido\":[\"dolex\",\"Forte\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Forte apoyada en la repisa\"},{\"recorte\":\"r15.jpg\",\"es_haleon\":true,\"codigo\":\"FO\",\"texto_leido\":[\"dolex\",\"Forte\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Forte arriba, apilada\"},{\"recorte\":\"r16.jpg\",\"es_haleon\":true,\"codigo\":\"FO\",\"texto_leido\":[\"dolex\",\"Forte\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Forte fila inferior\"},{\"recorte\":\"r17.jpg\",\"es_haleon\":true,\"codigo\":\"FO\",\"texto_leido\":[\"dolex\",\"Forte\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Forte arriba, apilada\"},{\"recorte\":\"r18.jpg\",\"es_haleon\":true,\"codigo\":\"FO\",\"texto_leido\":[\"dolex\",\"Forte\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Forte fila inferior\"},{\"recorte\":\"r19.jpg\",\"es_haleon\":true,\"codigo\":\"FO\",\"texto_leido\":[\"dolex\",\"Forte\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Forte arriba, apilada\"},{\"recorte\":\"r20.jpg\",\"es_haleon\":true,\"codigo\":\"FO\",\"texto_leido\":[\"dolex\",\"Forte\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Forte fila inferior\"},{\"recorte\":\"r21.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Energyton\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Energyton, otra marca\"},{\"recorte\":\"r22.jpg\",\"es_haleon\":true,\"codigo\":\"UL\",\"texto_leido\":[\"Advil\",\"ULTRA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Ultra naranja, fila inferior\"},{\"recorte\":\"r23.jpg\",\"es_haleon\":true,\"codigo\":\"UL\",\"texto_leido\":[\"Advil\",\"ULTRA\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Ultra sobre otra Advil Ultra\"},{\"recorte\":\"r24.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Advil morada (Espalda y Cuello) en el riel de Espalda y Cuello; subtítulo borroso\"},{\"recorte\":\"r25.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Advil morada Espalda y Cuello, fila superior apilada\"},{\"recorte\":\"r26.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Advil morada Espalda y Cuello, fila inferior\"},{\"recorte\":\"r27.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Advil morada Espalda y Cuello, apilada\"},{\"recorte\":\"r28.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Advil morada Espalda y Cuello, apilada\"},{\"recorte\":\"r29.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Max roja, sin Gripa, fila superior\"},{\"recorte\":\"r30.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Max roja, fila inferior\"},{\"recorte\":\"r31.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Max roja, apilada\"},{\"recorte\":\"r32.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Max roja, fila inferior\"},{\"recorte\":\"r33.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Max roja, fila inferior\"},{\"recorte\":\"r34.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Max roja, apilada\"},{\"recorte\":\"r35.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Cal-Citrate\",\"Complete\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Cal-Citrate de Healthy America\"},{\"recorte\":\"r36.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Ginkgo Biloba\",\"60 mg\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Ginkgo Biloba de Healthy America\"},{\"recorte\":\"r37.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa Max azul oscuro, fila superior\"},{\"recorte\":\"r38.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa Max azul oscuro\"},{\"recorte\":\"r39.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa Max azul oscuro, apilada\"},{\"recorte\":\"r40.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa Max azul oscuro\"},{\"recorte\":\"r41.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa gris con burbuja azul clara, sin MAX, apilada\"},{\"recorte\":\"r42.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa gris, fila inferior\"},{\"recorte\":\"r43.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa gris, fila inferior\"},{\"recorte\":\"r44.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa gris, apilada\"},{\"recorte\":\"r45.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Gripa gris, fila inferior\"},{\"recorte\":\"r46.jpg\",\"es_haleon\":true,\"codigo\":\"DG\",\"texto_leido\":[\"dolex\",\"GRIPA\",\"MULTI SÍNTOMAS\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Gripa caja pequeña sobre una Advil Gripa\"},{\"recorte\":\"r47.jpg\",\"es_haleon\":true,\"codigo\":\"GM\",\"texto_leido\":[\"dolex\",\"GRIPA\",\"MULTI SÍNTOMAS\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Gripa Multi Síntomas caja grande\"},{\"recorte\":\"r48.jpg\",\"es_haleon\":true,\"codigo\":\"GM\",\"texto_leido\":[\"dolex\",\"GRIPA\",\"MULTI SÍNTOMAS\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolex Gripa Multi Síntomas caja grande\"},{\"recorte\":\"r49.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca con espiral azul de otra marca, sobre Nutralax\"},{\"recorte\":\"r50.jpg\",\"es_haleon\":true,\"codigo\":\"CE\",\"texto_leido\":[\"Centrum\",\"ADVANCE\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Centrum Advance verde\"},{\"recorte\":\"r51.jpg\",\"es_haleon\":true,\"codigo\":\"CE\",\"texto_leido\":[\"Centrum\",\"WOMEN\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Centrum Women\"},{\"recorte\":\"r52.jpg\",\"es_haleon\":true,\"codigo\":\"CE\",\"texto_leido\":[\"Centrum\",\"MEN\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Centrum Men\"},{\"recorte\":\"r53.jpg\",\"es_haleon\":true,\"codigo\":\"CE\",\"texto_leido\":[\"Centrum\",\"WOMEN\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Centrum Women\"},{\"recorte\":\"r54.jpg\",\"es_haleon\":true,\"codigo\":\"CE\",\"texto_leido\":[\"Centrum\",\"MEN 50+\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Centrum Men 50+\"},{\"recorte\":\"r55.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"NAC\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Frasco N.A.C. de otra marca, sobre cajas\"},{\"recorte\":\"r56.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Vitamin E\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Vitamina E de Healthy America\"},{\"recorte\":\"r57.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Vitamin E\",\"400 IU\",\"with Selenium\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Vitamina E de Healthy America\"},{\"recorte\":\"r58.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Methyl B-12\",\"5.000 mcg\",\"Complex\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Methyl B-12 de Healthy America\"},{\"recorte\":\"r59.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Vitamin E\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Vitamina E de Healthy America\"},{\"recorte\":\"r60.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Vitamin E\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Vitamina E de Healthy America\"},{\"recorte\":\"r61.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Vitamin E\",\"with Selenium\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Vitamina E de Healthy America\"},{\"recorte\":\"r62.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Vitamin\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Vitamina de Healthy America\"},{\"recorte\":\"r63.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Vitamin C\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Frasco de vitamina C de otra marca\"},{\"recorte\":\"r64.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Methyl B-12\",\"5.000 mcg\",\"Complex\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Methyl B-12 de Healthy America\"},{\"recorte\":\"r65.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Chelated\",\"Zinc\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Zinc de Healthy America\"},{\"recorte\":\"r66.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de gomitas o suplemento; no es un empaque Haleon de la lista\"}],\"faltantes\":[{\"x1\":272,\"y1\":1618,\"x2\":345,\"y2\":1755,\"codigo\":\"BB\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Dolex Bebés 1-24 con caja gris\"},{\"x1\":347,\"y1\":1618,\"x2\":417,\"y2\":1755,\"codigo\":\"BB\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Dolex Bebés 1-24 con caja gris\"},{\"x1\":495,\"y1\":1618,\"x2\":568,\"y2\":1752,\"codigo\":\"N2\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Dolex Niños 2+ con caja gris\"},{\"x1\":572,\"y1\":1618,\"x2\":646,\"y2\":1752,\"codigo\":\"N2\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Dolex Niños 2+ con caja gris\"},{\"x1\":652,\"y1\":1618,\"x2\":726,\"y2\":1752,\"codigo\":\"N2\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Dolex Niños 2+ con caja gris\"},{\"x1\":728,\"y1\":1618,\"x2\":800,\"y2\":1752,\"codigo\":\"N2\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Dolex Niños 2+ con caja gris\"},{\"x1\":670,\"y1\":1985,\"x2\":790,\"y2\":2058,\"codigo\":\"AV\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Dolex Avanzado con banda azul, sin caja verde\"},{\"x1\":1048,\"y1\":1965,\"x2\":1143,\"y2\":2055,\"codigo\":\"FO\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Dolex Forte fila inferior con caja gris\"},{\"x1\":1253,\"y1\":1965,\"x2\":1348,\"y2\":2055,\"codigo\":\"FO\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Dolex Forte fila inferior con caja gris\"},{\"x1\":225,\"y1\":2125,\"x2\":407,\"y2\":2237,\"codigo\":\"UL\",\"posicion\":\"apilada\",\"confianza\":\"alta\",\"razon\":\"Advil Ultra sobre la caja 68, con caja gris\"},{\"x1\":415,\"y1\":2250,\"x2\":550,\"y2\":2325,\"codigo\":\"EC\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Advil Espalda y Cuello morada, fila inferior\"},{\"x1\":558,\"y1\":2250,\"x2\":690,\"y2\":2325,\"codigo\":\"EC\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Advil Espalda y Cuello morada, fila inferior\"},{\"x1\":697,\"y1\":2142,\"x2\":823,\"y2\":2245,\"codigo\":\"EC\",\"posicion\":\"apilada\",\"confianza\":\"media\",\"razon\":\"Advil Espalda y Cuello morada, fila superior\"},{\"x1\":697,\"y1\":2250,\"x2\":823,\"y2\":2325,\"codigo\":\"EC\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Advil Espalda y Cuello morada, fila inferior\"},{\"x1\":320,\"y1\":2397,\"x2\":452,\"y2\":2482,\"codigo\":\"AT\",\"posicion\":\"apilada\",\"confianza\":\"alta\",\"razon\":\"AdviTabs Garganta arriba de la pila\"},{\"x1\":320,\"y1\":2488,\"x2\":437,\"y2\":2570,\"codigo\":\"AT\",\"posicion\":\"apilada\",\"confianza\":\"alta\",\"razon\":\"AdviTabs Garganta fila del medio\"},{\"x1\":442,\"y1\":2488,\"x2\":562,\"y2\":2570,\"codigo\":\"AT\",\"posicion\":\"apilada\",\"confianza\":\"alta\",\"razon\":\"AdviTabs Garganta fila del medio\"},{\"x1\":320,\"y1\":2575,\"x2\":437,\"y2\":2642,\"codigo\":\"AT\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"AdviTabs Garganta fila inferior\"},{\"x1\":442,\"y1\":2575,\"x2\":562,\"y2\":2642,\"codigo\":\"AT\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"AdviTabs Garganta fila inferior\"},{\"x1\":717,\"y1\":2800,\"x2\":800,\"y2\":2935,\"codigo\":\"CE\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Centrum Advance con caja gris\"},{\"x1\":805,\"y1\":2822,\"x2\":875,\"y2\":2935,\"codigo\":\"CE\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Centrum Women con caja gris\"},{\"x1\":878,\"y1\":2822,\"x2\":945,\"y2\":2935,\"codigo\":\"CE\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Centrum Women con caja gris\"},{\"x1\":948,\"y1\":2822,\"x2\":1015,\"y2\":2935,\"codigo\":\"CE\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Centrum Men con caja gris\"},{\"x1\":1261,\"y1\":2837,\"x2\":1331,\"y2\":2945,\"codigo\":\"CE\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Centrum Women con caja gris\"},{\"x1\":1487,\"y1\":2828,\"x2\":1564,\"y2\":2960,\"codigo\":\"CE\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Centrum Men 50+ con caja gris\"},{\"x1\":185,\"y1\":3185,\"x2\":255,\"y2\":3300,\"codigo\":\"CA\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Caja rosada que parece Caltrate 600+D, texto borroso\"},{\"x1\":258,\"y1\":3168,\"x2\":313,\"y2\":3300,\"codigo\":\"CA\",\"posicion\":\"frente\",\"confianza\":\"baja\",\"razon\":\"Caja junto a la anterior que parece Caltrate Plus, poco legible\"}],\"mal_cortadas\":[],\"no_haleon\":[{\"caja\":5,\"codigo\":\"NH\",\"razon\":\"Frasco de Tarrito Rojo\"},{\"caja\":87,\"codigo\":\"NH\",\"razon\":\"Ginkgo Biloba de Healthy America\"},{\"caja\":109,\"codigo\":\"NH\",\"razon\":\"Caja blanca con espiral azul de otra marca\"},{\"caja\":139,\"codigo\":\"NH\",\"razon\":\"Frasco N.A.C. de otra marca\"},{\"caja\":141,\"codigo\":\"NH\",\"razon\":\"Vitamina E de Healthy America\"},{\"caja\":143,\"codigo\":\"NH\",\"razon\":\"Methyl B-12 de Healthy America\"},{\"caja\":156,\"codigo\":\"NH\",\"razon\":\"Frasco de vitamina C de otra marca\"},{\"caja\":167,\"codigo\":\"NH\",\"razon\":\"Frasco de gomitas de otra marca\"}]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "TARRITO ROJO"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Frasco rojo de Tarrito Rojo, competencia"
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "TARRITO ROJO"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Frasco de Tarrito Rojo, competencia"
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Bebés 1-24 con mamá y bebé"
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Bebés 1-24"
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Bebés 1-24"
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Bebés 1-24"
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": true,
+     "codigo": "N2",
+     "texto_leido": [
+      "dolex",
+      "Niños",
+      "2+"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Dolex Niños 2+ con franja inferior roja (jarabe)"
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": true,
+     "codigo": "N2",
+     "texto_leido": [
+      "dolex",
+      "2+"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Dolex Niños 2+ franja roja"
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": true,
+     "codigo": "N2",
+     "texto_leido": [
+      "dolex",
+      "Niños",
+      "2+"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Dolex Niños 2+ franja roja"
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Healthy America",
+      "B-Complex",
+      "Complete"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Vitamina B-Complex de Healthy America"
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": true,
+     "codigo": "AV",
+     "texto_leido": [
+      "dolex",
+      "Avanzado"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja verde pequeña con banda azul 'Avanzado', sin Rápida Acción"
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": true,
+     "codigo": "AG",
+     "texto_leido": [
+      "dolex",
+      "ActivGEL"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex ActivGel"
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": true,
+     "codigo": "FO",
+     "texto_leido": [
+      "dolex",
+      "Forte"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Forte en la fila de arriba, sobre otra Forte"
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": true,
+     "codigo": "FO",
+     "texto_leido": [
+      "dolex",
+      "Forte"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Forte apoyada en la repisa"
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": true,
+     "codigo": "FO",
+     "texto_leido": [
+      "dolex",
+      "Forte"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Forte arriba, apilada"
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": true,
+     "codigo": "FO",
+     "texto_leido": [
+      "dolex",
+      "Forte"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Forte fila inferior"
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": true,
+     "codigo": "FO",
+     "texto_leido": [
+      "dolex",
+      "Forte"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Forte arriba, apilada"
+    },
+    {
+     "recorte": "r18.jpg",
+     "es_haleon": true,
+     "codigo": "FO",
+     "texto_leido": [
+      "dolex",
+      "Forte"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Forte fila inferior"
+    },
+    {
+     "recorte": "r19.jpg",
+     "es_haleon": true,
+     "codigo": "FO",
+     "texto_leido": [
+      "dolex",
+      "Forte"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Forte arriba, apilada"
+    },
+    {
+     "recorte": "r20.jpg",
+     "es_haleon": true,
+     "codigo": "FO",
+     "texto_leido": [
+      "dolex",
+      "Forte"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Forte fila inferior"
+    },
+    {
+     "recorte": "r21.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Energyton"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Energyton, otra marca"
+    },
+    {
+     "recorte": "r22.jpg",
+     "es_haleon": true,
+     "codigo": "UL",
+     "texto_leido": [
+      "Advil",
+      "ULTRA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Ultra naranja, fila inferior"
+    },
+    {
+     "recorte": "r23.jpg",
+     "es_haleon": true,
+     "codigo": "UL",
+     "texto_leido": [
+      "Advil",
+      "ULTRA"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Ultra sobre otra Advil Ultra"
+    },
+    {
+     "recorte": "r24.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Advil morada (Espalda y Cuello) en el riel de Espalda y Cuello; subtítulo borroso"
+    },
+    {
+     "recorte": "r25.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Advil morada Espalda y Cuello, fila superior apilada"
+    },
+    {
+     "recorte": "r26.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Advil morada Espalda y Cuello, fila inferior"
+    },
+    {
+     "recorte": "r27.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Advil morada Espalda y Cuello, apilada"
+    },
+    {
+     "recorte": "r28.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Advil morada Espalda y Cuello, apilada"
+    },
+    {
+     "recorte": "r29.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Max roja, sin Gripa, fila superior"
+    },
+    {
+     "recorte": "r30.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Max roja, fila inferior"
+    },
+    {
+     "recorte": "r31.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Max roja, apilada"
+    },
+    {
+     "recorte": "r32.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Max roja, fila inferior"
+    },
+    {
+     "recorte": "r33.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Max roja, fila inferior"
+    },
+    {
+     "recorte": "r34.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Max roja, apilada"
+    },
+    {
+     "recorte": "r35.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Cal-Citrate",
+      "Complete"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Cal-Citrate de Healthy America"
+    },
+    {
+     "recorte": "r36.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Ginkgo Biloba",
+      "60 mg"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Ginkgo Biloba de Healthy America"
+    },
+    {
+     "recorte": "r37.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa Max azul oscuro, fila superior"
+    },
+    {
+     "recorte": "r38.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa Max azul oscuro"
+    },
+    {
+     "recorte": "r39.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa Max azul oscuro, apilada"
+    },
+    {
+     "recorte": "r40.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa Max azul oscuro"
+    },
+    {
+     "recorte": "r41.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa gris con burbuja azul clara, sin MAX, apilada"
+    },
+    {
+     "recorte": "r42.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa gris, fila inferior"
+    },
+    {
+     "recorte": "r43.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa gris, fila inferior"
+    },
+    {
+     "recorte": "r44.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa gris, apilada"
+    },
+    {
+     "recorte": "r45.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Gripa gris, fila inferior"
+    },
+    {
+     "recorte": "r46.jpg",
+     "es_haleon": true,
+     "codigo": "DG",
+     "texto_leido": [
+      "dolex",
+      "GRIPA",
+      "MULTI SÍNTOMAS"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Gripa caja pequeña sobre una Advil Gripa"
+    },
+    {
+     "recorte": "r47.jpg",
+     "es_haleon": true,
+     "codigo": "GM",
+     "texto_leido": [
+      "dolex",
+      "GRIPA",
+      "MULTI SÍNTOMAS"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Gripa Multi Síntomas caja grande"
+    },
+    {
+     "recorte": "r48.jpg",
+     "es_haleon": true,
+     "codigo": "GM",
+     "texto_leido": [
+      "dolex",
+      "GRIPA",
+      "MULTI SÍNTOMAS"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolex Gripa Multi Síntomas caja grande"
+    },
+    {
+     "recorte": "r49.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca con espiral azul de otra marca, sobre Nutralax"
+    },
+    {
+     "recorte": "r50.jpg",
+     "es_haleon": true,
+     "codigo": "CE",
+     "texto_leido": [
+      "Centrum",
+      "ADVANCE"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Centrum Advance verde"
+    },
+    {
+     "recorte": "r51.jpg",
+     "es_haleon": true,
+     "codigo": "CE",
+     "texto_leido": [
+      "Centrum",
+      "WOMEN"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Centrum Women"
+    },
+    {
+     "recorte": "r52.jpg",
+     "es_haleon": true,
+     "codigo": "CE",
+     "texto_leido": [
+      "Centrum",
+      "MEN"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Centrum Men"
+    },
+    {
+     "recorte": "r53.jpg",
+     "es_haleon": true,
+     "codigo": "CE",
+     "texto_leido": [
+      "Centrum",
+      "WOMEN"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Centrum Women"
+    },
+    {
+     "recorte": "r54.jpg",
+     "es_haleon": true,
+     "codigo": "CE",
+     "texto_leido": [
+      "Centrum",
+      "MEN 50+"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Centrum Men 50+"
+    },
+    {
+     "recorte": "r55.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "NAC"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Frasco N.A.C. de otra marca, sobre cajas"
+    },
+    {
+     "recorte": "r56.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Vitamin E"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Vitamina E de Healthy America"
+    },
+    {
+     "recorte": "r57.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Vitamin E",
+      "400 IU",
+      "with Selenium"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Vitamina E de Healthy America"
+    },
+    {
+     "recorte": "r58.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Methyl B-12",
+      "5.000 mcg",
+      "Complex"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Methyl B-12 de Healthy America"
+    },
+    {
+     "recorte": "r59.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Vitamin E"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Vitamina E de Healthy America"
+    },
+    {
+     "recorte": "r60.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Vitamin E"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Vitamina E de Healthy America"
+    },
+    {
+     "recorte": "r61.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Vitamin E",
+      "with Selenium"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Vitamina E de Healthy America"
+    },
+    {
+     "recorte": "r62.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Vitamin"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Vitamina de Healthy America"
+    },
+    {
+     "recorte": "r63.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Vitamin C"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Frasco de vitamina C de otra marca"
+    },
+    {
+     "recorte": "r64.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Methyl B-12",
+      "5.000 mcg",
+      "Complex"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Methyl B-12 de Healthy America"
+    },
+    {
+     "recorte": "r65.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Chelated",
+      "Zinc"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Zinc de Healthy America"
+    },
+    {
+     "recorte": "r66.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de gomitas o suplemento; no es un empaque Haleon de la lista"
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 272,
+     "y1": 1618,
+     "x2": 345,
+     "y2": 1755,
+     "codigo": "BB",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Dolex Bebés 1-24 con caja gris"
+    },
+    {
+     "x1": 347,
+     "y1": 1618,
+     "x2": 417,
+     "y2": 1755,
+     "codigo": "BB",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Dolex Bebés 1-24 con caja gris"
+    },
+    {
+     "x1": 495,
+     "y1": 1618,
+     "x2": 568,
+     "y2": 1752,
+     "codigo": "N2",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Dolex Niños 2+ con caja gris"
+    },
+    {
+     "x1": 572,
+     "y1": 1618,
+     "x2": 646,
+     "y2": 1752,
+     "codigo": "N2",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Dolex Niños 2+ con caja gris"
+    },
+    {
+     "x1": 652,
+     "y1": 1618,
+     "x2": 726,
+     "y2": 1752,
+     "codigo": "N2",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Dolex Niños 2+ con caja gris"
+    },
+    {
+     "x1": 728,
+     "y1": 1618,
+     "x2": 800,
+     "y2": 1752,
+     "codigo": "N2",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Dolex Niños 2+ con caja gris"
+    },
+    {
+     "x1": 670,
+     "y1": 1985,
+     "x2": 790,
+     "y2": 2058,
+     "codigo": "AV",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Dolex Avanzado con banda azul, sin caja verde"
+    },
+    {
+     "x1": 1048,
+     "y1": 1965,
+     "x2": 1143,
+     "y2": 2055,
+     "codigo": "FO",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Dolex Forte fila inferior con caja gris"
+    },
+    {
+     "x1": 1253,
+     "y1": 1965,
+     "x2": 1348,
+     "y2": 2055,
+     "codigo": "FO",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Dolex Forte fila inferior con caja gris"
+    },
+    {
+     "x1": 225,
+     "y1": 2125,
+     "x2": 407,
+     "y2": 2237,
+     "codigo": "UL",
+     "posicion": "apilada",
+     "confianza": "alta",
+     "razon": "Advil Ultra sobre la caja 68, con caja gris"
+    },
+    {
+     "x1": 415,
+     "y1": 2250,
+     "x2": 550,
+     "y2": 2325,
+     "codigo": "EC",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Advil Espalda y Cuello morada, fila inferior"
+    },
+    {
+     "x1": 558,
+     "y1": 2250,
+     "x2": 690,
+     "y2": 2325,
+     "codigo": "EC",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Advil Espalda y Cuello morada, fila inferior"
+    },
+    {
+     "x1": 697,
+     "y1": 2142,
+     "x2": 823,
+     "y2": 2245,
+     "codigo": "EC",
+     "posicion": "apilada",
+     "confianza": "media",
+     "razon": "Advil Espalda y Cuello morada, fila superior"
+    },
+    {
+     "x1": 697,
+     "y1": 2250,
+     "x2": 823,
+     "y2": 2325,
+     "codigo": "EC",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Advil Espalda y Cuello morada, fila inferior"
+    },
+    {
+     "x1": 320,
+     "y1": 2397,
+     "x2": 452,
+     "y2": 2482,
+     "codigo": "AT",
+     "posicion": "apilada",
+     "confianza": "alta",
+     "razon": "AdviTabs Garganta arriba de la pila"
+    },
+    {
+     "x1": 320,
+     "y1": 2488,
+     "x2": 437,
+     "y2": 2570,
+     "codigo": "AT",
+     "posicion": "apilada",
+     "confianza": "alta",
+     "razon": "AdviTabs Garganta fila del medio"
+    },
+    {
+     "x1": 442,
+     "y1": 2488,
+     "x2": 562,
+     "y2": 2570,
+     "codigo": "AT",
+     "posicion": "apilada",
+     "confianza": "alta",
+     "razon": "AdviTabs Garganta fila del medio"
+    },
+    {
+     "x1": 320,
+     "y1": 2575,
+     "x2": 437,
+     "y2": 2642,
+     "codigo": "AT",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "AdviTabs Garganta fila inferior"
+    },
+    {
+     "x1": 442,
+     "y1": 2575,
+     "x2": 562,
+     "y2": 2642,
+     "codigo": "AT",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "AdviTabs Garganta fila inferior"
+    },
+    {
+     "x1": 717,
+     "y1": 2800,
+     "x2": 800,
+     "y2": 2935,
+     "codigo": "CE",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Centrum Advance con caja gris"
+    },
+    {
+     "x1": 805,
+     "y1": 2822,
+     "x2": 875,
+     "y2": 2935,
+     "codigo": "CE",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Centrum Women con caja gris"
+    },
+    {
+     "x1": 878,
+     "y1": 2822,
+     "x2": 945,
+     "y2": 2935,
+     "codigo": "CE",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Centrum Women con caja gris"
+    },
+    {
+     "x1": 948,
+     "y1": 2822,
+     "x2": 1015,
+     "y2": 2935,
+     "codigo": "CE",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Centrum Men con caja gris"
+    },
+    {
+     "x1": 1261,
+     "y1": 2837,
+     "x2": 1331,
+     "y2": 2945,
+     "codigo": "CE",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Centrum Women con caja gris"
+    },
+    {
+     "x1": 1487,
+     "y1": 2828,
+     "x2": 1564,
+     "y2": 2960,
+     "codigo": "CE",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Centrum Men 50+ con caja gris"
+    },
+    {
+     "x1": 185,
+     "y1": 3185,
+     "x2": 255,
+     "y2": 3300,
+     "codigo": "CA",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Caja rosada que parece Caltrate 600+D, texto borroso"
+    },
+    {
+     "x1": 258,
+     "y1": 3168,
+     "x2": 313,
+     "y2": 3300,
+     "codigo": "CA",
+     "posicion": "frente",
+     "confianza": "baja",
+     "razon": "Caja junto a la anterior que parece Caltrate Plus, poco legible"
+    }
+   ],
+   "mal_cortadas": [],
+   "no_haleon": [
+    {
+     "caja": 5,
+     "codigo": "NH",
+     "razon": "Frasco de Tarrito Rojo"
+    },
+    {
+     "caja": 87,
+     "codigo": "NH",
+     "razon": "Ginkgo Biloba de Healthy America"
+    },
+    {
+     "caja": 109,
+     "codigo": "NH",
+     "razon": "Caja blanca con espiral azul de otra marca"
+    },
+    {
+     "caja": 139,
+     "codigo": "NH",
+     "razon": "Frasco N.A.C. de otra marca"
+    },
+    {
+     "caja": 141,
+     "codigo": "NH",
+     "razon": "Vitamina E de Healthy America"
+    },
+    {
+     "caja": 143,
+     "codigo": "NH",
+     "razon": "Methyl B-12 de Healthy America"
+    },
+    {
+     "caja": 156,
+     "codigo": "NH",
+     "razon": "Frasco de vitamina C de otra marca"
+    },
+    {
+     "caja": 167,
+     "codigo": "NH",
+     "razon": "Frasco de gomitas de otra marca"
+    }
+   ]
+  },
+  "ttft_ms": 4345,
+  "type": "result",
+  "duration_ms": 438654,
+  "uuid": "fa07e022-9999-4aa7-883b-abf5a246d02e",
+  "ttft_stream_ms": 3968,
+  "time_to_request_ms": 128,
+  "first_content_frame_ms": 3968,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.866Z"
+ }
+}

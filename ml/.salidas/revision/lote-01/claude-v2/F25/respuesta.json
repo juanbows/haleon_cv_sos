@@ -1,0 +1,292 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 69.5,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 68637,
+  "stop_reason": "tool_use",
+  "session_id": "d20409cd-46f8-4c6b-bd15-46b6a56d5e99",
+  "total_cost_usd": 0.2986756,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 18852,
+   "cache_read_input_tokens": 74398,
+   "output_tokens": 6647,
+   "output_tokens_details": {
+    "thinking_tokens": 4099
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 18852,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 4453,
+     "cache_read_input_tokens": 20580,
+     "cache_creation_input_tokens": 972,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 972
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 6647,
+    "cacheReadInputTokens": 74398,
+    "cacheCreationInputTokens": 18852,
+    "webSearchRequests": 0,
+    "costUSD": 0.2986756,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 4099,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 18852,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":true,\"codigo\":\"UL\",\"texto_leido\":[\"Advil\",\"ULTRA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja naranja de Advil Ultra acostada sobre la repisa, con la caja 3 encima\"},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":true,\"confianza\":\"alta\",\"razon\":\"Caja roja de Advil Max sin 'GRIPA', puesta de lado (girada, DC-18)\"},{\"recorte\":\"r03.jpg\",\"es_haleon\":true,\"codigo\":\"FE\",\"texto_leido\":[\"FEM\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":true,\"confianza\":\"media\",\"razon\":\"Parte rosada de una caja de Advil Fem puesta de lado; la banda azul con 'Advil' queda justo a la derecha, fuera del rectángulo\"},{\"recorte\":\"r04.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":true,\"confianza\":\"media\",\"razon\":\"Parte blanca y gris de una caja de Advil Gripa puesta de lado; su banda 'Advil' es la caja r05\"},{\"recorte\":\"r05.jpg\",\"es_haleon\":true,\"codigo\":\"X\",\"texto_leido\":[\"Advil\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":true,\"confianza\":\"media\",\"razon\":\"Solo la banda azul con 'Advil' de la misma caja de Advil Gripa de r04: es media caja\"},{\"recorte\":\"r06.jpg\",\"es_haleon\":true,\"codigo\":\"AG\",\"texto_leido\":[\"dolex\",\"Activ\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":true,\"confianza\":\"media\",\"razon\":\"Caja verde de Dolex ActivGel puesta de lado; se lee 'Activ' en vertical\"},{\"recorte\":\"r07.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja verde de Dolex con mamá y bebé, se lee '1-24'\"},{\"recorte\":\"r08.jpg\",\"es_haleon\":true,\"codigo\":\"N2\",\"texto_leido\":[\"dolex\",\"Niños\",\"2+\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Dolex Niños 2+ con niños y franja inferior roja (jarabe)\"},{\"recorte\":\"r09.jpg\",\"es_haleon\":true,\"codigo\":\"CE\",\"texto_leido\":[\"Centrum\",\"WOMEN\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja magenta de Centrum Women acostada en la repisa\"},{\"recorte\":\"r10.jpg\",\"es_haleon\":true,\"codigo\":\"CA\",\"texto_leido\":[\"Caltrate\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja rosada de Caltrate 600+D en la primera fila\"}],\"faltantes\":[{\"x1\":179,\"y1\":239,\"x2\":221,\"y2\":283,\"codigo\":\"EC\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Caja morada de Advil Espalda y Cuello puesta de lado; se lee 'ESPALDA Y CUELLO' y 'Advil'. Solo tiene caja gris\"},{\"x1\":276,\"y1\":215,\"x2\":327,\"y2\":283,\"codigo\":\"TE\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Caja verde de Advil Teens puesta de lado; se lee 'TEENS' y 'Advil'. Solo tiene caja gris\"},{\"x1\":432,\"y1\":216,\"x2\":465,\"y2\":281,\"codigo\":\"GX\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Caja azul oscuro de Advil Gripa Max de lado; se lee 'GRIPA MAX' y 'Advil'. Solo tiene caja gris y la corta el borde derecho\"},{\"x1\":350,\"y1\":457,\"x2\":363,\"y2\":487,\"codigo\":\"SC\",\"posicion\":\"fondo\",\"confianza\":\"baja\",\"razon\":\"Tapa y cuello de un frasco de Scott detrás de la caja 28; solo se ve la parte de arriba\"}],\"mal_cortadas\":[],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": true,
+     "codigo": "UL",
+     "texto_leido": [
+      "Advil",
+      "ULTRA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja naranja de Advil Ultra acostada sobre la repisa, con la caja 3 encima"
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": true,
+     "confianza": "alta",
+     "razon": "Caja roja de Advil Max sin 'GRIPA', puesta de lado (girada, DC-18)"
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": true,
+     "codigo": "FE",
+     "texto_leido": [
+      "FEM"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": true,
+     "confianza": "media",
+     "razon": "Parte rosada de una caja de Advil Fem puesta de lado; la banda azul con 'Advil' queda justo a la derecha, fuera del rectángulo"
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": true,
+     "confianza": "media",
+     "razon": "Parte blanca y gris de una caja de Advil Gripa puesta de lado; su banda 'Advil' es la caja r05"
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": true,
+     "codigo": "X",
+     "texto_leido": [
+      "Advil"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": true,
+     "confianza": "media",
+     "razon": "Solo la banda azul con 'Advil' de la misma caja de Advil Gripa de r04: es media caja"
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": true,
+     "codigo": "AG",
+     "texto_leido": [
+      "dolex",
+      "Activ"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": true,
+     "confianza": "media",
+     "razon": "Caja verde de Dolex ActivGel puesta de lado; se lee 'Activ' en vertical"
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja verde de Dolex con mamá y bebé, se lee '1-24'"
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": true,
+     "codigo": "N2",
+     "texto_leido": [
+      "dolex",
+      "Niños",
+      "2+"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Dolex Niños 2+ con niños y franja inferior roja (jarabe)"
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": true,
+     "codigo": "CE",
+     "texto_leido": [
+      "Centrum",
+      "WOMEN"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja magenta de Centrum Women acostada en la repisa"
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": true,
+     "codigo": "CA",
+     "texto_leido": [
+      "Caltrate"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja rosada de Caltrate 600+D en la primera fila"
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 179,
+     "y1": 239,
+     "x2": 221,
+     "y2": 283,
+     "codigo": "EC",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Caja morada de Advil Espalda y Cuello puesta de lado; se lee 'ESPALDA Y CUELLO' y 'Advil'. Solo tiene caja gris"
+    },
+    {
+     "x1": 276,
+     "y1": 215,
+     "x2": 327,
+     "y2": 283,
+     "codigo": "TE",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Caja verde de Advil Teens puesta de lado; se lee 'TEENS' y 'Advil'. Solo tiene caja gris"
+    },
+    {
+     "x1": 432,
+     "y1": 216,
+     "x2": 465,
+     "y2": 281,
+     "codigo": "GX",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Caja azul oscuro de Advil Gripa Max de lado; se lee 'GRIPA MAX' y 'Advil'. Solo tiene caja gris y la corta el borde derecho"
+    },
+    {
+     "x1": 350,
+     "y1": 457,
+     "x2": 363,
+     "y2": 487,
+     "codigo": "SC",
+     "posicion": "fondo",
+     "confianza": "baja",
+     "razon": "Tapa y cuello de un frasco de Scott detrás de la caja 28; solo se ve la parte de arriba"
+    }
+   ],
+   "mal_cortadas": [],
+   "no_haleon": []
+  },
+  "ttft_ms": 2789,
+  "type": "result",
+  "duration_ms": 68776,
+  "uuid": "b9ed72e0-58b8-4cc3-8c74-dc8dc1052aee",
+  "ttft_stream_ms": 2373,
+  "time_to_request_ms": 105,
+  "first_content_frame_ms": 2373,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

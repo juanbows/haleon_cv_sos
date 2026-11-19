@@ -1,0 +1,160 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 30.0,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 28916,
+  "stop_reason": "tool_use",
+  "session_id": "212953a2-14df-44a2-bd21-73c42ef4e82b",
+  "total_cost_usd": 0.295288,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 28474,
+   "cache_read_input_tokens": 63320,
+   "output_tokens": 2740,
+   "output_tokens_details": {
+    "thinking_tokens": 1176
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 28474,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 1314,
+     "cache_read_input_tokens": 24966,
+     "cache_creation_input_tokens": 6305,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6305
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 8,
+    "outputTokens": 2740,
+    "cacheReadInputTokens": 63320,
+    "cacheCreationInputTokens": 28474,
+    "webSearchRequests": 0,
+    "costUSD": 0.295288,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 1176,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 28474,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 15,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":true,\"codigo\":\"CH\",\"texto_leido\":[\"100 mL - Suspensión\",\"Advil\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Es Advil Children 100 mL (debajo se ve 'Children', 'Suspensión', 'Fiebre y dolor'), pero el rectángulo encierra solo la franja superior de la caja (y≈1060-1130). La caja completa va de x≈1385 a 1600 y de y≈1060 a 1420\",\"productos_en_rectangulo\":0},{\"recorte\":\"r02.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[\"UC\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul cortada por el borde izquierdo de la foto, en la repisa de abajo; solo se lee 'UC'. No se ve ninguna marca Haleon\",\"productos_en_rectangulo\":0}],\"faltantes\":[{\"x1\":272,\"y1\":1080,\"x2\":385,\"y2\":1400,\"codigo\":\"BB\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Caja de Dolex Bebés 1-24 meses a la izquierda de la caja 9, junto al parante. Solo tiene caja gris\"}],\"mal_cortadas\":[],\"no_haleon\":[{\"caja\":25,\"codigo\":\"NH\",\"razon\":\"Frasco de jarabe de acetaminofén con un león en la etiqueta, igual a los frascos de la competencia que tiene al lado. No es Haleon\"}]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": true,
+     "codigo": "CH",
+     "texto_leido": [
+      "100 mL - Suspensión",
+      "Advil"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Es Advil Children 100 mL (debajo se ve 'Children', 'Suspensión', 'Fiebre y dolor'), pero el rectángulo encierra solo la franja superior de la caja (y≈1060-1130). La caja completa va de x≈1385 a 1600 y de y≈1060 a 1420",
+     "productos_en_rectangulo": 0
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [
+      "UC"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul cortada por el borde izquierdo de la foto, en la repisa de abajo; solo se lee 'UC'. No se ve ninguna marca Haleon",
+     "productos_en_rectangulo": 0
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 272,
+     "y1": 1080,
+     "x2": 385,
+     "y2": 1400,
+     "codigo": "BB",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Caja de Dolex Bebés 1-24 meses a la izquierda de la caja 9, junto al parante. Solo tiene caja gris"
+    }
+   ],
+   "mal_cortadas": [],
+   "no_haleon": [
+    {
+     "caja": 25,
+     "codigo": "NH",
+     "razon": "Frasco de jarabe de acetaminofén con un león en la etiqueta, igual a los frascos de la competencia que tiene al lado. No es Haleon"
+    }
+   ]
+  },
+  "ttft_ms": 2579,
+  "type": "result",
+  "duration_ms": 29049,
+  "uuid": "7137c8e1-a0cc-48c0-b15f-76329b79ccaf",
+  "ttft_stream_ms": 2127,
+  "time_to_request_ms": 103,
+  "first_content_frame_ms": 2127,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

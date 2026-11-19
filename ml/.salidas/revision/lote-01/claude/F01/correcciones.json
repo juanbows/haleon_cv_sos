@@ -1,0 +1,83 @@
+{
+ "foto": "20260727_144247",
+ "codigo": "F01",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 30.0,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.295288,
+ "turnos": 15,
+ "recortes": 2,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg",
+  "region_j.jpg"
+ ],
+ "ventana": [
+  0,
+  673,
+  4080,
+  2109
+ ],
+ "cajas": {
+  "15": {
+   "productos": [
+    "CH"
+   ],
+   "codigo": "CH",
+   "revisar": false,
+   "parte": true,
+   "motivo": "recorte (duda)",
+   "razon": "Es Advil Children 100 mL (debajo se ve 'Children', 'Suspensión', 'Fiebre y dolor'), pero el rectángulo encierra solo la franja superior de la caja (y≈1060-1130). La caja completa va de x≈1385 a 1600 y de y≈1060 a 1420",
+   "confianza": "alta",
+   "texto_leido": [
+    "100 mL - Suspensión",
+    "Advil"
+   ]
+  },
+  "25": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "región: no Haleon",
+   "razon": "Frasco de jarabe de acetaminofén con un león en la etiqueta, igual a los frascos de la competencia que tiene al lado. No es Haleon"
+  },
+  "26": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul cortada por el borde izquierdo de la foto, en la repisa de abajo; solo se lee 'UC'. No se ve ninguna marca Haleon",
+   "confianza": "baja",
+   "texto_leido": [
+    "UC"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    272,
+    1080,
+    385,
+    1400
+   ],
+   "codigo": "BB",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja de Dolex Bebés 1-24 meses a la izquierda de la caja 9, junto al parante. Solo tiene caja gris"
+  }
+ ],
+ "avisos": []
+}

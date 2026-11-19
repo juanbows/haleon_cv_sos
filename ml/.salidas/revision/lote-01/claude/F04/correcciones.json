@@ -1,0 +1,94 @@
+{
+ "foto": "20261026_082842",
+ "codigo": "F04",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 46.1,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.30604640000000005,
+ "turnos": 13,
+ "recortes": 4,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg"
+ ],
+ "ventana": [
+  0,
+  897,
+  2083,
+  2650
+ ],
+ "cajas": {
+  "8": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca con logo amarillo 'Bonidil masticable', igual a la vecina de la izquierda; marca de otra empresa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Bonidil",
+    "MASTICABLE"
+   ]
+  },
+  "12": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca con texto invertido y borroso; no tiene ningún rasgo de un producto Haleon de la lista",
+   "confianza": "baja",
+   "texto_leido": [
+    "SIN AZUCAR (texto en espejo)"
+   ]
+  },
+  "16": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca de pie con texto vertical genérico; no se ve ninguna marca Haleon ni el diseño de Advil",
+   "confianza": "baja",
+   "texto_leido": [
+    "Ibuprofeno (girado, borroso)"
+   ]
+  },
+  "45": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul casi tapada por el parante blanco; está al lado de las cajas Dolivium (Max naranja), así que parece Dolivium Flash azul. No es Dolex Gripa (azul y blanca)",
+   "confianza": "media",
+   "texto_leido": [
+    "D"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    838,
+    900,
+    929,
+    1035
+   ],
+   "codigo": "MX",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Caja roja con 'Advil' vertical en la repisa de arriba, cortada por el borde superior; solo tiene caja gris. Advil rojo = Max, pero no se lee la variante"
+  }
+ ],
+ "avisos": []
+}

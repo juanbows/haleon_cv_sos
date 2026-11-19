@@ -1,0 +1,359 @@
+{
+ "foto": "20261029_090956",
+ "codigo": "F17",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 113.0,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.5275756000000001,
+ "turnos": 29,
+ "recortes": 17,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg"
+ ],
+ "ventana": [
+  0,
+  0,
+  2340,
+  2563
+ ],
+ "cajas": {
+  "3": {
+   "productos": [
+    "RA"
+   ],
+   "codigo": "RA",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde Dolex con título Rápida acción, igual a la caja 5 de al lado",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Rápida acción"
+   ]
+  },
+  "4": {
+   "productos": [
+    "GR",
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y gris con burbuja azul clara, sin MAX. El rectángulo encierra dos cajas de Advil Gripa, una encima de la otra",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA",
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "8": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco plástico blanco y azul cortado por el borde superior; la marca no se lee. No se parece a ningún producto de la lista",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "10": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco blanco y azul cortado; la marca no se lee. No se parece a ningún producto Haleon",
+   "confianza": "baja",
+   "texto_leido": [
+    "...NA"
+   ]
+  },
+  "11": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco ámbar genérico de tapa blanca con etiqueta blanca y morada; no es Scott ni otro producto de la lista",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "17": {
+   "productos": [
+    "SC"
+   ],
+   "codigo": "SC",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco de emulsión Scott con etiqueta amarilla y naranja, junto a las cajas 13 y 15",
+   "confianza": "alta",
+   "texto_leido": [
+    "Scott"
+   ]
+  },
+  "21": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de Ensure (Abbott) en la repisa Fuerza Muscular",
+   "confianza": "alta",
+   "texto_leido": [
+    "FUERZA M"
+   ]
+  },
+  "44": {
+   "productos": [
+    "UL"
+   ],
+   "codigo": "UL",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja de Advil Ultra; tiene otra caja de Advil encima, fuera del rectángulo",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ULTRA"
+   ]
+  },
+  "45": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco ámbar de aceite de marca León (IME/ANIME), igual a los de al lado",
+   "confianza": "alta",
+   "texto_leido": [
+    "ME"
+   ]
+  },
+  "50": {
+   "productos": [
+    "VO",
+    "VO"
+   ],
+   "codigo": "VO+VO",
+   "revisar": false,
+   "motivo": "región: mal cortada",
+   "razon": "Se ven dos logos de Voltaren a distinta altura: una caja adelante y otra detrás o encima, dentro del mismo rectángulo"
+  },
+  "51": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "motivo": "región: no Haleon",
+   "razon": "Caja de Dolex Rápida Acción impresa en el aviso 'Prueba dolex 5X' (DC-16)"
+  },
+  "52": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "motivo": "región: no Haleon",
+   "razon": "Caja de Dolex Forte impresa en el aviso 'Prueba dolex 5X' (DC-16)"
+  },
+  "54": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja amarilla y verde de producto natural, al lado de Ali-Gar; no se parece a ningún producto de la lista",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "56": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja naranja y azul que parece Redoxon (Bayer), entre Tarrito Rojo y otro frasco",
+   "confianza": "media",
+   "texto_leido": [
+    "Redoxon"
+   ]
+  },
+  "57": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "región: no Haleon",
+   "razon": "Frasco naranja con tapa dorada junto a Tarrito Rojo; no se ve el logo Scott ni ninguna marca legible"
+  },
+  "67": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja oscura con franja naranja y código de barras, a contraluz; no se lee la marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "68": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul, roja y amarilla a contraluz, sin marca legible; no corresponde a ningún arte Haleon conocido",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "72": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Reverso de una caja con el logo PD, la misma marca de la Tintura de Árnica de al lado",
+   "confianza": "alta",
+   "texto_leido": [
+    "PD"
+   ]
+  },
+  "97": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja detrás del vidrio, entre Noraver y Strepsils; borrosa y sin marca legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "107": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Crema dental Colgate Total",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate",
+    "Total",
+    "PREVENCIÓN ACTIVA",
+    "ORIGINAL MINT"
+   ]
+  },
+  "108": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Colgate Sensitive Pro-Alivio, confusor de Sensodyne",
+   "confianza": "alta",
+   "texto_leido": [
+    "Colgate",
+    "SENSITIVE",
+    "PRO ALIVIO",
+    "INMEDIATO",
+    "ORIGINAL"
+   ]
+  },
+  "109": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "región: no Haleon",
+   "razon": "Colgate Sensitive Blanqueador, no es Sensodyne"
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    44,
+    61,
+    142,
+    136
+   ],
+   "codigo": "DG",
+   "posicion": "apilada",
+   "confianza": "media",
+   "razon": "Caja pequeña de Dolex Gripa Multi Síntomas encima de otra; solo tiene caja gris"
+  },
+  {
+   "caja": [
+    49,
+    143,
+    149,
+    222
+   ],
+   "codigo": "DG",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Caja pequeña de Dolex Gripa Multi Síntomas; solo tiene caja gris"
+  },
+  {
+   "caja": [
+    293,
+    30,
+    378,
+    118
+   ],
+   "codigo": "GX",
+   "posicion": "apilada",
+   "confianza": "alta",
+   "razon": "Advil Gripa Max azul oscuro, con 'GRIPA MAX' visible, encima de otra; sin caja"
+  },
+  {
+   "caja": [
+    293,
+    118,
+    378,
+    206
+   ],
+   "codigo": "GX",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Advil Gripa Max azul oscuro, con 'GRIPA MAX' visible; sin caja"
+  },
+  {
+   "caja": [
+    260,
+    529,
+    359,
+    590
+   ],
+   "codigo": "UL",
+   "posicion": "apilada",
+   "confianza": "baja",
+   "razon": "Caja de Advil naranja y café encima del Advil Ultra r08; el título casi no se lee"
+  },
+  {
+   "caja": [
+    348,
+    597,
+    406,
+    662
+   ],
+   "codigo": "EC",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Advil Espalda y Cuello a la derecha de r08, cortado por el lateral del mueble; se lee 'ESPALDA Y CUELLO'"
+  }
+ ],
+ "avisos": []
+}

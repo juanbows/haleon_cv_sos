@@ -1,0 +1,828 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 133.6,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 132234,
+  "stop_reason": "tool_use",
+  "session_id": "90bdee7f-849c-4746-948b-a67356438488",
+  "total_cost_usd": 0.6677681999999999,
+  "usage": {
+   "input_tokens": 26,
+   "cache_creation_input_tokens": 38159,
+   "cache_read_input_tokens": 310861,
+   "output_tokens": 15011,
+   "output_tokens_details": {
+    "thinking_tokens": 4486
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 38159,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 10420,
+     "cache_read_input_tokens": 36821,
+     "cache_creation_input_tokens": 4135,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 4135
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 26,
+    "outputTokens": 15011,
+    "cacheReadInputTokens": 310861,
+    "cacheCreationInputTokens": 38159,
+    "webSearchRequests": 0,
+    "costUSD": 0.6677681999999999,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 4486,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 38159,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 64,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Cranof…\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca y morada de la repisa de jarabes; no es un empaque Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Mucosina\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja naranja con pulmones, igual a la Mucosina vecina\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"KIDS\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul con letras de colores de una línea infantil de jarabes; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja granate borrosa sin texto legible; no tiene el triángulo verde de Dolex Forte\",\"productos_en_rectangulo\":1},{\"recorte\":\"r05.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Nor…\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco spray con etiqueta Nor… (Noraver o parecido)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r06.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja granate igual a r04, sin texto legible\",\"productos_en_rectangulo\":1},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Bronquisol\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de jarabe Bronquisol\",\"productos_en_rectangulo\":1},{\"recorte\":\"r08.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Vick\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Frasco de jarabe Vick con tapa amarilla\",\"productos_en_rectangulo\":1},{\"recorte\":\"r09.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Bronquisol\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de jarabe Bronquisol\",\"productos_en_rectangulo\":1},{\"recorte\":\"r10.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Vick\",\"44\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Frasco de jarabe Vick 44 con tapa roja\",\"productos_en_rectangulo\":1},{\"recorte\":\"r11.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Bronquisol\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de jarabe Bronquisol\",\"productos_en_rectangulo\":1},{\"recorte\":\"r12.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca con un perfil de cara, al lado de las Noraver; no se parece a ningún empaque Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r13.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca y verde de jarabe, junto a las Abrilar\",\"productos_en_rectangulo\":1},{\"recorte\":\"r14.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Al…gra\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja rosada y morada de antialérgico (Allegra o parecido)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r15.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco spray verde; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r16.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"ABRILAR\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja verde con hoja de hiedra, Abrilar\",\"productos_en_rectangulo\":1},{\"recorte\":\"r17.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"ABRILAR\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja verde con hoja de hiedra, Abrilar\",\"productos_en_rectangulo\":1},{\"recorte\":\"r18.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja pequeña blanca y azul, borrosa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r19.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja rosada de cuidado femenino; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r20.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja rosada con parte superior morada; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r21.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca con detalle rojo; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r22.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca borrosa; no se ve marca Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r23.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"KOLA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja turquesa en el riel de Noxpirin\",\"productos_en_rectangulo\":1},{\"recorte\":\"r24.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja verde en el riel de Noxpirin\",\"productos_en_rectangulo\":1},{\"recorte\":\"r25.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Noxpirin\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Spray Noxpirin\",\"productos_en_rectangulo\":1},{\"recorte\":\"r26.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja granate y blanca en el riel de Noxpirin\",\"productos_en_rectangulo\":1},{\"recorte\":\"r27.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja roja y blanca en el riel de Noxpirin\",\"productos_en_rectangulo\":1},{\"recorte\":\"r28.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r29.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul oscura junto a las cajas LUA\",\"productos_en_rectangulo\":1},{\"recorte\":\"r30.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca con rojo; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r31.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Hidroli…\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca con texto Hidroli…\",\"productos_en_rectangulo\":1},{\"recorte\":\"r32.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Noxpirin\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja Noxpirin\",\"productos_en_rectangulo\":1},{\"recorte\":\"r33.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"CONGESTEX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja Congestex\",\"productos_en_rectangulo\":1},{\"recorte\":\"r34.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja turquesa; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r35.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja roja de lado, solo se ve el código de barras\",\"productos_en_rectangulo\":1},{\"recorte\":\"r36.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca y amarilla; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r37.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca y amarilla igual a r36\",\"productos_en_rectangulo\":1},{\"recorte\":\"r38.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca y gris; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r39.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja amarilla tapada por el exhibidor azul PAX\",\"productos_en_rectangulo\":1},{\"recorte\":\"r40.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja amarilla con una cara; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r41.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja amarilla; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r42.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Gastr…\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja roja de antiácido\",\"productos_en_rectangulo\":1},{\"recorte\":\"r43.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul de antiácido; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r44.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja turquesa y fucsia; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r45.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r46.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca y azul; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r47.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja detrás del vidrio, en la repisa con riel Noxpirin\",\"productos_en_rectangulo\":1},{\"recorte\":\"r48.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja detrás del vidrio, en la repisa con riel Noxpirin\",\"productos_en_rectangulo\":1},{\"recorte\":\"r49.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja angosta detrás del vidrio, en la repisa con riel Noxpirin\",\"productos_en_rectangulo\":1},{\"recorte\":\"r50.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Frasco blanco de crema corporal con tapa rosada\",\"productos_en_rectangulo\":1},{\"recorte\":\"r51.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"INTIBON\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de jabón íntimo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r52.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca y naranja de cuidado personal; no es Haleon\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":430,\"y1\":1640,\"x2\":910,\"y2\":1915,\"codigo\":\"SD_PC\",\"posicion\":\"apilada\",\"confianza\":\"alta\",\"razon\":\"Caja horizontal de Sensodyne Protección Completa+ 90 g, acostada encima del Econo Pack y sin caja\"},{\"x1\":430,\"y1\":1820,\"x2\":910,\"y2\":2170,\"codigo\":\"SD_PC\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Sensodyne Protección Completa+ Econo Pack 180 g (caja horizontal) sin caja\"},{\"x1\":2000,\"y1\":1560,\"x2\":2050,\"y2\":1800,\"codigo\":\"CG_CR\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Corega crema que sigue a la derecha de la caja 141, sin caja\"},{\"x1\":2050,\"y1\":1560,\"x2\":2110,\"y2\":1790,\"codigo\":\"CG_CR\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Corega crema en la misma fila, sin caja\"},{\"x1\":2110,\"y1\":1560,\"x2\":2175,\"y2\":1780,\"codigo\":\"CG_CR\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Corega crema en la misma fila, junto al borde derecho de la vitrina, sin caja\"}],\"mal_cortadas\":[],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Cranof…"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca y morada de la repisa de jarabes; no es un empaque Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Mucosina"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja naranja con pulmones, igual a la Mucosina vecina",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "KIDS"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul con letras de colores de una línea infantil de jarabes; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja granate borrosa sin texto legible; no tiene el triángulo verde de Dolex Forte",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Nor…"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco spray con etiqueta Nor… (Noraver o parecido)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja granate igual a r04, sin texto legible",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Bronquisol"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de jarabe Bronquisol",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Vick"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Frasco de jarabe Vick con tapa amarilla",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Bronquisol"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de jarabe Bronquisol",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Vick",
+      "44"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Frasco de jarabe Vick 44 con tapa roja",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Bronquisol"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de jarabe Bronquisol",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca con un perfil de cara, al lado de las Noraver; no se parece a ningún empaque Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca y verde de jarabe, junto a las Abrilar",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Al…gra"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja rosada y morada de antialérgico (Allegra o parecido)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco spray verde; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "ABRILAR"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja verde con hoja de hiedra, Abrilar",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "ABRILAR"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja verde con hoja de hiedra, Abrilar",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r18.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja pequeña blanca y azul, borrosa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r19.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja rosada de cuidado femenino; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r20.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja rosada con parte superior morada; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r21.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca con detalle rojo; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r22.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca borrosa; no se ve marca Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r23.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "KOLA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja turquesa en el riel de Noxpirin",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r24.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja verde en el riel de Noxpirin",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r25.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Noxpirin"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Spray Noxpirin",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r26.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja granate y blanca en el riel de Noxpirin",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r27.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja roja y blanca en el riel de Noxpirin",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r28.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r29.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul oscura junto a las cajas LUA",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r30.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca con rojo; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r31.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Hidroli…"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca con texto Hidroli…",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r32.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Noxpirin"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja Noxpirin",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r33.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "CONGESTEX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja Congestex",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r34.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja turquesa; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r35.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja roja de lado, solo se ve el código de barras",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r36.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca y amarilla; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r37.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca y amarilla igual a r36",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r38.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca y gris; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r39.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja amarilla tapada por el exhibidor azul PAX",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r40.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja amarilla con una cara; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r41.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja amarilla; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r42.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Gastr…"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja roja de antiácido",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r43.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul de antiácido; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r44.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja turquesa y fucsia; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r45.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r46.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca y azul; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r47.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja detrás del vidrio, en la repisa con riel Noxpirin",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r48.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja detrás del vidrio, en la repisa con riel Noxpirin",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r49.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja angosta detrás del vidrio, en la repisa con riel Noxpirin",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r50.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Frasco blanco de crema corporal con tapa rosada",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r51.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "INTIBON"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de jabón íntimo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r52.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca y naranja de cuidado personal; no es Haleon",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 430,
+     "y1": 1640,
+     "x2": 910,
+     "y2": 1915,
+     "codigo": "SD_PC",
+     "posicion": "apilada",
+     "confianza": "alta",
+     "razon": "Caja horizontal de Sensodyne Protección Completa+ 90 g, acostada encima del Econo Pack y sin caja"
+    },
+    {
+     "x1": 430,
+     "y1": 1820,
+     "x2": 910,
+     "y2": 2170,
+     "codigo": "SD_PC",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Sensodyne Protección Completa+ Econo Pack 180 g (caja horizontal) sin caja"
+    },
+    {
+     "x1": 2000,
+     "y1": 1560,
+     "x2": 2050,
+     "y2": 1800,
+     "codigo": "CG_CR",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Corega crema que sigue a la derecha de la caja 141, sin caja"
+    },
+    {
+     "x1": 2050,
+     "y1": 1560,
+     "x2": 2110,
+     "y2": 1790,
+     "codigo": "CG_CR",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Corega crema en la misma fila, sin caja"
+    },
+    {
+     "x1": 2110,
+     "y1": 1560,
+     "x2": 2175,
+     "y2": 1780,
+     "codigo": "CG_CR",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Corega crema en la misma fila, junto al borde derecho de la vitrina, sin caja"
+    }
+   ],
+   "mal_cortadas": [],
+   "no_haleon": []
+  },
+  "ttft_ms": 2692,
+  "type": "result",
+  "duration_ms": 132450,
+  "uuid": "7212b37c-fa1a-4819-8be9-b27b341c2ce4",
+  "ttft_stream_ms": 2101,
+  "time_to_request_ms": 77,
+  "first_content_frame_ms": 2101,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "foto": "20260727_144247",
+ "ventana": [
+  0,
+  673,
+  4080,
+  2109
+ ],
+ "imagenes": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg",
+  "region_j.jpg"
+ ],
+ "recortes": [
+  {
+   "recorte": "r01.jpg",
+   "n": 15,
+   "cadena": "GR",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r02.jpg",
+   "n": 26,
+   "cadena": "CE",
+   "motivo": "duda"
+  }
+ ]
+}

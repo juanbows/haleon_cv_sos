@@ -1,0 +1,125 @@
+{
+ "foto": "20261029_090956",
+ "ventana": [
+  0,
+  0,
+  2340,
+  2563
+ ],
+ "imagenes": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg"
+ ],
+ "recortes": [
+  {
+   "recorte": "r01.jpg",
+   "n": 3,
+   "cadena": "RA",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r02.jpg",
+   "n": 4,
+   "cadena": "GR",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r03.jpg",
+   "n": 8,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r04.jpg",
+   "n": 10,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r05.jpg",
+   "n": 11,
+   "cadena": "SC",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r06.jpg",
+   "n": 17,
+   "cadena": "SC",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r07.jpg",
+   "n": 21,
+   "cadena": "SC",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r08.jpg",
+   "n": 44,
+   "cadena": "GX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r09.jpg",
+   "n": 45,
+   "cadena": "SC",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r10.jpg",
+   "n": 54,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r11.jpg",
+   "n": 56,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r12.jpg",
+   "n": 67,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r13.jpg",
+   "n": 68,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r14.jpg",
+   "n": 72,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r15.jpg",
+   "n": 97,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r16.jpg",
+   "n": 107,
+   "cadena": "CG_CR",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r17.jpg",
+   "n": 108,
+   "cadena": "SD_RP",
+   "motivo": "rechazo cercano"
+  }
+ ]
+}

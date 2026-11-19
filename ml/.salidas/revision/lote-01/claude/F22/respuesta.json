@@ -1,0 +1,274 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 53.6,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 52637,
+  "stop_reason": "tool_use",
+  "session_id": "67929ca7-fddd-43a3-af7d-cdf2d5f06d6c",
+  "total_cost_usd": 0.34819999999999995,
+  "usage": {
+   "input_tokens": 14,
+   "cache_creation_input_tokens": 27042,
+   "cache_read_input_tokens": 128540,
+   "output_tokens": 5305,
+   "output_tokens_details": {
+    "thinking_tokens": 2566
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 27042,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3139,
+     "cache_read_input_tokens": 26949,
+     "cache_creation_input_tokens": 2890,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2890
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 14,
+    "outputTokens": 5305,
+    "cacheReadInputTokens": 128540,
+    "cacheCreationInputTokens": 27042,
+    "webSearchRequests": 0,
+    "costUSD": 0.34819999999999995,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 2566,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 27042,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja blanca y gris de Advil Gripa con burbuja azul clara, sin MAX\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\",\"Rápido y efectivo contra el dolor fuerte\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja roja Advil Max diseño nuevo, sin GRIPA\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":true,\"codigo\":\"X\",\"texto_leido\":[\"Suspensión\",\"Advil\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Encierra solo la franja superior de una caja Advil Children que ya tiene caja verde 69\",\"productos_en_rectangulo\":0},{\"recorte\":\"r04.jpg\",\"es_haleon\":true,\"codigo\":\"X\",\"texto_leido\":[\"Suspensión\",\"Advil\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Encierra solo la franja superior de una caja Advil Children que ya tiene caja verde 71\",\"productos_en_rectangulo\":0},{\"recorte\":\"r05.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Cronofen\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja Cronofen, otra marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r06.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Cronofen L\"],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja Cronofen L detrás de las Cronofen del frente\",\"productos_en_rectangulo\":1},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"FO\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja Forz (Omnilife) apilada, no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r08.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco plástico blanco con tapa azul (alcohol/solución), no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r09.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco plástico blanco con tapa azul, no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r10.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco plástico blanco con tapa roja, no es Haleon\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":1225,\"y1\":1620,\"x2\":1295,\"y2\":1890,\"codigo\":\"SC\",\"posicion\":\"fondo\",\"confianza\":\"baja\",\"razon\":\"Frasco ámbar con la forma de Scott detrás de las Scott 27 y de Advil Gripa; no se ve la etiqueta\"},{\"x1\":1250,\"y1\":1990,\"x2\":1315,\"y2\":2300,\"codigo\":\"SC\",\"posicion\":\"fondo\",\"confianza\":\"baja\",\"razon\":\"Frasco ámbar con la forma de Scott detrás de la Scott 75; no se ve la etiqueta\"}],\"mal_cortadas\":[],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja blanca y gris de Advil Gripa con burbuja azul clara, sin MAX",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX",
+      "Rápido y efectivo contra el dolor fuerte"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja roja Advil Max diseño nuevo, sin GRIPA",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": true,
+     "codigo": "X",
+     "texto_leido": [
+      "Suspensión",
+      "Advil"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Encierra solo la franja superior de una caja Advil Children que ya tiene caja verde 69",
+     "productos_en_rectangulo": 0
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": true,
+     "codigo": "X",
+     "texto_leido": [
+      "Suspensión",
+      "Advil"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Encierra solo la franja superior de una caja Advil Children que ya tiene caja verde 71",
+     "productos_en_rectangulo": 0
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Cronofen"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja Cronofen, otra marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Cronofen L"
+     ],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja Cronofen L detrás de las Cronofen del frente",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "FO"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja Forz (Omnilife) apilada, no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco plástico blanco con tapa azul (alcohol/solución), no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco plástico blanco con tapa azul, no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco plástico blanco con tapa roja, no es Haleon",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 1225,
+     "y1": 1620,
+     "x2": 1295,
+     "y2": 1890,
+     "codigo": "SC",
+     "posicion": "fondo",
+     "confianza": "baja",
+     "razon": "Frasco ámbar con la forma de Scott detrás de las Scott 27 y de Advil Gripa; no se ve la etiqueta"
+    },
+    {
+     "x1": 1250,
+     "y1": 1990,
+     "x2": 1315,
+     "y2": 2300,
+     "codigo": "SC",
+     "posicion": "fondo",
+     "confianza": "baja",
+     "razon": "Frasco ámbar con la forma de Scott detrás de la Scott 75; no se ve la etiqueta"
+    }
+   ],
+   "mal_cortadas": [],
+   "no_haleon": []
+  },
+  "ttft_ms": 2238,
+  "type": "result",
+  "duration_ms": 52868,
+  "uuid": "fa1a621d-3cde-45ff-8adb-00b5c8290226",
+  "ttft_stream_ms": 1793,
+  "time_to_request_ms": 125,
+  "first_content_frame_ms": 1793,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

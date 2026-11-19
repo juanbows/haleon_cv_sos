@@ -1,0 +1,657 @@
+{
+ "filas": [
+  {
+   "codigo": "F18",
+   "foto": "20261030_092129",
+   "haleon": 44,
+   "grupos": 11,
+   "exactos": [
+    9,
+    11
+   ],
+   "grupos_antes": 11,
+   "dictamen": [
+    40,
+    43
+   ],
+   "dictamenes": [
+    43,
+    43
+   ],
+   "encontradas": [
+    43,
+    44
+   ],
+   "por_revisar": [
+    6,
+    2
+   ],
+   "cuenta": [
+    44,
+    44
+   ],
+   "segundos": 63.0,
+   "usd": 0.3179082,
+   "recortes": 6,
+   "cambios": 6,
+   "errores_despues": {
+    "otra variante": 1
+   },
+   "recuperadas": 1
+  },
+  {
+   "codigo": "F19",
+   "foto": "20261030_092646",
+   "haleon": 17,
+   "grupos": 5,
+   "exactos": [
+    1,
+    5
+   ],
+   "grupos_antes": 5,
+   "dictamen": [
+    14,
+    19
+   ],
+   "dictamenes": [
+    19,
+    19
+   ],
+   "encontradas": [
+    17,
+    17
+   ],
+   "por_revisar": [
+    18,
+    1
+   ],
+   "cuenta": [
+    24,
+    17
+   ],
+   "segundos": 302.4,
+   "usd": 0.39676659999999997,
+   "recortes": 18,
+   "cambios": 7,
+   "errores_despues": {},
+   "recuperadas": 0
+  },
+  {
+   "codigo": "F20",
+   "foto": "20261030_104421",
+   "haleon": 30,
+   "grupos": 10,
+   "exactos": [
+    7,
+    10
+   ],
+   "grupos_antes": 10,
+   "dictamen": [
+    35,
+    39
+   ],
+   "dictamenes": [
+    39,
+    39
+   ],
+   "encontradas": [
+    26,
+    30
+   ],
+   "por_revisar": [
+    4,
+    0
+   ],
+   "cuenta": [
+    27,
+    30
+   ],
+   "segundos": 152.2,
+   "usd": 0.31988099999999997,
+   "recortes": 4,
+   "cambios": 8,
+   "errores_despues": {},
+   "recuperadas": 4
+  },
+  {
+   "codigo": "F21",
+   "foto": "20261103_081911",
+   "haleon": 11,
+   "grupos": 4,
+   "exactos": [
+    0,
+    4
+   ],
+   "grupos_antes": 4,
+   "dictamen": [
+    14,
+    16
+   ],
+   "dictamenes": [
+    16,
+    16
+   ],
+   "encontradas": [
+    9,
+    10
+   ],
+   "por_revisar": [
+    28,
+    5
+   ],
+   "cuenta": [
+    13,
+    11
+   ],
+   "segundos": 268.0,
+   "usd": 0.4952134,
+   "recortes": 28,
+   "cambios": 6,
+   "errores_despues": {
+    "Haleon perdida (sin caja del detector)": 1,
+    "agregada por Claude sin Haleon en la verdad": 1
+   },
+   "recuperadas": 0
+  },
+  {
+   "codigo": "F22",
+   "foto": "20261103_090757",
+   "haleon": 23,
+   "grupos": 8,
+   "exactos": [
+    6,
+    8
+   ],
+   "grupos_antes": 8,
+   "dictamen": [
+    30,
+    31
+   ],
+   "dictamenes": [
+    31,
+    31
+   ],
+   "encontradas": [
+    23,
+    23
+   ],
+   "por_revisar": [
+    10,
+    0
+   ],
+   "cuenta": [
+    25,
+    23
+   ],
+   "segundos": 66.3,
+   "usd": 0.3585952,
+   "recortes": 10,
+   "cambios": 4,
+   "errores_despues": {},
+   "recuperadas": 0
+  },
+  {
+   "codigo": "F23",
+   "foto": "1b9589ef-7e95-41c5-b9cd-44a8c652e9ef",
+   "haleon": 27,
+   "grupos": 12,
+   "exactos": [
+    3,
+    10
+   ],
+   "grupos_antes": 12,
+   "dictamen": [
+    29,
+    40
+   ],
+   "dictamenes": [
+    43,
+    43
+   ],
+   "encontradas": [
+    12,
+    22
+   ],
+   "por_revisar": [
+    18,
+    5
+   ],
+   "cuenta": [
+    21,
+    27
+   ],
+   "segundos": 83.2,
+   "usd": 0.3397382,
+   "recortes": 18,
+   "cambios": 18,
+   "errores_despues": {
+    "caja mal cortada (media caja o dos juntas)": 4,
+    "Haleon perdida (sin caja del detector)": 5,
+    "agregada por Claude sin Haleon en la verdad": 1
+   },
+   "recuperadas": 4
+  },
+  {
+   "codigo": "F24",
+   "foto": "20261105_150602",
+   "haleon": 37,
+   "grupos": 11,
+   "exactos": [
+    6,
+    10
+   ],
+   "grupos_antes": 11,
+   "dictamen": [
+    35,
+    41
+   ],
+   "dictamenes": [
+    43,
+    43
+   ],
+   "encontradas": [
+    33,
+    36
+   ],
+   "por_revisar": [
+    59,
+    4
+   ],
+   "cuenta": [
+    51,
+    36
+   ],
+   "segundos": 276.1,
+   "usd": 0.7395670000000001,
+   "recortes": 59,
+   "cambios": 23,
+   "errores_despues": {
+    "otra variante": 1,
+    "Haleon perdida (sin caja del detector)": 1
+   },
+   "recuperadas": 3
+  },
+  {
+   "codigo": "F25",
+   "foto": "c5785978-1367-4c38-93a1-dfa422110487",
+   "haleon": 23,
+   "grupos": 9,
+   "exactos": [
+    3,
+    9
+   ],
+   "grupos_antes": 9,
+   "dictamen": [
+    28,
+    31
+   ],
+   "dictamenes": [
+    31,
+    31
+   ],
+   "encontradas": [
+    15,
+    21
+   ],
+   "por_revisar": [
+    10,
+    0
+   ],
+   "cuenta": [
+    15,
+    23
+   ],
+   "segundos": 69.5,
+   "usd": 0.2986756,
+   "recortes": 10,
+   "cambios": 9,
+   "errores_despues": {
+    "caja mal cortada (media caja o dos juntas)": 2,
+    "Haleon perdida (sin caja del detector)": 2
+   },
+   "recuperadas": 0
+  },
+  {
+   "codigo": "F26",
+   "foto": "20261106_104546",
+   "haleon": 7,
+   "grupos": 5,
+   "exactos": [
+    5,
+    5
+   ],
+   "grupos_antes": 5,
+   "dictamen": [
+    16,
+    16
+   ],
+   "dictamenes": [
+    16,
+    16
+   ],
+   "encontradas": [
+    7,
+    7
+   ],
+   "por_revisar": [
+    2,
+    0
+   ],
+   "cuenta": [
+    7,
+    7
+   ],
+   "segundos": 18.2,
+   "usd": 0.23157879999999997,
+   "recortes": 2,
+   "cambios": 0,
+   "errores_despues": {},
+   "recuperadas": 0
+  },
+  {
+   "codigo": "F27",
+   "foto": "20261110_111520",
+   "haleon": 10,
+   "grupos": 2,
+   "exactos": [
+    2,
+    2
+   ],
+   "grupos_antes": 2,
+   "dictamen": [
+    8,
+    8
+   ],
+   "dictamenes": [
+    8,
+    8
+   ],
+   "encontradas": [
+    10,
+    10
+   ],
+   "por_revisar": [
+    3,
+    0
+   ],
+   "cuenta": [
+    10,
+    10
+   ],
+   "segundos": 234.1,
+   "usd": 0.2538492,
+   "recortes": 3,
+   "cambios": 0,
+   "errores_despues": {
+    "otra variante": 2
+   },
+   "recuperadas": 0
+  },
+  {
+   "codigo": "F28",
+   "foto": "20261110_142117",
+   "haleon": 68,
+   "grupos": 12,
+   "exactos": [
+    9,
+    12
+   ],
+   "grupos_antes": 12,
+   "dictamen": [
+    41,
+    43
+   ],
+   "dictamenes": [
+    43,
+    43
+   ],
+   "encontradas": [
+    67,
+    68
+   ],
+   "por_revisar": [
+    20,
+    0
+   ],
+   "cuenta": [
+    73,
+    68
+   ],
+   "segundos": 93.6,
+   "usd": 0.529032,
+   "recortes": 20,
+   "cambios": 7,
+   "errores_despues": {
+    "otra variante": 2
+   },
+   "recuperadas": 1
+  },
+  {
+   "codigo": "F29",
+   "foto": "f7054216-e17f-47d1-b92b-5bc2dbd77a77",
+   "haleon": 37,
+   "grupos": 11,
+   "exactos": [
+    10,
+    11
+   ],
+   "grupos_antes": 11,
+   "dictamen": [
+    41,
+    43
+   ],
+   "dictamenes": [
+    43,
+    43
+   ],
+   "encontradas": [
+    35,
+    37
+   ],
+   "por_revisar": [
+    12,
+    0
+   ],
+   "cuenta": [
+    35,
+    37
+   ],
+   "segundos": 74.9,
+   "usd": 0.325023,
+   "recortes": 12,
+   "cambios": 4,
+   "errores_despues": {
+    "otra variante": 1
+   },
+   "recuperadas": 0
+  },
+  {
+   "codigo": "F30",
+   "foto": "20261111_074933",
+   "haleon": 7,
+   "grupos": 3,
+   "exactos": [
+    2,
+    3
+   ],
+   "grupos_antes": 3,
+   "dictamen": [
+    4,
+    4
+   ],
+   "dictamenes": [
+    4,
+    4
+   ],
+   "encontradas": [
+    7,
+    7
+   ],
+   "por_revisar": [
+    8,
+    3
+   ],
+   "cuenta": [
+    8,
+    7
+   ],
+   "segundos": 44.0,
+   "usd": 0.3194094,
+   "recortes": 8,
+   "cambios": 1,
+   "errores_despues": {},
+   "recuperadas": 0
+  },
+  {
+   "codigo": "F31",
+   "foto": "20261111_083500",
+   "haleon": 89,
+   "grupos": 12,
+   "exactos": [
+    2,
+    11
+   ],
+   "grupos_antes": 12,
+   "dictamen": [
+    35,
+    43
+   ],
+   "dictamenes": [
+    43,
+    43
+   ],
+   "encontradas": [
+    61,
+    88
+   ],
+   "por_revisar": [
+    66,
+    0
+   ],
+   "cuenta": [
+    69,
+    88
+   ],
+   "segundos": 439.7,
+   "usd": 0.8036728,
+   "recortes": 66,
+   "cambios": 37,
+   "errores_despues": {
+    "Haleon perdida (rechazada)": 1,
+    "otra variante": 1
+   },
+   "recuperadas": 0
+  },
+  {
+   "codigo": "F32",
+   "foto": "20261111_083525",
+   "haleon": 16,
+   "grupos": 4,
+   "exactos": [
+    0,
+    2
+   ],
+   "grupos_antes": 4,
+   "dictamen": [
+    10,
+    15
+   ],
+   "dictamenes": [
+    15,
+    15
+   ],
+   "encontradas": [
+    9,
+    12
+   ],
+   "por_revisar": [
+    31,
+    21
+   ],
+   "cuenta": [
+    20,
+    16
+   ],
+   "segundos": 184.9,
+   "usd": 0.6365457999999999,
+   "recortes": 31,
+   "cambios": 14,
+   "errores_despues": {
+    "caja mal cortada (media caja o dos juntas)": 2,
+    "otra variante": 2,
+    "Haleon perdida (sin caja del detector)": 4,
+    "agregada por Claude sin Haleon en la verdad": 2
+   },
+   "recuperadas": 2
+  },
+  {
+   "codigo": "F33",
+   "foto": "cc3cf683-70ec-482d-812f-7ad13514eadd",
+   "haleon": 13,
+   "grupos": 7,
+   "exactos": [
+    6,
+    5
+   ],
+   "grupos_antes": 7,
+   "dictamen": [
+    26,
+    26
+   ],
+   "dictamenes": [
+    27,
+    27
+   ],
+   "encontradas": [
+    13,
+    13
+   ],
+   "por_revisar": [
+    20,
+    13
+   ],
+   "cuenta": [
+    16,
+    16
+   ],
+   "segundos": 90.5,
+   "usd": 0.3578506,
+   "recortes": 20,
+   "cambios": 5,
+   "errores_despues": {
+    "ilegible": 1,
+    "no es Haleon": 2
+   },
+   "recuperadas": 0
+  }
+ ],
+ "total": {
+  "exactos_antes": 71,
+  "exactos_despues": 118,
+  "dictamen_antes": 406,
+  "dictamen_despues": 458,
+  "encontradas_antes": 387,
+  "encontradas_despues": 445,
+  "por_revisar_antes": 315,
+  "por_revisar_despues": 54,
+  "cuenta_antes": 458,
+  "cuenta_despues": 460,
+  "dictamenes_antes": 464,
+  "dictamenes_despues": 464,
+  "haleon": 459,
+  "grupos": 126,
+  "grupos_antes": 126,
+  "segundos": 2460.6,
+  "usd": 6.723306799999999,
+  "recortes": 315
+ },
+ "tipos": {
+  "aceptada que sale (no Haleon, X o UNK)": 64,
+  "caja nueva": 15,
+  "caja nueva de fondo (no cuenta)": 17,
+  "caja doble": 2,
+  "rechazada que pasa a Haleon": 49,
+  "otro producto": 2
+ },
+ "faltan": []
+}

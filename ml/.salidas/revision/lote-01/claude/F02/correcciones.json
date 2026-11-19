@@ -1,0 +1,67 @@
+{
+ "foto": "20261023_101158",
+ "codigo": "F02",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 23.8,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.20583600000000002,
+ "turnos": 7,
+ "recortes": 2,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg"
+ ],
+ "ventana": [
+  1080,
+  791,
+  2024,
+  1837
+ ],
+ "cajas": {
+  "14": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Tarjeta Dexex Hot Sensation: la marca es Dexex, no Today",
+   "confianza": "alta",
+   "texto_leido": [
+    "dexex",
+    "Hot Sensation"
+   ]
+  },
+  "17": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca vista por detrás, solo texto de instrucciones; no se lee la marca. Está entre Dexex y KY, probablemente es un lubricante de la competencia",
+   "confianza": "media",
+   "texto_leido": [
+    "Libre de Parabenos",
+    "ADVERTENCIAS Y PRECAUCIONES"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    1100,
+    1060,
+    1270,
+    1590
+   ],
+   "codigo": "TD_LA",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Tarjeta negra de Today (se lee 'ay', 'HALEON' y '...TION'), cortada por el borde izquierdo y sin caja verde. El texto en tono azul sugiere Long Action, pero la referencia no es segura"
+  }
+ ],
+ "avisos": []
+}

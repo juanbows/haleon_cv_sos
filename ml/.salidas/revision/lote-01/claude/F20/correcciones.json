@@ -1,0 +1,171 @@
+{
+ "foto": "20261030_104421",
+ "codigo": "F20",
+ "propuestas": "propuestas-curada",
+ "version": 3,
+ "duracion_s": 47.4,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.2838398,
+ "turnos": 11,
+ "recortes": 4,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg"
+ ],
+ "ventana": [
+  0,
+  1403,
+  1927,
+  2749
+ ],
+ "cajas": {
+  "52": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja gris y blanca de Advil Gripa sin MAX, en la primera fila; detrás hay otra caja igual que no entra en el rectángulo",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA",
+    "Multisíntomas"
+   ]
+  },
+  "56": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja de Advil Max sin GRIPA, de frente sobre la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "Dolor Severo y Alivio Hasta por 8 Horas"
+   ]
+  },
+  "57": {
+   "productos": [
+    "VO",
+    "VO"
+   ],
+   "codigo": "VO+VO",
+   "revisar": false,
+   "motivo": "región: mal cortada",
+   "razon": "Encierra dos cajas de Voltaren Emulgel acostadas, una encima de la otra"
+  },
+  "58": {
+   "productos": [
+    "BB"
+   ],
+   "codigo": "BB",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde de Dolex Bebés 1-24 meses con mamá y bebé",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Bebés",
+    "1-24"
+   ]
+  },
+  "82": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Desodorante en aerosol rojo y plateado de otra marca, en el exhibidor de desodorantes",
+   "confianza": "alta",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    70,
+    2245,
+    265,
+    2720
+   ],
+   "codigo": "GM",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja grande azul de Dolex Gripa Multi Síntomas (100 tabletas) de pie en el borde izquierdo, sin caja"
+  },
+  {
+   "caja": [
+    1115,
+    1825,
+    1265,
+    1890
+   ],
+   "codigo": "CE",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja de Centrum acostada en la repisa superior, a la derecha de la caja 42, sin caja"
+  },
+  {
+   "caja": [
+    300,
+    2450,
+    510,
+    2505
+   ],
+   "codigo": "GR",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Segunda caja de Advil Gripa detrás de r01; se ve la parte de arriba con el logo Advil"
+  },
+  {
+   "caja": [
+    790,
+    2340,
+    1010,
+    2400
+   ],
+   "codigo": "UL",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Caja naranja de Advil detrás de la caja 55 (Ultra); se ve la parte de arriba"
+  },
+  {
+   "caja": [
+    1010,
+    2290,
+    1290,
+    2330
+   ],
+   "codigo": "MX",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Caja roja de Advil Max detrás de r02; se ve solo la parte de arriba"
+  },
+  {
+   "caja": [
+    655,
+    2445,
+    715,
+    2500
+   ],
+   "codigo": "EC",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Caja morada detrás de la caja 53 y a la izquierda de la 54; por el color parece Advil Espalda y Cuello"
+  }
+ ],
+ "avisos": []
+}

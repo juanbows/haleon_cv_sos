@@ -1,0 +1,113 @@
+{
+ "foto": "20261027_154937",
+ "codigo": "F12",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 39.7,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.3321878,
+ "turnos": 15,
+ "recortes": 3,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg"
+ ],
+ "ventana": [
+  615,
+  0,
+  3276,
+  2389
+ ],
+ "cajas": {
+  "5": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y gris de Advil Gripa con burbuja azul clara, sin MAX; apoyada en la repisa superior, primera fila",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "6": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro Advil Gripa Max apoyada en la repisa; la caja 7 está apilada encima de ella",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX",
+    "HALEON"
+   ]
+  },
+  "12": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Solo se ve el borde inferior de una caja turquesa en la repisa de arriba, cortada por el borde de la región; texto ilegible",
+   "confianza": "baja",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    2700,
+    380,
+    2795,
+    740
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Frasco ámbar con tapa morada detrás y a la izquierda del Scott 19, visible sobre el Centrum 18; sin caja propia"
+  },
+  {
+   "caja": [
+    2930,
+    270,
+    2995,
+    740
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Otro frasco Scott con tapa morada detrás del Scott 20 y a su izquierda; casi tapado"
+  },
+  {
+   "caja": [
+    2950,
+    1820,
+    3040,
+    2090
+   ],
+   "codigo": "VO",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Caja de Voltaren Emulgel de pie, detrás de Advil Fem 58 y junto a la 59; se ve la franja naranja y la curva azul de su arte; sin caja propia"
+  }
+ ],
+ "avisos": []
+}

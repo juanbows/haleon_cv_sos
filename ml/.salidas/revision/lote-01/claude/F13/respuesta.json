@@ -1,0 +1,722 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 150.7,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 149581,
+  "stop_reason": "tool_use",
+  "session_id": "3a89f6c1-9f87-4be8-b9fe-d4c1218ef00e",
+  "total_cost_usd": 0.6247728,
+  "usage": {
+   "input_tokens": 22,
+   "cache_creation_input_tokens": 31026,
+   "cache_read_input_tokens": 243884,
+   "output_tokens": 16385,
+   "output_tokens_details": {
+    "thinking_tokens": 7547
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 31026,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 11133,
+     "cache_read_input_tokens": 31447,
+     "cache_creation_input_tokens": 2376,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2376
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 22,
+    "outputTokens": 16385,
+    "cacheReadInputTokens": 243884,
+    "cacheCreationInputTokens": 31026,
+    "webSearchRequests": 0,
+    "costUSD": 0.6247728,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 7547,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 31026,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 48,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Recorte gris y borroso, no se distingue ningún producto ni texto\",\"productos_en_rectangulo\":0},{\"recorte\":\"r02.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[\"6\"],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Franja rosada con un '6', muy pequeña; no se ve marca\",\"productos_en_rectangulo\":0},{\"recorte\":\"r03.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca plana muy pequeña, sin texto legible; zona de otros productos\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca angosta, borrosa, sin marca legible\",\"productos_en_rectangulo\":1},{\"recorte\":\"r05.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[\"Cal... D\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"El rectángulo abarca una caja blanca encima y dos cajas debajo; la marca no se lee con seguridad y no es la caja rosada de Caltrate\",\"productos_en_rectangulo\":3},{\"recorte\":\"r06.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[\"Cal... D\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca acostada; el texto es ilegible y la caja no se parece a Caltrate (rosada o morada)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Una caja roja dentro de una pila de cajas rojas; borrosa, sin marca legible\",\"productos_en_rectangulo\":1},{\"recorte\":\"r08.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de suplemento con etiqueta morada en la zona de vitaminas; no es un empaque Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r09.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca y azul pequeña, borrosa, en la zona de otros medicamentos\",\"productos_en_rectangulo\":1},{\"recorte\":\"r10.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca y azul pequeña, borrosa, sin marca legible\",\"productos_en_rectangulo\":1},{\"recorte\":\"r11.jpg\",\"es_haleon\":true,\"codigo\":\"GM\",\"texto_leido\":[\"dolex\",\"GRIPA\",\"MULTI SÍNTOMAS\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja grande azul y blanca de Dolex Gripa Multi Síntomas\",\"productos_en_rectangulo\":1},{\"recorte\":\"r12.jpg\",\"es_haleon\":true,\"codigo\":\"UL\",\"texto_leido\":[\"Advil\",\"ULTRA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja naranja de Advil Ultra; el rectángulo encierra una sola caja\",\"productos_en_rectangulo\":1},{\"recorte\":\"r13.jpg\",\"es_haleon\":true,\"codigo\":\"RA\",\"texto_leido\":[\"dolex\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja verde pequeña de Dolex al lado de la Rápida Acción grande; no se lee el título y no se ve la banda azul de Avanzado\",\"productos_en_rectangulo\":1},{\"recorte\":\"r14.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Advil Gripa con la franja de GRIPA en azul claro, sin el azul oscuro de Gripa Max\",\"productos_en_rectangulo\":1},{\"recorte\":\"r15.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\",\"Advil\",\"GRIPA MAX\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"El rectángulo encierra dos cajas de Advil Gripa Max, una encima de la otra\",\"productos_en_rectangulo\":2},{\"recorte\":\"r16.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja pequeña de Advil con fondo morado oscuro junto a Espalda y Cuello; no se lee la variante\",\"productos_en_rectangulo\":1},{\"recorte\":\"r17.jpg\",\"es_haleon\":true,\"codigo\":\"EC\",\"texto_leido\":[\"Advil\",\"ESPALDA Y CUELLO\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja morada oscura de Advil Espalda y Cuello sobre el riel 'Alivia dolores fuertes de espalda'\",\"productos_en_rectangulo\":1},{\"recorte\":\"r18.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja roja de Advil Max\",\"productos_en_rectangulo\":1},{\"recorte\":\"r19.jpg\",\"es_haleon\":true,\"codigo\":\"CH\",\"texto_leido\":[\"Advil\",\"Children\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja celeste de Advil Children junto a Dolex Niños 7+\",\"productos_en_rectangulo\":1},{\"recorte\":\"r20.jpg\",\"es_haleon\":true,\"codigo\":\"CH\",\"texto_leido\":[\"Advil\",\"Children\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja celeste de Advil Children\",\"productos_en_rectangulo\":1},{\"recorte\":\"r21.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca pequeña y borrosa en una repisa de otros medicamentos\",\"productos_en_rectangulo\":1},{\"recorte\":\"r22.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca angosta, borrosa, sin marca legible\",\"productos_en_rectangulo\":1},{\"recorte\":\"r23.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con acento rojo, borrosa, sin marca legible\",\"productos_en_rectangulo\":1},{\"recorte\":\"r24.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con detalles verdes, borrosa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r25.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul y blanca, borrosa, sin marca legible\",\"productos_en_rectangulo\":1},{\"recorte\":\"r26.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca, borrosa, sin texto legible\",\"productos_en_rectangulo\":1},{\"recorte\":\"r27.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul y blanca cortada por el monitor, borrosa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r28.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul y blanca angosta, borrosa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r29.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja verde pequeña, borrosa, sin marca legible\",\"productos_en_rectangulo\":1},{\"recorte\":\"r30.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca y verde clara, borrosa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r31.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con verde, borrosa y cortada por el borde\",\"productos_en_rectangulo\":1},{\"recorte\":\"r32.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Botella de suero en la repisa de Electrolit con una caja blanca delante; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r33.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Electrolit\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Botella de Electrolit\",\"productos_en_rectangulo\":1},{\"recorte\":\"r34.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Botella de Electrolit\",\"productos_en_rectangulo\":1},{\"recorte\":\"r35.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Electrolit\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Botella de Electrolit\",\"productos_en_rectangulo\":1},{\"recorte\":\"r36.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Gemfibrozilo\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de Gemfibrozilo genérico y una caja verde debajo, no es Haleon\",\"productos_en_rectangulo\":2},{\"recorte\":\"r37.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[\"C...\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca detrás de un vidrio, borrosa; no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r38.jpg\",\"es_haleon\":false,\"codigo\":\"X\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Franja angosta en el borde izquierdo de la foto: es el canto de un objeto, no un producto reconocible\",\"productos_en_rectangulo\":0},{\"recorte\":\"r39.jpg\",\"es_haleon\":true,\"codigo\":\"CG_CR\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con franja verde (Corega crema sabor menta) encima de la Corega 300; la marca no se lee en el recorte\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":1092,\"y1\":1078,\"x2\":1150,\"y2\":1135,\"codigo\":\"AT\",\"posicion\":\"apilada\",\"confianza\":\"media\",\"razon\":\"Caja turquesa clara de AdviTabs encima o detrás de la pila de Gripa Max (r15); solo tiene caja gris\"},{\"x1\":1075,\"y1\":1340,\"x2\":1160,\"y2\":1410,\"codigo\":\"AG\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Caja de Dolex ActivGel en el exhibidor '5X Más Rápido', a la izquierda de la caja 124; solo tiene caja gris\"},{\"x1\":1020,\"y1\":1368,\"x2\":1075,\"y2\":1410,\"codigo\":\"RA\",\"posicion\":\"frente\",\"confianza\":\"baja\",\"razon\":\"Caja verde pequeña de Dolex entre r13 y ActivGel; no se lee el título\"},{\"x1\":1340,\"y1\":1465,\"x2\":1412,\"y2\":1530,\"codigo\":\"TE\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Caja verde de Advil Teens a la derecha de Advil Max (r18), sin caja\"},{\"x1\":1488,\"y1\":1305,\"x2\":1537,\"y2\":1372,\"codigo\":\"N7\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Caja de Dolex Niños 7+ a la derecha de la 139; solo tiene caja gris\"},{\"x1\":1538,\"y1\":1308,\"x2\":1588,\"y2\":1372,\"codigo\":\"N7\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Segunda caja de Dolex Niños 7+, antes de Advil Children (r19); solo tiene caja gris\"}],\"mal_cortadas\":[{\"caja\":125,\"productos\":2,\"codigos\":[\"CE\",\"CE\"],\"razon\":\"Encierra dos cajas de Centrum, una encima de la otra (Advance arriba y otra Centrum abajo)\"},{\"caja\":131,\"productos\":2,\"codigos\":[\"CE\",\"CE\"],\"razon\":\"Encierra la pila de Centrum: una caja blanca arriba y una Centrum magenta (Women); también toca la 129\"},{\"caja\":135,\"productos\":2,\"codigos\":[\"CE\",\"CE\"],\"razon\":\"Se ven dos logos de Centrum dentro de la caja: parecen dos cajas apiladas\"}],\"no_haleon\":[{\"caja\":198,\"codigo\":\"NH\",\"razon\":\"Botella de Electrolit, no es Haleon\"}]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Recorte gris y borroso, no se distingue ningún producto ni texto",
+     "productos_en_rectangulo": 0
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [
+      "6"
+     ],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Franja rosada con un '6', muy pequeña; no se ve marca",
+     "productos_en_rectangulo": 0
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca plana muy pequeña, sin texto legible; zona de otros productos",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca angosta, borrosa, sin marca legible",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [
+      "Cal... D"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "El rectángulo abarca una caja blanca encima y dos cajas debajo; la marca no se lee con seguridad y no es la caja rosada de Caltrate",
+     "productos_en_rectangulo": 3
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [
+      "Cal... D"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca acostada; el texto es ilegible y la caja no se parece a Caltrate (rosada o morada)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Una caja roja dentro de una pila de cajas rojas; borrosa, sin marca legible",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de suplemento con etiqueta morada en la zona de vitaminas; no es un empaque Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca y azul pequeña, borrosa, en la zona de otros medicamentos",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca y azul pequeña, borrosa, sin marca legible",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": true,
+     "codigo": "GM",
+     "texto_leido": [
+      "dolex",
+      "GRIPA",
+      "MULTI SÍNTOMAS"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja grande azul y blanca de Dolex Gripa Multi Síntomas",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": true,
+     "codigo": "UL",
+     "texto_leido": [
+      "Advil",
+      "ULTRA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja naranja de Advil Ultra; el rectángulo encierra una sola caja",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": true,
+     "codigo": "RA",
+     "texto_leido": [
+      "dolex"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja verde pequeña de Dolex al lado de la Rápida Acción grande; no se lee el título y no se ve la banda azul de Avanzado",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Advil Gripa con la franja de GRIPA en azul claro, sin el azul oscuro de Gripa Max",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX",
+      "Advil",
+      "GRIPA MAX"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "El rectángulo encierra dos cajas de Advil Gripa Max, una encima de la otra",
+     "productos_en_rectangulo": 2
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja pequeña de Advil con fondo morado oscuro junto a Espalda y Cuello; no se lee la variante",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": true,
+     "codigo": "EC",
+     "texto_leido": [
+      "Advil",
+      "ESPALDA Y CUELLO"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja morada oscura de Advil Espalda y Cuello sobre el riel 'Alivia dolores fuertes de espalda'",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r18.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja roja de Advil Max",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r19.jpg",
+     "es_haleon": true,
+     "codigo": "CH",
+     "texto_leido": [
+      "Advil",
+      "Children"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja celeste de Advil Children junto a Dolex Niños 7+",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r20.jpg",
+     "es_haleon": true,
+     "codigo": "CH",
+     "texto_leido": [
+      "Advil",
+      "Children"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja celeste de Advil Children",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r21.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca pequeña y borrosa en una repisa de otros medicamentos",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r22.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca angosta, borrosa, sin marca legible",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r23.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con acento rojo, borrosa, sin marca legible",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r24.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con detalles verdes, borrosa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r25.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul y blanca, borrosa, sin marca legible",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r26.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca, borrosa, sin texto legible",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r27.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul y blanca cortada por el monitor, borrosa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r28.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul y blanca angosta, borrosa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r29.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja verde pequeña, borrosa, sin marca legible",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r30.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca y verde clara, borrosa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r31.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con verde, borrosa y cortada por el borde",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r32.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Botella de suero en la repisa de Electrolit con una caja blanca delante; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r33.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Electrolit"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Botella de Electrolit",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r34.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Botella de Electrolit",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r35.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Electrolit"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Botella de Electrolit",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r36.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Gemfibrozilo"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de Gemfibrozilo genérico y una caja verde debajo, no es Haleon",
+     "productos_en_rectangulo": 2
+    },
+    {
+     "recorte": "r37.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [
+      "C..."
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca detrás de un vidrio, borrosa; no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r38.jpg",
+     "es_haleon": false,
+     "codigo": "X",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Franja angosta en el borde izquierdo de la foto: es el canto de un objeto, no un producto reconocible",
+     "productos_en_rectangulo": 0
+    },
+    {
+     "recorte": "r39.jpg",
+     "es_haleon": true,
+     "codigo": "CG_CR",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con franja verde (Corega crema sabor menta) encima de la Corega 300; la marca no se lee en el recorte",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 1092,
+     "y1": 1078,
+     "x2": 1150,
+     "y2": 1135,
+     "codigo": "AT",
+     "posicion": "apilada",
+     "confianza": "media",
+     "razon": "Caja turquesa clara de AdviTabs encima o detrás de la pila de Gripa Max (r15); solo tiene caja gris"
+    },
+    {
+     "x1": 1075,
+     "y1": 1340,
+     "x2": 1160,
+     "y2": 1410,
+     "codigo": "AG",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Caja de Dolex ActivGel en el exhibidor '5X Más Rápido', a la izquierda de la caja 124; solo tiene caja gris"
+    },
+    {
+     "x1": 1020,
+     "y1": 1368,
+     "x2": 1075,
+     "y2": 1410,
+     "codigo": "RA",
+     "posicion": "frente",
+     "confianza": "baja",
+     "razon": "Caja verde pequeña de Dolex entre r13 y ActivGel; no se lee el título"
+    },
+    {
+     "x1": 1340,
+     "y1": 1465,
+     "x2": 1412,
+     "y2": 1530,
+     "codigo": "TE",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Caja verde de Advil Teens a la derecha de Advil Max (r18), sin caja"
+    },
+    {
+     "x1": 1488,
+     "y1": 1305,
+     "x2": 1537,
+     "y2": 1372,
+     "codigo": "N7",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Caja de Dolex Niños 7+ a la derecha de la 139; solo tiene caja gris"
+    },
+    {
+     "x1": 1538,
+     "y1": 1308,
+     "x2": 1588,
+     "y2": 1372,
+     "codigo": "N7",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Segunda caja de Dolex Niños 7+, antes de Advil Children (r19); solo tiene caja gris"
+    }
+   ],
+   "mal_cortadas": [
+    {
+     "caja": 125,
+     "productos": 2,
+     "codigos": [
+      "CE",
+      "CE"
+     ],
+     "razon": "Encierra dos cajas de Centrum, una encima de la otra (Advance arriba y otra Centrum abajo)"
+    },
+    {
+     "caja": 131,
+     "productos": 2,
+     "codigos": [
+      "CE",
+      "CE"
+     ],
+     "razon": "Encierra la pila de Centrum: una caja blanca arriba y una Centrum magenta (Women); también toca la 129"
+    },
+    {
+     "caja": 135,
+     "productos": 2,
+     "codigos": [
+      "CE",
+      "CE"
+     ],
+     "razon": "Se ven dos logos de Centrum dentro de la caja: parecen dos cajas apiladas"
+    }
+   ],
+   "no_haleon": [
+    {
+     "caja": 198,
+     "codigo": "NH",
+     "razon": "Botella de Electrolit, no es Haleon"
+    }
+   ]
+  },
+  "ttft_ms": 2872,
+  "type": "result",
+  "duration_ms": 149823,
+  "uuid": "c758ebc2-b181-49c2-b6ce-702f5cbe8301",
+  "ttft_stream_ms": 2424,
+  "time_to_request_ms": 136,
+  "first_content_frame_ms": 2424,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

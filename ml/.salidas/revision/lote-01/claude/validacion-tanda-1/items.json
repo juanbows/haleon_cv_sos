@@ -1,0 +1,699 @@
+{
+ "tanda": "tanda-1",
+ "propuestas": "propuestas",
+ "cambios_totales": 120,
+ "semilla": 2026,
+ "discrepancias": 11,
+ "muestra": [
+  {
+   "codigo": "F01",
+   "foto": "20260727_144247",
+   "n": 8,
+   "caja": [
+    237.0,
+    1053.4,
+    338.1,
+    1400.6
+   ],
+   "tipo": "rechazada que pasa a Haleon",
+   "cadena": "rechazada (parecía BB)",
+   "claude": "Dolex Bebés 1-24",
+   "productos": [
+    "BB"
+   ],
+   "razon": "",
+   "seccion": "A",
+   "numero": 1
+  },
+  {
+   "codigo": "F03",
+   "foto": "20261024_085931",
+   "n": 106,
+   "caja": [
+    1234.6,
+    2515.3,
+    1503.0,
+    2672.3
+   ],
+   "tipo": "aceptada que sale",
+   "cadena": "Long Action",
+   "claude": "no es una caja de producto",
+   "productos": [],
+   "razon": "Tira impresa 'Nueva imagen · Today #1': es material de exhibición, no una tarjeta de producto.",
+   "seccion": "A",
+   "numero": 2
+  },
+  {
+   "codigo": "F03",
+   "foto": "20261024_085931",
+   "n": 108,
+   "caja": [
+    1515.1,
+    2496.7,
+    1767.9,
+    2646.8
+   ],
+   "tipo": "aceptada que sale",
+   "cadena": "Long Action",
+   "claude": "no es una caja de producto",
+   "productos": [],
+   "razon": "Tira impresa 'Nueva imagen · Today #1': es material de exhibición, no una tarjeta de producto.",
+   "seccion": "A",
+   "numero": 3
+  },
+  {
+   "codigo": "F05",
+   "foto": "20261026_082859",
+   "n": 36,
+   "caja": [
+    1384.9,
+    478.3,
+    1434.2,
+    663.8
+   ],
+   "tipo": "aceptada que sale",
+   "cadena": "Centrum",
+   "claude": "no es Haleon",
+   "productos": [],
+   "razon": "Frasco spray verde; no es Haleon",
+   "seccion": "A",
+   "numero": 4
+  },
+  {
+   "codigo": "F05",
+   "foto": "20261026_082859",
+   "n": 77,
+   "caja": [
+    1358.3,
+    775.4,
+    1413.8,
+    935.4
+   ],
+   "tipo": "aceptada que sale",
+   "cadena": "Centrum",
+   "claude": "no es Haleon",
+   "productos": [],
+   "razon": "Caja granate y blanca en el riel de Noxpirin",
+   "seccion": "A",
+   "numero": 5
+  },
+  {
+   "codigo": "F06",
+   "foto": "20261026_082913",
+   "n": 83,
+   "caja": [
+    1392.8,
+    1964.8,
+    1522.2,
+    2056.0
+   ],
+   "tipo": "rechazada que pasa a Haleon",
+   "cadena": "rechazada (parecía MX)",
+   "claude": "Advil Fem",
+   "productos": [
+    "FE"
+   ],
+   "razon": "Caja rosada Advil Fem",
+   "seccion": "A",
+   "numero": 6
+  },
+  {
+   "codigo": "F06",
+   "foto": "20261026_082913",
+   "n": 91,
+   "caja": [
+    395.4,
+    2281.9,
+    504.1,
+    2339.4
+   ],
+   "tipo": "rechazada que pasa a Haleon",
+   "cadena": "rechazada (parecía GX)",
+   "claude": "AdviTabs Garganta",
+   "productos": [
+    "AT"
+   ],
+   "razon": "",
+   "seccion": "A",
+   "numero": 7
+  },
+  {
+   "codigo": "F06",
+   "foto": "20261026_082913",
+   "n": 92,
+   "caja": [
+    395.6,
+    2196.5,
+    504.6,
+    2277.6
+   ],
+   "tipo": "rechazada que pasa a Haleon",
+   "cadena": "rechazada (parecía AT)",
+   "claude": "AdviTabs Garganta",
+   "productos": [
+    "AT"
+   ],
+   "razon": "",
+   "seccion": "A",
+   "numero": 8
+  },
+  {
+   "codigo": "F06",
+   "foto": "20261026_082913",
+   "n": 130,
+   "caja": [
+    1290.3,
+    2529.8,
+    1354.7,
+    2615.4
+   ],
+   "tipo": "rechazada que pasa a Haleon",
+   "cadena": "rechazada (parecía CE)",
+   "claude": "Centrum",
+   "productos": [
+    "CE"
+   ],
+   "razon": "",
+   "seccion": "A",
+   "numero": 9
+  },
+  {
+   "codigo": "F08",
+   "foto": "20261027_085819",
+   "n": null,
+   "caja": [
+    810,
+    2570,
+    1005,
+    2840
+   ],
+   "tipo": "caja nueva",
+   "cadena": "sin caja",
+   "claude": "Lubricado",
+   "productos": [
+    "TD_LU"
+   ],
+   "razon": "Tarjeta negra 'Today CONDOMS' con texto 'LUBRICADO' visible abajo, de pie en la vitrina detrás de la tira 'Nueva imagen'; sin caja verde ni gris",
+   "seccion": "A",
+   "numero": 10
+  },
+  {
+   "codigo": "F08",
+   "foto": "20261027_085819",
+   "n": 18,
+   "caja": [
+    1636.0,
+    301.3,
+    1684.1,
+    548.3
+   ],
+   "tipo": "aceptada que sale",
+   "cadena": "Scott emulsión",
+   "claude": "no es Haleon",
+   "productos": [],
+   "razon": "Frasco plástico blanco y amarillo con tapa azul (cuidado personal); no es Haleon",
+   "seccion": "A",
+   "numero": 11
+  },
+  {
+   "codigo": "F09",
+   "foto": "20261027_091909",
+   "n": 114,
+   "caja": [
+    3067.8,
+    2847.4,
+    3203.1,
+    3058.3
+   ],
+   "tipo": "aceptada que sale",
+   "cadena": "Scott emulsión",
+   "claude": "no es Haleon",
+   "productos": [],
+   "razon": "Frasco blanco con tapa blanca y etiqueta blanca y rosada, cortado por el borde inferior de la foto. No se parece a ningún producto Haleon de la lista (Scott es un frasco ámbar)",
+   "seccion": "A",
+   "numero": 12
+  },
+  {
+   "codigo": "F10",
+   "foto": "20261027_100555",
+   "n": 88,
+   "caja": [
+    1873.0,
+    2358.7,
+    2025.4,
+    2450.9
+   ],
+   "tipo": "rechazada que pasa a Haleon",
+   "cadena": "rechazada (parecía AT)",
+   "claude": "AdviTabs Garganta",
+   "productos": [
+    "AT"
+   ],
+   "razon": "Caja de AdviTabs Garganta, se lee la marca",
+   "seccion": "A",
+   "numero": 13
+  },
+  {
+   "codigo": "F11",
+   "foto": "20261027_144714",
+   "n": 68,
+   "caja": [
+    1839.6,
+    2124.8,
+    1912.4,
+    2313.1
+   ],
+   "tipo": "aceptada que sale",
+   "cadena": "Scott emulsión",
+   "claude": "no es Haleon",
+   "productos": [],
+   "razon": "Frasco ámbar de Trimetoprim Sulfa de Ecar; no es Haleon",
+   "seccion": "A",
+   "numero": 14
+  },
+  {
+   "codigo": "F12",
+   "foto": "20261027_154937",
+   "n": 12,
+   "caja": [
+    2324.9,
+    0.0,
+    2472.9,
+    28.5
+   ],
+   "tipo": "aceptada que sale",
+   "cadena": "Centrum",
+   "claude": "no se reconoce",
+   "productos": [],
+   "razon": "Solo se ve el borde inferior de una caja turquesa en la repisa de arriba, cortada por el borde de la región; texto ilegible",
+   "seccion": "A",
+   "numero": 15
+  },
+  {
+   "codigo": "F13",
+   "foto": "20261028_090941",
+   "n": 65,
+   "caja": [
+    81.4,
+    1380.8,
+    159.9,
+    1401.9
+   ],
+   "tipo": "aceptada que sale",
+   "cadena": "Advil Gripa Max",
+   "claude": "no se reconoce",
+   "productos": [],
+   "razon": "Caja blanca acostada; el texto es ilegible y la caja no se parece a Caltrate (rosada o morada)",
+   "seccion": "A",
+   "numero": 16
+  },
+  {
+   "codigo": "F13",
+   "foto": "20261028_090941",
+   "n": 115,
+   "caja": [
+    958.4,
+    1362.0,
+    1010.5,
+    1437.0
+   ],
+   "tipo": "otro producto",
+   "cadena": "Dolex Niños 2+ jarabe",
+   "claude": "Dolex Rápida Acción",
+   "productos": [
+    "RA"
+   ],
+   "razon": "Caja verde pequeña de Dolex al lado de la Rápida Acción grande; no se lee el título y no se ve la banda azul de Avanzado",
+   "seccion": "A",
+   "numero": 17
+  },
+  {
+   "codigo": "F13",
+   "foto": "20261028_090941",
+   "n": 135,
+   "caja": [
+    1329.6,
+    1115.0,
+    1374.1,
+    1273.7
+   ],
+   "tipo": "caja doble",
+   "cadena": "Centrum",
+   "claude": "2 productos: Centrum + Centrum",
+   "productos": [
+    "CE",
+    "CE"
+   ],
+   "razon": "Se ven dos logos de Centrum dentro de la caja: parecen dos cajas apiladas",
+   "seccion": "A",
+   "numero": 18
+  },
+  {
+   "codigo": "F17",
+   "foto": "20261029_090956",
+   "n": null,
+   "caja": [
+    293,
+    118,
+    378,
+    206
+   ],
+   "tipo": "caja nueva",
+   "cadena": "sin caja",
+   "claude": "Advil Gripa Max",
+   "productos": [
+    "GX"
+   ],
+   "razon": "Advil Gripa Max azul oscuro, con 'GRIPA MAX' visible; sin caja",
+   "seccion": "A",
+   "numero": 19
+  },
+  {
+   "codigo": "F17",
+   "foto": "20261029_090956",
+   "n": null,
+   "caja": [
+    293,
+    30,
+    378,
+    118
+   ],
+   "tipo": "caja nueva",
+   "cadena": "sin caja",
+   "claude": "Advil Gripa Max",
+   "productos": [
+    "GX"
+   ],
+   "razon": "Advil Gripa Max azul oscuro, con 'GRIPA MAX' visible, encima de otra; sin caja",
+   "seccion": "A",
+   "numero": 20
+  },
+  {
+   "codigo": "F17",
+   "foto": "20261029_090956",
+   "n": 4,
+   "caja": [
+    154.1,
+    0.0,
+    288.9,
+    206.0
+   ],
+   "tipo": "caja doble",
+   "cadena": "Advil Gripa",
+   "claude": "2 productos: Advil Gripa + Advil Gripa",
+   "productos": [
+    "GR",
+    "GR"
+   ],
+   "razon": "Caja blanca y gris con burbuja azul clara, sin MAX. El rectángulo encierra dos cajas de Advil Gripa, una encima de la otra",
+   "seccion": "A",
+   "numero": 21
+  },
+  {
+   "codigo": "F17",
+   "foto": "20261029_090956",
+   "n": 44,
+   "caja": [
+    196.7,
+    589.9,
+    342.2,
+    709.3
+   ],
+   "tipo": "otro producto",
+   "cadena": "Advil Gripa Max",
+   "claude": "Advil Ultra",
+   "productos": [
+    "UL"
+   ],
+   "razon": "Caja de Advil Ultra; tiene otra caja de Advil encima, fuera del rectángulo",
+   "seccion": "A",
+   "numero": 22
+  },
+  {
+   "codigo": "F17",
+   "foto": "20261029_090956",
+   "n": 50,
+   "caja": [
+    1090.8,
+    553.3,
+    1217.7,
+    689.9
+   ],
+   "tipo": "caja doble",
+   "cadena": "Voltaren Emulgel",
+   "claude": "2 productos: Voltaren Emulgel + Voltaren Emulgel",
+   "productos": [
+    "VO",
+    "VO"
+   ],
+   "razon": "Se ven dos logos de Voltaren a distinta altura: una caja adelante y otra detrás o encima, dentro del mismo rectángulo",
+   "seccion": "A",
+   "numero": 23
+  },
+  {
+   "codigo": "F17",
+   "foto": "20261029_090956",
+   "n": 51,
+   "caja": [
+    1242.1,
+    470.2,
+    1479.1,
+    673.0
+   ],
+   "tipo": "aceptada que sale",
+   "cadena": "Dolex Rápida Acción",
+   "claude": "no es una caja de producto",
+   "productos": [],
+   "razon": "Caja de Dolex Rápida Acción impresa en el aviso 'Prueba dolex 5X' (DC-16)",
+   "seccion": "A",
+   "numero": 24
+  },
+  {
+   "codigo": "F17",
+   "foto": "20261029_090956",
+   "n": 67,
+   "caja": [
+    241.5,
+    740.5,
+    330.8,
+    905.2
+   ],
+   "tipo": "aceptada que sale",
+   "cadena": "Centrum",
+   "claude": "no se reconoce",
+   "productos": [],
+   "razon": "Caja oscura con franja naranja y código de barras, a contraluz; no se lee la marca",
+   "seccion": "A",
+   "numero": 25
+  },
+  {
+   "seccion": "B",
+   "codigo": "F01",
+   "foto": "20260727_144247",
+   "n": 15,
+   "caja": [
+    1360.6,
+    999.8,
+    1604.2,
+    1135.0
+   ],
+   "tipo": "discrepancia",
+   "cadena": "caja mal cortada",
+   "claude": "Advil Children",
+   "productos": [
+    "CH"
+   ],
+   "numero": 26
+  },
+  {
+   "seccion": "B",
+   "codigo": "F02",
+   "foto": "20261023_101158",
+   "n": null,
+   "caja": [
+    1100,
+    1060,
+    1270,
+    1590
+   ],
+   "tipo": "discrepancia",
+   "cadena": "nada (no hay un Haleon ahí)",
+   "claude": "Long Action",
+   "productos": [
+    "TD_LA"
+   ],
+   "numero": 27
+  },
+  {
+   "seccion": "B",
+   "codigo": "F05",
+   "foto": "20261026_082859",
+   "n": null,
+   "caja": [
+    2000,
+    1560,
+    2050,
+    1800
+   ],
+   "tipo": "discrepancia",
+   "cadena": "nada (no hay un Haleon ahí)",
+   "claude": "Corega crema adhesiva (\"Ultra Corega\")",
+   "productos": [
+    "CG_CR"
+   ],
+   "numero": 28
+  },
+  {
+   "seccion": "B",
+   "codigo": "F05",
+   "foto": "20261026_082859",
+   "n": null,
+   "caja": [
+    2050,
+    1560,
+    2110,
+    1790
+   ],
+   "tipo": "discrepancia",
+   "cadena": "nada (no hay un Haleon ahí)",
+   "claude": "Corega crema adhesiva (\"Ultra Corega\")",
+   "productos": [
+    "CG_CR"
+   ],
+   "numero": 29
+  },
+  {
+   "seccion": "B",
+   "codigo": "F05",
+   "foto": "20261026_082859",
+   "n": null,
+   "caja": [
+    2110,
+    1560,
+    2175,
+    1780
+   ],
+   "tipo": "discrepancia",
+   "cadena": "nada (no hay un Haleon ahí)",
+   "claude": "Corega crema adhesiva (\"Ultra Corega\")",
+   "productos": [
+    "CG_CR"
+   ],
+   "numero": 30
+  },
+  {
+   "seccion": "B",
+   "codigo": "F06",
+   "foto": "20261026_082913",
+   "n": null,
+   "caja": [
+    345,
+    2610,
+    460,
+    2655
+   ],
+   "tipo": "discrepancia",
+   "cadena": "nada (no hay un Haleon ahí)",
+   "claude": "Centrum",
+   "productos": [
+    "CE"
+   ],
+   "numero": 31
+  },
+  {
+   "seccion": "B",
+   "codigo": "F13",
+   "foto": "20261028_090941",
+   "n": 121,
+   "caja": [
+    1083.2,
+    1530.1,
+    1138.7,
+    1563.6
+   ],
+   "tipo": "discrepancia",
+   "cadena": "no se reconoce",
+   "claude": "Advil Espalda y Cuello",
+   "productos": [
+    "EC"
+   ],
+   "numero": 32
+  },
+  {
+   "seccion": "B",
+   "codigo": "F13",
+   "foto": "20261028_090941",
+   "n": 301,
+   "caja": [
+    957.0,
+    2640.4,
+    1011.7,
+    2726.4
+   ],
+   "tipo": "discrepancia",
+   "cadena": "caja mal cortada",
+   "claude": "Corega crema adhesiva (\"Ultra Corega\")",
+   "productos": [
+    "CG_CR"
+   ],
+   "numero": 33
+  },
+  {
+   "seccion": "B",
+   "codigo": "F13",
+   "foto": "20261028_090941",
+   "n": null,
+   "caja": [
+    1020,
+    1368,
+    1075,
+    1410
+   ],
+   "tipo": "discrepancia",
+   "cadena": "nada (no hay un Haleon ahí)",
+   "claude": "Dolex Rápida Acción",
+   "productos": [
+    "RA"
+   ],
+   "numero": 34
+  },
+  {
+   "seccion": "B",
+   "codigo": "F17",
+   "foto": "20261029_090956",
+   "n": null,
+   "caja": [
+    260,
+    529,
+    359,
+    590
+   ],
+   "tipo": "discrepancia",
+   "cadena": "nada (no hay un Haleon ahí)",
+   "claude": "Advil Ultra",
+   "productos": [
+    "UL"
+   ],
+   "numero": 35
+  },
+  {
+   "seccion": "B",
+   "codigo": "F17",
+   "foto": "20261029_090956",
+   "n": null,
+   "caja": [
+    348,
+    597,
+    406,
+    662
+   ],
+   "tipo": "discrepancia",
+   "cadena": "nada (no hay un Haleon ahí)",
+   "claude": "Advil Espalda y Cuello",
+   "productos": [
+    "EC"
+   ],
+   "numero": 36
+  }
+ ]
+}

@@ -1,0 +1,125 @@
+{
+ "foto": "20261111_074933",
+ "codigo": "F30",
+ "propuestas": "propuestas-curada",
+ "version": 3,
+ "duracion_s": 45.3,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.29978540000000004,
+ "turnos": 17,
+ "recortes": 8,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg"
+ ],
+ "ventana": [
+  784,
+  245,
+  2092,
+  3077
+ ],
+ "cajas": {
+  "4": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul y blanca con óvalo blanco y nombre borroso que no es de ninguna marca Haleon de la lista",
+   "confianza": "media",
+   "texto_leido": [
+    "Maclcapa"
+   ]
+  },
+  "5": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja angosta beige con un rombo azul, vista de canto y tapada a los lados; no se lee ninguna marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "11": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca y naranja 'Pack Ahorro' con onda azul y amarilla; no tiene el diseño de ningún producto Haleon de la lista",
+   "confianza": "media",
+   "texto_leido": [
+    "PACK AHORRO"
+   ]
+  },
+  "23": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja turquesa de pie con texto vertical, en la repisa de homeopáticos (Sedatif PC, Engystol); no tiene el logo de Advil ni el arte de AdviTabs",
+   "confianza": "media",
+   "texto_leido": [
+    "Extra Suave",
+    "Medik"
+   ]
+  },
+  "30": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja pequeña encima de una caja de Traumeel; se ve 'el', probablemente otra caja de Traumeel",
+   "confianza": "media",
+   "texto_leido": [
+    "el"
+   ]
+  },
+  "32": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul con etiqueta blanca de código de barras, encima de una caja de Nikzon; mismo diseño azul que Nikzon y no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "86": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja verde y blanca detrás de un vidrio con reflejos; no se lee ninguna marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "91": {
+   "productos": [
+    "TE"
+   ],
+   "codigo": "TE",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde con el logo 'Advil' en vertical (caja girada o de lado, DC-18); una caja de Advil verde es Advil Teens",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil"
+   ]
+  }
+ },
+ "nuevas": [],
+ "avisos": []
+}

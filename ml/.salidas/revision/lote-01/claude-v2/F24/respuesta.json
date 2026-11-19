@@ -1,0 +1,962 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 276.1,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 274881,
+  "stop_reason": "tool_use",
+  "session_id": "1944fe13-f9f7-48cf-a49f-2182663f5a40",
+  "total_cost_usd": 0.7395670000000001,
+  "usage": {
+   "input_tokens": 28,
+   "cache_creation_input_tokens": 40036,
+   "cache_read_input_tokens": 343635,
+   "output_tokens": 17522,
+   "output_tokens_details": {
+    "thinking_tokens": 5928
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 40036,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 9971,
+     "cache_read_input_tokens": 37695,
+     "cache_creation_input_tokens": 5041,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 5041
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 28,
+    "outputTokens": 17522,
+    "cacheReadInputTokens": 343635,
+    "cacheCreationInputTokens": 40036,
+    "webSearchRequests": 0,
+    "costUSD": 0.7395670000000001,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 5928,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 40036,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 71,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"novamed\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca genérica encima de Cronofen, en la vitrina de genéricos\"},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja azul oscuro de Advil Gripa Max\"},{\"recorte\":\"r03.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Reverso de caja verde con código de barras junto a Aspirina (Bayer)\"},{\"recorte\":\"r04.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\",\"Dolor Severo y Alivio Hasta por 8 Horas\",\"Ibuprofeno\",\"72\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Max roja apilada sobre otra Advil Max\"},{\"recorte\":\"r05.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\",\"Rápido y efectivo contra el dolor fuerte\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Advil Max diseño nuevo apoyada en la repisa\"},{\"recorte\":\"r06.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Dos cajas blancas genéricas apiladas en la vitrina de la derecha; no es Haleon\"},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Dolivium\",\"FORTE\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Dolivium Forte, competencia\"},{\"recorte\":\"r08.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"TUTOS\"],\"posicion\":\"fondo\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja Tutos al revés encima de otras cajas\"},{\"recorte\":\"r09.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"sin mareos\"],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja de antimareo detrás de Pasedol\"},{\"recorte\":\"r10.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja genérica borrosa en vitrina de la derecha\"},{\"recorte\":\"r11.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de jarabe rosado genérico, no es Scott\"},{\"recorte\":\"r12.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"MK\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja pequeña MK en pila\"},{\"recorte\":\"r13.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"MK\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja pequeña MK en pila\"},{\"recorte\":\"r14.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"MK\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja pequeña MK en pila\"},{\"recorte\":\"r15.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"MK\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja pequeña MK en pila\"},{\"recorte\":\"r16.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"MK\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja pequeña MK en pila\"},{\"recorte\":\"r17.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"MK\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja pequeña MK en pila\"},{\"recorte\":\"r18.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"FENBIN C.T.\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Dos cajas blancas y azules genéricas apiladas\"},{\"recorte\":\"r19.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Valcote ER\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Valcote, otra marca\"},{\"recorte\":\"r20.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"ACIDO FOLICO\",\"1 mg\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Ácido fólico genérico\"},{\"recorte\":\"r21.jpg\",\"es_haleon\":false,\"codigo\":\"X\",\"texto_leido\":[\"90 mL\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Solo la parte superior de la caja de Aciclovir\"},{\"recorte\":\"r22.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca genérica junto a Aciclovir\"},{\"recorte\":\"r23.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca genérica en pila, borrosa\"},{\"recorte\":\"r24.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca genérica en pila, borrosa\"},{\"recorte\":\"r25.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja turquesa genérica detrás, borrosa\"},{\"recorte\":\"r26.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Fragmento turquesa muy pequeño y borroso\"},{\"recorte\":\"r27.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Cajas blancas genéricas junto a Azitromicina\"},{\"recorte\":\"r28.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Borde de caja blanca muy pequeño\"},{\"recorte\":\"r29.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Borde de caja blanca muy pequeño\"},{\"recorte\":\"r30.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Oxibe\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca genérica de pie en pila\"},{\"recorte\":\"r31.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Oxibe\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca genérica\"},{\"recorte\":\"r32.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul y beige genérica\"},{\"recorte\":\"r33.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Eclosynt\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul Eclosynt, otra marca\"},{\"recorte\":\"r34.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul genérica de la misma marca que Eclosynt\"},{\"recorte\":\"r35.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca genérica en pila, borrosa\"},{\"recorte\":\"r36.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca genérica en pila, borrosa\"},{\"recorte\":\"r37.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca genérica en pila, borrosa\"},{\"recorte\":\"r38.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca genérica en pila, borrosa\"},{\"recorte\":\"r39.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca genérica en pila, borrosa\"},{\"recorte\":\"r40.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca genérica en pila, borrosa\"},{\"recorte\":\"r41.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul genérica en pila\"},{\"recorte\":\"r42.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul genérica en pila\"},{\"recorte\":\"r43.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul genérica en pila\"},{\"recorte\":\"r44.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja roja genérica con etiqueta de precio\"},{\"recorte\":\"r45.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja roja genérica en pila\"},{\"recorte\":\"r46.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja roja genérica junto a Benlic\"},{\"recorte\":\"r47.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca genérica borrosa\"},{\"recorte\":\"r48.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca y verde genérica con estrella\"},{\"recorte\":\"r49.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca genérica de pie, borrosa\"},{\"recorte\":\"r50.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca genérica borrosa\"},{\"recorte\":\"r51.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul oscura genérica\"},{\"recorte\":\"r52.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul oscura genérica en pila\"},{\"recorte\":\"r53.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Bisacodilo\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Bisacodilo genérico\"},{\"recorte\":\"r54.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja roja y blanca genérica en repisa inferior\"},{\"recorte\":\"r55.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"MK\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja MK\"},{\"recorte\":\"r56.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca cortada por el borde y borrosa\"},{\"recorte\":\"r57.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"MK\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja con logo MK\"},{\"recorte\":\"r58.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca y verde genérica\"},{\"recorte\":\"r59.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"MK\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul con logo MK\"}],\"faltantes\":[{\"x1\":525,\"y1\":1130,\"x2\":740,\"y2\":1435,\"codigo\":\"GM\",\"posicion\":\"fondo\",\"confianza\":\"media\",\"razon\":\"Caja grande Dolex Gripa Multi Síntomas de pie, detrás de la Advil Gripa, sin caja\"},{\"x1\":740,\"y1\":1405,\"x2\":1000,\"y2\":1545,\"codigo\":\"GR\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Advil Gripa acostada junto a la Gripa Max (22), sin MAX visible, sin caja\"},{\"x1\":820,\"y1\":2175,\"x2\":945,\"y2\":2295,\"codigo\":\"UL\",\"posicion\":\"apilada\",\"confianza\":\"media\",\"razon\":\"Advil Ultra al revés ('livbA', 'ULTRA' invertido), encima de otras cajas detrás de la 64; solo caja gris\"},{\"x1\":950,\"y1\":2170,\"x2\":1140,\"y2\":2295,\"codigo\":\"UL\",\"posicion\":\"apilada\",\"confianza\":\"media\",\"razon\":\"Segunda Advil Ultra al revés, solo caja gris\"},{\"x1\":1650,\"y1\":2140,\"x2\":1880,\"y2\":2200,\"codigo\":\"MX\",\"posicion\":\"fondo\",\"confianza\":\"baja\",\"razon\":\"Parte superior de caja roja Advil detrás de la 62, probablemente Advil Max\"}],\"mal_cortadas\":[],\"no_haleon\":[{\"caja\":75,\"codigo\":\"NH\",\"razon\":\"Dos cajas blancas genéricas en la vitrina de la derecha\"},{\"caja\":88,\"codigo\":\"NH\",\"razon\":\"Frasco oscuro de jarabe genérico, no es Scott\"},{\"caja\":108,\"codigo\":\"NH\",\"razon\":\"Frasco de jarabe rosado genérico\"},{\"caja\":120,\"codigo\":\"NH\",\"razon\":\"Caja pequeña MK\"},{\"caja\":121,\"codigo\":\"NH\",\"razon\":\"Caja pequeña MK\"},{\"caja\":122,\"codigo\":\"NH\",\"razon\":\"Caja pequeña MK\"},{\"caja\":123,\"codigo\":\"NH\",\"razon\":\"Cajas genéricas blancas y azules\"},{\"caja\":135,\"codigo\":\"NH\",\"razon\":\"Caja blanca genérica\"},{\"caja\":136,\"codigo\":\"NH\",\"razon\":\"Caja blanca genérica\"},{\"caja\":138,\"codigo\":\"NH\",\"razon\":\"Caja turquesa genérica\"},{\"caja\":140,\"codigo\":\"NH\",\"razon\":\"Caja blanca genérica junto a Azitromicina\"},{\"caja\":144,\"codigo\":\"UNK\",\"razon\":\"Borde de caja blanca, muy pequeño\"},{\"caja\":157,\"codigo\":\"NH\",\"razon\":\"Caja blanca genérica\"},{\"caja\":158,\"codigo\":\"NH\",\"razon\":\"Caja blanca genérica\"},{\"caja\":166,\"codigo\":\"NH\",\"razon\":\"Caja blanca genérica en pila\"},{\"caja\":180,\"codigo\":\"NH\",\"razon\":\"Caja blanca genérica\"},{\"caja\":193,\"codigo\":\"NH\",\"razon\":\"Caja roja y blanca genérica\"},{\"caja\":200,\"codigo\":\"NH\",\"razon\":\"Caja blanca y verde genérica\"}]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "novamed"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca genérica encima de Cronofen, en la vitrina de genéricos"
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja azul oscuro de Advil Gripa Max"
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Reverso de caja verde con código de barras junto a Aspirina (Bayer)"
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX",
+      "Dolor Severo y Alivio Hasta por 8 Horas",
+      "Ibuprofeno",
+      "72"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Max roja apilada sobre otra Advil Max"
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX",
+      "Rápido y efectivo contra el dolor fuerte"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Advil Max diseño nuevo apoyada en la repisa"
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Dos cajas blancas genéricas apiladas en la vitrina de la derecha; no es Haleon"
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Dolivium",
+      "FORTE"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Dolivium Forte, competencia"
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "TUTOS"
+     ],
+     "posicion": "fondo",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja Tutos al revés encima de otras cajas"
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "sin mareos"
+     ],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja de antimareo detrás de Pasedol"
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja genérica borrosa en vitrina de la derecha"
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de jarabe rosado genérico, no es Scott"
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "MK"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja pequeña MK en pila"
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "MK"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja pequeña MK en pila"
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "MK"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja pequeña MK en pila"
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "MK"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja pequeña MK en pila"
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "MK"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja pequeña MK en pila"
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "MK"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja pequeña MK en pila"
+    },
+    {
+     "recorte": "r18.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "FENBIN C.T."
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Dos cajas blancas y azules genéricas apiladas"
+    },
+    {
+     "recorte": "r19.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Valcote ER"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Valcote, otra marca"
+    },
+    {
+     "recorte": "r20.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "ACIDO FOLICO",
+      "1 mg"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Ácido fólico genérico"
+    },
+    {
+     "recorte": "r21.jpg",
+     "es_haleon": false,
+     "codigo": "X",
+     "texto_leido": [
+      "90 mL"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Solo la parte superior de la caja de Aciclovir"
+    },
+    {
+     "recorte": "r22.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca genérica junto a Aciclovir"
+    },
+    {
+     "recorte": "r23.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca genérica en pila, borrosa"
+    },
+    {
+     "recorte": "r24.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca genérica en pila, borrosa"
+    },
+    {
+     "recorte": "r25.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja turquesa genérica detrás, borrosa"
+    },
+    {
+     "recorte": "r26.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Fragmento turquesa muy pequeño y borroso"
+    },
+    {
+     "recorte": "r27.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Cajas blancas genéricas junto a Azitromicina"
+    },
+    {
+     "recorte": "r28.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Borde de caja blanca muy pequeño"
+    },
+    {
+     "recorte": "r29.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Borde de caja blanca muy pequeño"
+    },
+    {
+     "recorte": "r30.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Oxibe"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca genérica de pie en pila"
+    },
+    {
+     "recorte": "r31.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Oxibe"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca genérica"
+    },
+    {
+     "recorte": "r32.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul y beige genérica"
+    },
+    {
+     "recorte": "r33.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Eclosynt"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul Eclosynt, otra marca"
+    },
+    {
+     "recorte": "r34.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul genérica de la misma marca que Eclosynt"
+    },
+    {
+     "recorte": "r35.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca genérica en pila, borrosa"
+    },
+    {
+     "recorte": "r36.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca genérica en pila, borrosa"
+    },
+    {
+     "recorte": "r37.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca genérica en pila, borrosa"
+    },
+    {
+     "recorte": "r38.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca genérica en pila, borrosa"
+    },
+    {
+     "recorte": "r39.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca genérica en pila, borrosa"
+    },
+    {
+     "recorte": "r40.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca genérica en pila, borrosa"
+    },
+    {
+     "recorte": "r41.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul genérica en pila"
+    },
+    {
+     "recorte": "r42.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul genérica en pila"
+    },
+    {
+     "recorte": "r43.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul genérica en pila"
+    },
+    {
+     "recorte": "r44.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja roja genérica con etiqueta de precio"
+    },
+    {
+     "recorte": "r45.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja roja genérica en pila"
+    },
+    {
+     "recorte": "r46.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja roja genérica junto a Benlic"
+    },
+    {
+     "recorte": "r47.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca genérica borrosa"
+    },
+    {
+     "recorte": "r48.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca y verde genérica con estrella"
+    },
+    {
+     "recorte": "r49.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca genérica de pie, borrosa"
+    },
+    {
+     "recorte": "r50.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca genérica borrosa"
+    },
+    {
+     "recorte": "r51.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul oscura genérica"
+    },
+    {
+     "recorte": "r52.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul oscura genérica en pila"
+    },
+    {
+     "recorte": "r53.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Bisacodilo"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Bisacodilo genérico"
+    },
+    {
+     "recorte": "r54.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja roja y blanca genérica en repisa inferior"
+    },
+    {
+     "recorte": "r55.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "MK"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja MK"
+    },
+    {
+     "recorte": "r56.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca cortada por el borde y borrosa"
+    },
+    {
+     "recorte": "r57.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "MK"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja con logo MK"
+    },
+    {
+     "recorte": "r58.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca y verde genérica"
+    },
+    {
+     "recorte": "r59.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "MK"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul con logo MK"
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 525,
+     "y1": 1130,
+     "x2": 740,
+     "y2": 1435,
+     "codigo": "GM",
+     "posicion": "fondo",
+     "confianza": "media",
+     "razon": "Caja grande Dolex Gripa Multi Síntomas de pie, detrás de la Advil Gripa, sin caja"
+    },
+    {
+     "x1": 740,
+     "y1": 1405,
+     "x2": 1000,
+     "y2": 1545,
+     "codigo": "GR",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Advil Gripa acostada junto a la Gripa Max (22), sin MAX visible, sin caja"
+    },
+    {
+     "x1": 820,
+     "y1": 2175,
+     "x2": 945,
+     "y2": 2295,
+     "codigo": "UL",
+     "posicion": "apilada",
+     "confianza": "media",
+     "razon": "Advil Ultra al revés ('livbA', 'ULTRA' invertido), encima de otras cajas detrás de la 64; solo caja gris"
+    },
+    {
+     "x1": 950,
+     "y1": 2170,
+     "x2": 1140,
+     "y2": 2295,
+     "codigo": "UL",
+     "posicion": "apilada",
+     "confianza": "media",
+     "razon": "Segunda Advil Ultra al revés, solo caja gris"
+    },
+    {
+     "x1": 1650,
+     "y1": 2140,
+     "x2": 1880,
+     "y2": 2200,
+     "codigo": "MX",
+     "posicion": "fondo",
+     "confianza": "baja",
+     "razon": "Parte superior de caja roja Advil detrás de la 62, probablemente Advil Max"
+    }
+   ],
+   "mal_cortadas": [],
+   "no_haleon": [
+    {
+     "caja": 75,
+     "codigo": "NH",
+     "razon": "Dos cajas blancas genéricas en la vitrina de la derecha"
+    },
+    {
+     "caja": 88,
+     "codigo": "NH",
+     "razon": "Frasco oscuro de jarabe genérico, no es Scott"
+    },
+    {
+     "caja": 108,
+     "codigo": "NH",
+     "razon": "Frasco de jarabe rosado genérico"
+    },
+    {
+     "caja": 120,
+     "codigo": "NH",
+     "razon": "Caja pequeña MK"
+    },
+    {
+     "caja": 121,
+     "codigo": "NH",
+     "razon": "Caja pequeña MK"
+    },
+    {
+     "caja": 122,
+     "codigo": "NH",
+     "razon": "Caja pequeña MK"
+    },
+    {
+     "caja": 123,
+     "codigo": "NH",
+     "razon": "Cajas genéricas blancas y azules"
+    },
+    {
+     "caja": 135,
+     "codigo": "NH",
+     "razon": "Caja blanca genérica"
+    },
+    {
+     "caja": 136,
+     "codigo": "NH",
+     "razon": "Caja blanca genérica"
+    },
+    {
+     "caja": 138,
+     "codigo": "NH",
+     "razon": "Caja turquesa genérica"
+    },
+    {
+     "caja": 140,
+     "codigo": "NH",
+     "razon": "Caja blanca genérica junto a Azitromicina"
+    },
+    {
+     "caja": 144,
+     "codigo": "UNK",
+     "razon": "Borde de caja blanca, muy pequeño"
+    },
+    {
+     "caja": 157,
+     "codigo": "NH",
+     "razon": "Caja blanca genérica"
+    },
+    {
+     "caja": 158,
+     "codigo": "NH",
+     "razon": "Caja blanca genérica"
+    },
+    {
+     "caja": 166,
+     "codigo": "NH",
+     "razon": "Caja blanca genérica en pila"
+    },
+    {
+     "caja": 180,
+     "codigo": "NH",
+     "razon": "Caja blanca genérica"
+    },
+    {
+     "caja": 193,
+     "codigo": "NH",
+     "razon": "Caja roja y blanca genérica"
+    },
+    {
+     "caja": 200,
+     "codigo": "NH",
+     "razon": "Caja blanca y verde genérica"
+    }
+   ]
+  },
+  "ttft_ms": 2305,
+  "type": "result",
+  "duration_ms": 275129,
+  "uuid": "4b6c333b-5794-4289-aeb2-732dea77346f",
+  "ttft_stream_ms": 1744,
+  "time_to_request_ms": 96,
+  "first_content_frame_ms": 1744,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.866Z"
+ }
+}

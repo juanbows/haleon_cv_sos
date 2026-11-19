@@ -1142,7 +1142,162 @@ Falta la validación humana del 10–20 % (MODELO §16.3) antes de usarlas como 
 - 3.960 cajas etiquetadas en 33 fotos;
 - 914 cajas Haleon con producto o grupo.
 
+### 11.6 Revisión con Claude Code en consola sobre la cadena (2026-11-18)
+
+**Pregunta.** ¿La revisión de MODELO §13.1 corrige lo que la cadena sin entrenar hace mal en fotos de campo? En la ficha de F20 (`ml/revision/ficha_lote.py`) los errores no eran de identidad: eran cajas que el detector no vio y una caja que unía dos productos.
+
+**Procedimiento.** `ml/revision/revision_claude_lote.py` hace una llamada a `claude -p` por foto, en las mismas condiciones que §10: suscripción, carpeta fuera del repositorio, solo Read, esquema JSON, Opus con esfuerzo alto.
+1. **Dudas:** un recorte con contexto por cada caja en duda o rechazada cerca del umbral, como en §10.
+2. **Región Haleon:** la parte de la góndola donde la cadena aceptó Haleon, con las cajas contadas numeradas y una cuadrícula en píxeles de la foto original, completa y en partes ampliadas de unos 1.000 px. Claude devuelve:
+   - los productos Haleon sin caja, con rectángulo, código y posición (frente, apilada o fondo);
+   - las cajas que encierran dos productos o una parte;
+   - las que no son Haleon.
+3. **Las reglas las aplica el código, no Claude** (`ficha_lote.py --claude`):
+   - un faltante cuenta solo si está al frente o apilado;
+   - si coincide con una caja que ya cuenta o que ya se revisó con su recorte, manda el recorte. Sin esta regla, Centrum salía con 17 cajas en lugar de 12 en F31: la región muestra en gris las cajas cercanas que ya se revisaron con su recorte;
+   - un `UNK` no cuenta y queda para el auditor.
+4. La cadena es la de `propuestas-curada` (galería del banco más la tanda 1). Ni la cadena ni Claude en consola vieron las etiquetas de la tanda 2.
+
+**Resultados.** Cajas visibles en toda la foto. La verdad son las etiquetas de §11.5, con la corrección de abajo. El tiempo y el uso son los de la revisión; el uso es el equivalente en la API, que con la suscripción no se cobra aparte.
+
+| Foto | Corrida | Grupos exactos | Dictamen igual (grupo × categoría) | Haleon encontradas | Por revisar | Tiempo y uso |
+|---|---|---|---|---|---|---|
+| F20 (la mediana de la tanda) | Cadena | 7 de 10 | 35 de 39 | 26 de 30 | 4 | — |
+| | Cadena + Claude | **10 de 10** | **39 de 39** | **30 de 30** | 0 | 152 s · ~US$ 0,32 |
+| F31 (la más difícil) | Cadena | 2 de 12 | 35 de 43 | 61 de 89 | 66 | — |
+| | Cadena + Claude | **11 de 12** | **43 de 43** | **88 de 89** | 0 | 440 s · ~US$ 0,80 |
+
+**Qué corrigió:**
+- **F20:**
+  - 2 productos sin caja: la Dolex Gripa del borde y un Centrum acostado;
+  - la caja que unía 2 Voltaren;
+  - las 3 dudas, más un desodorante que descartó.
+
+  Marcó además 6 cajas de la fila de atrás, que no cuentan.
+- **F31:** revisó 66 recortes (Centrum, Dolex y Advil rechazados cerca del umbral, y vitaminas de otra marca). Recuperó 27 de las 28 cajas Haleon que la cadena había rechazado: AdviTabs apilados, Dolex Niños, Espalda y Cuello y Centrum. Sus rectángulos coinciden con los de la verdad con un IoU de 0,71 a 0,97.
+- **Encontró un error de la verdad.** F31#147 es Caltrate, y estaba como `NH` con fuente `maquina`: era un rechazo lejano aceptado sin mirarlo.
+  - Se corrigió en `datos/etiquetas/campana/lote-01/correcciones/revision-claude-code.json`.
+  - El lote queda con **915** cajas Haleon. Las cifras de §11.5 son anteriores a esta corrección.
+
+**Lo que no corrigió.** En F31:
+- un Voltaren parado rechazado lejos del umbral, que es el único Haleon que sigue perdido;
+- un cubo de AdviTabs contado como AdviTabs, lo que no cambia el grupo.
+
+**Tanda 2 completa (2026-11-19).** Las 16 fotos, cada una con una llamada (`ml/revision/medir_claude.py`; tabla por foto en `ml/.salidas/revision/lote-01/claude/resumen-tanda-2.md`).
+- **La medida usa los mismos grupos antes y después.** La primera versión comparaba conjuntos de grupos distintos y no era justa.
+- **Dos ajustes salieron de la propia corrida:**
+  - **Fotos comprimidas** (800–900 px: F23, F25, F29 y F33). En la primera versión Claude acertaba solo 11 de 26 cajas nuevas: ubicaba bien el producto, pero el rectángulo quedaba corrido y repetía cajas que ya había revisado en su recorte. Ahora la región pequeña se amplía hasta 3 veces, la cuadrícula va cada 50 px y las cajas de los recortes aparecen en morado con su "rNN" y la orden de no repetirlas. F23, F25 y F29 se corrieron de nuevo, y F33 ya salió con esa versión. Las correcciones de la primera versión quedan en `claude/v1-baja-resolucion/`.
+  - **Duplicados:** una caja nueva que se solapa 0,3 o más con una caja que ya cuenta o que ya se revisó con su recorte no se suma.
+- **El límite de la suscripción cortó la corrida.** Tras 13 fotos se agotó el límite de 5 horas, compartido con esta sesión de trabajo. F30, F32 y F33 se corrieron después del reinicio. Una tanda de 16 fotos cabe en una ventana si no hay otra sesión pesada en paralelo.
+
+| Tanda 2 (16 fotos, 459 cajas Haleon) | Cadena sola | Cadena + Claude |
+|---|---|---|
+| Grupos con el conteo exacto | 71 de 126 (56 %) | **118 de 126 (94 %)** |
+| Dictamen cumple/no cumple igual a la verdad (grupo × categoría) | 406 de 464 (87,5 %) | **458 de 464 (98,7 %)** |
+| Cajas Haleon encontradas | 387 (84,3 %) | **445 (96,9 %)** |
+| Cajas que el auditor tendría que mirar | 315 | **54** |
+| Tiempo y uso | — | 41 min (18 s a 7 min por foto) · ~US$ 6,7 equivalentes |
+
+**Por foto:**
+- Quedan exactas, o les falta un grupo, 13 de las 16.
+- F23 (comprimida, con las cajas de Advil de lado): 10 de 12 grupos, contra 3 de 12 de la cadena sola.
+- F32 (Cuidado Oral detrás del vidrio): 2 de 4 grupos. Claude no adivina en las cajas borrosas: marca 21 como `UNK`, y esas quedan para el auditor.
+- F33 (comprimida): 5 de 7, contra 6 de 7 de la cadena sola. Pierde un grupo por un frasco que lee como Scott.
+
+**Cambios de Claude** (149):
+- 64 aceptadas que salen (no Haleon, media caja o ilegibles);
+- 49 rechazadas que pasan a Haleon;
+- 15 cajas nuevas que cuentan, más 17 de fondo que no cuentan;
+- 2 cajas dobles;
+- 2 cambios de producto.
+
+**Lo que queda frente a la verdad:**
+- 13 Haleon sin caja que Claude no encontró;
+- 10 variantes dentro del grupo, que no cambian el conteo;
+- 8 cajas mal cortadas (media caja contada como una);
+- 4 cajas que Claude agrega y la verdad no tiene;
+- 2 no Haleon contadas;
+- 1 Haleon rechazada;
+- 1 ilegible.
+
+**Límites:**
+- **La comparación es circular.** La verdad la hizo Claude en el chat. Claude en consola no la vio, pero es el mismo modelo, así que esto no mide el error. En F31 Claude en consola encontró un error de la verdad, y en F33 hay dos casos dudosos en cada sentido.
+- **Cuenta cajas visibles en toda la foto,** no caras válidas (E7), y la zona del riel sigue siendo la automática.
+- **El tiempo crece con las dudas:** F31, con 66 recortes, tomó 7 minutos.
+
+**Versión 3 y prueba ciega en la tanda 1 (2026-11-19).** Todo lo anterior se ajustó mirando la tanda 2. Para saber si las mejoras sirven, la versión 3 se probó en la **tanda 1**: 17 fotos que Claude en consola no había visto, con propuestas de la cadena hechas solo con la galería del banco.
+
+Cambios de la versión 3. Las reglas las aplica el código (`ficha_lote.py`); la llamada solo cambia en lo que se le pregunta a Claude:
+- **En la llamada:**
+  - cada recorte dice cuántos productos completos encierra: 0 si es media caja, 2 o más si es una caja doble;
+  - una pista para los productos de pie (Voltaren, Corega, Sensodyne), las cajas de lado y las del borde;
+  - números de la cuadrícula más grandes, con fondo y en los cuatro bordes, y la orden de no usar los píxeles de la imagen.
+- **En el código:**
+  - **Un `UNK` de Claude sobre una caja que la cadena ya rechazó queda rechazada.** En la tanda 2, 52 de 54 `UNK` eran no Haleon y ninguno Haleon. En una caja que la cadena aceptó, el `UNK` sigue yendo al auditor.
+  - **Las medias cajas vecinas del mismo producto cuentan como uno.**
+  - **Claude identifica y el detector ubica.** Si la caja nueva de Claude es el mismo objeto que una caja del detector, se usa la del detector, que es precisa. Son el mismo objeto si se solapan con IoU ≥ 0,3, o si, con tamaño parecido, el centro se corre menos de medio ancho y de tres cuartos del alto. En F13 Claude daba las cajas unos 35 px más arriba.
+  - **Coordenadas en píxeles de la imagen:** si las cajas de una respuesta se salen de la región, se convierten con la escala de `region.jpg`. Pasó en F23.
+  - **Corrida por tanda** (`--tanda`): se detiene limpio al agotar el límite de uso y se retoma después. Una revisión nueva solo reemplaza a la anterior si termina bien.
+- **En la medida:** una caja que la verdad marca como media caja o caja doble representa a los productos que cubre, en lugar de contarse como error y como producto perdido a la vez.
+
+**Tanda 1 (prueba ciega, 17 fotos, 464 cajas Haleon)**
+
+| | Cadena sola | Cadena + Claude, verdad original | Cadena + Claude, verdad corregida |
+|---|---|---|---|
+| Grupos con el conteo exacto | 74 de 126 (59 %) | 113 de 126 (90 %) | **114 de 126 (90 %)** |
+| Dictamen igual a la verdad | 427 de 456 (93,6 %) | 448 de 456 (98,2 %) | **453 de 456 (99,3 %)** |
+| Cajas Haleon encontradas | 409 (88 %) | 450 | **458 (98,7 %)** |
+| Cajas por revisar | 242 | 19 | **19** |
+| Tiempo y uso | — | 19 min · ~US$ 6,7 equivalentes | |
+
+**Tanda 2 con la versión 3** (16 fotos):
+- dictamen igual a la verdad: de 87,5 % a **98,5 %**, contra 98,7 % de la versión 2;
+- grupos exactos: 117 de 126, contra 118;
+- **cajas por revisar: 10, contra 54**;
+- **22 minutos, contra 41**, con el mismo uso.
+
+Entre corridas hay variación por foto (F31 y F32 bajan un poco, F24 sube), lo esperable en un modelo de lenguaje.
+
+**Las dos tandas, 33 fotos y 923 cajas Haleon:**
+- dictamen igual a la verdad: de 90,5 % a **98,9 %** (910 de 920 celdas);
+- grupos exactos: de 58 % a **92 %**;
+- cajas Haleon encontradas: de 87 % a **98 %**;
+- cajas por revisar: de 557 a **29**;
+- 41 minutos y ~US$ 13,5 equivalentes.
+
+**Errores de la verdad que encontró Claude.** Revisé con la lupa cada discrepancia de la tanda 1. Corregí solo las seguras, que están en `correcciones/revision-claude-code.json`:
+- F06 #91–95 son AdviTabs y #130–131 son Centrum Women 50+. Los siete eran rechazos lejanos con fuente `maquina`, aceptados sin mirar.
+- F17 #50 son dos Voltaren apilados.
+
+El lote queda con **923 cajas Haleon**.
+- **Sesgo de esta corrección:** solo se corrige la verdad donde Claude discrepa y tiene razón. Los errores de la verdad en los que Claude coincide no se ven, por eso se da también la cifra con la verdad original.
+- **Lo que deja ver:** la fuente `maquina` (rechazos lejanos aceptados sin mirar) tiene errores reales. En F06 eran 7 de sus 86 cajas con esa fuente. Hay 2.387 cajas `maquina` en el lote (1.446 en la tanda 1 y 941 en la tanda 2), y conviene revisar esa fuente antes de entrenar: la revisión de Claude Code es una forma barata de hacerlo.
+
+**Errores de Claude que se vieron:**
+- un "Centrum" impreso en la tira de la repisa, que por DC-16 no es un producto;
+- una caja sobre espacio vacío en F13;
+- en F33, un frasco que lee como Scott y probablemente no lo es.
+
+**Límites:**
+- La comparación sigue siendo circular: la verdad es de Claude en el chat.
+- Cuenta cajas visibles en toda la foto, no caras válidas (E7), y la zona del riel es la automática.
+- El límite de 5 horas de la suscripción volvió a cortar la corrida tras la tanda 1 y una foto de la tanda 2. Una tanda de 16–17 fotos cabe en una ventana; dos seguidas, no.
+- Una prueba en seco borró por error la respuesta guardada de la versión 2 de F20; sus cifras quedaron en `claude-v2/resumen-tanda-2.json`. El script ya no toca una revisión existente al preparar imágenes.
+
+**Validación humana preparada** (`ml/revision/validacion_claude.py`, en `ml/.salidas/revision/lote-01/claude/validacion-tanda-1/` y `validacion-tanda-2/`). Son 74 casillas en 7 hojas, cada una con el recorte ampliado y la caja en rojo:
+- **A:** unos 26 cambios de Claude por tanda, en muestra estratificada con semilla fija. Estima cuántos acierta.
+- **B:** las 23 discrepancias que quedan entre Claude y la verdad y que mueven el conteo. La persona decide quién tiene razón.
+
+La hoja muestra la respuesta de Claude, lo que empuja a darla por buena: es una validación rápida, no una auditoría ciega. Las respuestas se guardan con fuente `persona`.
+
+**Qué cambia.**
+- En 33 fotos de campo, la cadena sin entrenar más la revisión de Claude en consola deja el dictamen igual a la verdad en el 98,9 % de las celdas. Al auditor le quedan 29 cajas por revisar en lugar de 557.
+- La prueba ciega en la tanda 1 confirma que la mejora no es por haber ajustado mirando la tanda 2.
+- Es el flujo candidato mientras no haya modelo entrenado, y después para las dudas. Falta la validación humana para saber cuánto es acierto real.
+
 **Siguiente:**
-1. Exportar a los formatos de entrenamiento: cajas para E3 y recortes para la galería.
-2. Validación humana del 10–20 % (MODELO §16.3).
-3. Los lotes siguientes se corren con la galería ampliada y curada (`--galeria tanda-1 tanda-2`).
+1. Validación humana de las 74 casillas (E8).
+2. Exportar a los formatos de entrenamiento: cajas para E3 y recortes para la galería. Las cajas que Claude recuperó y la persona validó pueden entrar como etiquetas con fuente propia.
+3. Validación humana del 10–20 % de las etiquetas (MODELO §16.3), empezando por la fuente `maquina`.
+4. Los lotes siguientes se corren con la galería ampliada y curada (`--galeria tanda-1 tanda-2`) y con la revisión de Claude Code, de a una tanda por ventana de uso.
+5. Pendiente sin probar: cuadrícula cada 50 px también en las partes ampliadas de las fotos grandes, por el corrimiento de F13.

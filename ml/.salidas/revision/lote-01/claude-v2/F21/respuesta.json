@@ -1,0 +1,504 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 268.0,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 266903,
+  "stop_reason": "tool_use",
+  "session_id": "0e94e868-0d47-4d7e-8d2d-e4180c6937c1",
+  "total_cost_usd": 0.4952134,
+  "usage": {
+   "input_tokens": 12,
+   "cache_creation_input_tokens": 23187,
+   "cache_read_input_tokens": 101347,
+   "output_tokens": 14470,
+   "output_tokens_details": {
+    "thinking_tokens": 8704
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 23187,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 11876,
+     "cache_read_input_tokens": 22445,
+     "cache_creation_input_tokens": 3442,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3442
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 12,
+    "outputTokens": 14470,
+    "cacheReadInputTokens": 101347,
+    "cacheCreationInputTokens": 23187,
+    "webSearchRequests": 0,
+    "costUSD": 0.4952134,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 8704,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 23187,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 35,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco blanco de tapa blanca con etiqueta de colores, detrás de vidrio; ningún producto de la lista es un frasco así\"},{\"recorte\":\"r02.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Mismo frasco blanco que r01; no es Haleon\"},{\"recorte\":\"r03.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco blanco de la misma fila que r01 y r02, cortado por el borde\"},{\"recorte\":\"r04.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Frasco oscuro con etiqueta roja, muy pequeño y borroso; no se lee la marca\"},{\"recorte\":\"r05.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Frasco oscuro con etiqueta blanca y roja, sin marca legible\"},{\"recorte\":\"r06.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Cajita blanca con franja turquesa detrás de vidrio (vitrina superior); el texto no se lee\"},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"X\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Franja clara horizontal sin forma de caja, con aspecto de reflejo o borde detrás del vidrio\"},{\"recorte\":\"r08.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de enjuague bucal con etiqueta amarilla y azul detrás del aviso de Dolpack; no es Haleon\"},{\"recorte\":\"r09.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\"],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de enjuague Colgate de color verde azulado\"},{\"recorte\":\"r10.jpg\",\"es_haleon\":true,\"codigo\":\"SD_PC\",\"texto_leido\":[\"SENSODYNE\",\"COMPLETA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":true,\"confianza\":\"alta\",\"razon\":\"Caja de Sensodyne Protección Completa de pie (Sensodyne puede ir parado)\"},{\"recorte\":\"r11.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":true,\"confianza\":\"baja\",\"razon\":\"Franja tapada por el reflejo entre dos Corega Sin Sabor de pie; no se distingue si es otra caja\"},{\"recorte\":\"r12.jpg\",\"es_haleon\":true,\"codigo\":\"CG_CR\",\"texto_leido\":[\"REGA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":true,\"confianza\":\"media\",\"razon\":\"Caja de crema Corega de pie, junto a la crema Colgate negra (Corega parada no vale, DC-14)\"},{\"recorte\":\"r13.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Cajas blancas de crema dental Colgate con logo rojo, del bloque de Colgate\"},{\"recorte\":\"r14.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca de Colgate del mismo bloque\"},{\"recorte\":\"r15.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca de Colgate de la fila de arriba\"},{\"recorte\":\"r16.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Cajas de Colgate blancas y rojas\"},{\"recorte\":\"r17.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca de Colgate de la fila de arriba\"},{\"recorte\":\"r18.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Cajas Colgate rojas y blancas\"},{\"recorte\":\"r19.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja verde muy pequeña y borrosa\"},{\"recorte\":\"r20.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja roja de Colgate\"},{\"recorte\":\"r21.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\",\"Triple Acción\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Crema Colgate Triple Acción\"},{\"recorte\":\"r22.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja Colgate roja y amarilla\"},{\"recorte\":\"r23.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja Colgate celeste\"},{\"recorte\":\"r24.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja Colgate celeste\"},{\"recorte\":\"r25.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja Colgate azul\"},{\"recorte\":\"r26.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja Colgate azul\"},{\"recorte\":\"r27.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de crema Colgate roja, sobre otra igual\"},{\"recorte\":\"r28.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Colgate\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de crema Colgate roja\"}],\"faltantes\":[{\"x1\":133,\"y1\":2405,\"x2\":178,\"y2\":2600,\"codigo\":\"SD_PC\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Sensodyne Protección Completa de pie en el borde izquierdo (se lee SENSODYNE vertical y el logo circular), sin caja verde; es el mismo producto de r10\"},{\"x1\":928,\"y1\":2440,\"x2\":965,\"y2\":2600,\"codigo\":\"CG_CR\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Crema Corega Sin Sabor de pie, a la derecha de la caja 35, sin caja verde (se ve en r11)\"},{\"x1\":970,\"y1\":2440,\"x2\":1012,\"y2\":2600,\"codigo\":\"CG_CR\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Otra crema Corega Sin Sabor de pie, entre la anterior y la caja 37, sin caja verde (se ve en r11 y r12)\"}],\"mal_cortadas\":[],\"no_haleon\":[{\"caja\":9,\"codigo\":\"UNK\",\"razon\":\"Cajita blanca con franja turquesa en la vitrina superior detrás del vidrio; no se lee la marca\"},{\"caja\":54,\"codigo\":\"NH\",\"razon\":\"Caja blanca de crema dental Colgate, del bloque de Colgate\"},{\"caja\":56,\"codigo\":\"NH\",\"razon\":\"Caja blanca de crema dental Colgate, del bloque de Colgate\"},{\"caja\":58,\"codigo\":\"NH\",\"razon\":\"Dos cajas Colgate rojas y blancas, una encima de la otra\"}]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco blanco de tapa blanca con etiqueta de colores, detrás de vidrio; ningún producto de la lista es un frasco así"
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Mismo frasco blanco que r01; no es Haleon"
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco blanco de la misma fila que r01 y r02, cortado por el borde"
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Frasco oscuro con etiqueta roja, muy pequeño y borroso; no se lee la marca"
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Frasco oscuro con etiqueta blanca y roja, sin marca legible"
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Cajita blanca con franja turquesa detrás de vidrio (vitrina superior); el texto no se lee"
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "X",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Franja clara horizontal sin forma de caja, con aspecto de reflejo o borde detrás del vidrio"
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de enjuague bucal con etiqueta amarilla y azul detrás del aviso de Dolpack; no es Haleon"
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate"
+     ],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de enjuague Colgate de color verde azulado"
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": true,
+     "codigo": "SD_PC",
+     "texto_leido": [
+      "SENSODYNE",
+      "COMPLETA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": true,
+     "confianza": "alta",
+     "razon": "Caja de Sensodyne Protección Completa de pie (Sensodyne puede ir parado)"
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": true,
+     "confianza": "baja",
+     "razon": "Franja tapada por el reflejo entre dos Corega Sin Sabor de pie; no se distingue si es otra caja"
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": true,
+     "codigo": "CG_CR",
+     "texto_leido": [
+      "REGA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": true,
+     "confianza": "media",
+     "razon": "Caja de crema Corega de pie, junto a la crema Colgate negra (Corega parada no vale, DC-14)"
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Cajas blancas de crema dental Colgate con logo rojo, del bloque de Colgate"
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca de Colgate del mismo bloque"
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca de Colgate de la fila de arriba"
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Cajas de Colgate blancas y rojas"
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca de Colgate de la fila de arriba"
+    },
+    {
+     "recorte": "r18.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Cajas Colgate rojas y blancas"
+    },
+    {
+     "recorte": "r19.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja verde muy pequeña y borrosa"
+    },
+    {
+     "recorte": "r20.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja roja de Colgate"
+    },
+    {
+     "recorte": "r21.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate",
+      "Triple Acción"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Crema Colgate Triple Acción"
+    },
+    {
+     "recorte": "r22.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja Colgate roja y amarilla"
+    },
+    {
+     "recorte": "r23.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja Colgate celeste"
+    },
+    {
+     "recorte": "r24.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja Colgate celeste"
+    },
+    {
+     "recorte": "r25.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja Colgate azul"
+    },
+    {
+     "recorte": "r26.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja Colgate azul"
+    },
+    {
+     "recorte": "r27.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de crema Colgate roja, sobre otra igual"
+    },
+    {
+     "recorte": "r28.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Colgate"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de crema Colgate roja"
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 133,
+     "y1": 2405,
+     "x2": 178,
+     "y2": 2600,
+     "codigo": "SD_PC",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Sensodyne Protección Completa de pie en el borde izquierdo (se lee SENSODYNE vertical y el logo circular), sin caja verde; es el mismo producto de r10"
+    },
+    {
+     "x1": 928,
+     "y1": 2440,
+     "x2": 965,
+     "y2": 2600,
+     "codigo": "CG_CR",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Crema Corega Sin Sabor de pie, a la derecha de la caja 35, sin caja verde (se ve en r11)"
+    },
+    {
+     "x1": 970,
+     "y1": 2440,
+     "x2": 1012,
+     "y2": 2600,
+     "codigo": "CG_CR",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Otra crema Corega Sin Sabor de pie, entre la anterior y la caja 37, sin caja verde (se ve en r11 y r12)"
+    }
+   ],
+   "mal_cortadas": [],
+   "no_haleon": [
+    {
+     "caja": 9,
+     "codigo": "UNK",
+     "razon": "Cajita blanca con franja turquesa en la vitrina superior detrás del vidrio; no se lee la marca"
+    },
+    {
+     "caja": 54,
+     "codigo": "NH",
+     "razon": "Caja blanca de crema dental Colgate, del bloque de Colgate"
+    },
+    {
+     "caja": 56,
+     "codigo": "NH",
+     "razon": "Caja blanca de crema dental Colgate, del bloque de Colgate"
+    },
+    {
+     "caja": 58,
+     "codigo": "NH",
+     "razon": "Dos cajas Colgate rojas y blancas, una encima de la otra"
+    }
+   ]
+  },
+  "ttft_ms": 2174,
+  "type": "result",
+  "duration_ms": 267119,
+  "uuid": "90467bf0-3f59-4510-a77e-7b59560093ca",
+  "ttft_stream_ms": 1738,
+  "time_to_request_ms": 136,
+  "first_content_frame_ms": 1738,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.866Z"
+ }
+}

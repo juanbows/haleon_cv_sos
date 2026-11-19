@@ -1,0 +1,449 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 83.9,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 82754,
+  "stop_reason": "tool_use",
+  "session_id": "6fda6f2b-bc89-451a-8818-e9ad524c3043",
+  "total_cost_usd": 0.37628100000000003,
+  "usage": {
+   "input_tokens": 12,
+   "cache_creation_input_tokens": 22569,
+   "cache_read_input_tokens": 93605,
+   "output_tokens": 8848,
+   "output_tokens_details": {
+    "thinking_tokens": 4070
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 22569,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 6877,
+     "cache_read_input_tokens": 22027,
+     "cache_creation_input_tokens": 542,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 542
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 12,
+    "outputTokens": 8848,
+    "cacheReadInputTokens": 93605,
+    "cacheCreationInputTokens": 22569,
+    "webSearchRequests": 0,
+    "costUSD": 0.37628100000000003,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 4070,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 22569,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 25,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":true,\"codigo\":\"CA\",\"texto_leido\":[\"Caltrate\",\"Plus\",\"Caltrate\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"El rectángulo encierra dos cajas de Caltrate apiladas: Plus arriba (morada) y 600+D abajo\",\"productos_en_rectangulo\":2},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"GM\",\"texto_leido\":[\"GRIPA\",\"dolex\",\"MULTI SÍNTOMAS\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja grande azul y blanca de Dolex Gripa Multi Síntomas\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja verde de Dolex con '1-24' y mamá con bebé: Dolex Bebés; está cortada por el borde izquierdo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja azul oscuro de Advil Gripa Max acostada de lado, como las demás Advil de la repisa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r05.jpg\",\"es_haleon\":true,\"codigo\":\"AT\",\"texto_leido\":[\"AdviTabs\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja turquesa de AdviTabs acostada de lado, apoyada en la repisa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r06.jpg\",\"es_haleon\":true,\"codigo\":\"AT\",\"texto_leido\":[\"AdviTabs\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de AdviTabs de lado, encima de otra AdviTabs (r05)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"poRub\"],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja de Vick VapoRub (marca de otra empresa)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r08.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja pequeña y oscura con etiqueta roja ilegible; no se reconoce la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r09.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja pequeña blanca y azul de lado en la repisa baja, texto ilegible; no parece Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r10.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja pequeña blanca y azul encima de r09, texto ilegible; no parece Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r11.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca con franja roja acostada en una pila de cajas iguales; ningún producto de la lista tiene ese aspecto\",\"productos_en_rectangulo\":1},{\"recorte\":\"r12.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca y roja de la misma pila que r11; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r13.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca y roja de la misma pila; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r14.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca y roja en lo alto de la pila; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r15.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca con lado rojo acostada, junto a Bion3; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r16.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca y roja apilada sobre r15; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r17.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca y roja apilada sobre r16; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r18.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[\"otic\"],\"posicion\":\"no_claro\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja angosta blanca, borrosa y casi sin texto legible; no se reconoce\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":103,\"y1\":128,\"x2\":178,\"y2\":262,\"codigo\":\"CE\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Caja de Centrum (franja verde) a la izquierda de la caja 41, sin caja verde; tapada en parte por frascos\"},{\"x1\":103,\"y1\":265,\"x2\":178,\"y2\":392,\"codigo\":\"CE\",\"posicion\":\"apilada\",\"confianza\":\"media\",\"razon\":\"Segunda caja de Centrum en la pila de la izquierda, sin caja propia\"},{\"x1\":537,\"y1\":587,\"x2\":662,\"y2\":755,\"codigo\":\"UL\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Advil Ultra naranja acostada de lado; solo tiene caja gris\"},{\"x1\":667,\"y1\":590,\"x2\":778,\"y2\":757,\"codigo\":\"EC\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Advil Espalda y Cuello morada de lado; solo tiene caja gris\"},{\"x1\":782,\"y1\":588,\"x2\":907,\"y2\":760,\"codigo\":\"MX\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Advil Max roja de lado, se lee MAX y Advil; solo tiene caja gris\"},{\"x1\":912,\"y1\":633,\"x2\":1035,\"y2\":762,\"codigo\":\"FE\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Advil Fem rosada de lado, con logo de Advil; solo tiene caja gris\"},{\"x1\":1037,\"y1\":595,\"x2\":1165,\"y2\":775,\"codigo\":\"GR\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Advil Gripa blanca y gris de lado, se lee GRIPA y Advil; solo tiene caja gris\"},{\"x1\":1175,\"y1\":1186,\"x2\":1268,\"y2\":1252,\"codigo\":\"VO\",\"posicion\":\"apilada\",\"confianza\":\"alta\",\"razon\":\"Caja de Voltaren Emulgel acostada encima de la caja de Cebión; sin caja\"}],\"mal_cortadas\":[{\"caja\":41,\"productos\":2,\"codigos\":[\"CE\",\"CE\"],\"razon\":\"Encierra dos cajas de Centrum Women apiladas, una arriba y otra abajo\"}],\"no_haleon\":[{\"caja\":91,\"codigo\":\"UNK\",\"razon\":\"Frasco ámbar con tapa amarilla y etiqueta pequeña: no tiene la etiqueta de Scott con el pescador, y no se reconoce como Haleon\"}]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": true,
+     "codigo": "CA",
+     "texto_leido": [
+      "Caltrate",
+      "Plus",
+      "Caltrate"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "El rectángulo encierra dos cajas de Caltrate apiladas: Plus arriba (morada) y 600+D abajo",
+     "productos_en_rectangulo": 2
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "GM",
+     "texto_leido": [
+      "GRIPA",
+      "dolex",
+      "MULTI SÍNTOMAS"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja grande azul y blanca de Dolex Gripa Multi Síntomas",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja verde de Dolex con '1-24' y mamá con bebé: Dolex Bebés; está cortada por el borde izquierdo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja azul oscuro de Advil Gripa Max acostada de lado, como las demás Advil de la repisa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": true,
+     "codigo": "AT",
+     "texto_leido": [
+      "AdviTabs"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja turquesa de AdviTabs acostada de lado, apoyada en la repisa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": true,
+     "codigo": "AT",
+     "texto_leido": [
+      "AdviTabs"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de AdviTabs de lado, encima de otra AdviTabs (r05)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "poRub"
+     ],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja de Vick VapoRub (marca de otra empresa)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja pequeña y oscura con etiqueta roja ilegible; no se reconoce la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja pequeña blanca y azul de lado en la repisa baja, texto ilegible; no parece Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja pequeña blanca y azul encima de r09, texto ilegible; no parece Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca con franja roja acostada en una pila de cajas iguales; ningún producto de la lista tiene ese aspecto",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca y roja de la misma pila que r11; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca y roja de la misma pila; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca y roja en lo alto de la pila; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca con lado rojo acostada, junto a Bion3; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca y roja apilada sobre r15; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca y roja apilada sobre r16; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r18.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [
+      "otic"
+     ],
+     "posicion": "no_claro",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja angosta blanca, borrosa y casi sin texto legible; no se reconoce",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 103,
+     "y1": 128,
+     "x2": 178,
+     "y2": 262,
+     "codigo": "CE",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Caja de Centrum (franja verde) a la izquierda de la caja 41, sin caja verde; tapada en parte por frascos"
+    },
+    {
+     "x1": 103,
+     "y1": 265,
+     "x2": 178,
+     "y2": 392,
+     "codigo": "CE",
+     "posicion": "apilada",
+     "confianza": "media",
+     "razon": "Segunda caja de Centrum en la pila de la izquierda, sin caja propia"
+    },
+    {
+     "x1": 537,
+     "y1": 587,
+     "x2": 662,
+     "y2": 755,
+     "codigo": "UL",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Advil Ultra naranja acostada de lado; solo tiene caja gris"
+    },
+    {
+     "x1": 667,
+     "y1": 590,
+     "x2": 778,
+     "y2": 757,
+     "codigo": "EC",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Advil Espalda y Cuello morada de lado; solo tiene caja gris"
+    },
+    {
+     "x1": 782,
+     "y1": 588,
+     "x2": 907,
+     "y2": 760,
+     "codigo": "MX",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Advil Max roja de lado, se lee MAX y Advil; solo tiene caja gris"
+    },
+    {
+     "x1": 912,
+     "y1": 633,
+     "x2": 1035,
+     "y2": 762,
+     "codigo": "FE",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Advil Fem rosada de lado, con logo de Advil; solo tiene caja gris"
+    },
+    {
+     "x1": 1037,
+     "y1": 595,
+     "x2": 1165,
+     "y2": 775,
+     "codigo": "GR",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Advil Gripa blanca y gris de lado, se lee GRIPA y Advil; solo tiene caja gris"
+    },
+    {
+     "x1": 1175,
+     "y1": 1186,
+     "x2": 1268,
+     "y2": 1252,
+     "codigo": "VO",
+     "posicion": "apilada",
+     "confianza": "alta",
+     "razon": "Caja de Voltaren Emulgel acostada encima de la caja de Cebión; sin caja"
+    }
+   ],
+   "mal_cortadas": [
+    {
+     "caja": 41,
+     "productos": 2,
+     "codigos": [
+      "CE",
+      "CE"
+     ],
+     "razon": "Encierra dos cajas de Centrum Women apiladas, una arriba y otra abajo"
+    }
+   ],
+   "no_haleon": [
+    {
+     "caja": 91,
+     "codigo": "UNK",
+     "razon": "Frasco ámbar con tapa amarilla y etiqueta pequeña: no tiene la etiqueta de Scott con el pescador, y no se reconoce como Haleon"
+    }
+   ]
+  },
+  "ttft_ms": 2529,
+  "type": "result",
+  "duration_ms": 83009,
+  "uuid": "e6b9f4b6-67af-4d5c-b86e-02cd51a72f95",
+  "ttft_stream_ms": 2115,
+  "time_to_request_ms": 114,
+  "first_content_frame_ms": 2115,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "foto": "20261023_101158",
+ "ventana": [
+  1080,
+  791,
+  2024,
+  1837
+ ],
+ "imagenes": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg"
+ ],
+ "recortes": [
+  {
+   "recorte": "r01.jpg",
+   "n": 14,
+   "cadena": "N2",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r02.jpg",
+   "n": 17,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  }
+ ]
+}

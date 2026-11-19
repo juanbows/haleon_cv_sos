@@ -551,6 +551,37 @@ Todo eso se mide en M0 con las fotos definitivas anotadas.
 
 **Prueba de humo del 2026-10-27** ([PRUEBAS_MODELO.md](PRUEBAS_MODELO.md) §10): **funciona de punta a punta**. Una foto, 23 recortes, 53 s, unos US$ 0,40 equivalentes y JSON válido. Lee bien variantes finas y rechaza cajas genéricas que la cadena había tomado por Haleon, pero no distingue frente de fondo con el recorte.
 
+**Sobre la campaña (2026-11-18,** [PRUEBAS_MODELO.md](PRUEBAS_MODELO.md) **§11.6).** Se extendió a las fotos de campo con una segunda tarea en la misma llamada. Además de los recortes en duda, Claude recibe la **región Haleon** con las cajas contadas numeradas y una cuadrícula en píxeles de la foto, y señala:
+- los productos sin caja, con su rectángulo y su posición;
+- las cajas que unen dos productos;
+- las que no son Haleon.
+
+Las reglas (qué cuenta, qué manda si hay choque) las aplica el código (`ml/revision/revision_claude_lote.py` y `ficha_lote.py --claude`). Resultados:
+- **F20**, una foto mediana: de 7 a 10 de 10 grupos exactos.
+- **F31**, la más difícil: de 2 a 11 de 12 grupos exactos, con los 43 dictámenes iguales a la verdad.
+- Unos US$ 0,32–0,80 equivalentes y 2,5–7 minutos por foto.
+- Encontró además un error de la verdad.
+
+**Tanda 2 completa (2026-11-19):**
+- 16 fotos, 41 minutos y ~US$ 6,7 equivalentes.
+- Grupos exactos: de 56 % a **94 %**.
+- Dictamen igual a la verdad: de 87,5 % a **98,7 %**.
+- Cajas por revisar: de 315 a **54**.
+- En las fotos comprimidas la región se amplía y las cajas de los recortes se marcan para que no se repitan.
+- **Ojo con el límite:** la corrida agotó el límite de 5 horas de la suscripción tras 13 fotos, compartido con la sesión de trabajo.
+
+**Versión 3 y prueba ciega (2026-11-19):**
+- **Cambios de la versión 3:**
+  - Claude dice cuántos productos encierra cada recorte;
+  - un `UNK` sobre una caja que la cadena ya rechazó no va al auditor;
+  - las medias cajas vecinas cuentan como uno;
+  - **Claude identifica y el detector ubica:** su caja se reemplaza por la del detector cuando son el mismo objeto.
+- **Tanda 1** (17 fotos que nunca se usaron para ajustar): dictamen igual a la verdad de 93,6 % a **98,2 %** (99,3 % tras corregir 3 errores de la verdad que Claude encontró) y cajas por revisar de 242 a 19.
+- **Las dos tandas** (33 fotos): de 90,5 % a **98,9 %**, con 29 cajas por revisar en lugar de 557; 41 min y ~US$ 13,5 equivalentes.
+- **Ojo con el límite:** una tanda cabe en una ventana de uso de 5 horas; dos seguidas, no.
+
+Sigue siendo una opción hasta la validación humana (E8): 74 casillas listas.
+
 **Idea.** Con unas 36 fotos al mes, el modelo propio (detector, SigLIP2, reglas) sigue haciendo todo el trabajo repetible. Claude **revisa solo lo que el modelo deja en duda**, y el auditor decide.
 
 **Qué revisa Claude:**

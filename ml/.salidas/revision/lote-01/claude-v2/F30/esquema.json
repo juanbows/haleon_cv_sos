@@ -1,0 +1,181 @@
+{
+ "type": "object",
+ "properties": {
+  "revisiones": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "recorte": {
+      "type": "string",
+      "description": "nombre del archivo, p. ej. r01.jpg"
+     },
+     "es_haleon": {
+      "type": "boolean"
+     },
+     "codigo": {
+      "type": "string",
+      "description": "código de la lista de productos; NH si no es Haleon; UNK si no se puede saber; X si la caja roja no encierra un producto"
+     },
+     "texto_leido": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "posicion": {
+      "type": "string",
+      "enum": [
+       "frente",
+       "fondo",
+       "no_claro"
+      ]
+     },
+     "apilada": {
+      "type": "boolean",
+      "description": "la caja está encima de otra caja, no apoyada en la repisa"
+     },
+     "parada": {
+      "type": "boolean",
+      "description": "el producto está de pie cuando normalmente va acostado o de frente"
+     },
+     "confianza": {
+      "type": "string",
+      "enum": [
+       "alta",
+       "media",
+       "baja"
+      ]
+     },
+     "razon": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "recorte",
+     "es_haleon",
+     "codigo",
+     "texto_leido",
+     "posicion",
+     "apilada",
+     "parada",
+     "confianza",
+     "razon"
+    ]
+   }
+  },
+  "faltantes": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "x1": {
+      "type": "integer"
+     },
+     "y1": {
+      "type": "integer"
+     },
+     "x2": {
+      "type": "integer"
+     },
+     "y2": {
+      "type": "integer"
+     },
+     "codigo": {
+      "type": "string",
+      "description": "código de la lista de productos"
+     },
+     "posicion": {
+      "type": "string",
+      "enum": [
+       "frente",
+       "apilada",
+       "fondo"
+      ]
+     },
+     "confianza": {
+      "type": "string",
+      "enum": [
+       "alta",
+       "media",
+       "baja"
+      ]
+     },
+     "razon": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "x1",
+     "y1",
+     "x2",
+     "y2",
+     "codigo",
+     "posicion",
+     "confianza",
+     "razon"
+    ]
+   }
+  },
+  "mal_cortadas": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "caja": {
+      "type": "integer",
+      "description": "número de la caja en la región"
+     },
+     "productos": {
+      "type": "integer",
+      "description": "cuántos productos completos encierra (0 si es una parte)"
+     },
+     "codigos": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "razon": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "caja",
+     "productos",
+     "codigos",
+     "razon"
+    ]
+   }
+  },
+  "no_haleon": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "caja": {
+      "type": "integer"
+     },
+     "codigo": {
+      "type": "string",
+      "description": "NH, X o UNK"
+     },
+     "razon": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "caja",
+     "codigo",
+     "razon"
+    ]
+   }
+  }
+ },
+ "required": [
+  "revisiones",
+  "faltantes",
+  "mal_cortadas",
+  "no_haleon"
+ ]
+}

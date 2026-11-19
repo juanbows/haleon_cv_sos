@@ -1,0 +1,600 @@
+{
+ "foto": "20261028_090941",
+ "codigo": "F13",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 150.7,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.6247728,
+ "turnos": 48,
+ "recortes": 39,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg"
+ ],
+ "ventana": [
+  0,
+  1021,
+  2161,
+  2977
+ ],
+ "cajas": {
+  "8": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Recorte gris y borroso, no se distingue ningún producto ni texto",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "53": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Franja rosada con un '6', muy pequeña; no se ve marca",
+   "confianza": "baja",
+   "texto_leido": [
+    "6"
+   ]
+  },
+  "57": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca plana muy pequeña, sin texto legible; zona de otros productos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "61": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca angosta, borrosa, sin marca legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "64": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "El rectángulo abarca una caja blanca encima y dos cajas debajo; la marca no se lee con seguridad y no es la caja rosada de Caltrate",
+   "confianza": "baja",
+   "texto_leido": [
+    "Cal... D"
+   ]
+  },
+  "65": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca acostada; el texto es ilegible y la caja no se parece a Caltrate (rosada o morada)",
+   "confianza": "baja",
+   "texto_leido": [
+    "Cal... D"
+   ]
+  },
+  "73": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Una caja roja dentro de una pila de cajas rojas; borrosa, sin marca legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "84": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco de suplemento con etiqueta morada en la zona de vitaminas; no es un empaque Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "88": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y azul pequeña, borrosa, en la zona de otros medicamentos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "90": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y azul pequeña, borrosa, sin marca legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "112": {
+   "productos": [
+    "GM"
+   ],
+   "codigo": "GM",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja grande azul y blanca de Dolex Gripa Multi Síntomas",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "GRIPA",
+    "MULTI SÍNTOMAS"
+   ]
+  },
+  "114": {
+   "productos": [
+    "UL"
+   ],
+   "codigo": "UL",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja naranja de Advil Ultra; el rectángulo encierra una sola caja",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ULTRA"
+   ]
+  },
+  "115": {
+   "productos": [
+    "RA"
+   ],
+   "codigo": "RA",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde pequeña de Dolex al lado de la Rápida Acción grande; no se lee el título y no se ve la banda azul de Avanzado",
+   "confianza": "baja",
+   "texto_leido": [
+    "dolex"
+   ]
+  },
+  "116": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa con la franja de GRIPA en azul claro, sin el azul oscuro de Gripa Max",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "119": {
+   "productos": [
+    "GX",
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "El rectángulo encierra dos cajas de Advil Gripa Max, una encima de la otra",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX",
+    "Advil",
+    "GRIPA MAX"
+   ]
+  },
+  "121": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja pequeña de Advil con fondo morado oscuro junto a Espalda y Cuello; no se lee la variante",
+   "confianza": "baja",
+   "texto_leido": [
+    "Advil"
+   ]
+  },
+  "123": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja morada oscura de Advil Espalda y Cuello sobre el riel 'Alivia dolores fuertes de espalda'",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil",
+    "ESPALDA Y CUELLO"
+   ]
+  },
+  "125": {
+   "productos": [
+    "CE",
+    "CE"
+   ],
+   "codigo": "CE+CE",
+   "revisar": false,
+   "motivo": "región: mal cortada",
+   "razon": "Encierra dos cajas de Centrum, una encima de la otra (Advance arriba y otra Centrum abajo)"
+  },
+  "128": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja de Advil Max",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX"
+   ]
+  },
+  "131": {
+   "productos": [
+    "CE",
+    "CE"
+   ],
+   "codigo": "CE+CE",
+   "revisar": false,
+   "motivo": "región: mal cortada",
+   "razon": "Encierra la pila de Centrum: una caja blanca arriba y una Centrum magenta (Women); también toca la 129"
+  },
+  "135": {
+   "productos": [
+    "CE",
+    "CE"
+   ],
+   "codigo": "CE+CE",
+   "revisar": false,
+   "motivo": "región: mal cortada",
+   "razon": "Se ven dos logos de Centrum dentro de la caja: parecen dos cajas apiladas"
+  },
+  "145": {
+   "productos": [
+    "CH"
+   ],
+   "codigo": "CH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja celeste de Advil Children junto a Dolex Niños 7+",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil",
+    "Children"
+   ]
+  },
+  "147": {
+   "productos": [
+    "CH"
+   ],
+   "codigo": "CH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja celeste de Advil Children",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil",
+    "Children"
+   ]
+  },
+  "149": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca pequeña y borrosa en una repisa de otros medicamentos",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "151": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca angosta, borrosa, sin marca legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "153": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca con acento rojo, borrosa, sin marca legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "155": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca con detalles verdes, borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "159": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul y blanca, borrosa, sin marca legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "163": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca, borrosa, sin texto legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "170": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul y blanca cortada por el monitor, borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "172": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul y blanca angosta, borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "173": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja verde pequeña, borrosa, sin marca legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "176": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca y verde clara, borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "183": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca con verde, borrosa y cortada por el borde",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "198": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "región: no Haleon",
+   "razon": "Botella de Electrolit, no es Haleon"
+  },
+  "211": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de suero en la repisa de Electrolit con una caja blanca delante; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "212": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de Electrolit",
+   "confianza": "alta",
+   "texto_leido": [
+    "Electrolit"
+   ]
+  },
+  "213": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Botella de Electrolit",
+   "confianza": "alta",
+   "texto_leido": []
+  },
+  "214": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Botella de Electrolit",
+   "confianza": "alta",
+   "texto_leido": [
+    "Electrolit"
+   ]
+  },
+  "219": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja de Gemfibrozilo genérico y una caja verde debajo, no es Haleon",
+   "confianza": "alta",
+   "texto_leido": [
+    "Gemfibrozilo"
+   ]
+  },
+  "238": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca detrás de un vidrio, borrosa; no se lee la marca",
+   "confianza": "baja",
+   "texto_leido": [
+    "C..."
+   ]
+  },
+  "261": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Franja angosta en el borde izquierdo de la foto: es el canto de un objeto, no un producto reconocible",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "301": {
+   "productos": [
+    "CG_CR"
+   ],
+   "codigo": "CG_CR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca con franja verde (Corega crema sabor menta) encima de la Corega 300; la marca no se lee en el recorte",
+   "confianza": "baja",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    1092,
+    1078,
+    1150,
+    1135
+   ],
+   "codigo": "AT",
+   "posicion": "apilada",
+   "confianza": "media",
+   "razon": "Caja turquesa clara de AdviTabs encima o detrás de la pila de Gripa Max (r15); solo tiene caja gris"
+  },
+  {
+   "caja": [
+    1075,
+    1340,
+    1160,
+    1410
+   ],
+   "codigo": "AG",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja de Dolex ActivGel en el exhibidor '5X Más Rápido', a la izquierda de la caja 124; solo tiene caja gris"
+  },
+  {
+   "caja": [
+    1020,
+    1368,
+    1075,
+    1410
+   ],
+   "codigo": "RA",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Caja verde pequeña de Dolex entre r13 y ActivGel; no se lee el título"
+  },
+  {
+   "caja": [
+    1340,
+    1465,
+    1412,
+    1530
+   ],
+   "codigo": "TE",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja verde de Advil Teens a la derecha de Advil Max (r18), sin caja"
+  },
+  {
+   "caja": [
+    1488,
+    1305,
+    1537,
+    1372
+   ],
+   "codigo": "N7",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja de Dolex Niños 7+ a la derecha de la 139; solo tiene caja gris"
+  },
+  {
+   "caja": [
+    1538,
+    1308,
+    1588,
+    1372
+   ],
+   "codigo": "N7",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Segunda caja de Dolex Niños 7+, antes de Advil Children (r19); solo tiene caja gris"
+  }
+ ],
+ "avisos": []
+}

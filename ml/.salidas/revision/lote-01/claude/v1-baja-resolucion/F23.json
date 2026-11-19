@@ -1,0 +1,417 @@
+{
+ "foto": "1b9589ef-7e95-41c5-b9cd-44a8c652e9ef",
+ "codigo": "F23",
+ "propuestas": "propuestas-curada",
+ "duracion_s": 130.7,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.42704980000000003,
+ "turnos": 23,
+ "recortes": 18,
+ "imagenes_region": [
+  "region.jpg"
+ ],
+ "ventana": [
+  89,
+  222,
+  653,
+  842
+ ],
+ "cajas": {
+  "44": {
+   "productos": [
+    "CA"
+   ],
+   "codigo": "CA",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caltrate Plus morado arriba y Caltrate abajo. El rectángulo encierra las dos cajas apiladas, no una sola",
+   "confianza": "media",
+   "texto_leido": [
+    "Caltrate Plus",
+    "Caltrate"
+   ]
+  },
+  "53": {
+   "productos": [
+    "GM"
+   ],
+   "codigo": "GM",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja grande azul y blanca de Dolex Gripa Multisíntomas",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "GRIPA",
+    "MULTISÍNTOMAS"
+   ]
+  },
+  "60": {
+   "productos": [
+    "BB"
+   ],
+   "codigo": "BB",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde de Dolex, cortada y tapada, al lado de una Dolex Bebés 1-24. No se lee su propio texto",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "71": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul oscuro de Advil Gripa Max acostada de lado, entre cajas de Advil giradas",
+   "confianza": "media",
+   "texto_leido": [
+    "GRIPA MAX",
+    "Advil"
+   ]
+  },
+  "72": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja turquesa de AdviTabs girada de lado, en la repisa del riel de garganta",
+   "confianza": "media",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "73": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja turquesa de AdviTabs girada de lado, encima de otras cajas",
+   "confianza": "media",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "88": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Parece la caja de Vick VapoRub (otra marca), cortada",
+   "confianza": "baja",
+   "texto_leido": [
+    "...poRub"
+   ]
+  },
+  "91": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "región: no Haleon",
+   "razon": "Frasco oscuro entre productos Vick; no tiene el arte de Scott. Confianza baja"
+  },
+  "109": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja pequeña y borrosa; no se lee la marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "110": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Recorte muy pequeño: caja blanca con franja roja sin marca legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "111": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Solo encierra una esquina de una caja, no un producto completo",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "114": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca con franja roja acostada en pila, en la repisa de vitaminas (Neurobion/Bion3); no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "115": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Igual que r11: caja blanca y roja de otra marca, apilada",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "116": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca con franja roja de la pila de la repisa de vitaminas; otra marca",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "117": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca con franja roja de la misma pila; otra marca",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "119": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca acostada junto a Bion3; no es Haleon",
+   "confianza": "media",
+   "texto_leido": [
+    "Bion3"
+   ]
+  },
+  "120": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y roja acostada junto a Bion3; otra marca",
+   "confianza": "media",
+   "texto_leido": [
+    "BION"
+   ]
+  },
+  "121": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca y roja acostada de la misma pila; otra marca",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "143": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Franja muy angosta que no encierra un producto completo",
+   "confianza": "baja",
+   "texto_leido": [
+    "n2",
+    "6 | 1:2"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    120,
+    262,
+    146,
+    315
+   ],
+   "codigo": "CE",
+   "posicion": "apilada",
+   "confianza": "baja",
+   "razon": "Caja de Centrum (franja de color) a la izquierda de la 41, sin caja verde"
+  },
+  {
+   "caja": [
+    120,
+    315,
+    146,
+    370
+   ],
+   "codigo": "CE",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Caja de Centrum abajo a la izquierda de la 41, sin caja verde"
+  },
+  {
+   "caja": [
+    285,
+    443,
+    313,
+    512
+   ],
+   "codigo": "UL",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Caja naranja de Advil Ultra ('ULTRA'), sin caja"
+  },
+  {
+   "caja": [
+    313,
+    445,
+    337,
+    512
+   ],
+   "codigo": "EC",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Caja de Advil girada de lado, tono morado"
+  },
+  {
+   "caja": [
+    337,
+    445,
+    362,
+    512
+   ],
+   "codigo": "EC",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Caja de Advil girada de lado, tono morado"
+  },
+  {
+   "caja": [
+    362,
+    445,
+    385,
+    512
+   ],
+   "codigo": "EC",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Caja de Advil girada de lado; no se distingue bien la variante"
+  },
+  {
+   "caja": [
+    385,
+    445,
+    433,
+    512
+   ],
+   "codigo": "MX",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Caja roja de Advil de frente (Advil Max), sin caja"
+  },
+  {
+   "caja": [
+    433,
+    447,
+    460,
+    512
+   ],
+   "codigo": "FE",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Caja rosada de Advil Fem ('FEM'), sin caja"
+  },
+  {
+   "caja": [
+    460,
+    447,
+    485,
+    512
+   ],
+   "codigo": "MX",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Caja de Advil girada de lado; no se distingue bien la variante"
+  },
+  {
+   "caja": [
+    485,
+    445,
+    515,
+    512
+   ],
+   "codigo": "GR",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Caja blanca y gris de Advil Gripa ('GRIPA'), sin caja"
+  },
+  {
+   "caja": [
+    515,
+    447,
+    540,
+    512
+   ],
+   "codigo": "GX",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Caja de Advil azul oscuro girada de lado, junto a la Gripa Max"
+  },
+  {
+   "caja": [
+    540,
+    447,
+    565,
+    512
+   ],
+   "codigo": "GX",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Advil Gripa Max acostada de lado ('GRIPA MAX'), la del recorte r04, sin caja verde"
+  },
+  {
+   "caja": [
+    565,
+    447,
+    585,
+    512
+   ],
+   "codigo": "GX",
+   "posicion": "frente",
+   "confianza": "baja",
+   "razon": "Caja de Advil azul oscuro girada de lado"
+  },
+  {
+   "caja": [
+    585,
+    450,
+    622,
+    512
+   ],
+   "codigo": "AT",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Caja de AdviTabs girada de lado (recorte r05), sin caja verde"
+  },
+  {
+   "caja": [
+    580,
+    415,
+    622,
+    450
+   ],
+   "codigo": "AT",
+   "posicion": "apilada",
+   "confianza": "media",
+   "razon": "Caja de AdviTabs girada de lado, encima de otras (recorte r06), sin caja verde"
+  }
+ ],
+ "avisos": [
+  "caja 44: el recorte (CA) reemplaza a la región (CA+CA)",
+  "caja 88: el recorte (NH) reemplaza a la región (NH)",
+  "caja 114: el recorte (NH) reemplaza a la región (NH)",
+  "caja 115: el recorte (NH) reemplaza a la región (NH)",
+  "caja 117: el recorte (NH) reemplaza a la región (NH)",
+  "caja 120: el recorte (NH) reemplaza a la región (NH)"
+ ]
+}

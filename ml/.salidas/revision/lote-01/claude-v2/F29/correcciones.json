@@ -1,0 +1,219 @@
+{
+ "foto": "f7054216-e17f-47d1-b92b-5bc2dbd77a77",
+ "codigo": "F29",
+ "propuestas": "propuestas-curada",
+ "duracion_s": 74.9,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.325023,
+ "turnos": 18,
+ "recortes": 12,
+ "imagenes_region": [
+  "region.jpg"
+ ],
+ "ventana": [
+  16,
+  148,
+  900,
+  833
+ ],
+ "cajas": {
+  "8": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y gris con burbuja azul clara, dice Advil Gripa sin MAX",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "9": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro Advil Gripa Max apoyada en la repisa, con otra encima",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX",
+    "40"
+   ]
+  },
+  "10": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa Max azul oscuro puesta encima de otra Gripa Max",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX",
+    "40"
+   ]
+  },
+  "11": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja AdviTabs Garganta apoyada en la repisa, con otra encima",
+   "confianza": "alta",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "12": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja AdviTabs (hojas verdes) encima de otra AdviTabs",
+   "confianza": "alta",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "13": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja AdviTabs apoyada en la repisa sobre el riel de AdviTabs",
+   "confianza": "alta",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "14": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja AdviTabs encima de otra AdviTabs",
+   "confianza": "alta",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "28": {
+   "productos": [
+    "BB"
+   ],
+   "codigo": "BB",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde Dolex Bebés 1-24 con mamá y bebé",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Bebés",
+    "1-24"
+   ]
+  },
+  "38": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja morada Advil Espalda y Cuello",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ESPALDA Y CUELLO"
+   ]
+  },
+  "39": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja morada Advil Espalda y Cuello",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ESPALDA Y CUELLO"
+   ]
+  },
+  "40": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja Advil Max sin GRIPA",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "72"
+   ]
+  },
+  "41": {
+   "productos": [
+    "FE"
+   ],
+   "codigo": "FE",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja rosada Advil Fem",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "FEM",
+    "Alivio del Dolor Menstrual"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    662,
+    207,
+    694,
+    390
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Frasco ámbar de Scott visible detrás y a la izquierda de la caja 19, sin caja propia"
+  },
+  {
+   "caja": [
+    513,
+    265,
+    594,
+    297
+   ],
+   "codigo": "CE",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Caja blanca con franja de colores y corazón detrás de la Centrum 16; parece otra Centrum, sin caja"
+  }
+ ],
+ "avisos": []
+}

@@ -1,0 +1,245 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 47.4,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 46323,
+  "stop_reason": "tool_use",
+  "session_id": "7eb9c27d-bc5c-4f3e-8c67-091bee9f2cc9",
+  "total_cost_usd": 0.2838398,
+  "usage": {
+   "input_tokens": 10,
+   "cache_creation_input_tokens": 22280,
+   "cache_read_input_tokens": 80599,
+   "output_tokens": 4472,
+   "output_tokens_details": {
+    "thinking_tokens": 2508
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 22280,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 3201,
+     "cache_read_input_tokens": 22657,
+     "cache_creation_input_tokens": 2420,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 2420
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 10,
+    "outputTokens": 4472,
+    "cacheReadInputTokens": 80599,
+    "cacheCreationInputTokens": 22280,
+    "webSearchRequests": 0,
+    "costUSD": 0.2838398,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 2508,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 22280,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\",\"Multisíntomas\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja gris y blanca de Advil Gripa sin MAX, en la primera fila; detrás hay otra caja igual que no entra en el rectángulo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\",\"Dolor Severo y Alivio Hasta por 8 Horas\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja roja de Advil Max sin GRIPA, de frente sobre la repisa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":true,\"codigo\":\"BB\",\"texto_leido\":[\"dolex\",\"Bebés\",\"1-24\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja verde de Dolex Bebés 1-24 meses con mamá y bebé\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Desodorante en aerosol rojo y plateado de otra marca, en el exhibidor de desodorantes\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":70,\"y1\":2245,\"x2\":265,\"y2\":2720,\"codigo\":\"GM\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Caja grande azul de Dolex Gripa Multi Síntomas (100 tabletas) de pie en el borde izquierdo, sin caja\"},{\"x1\":1115,\"y1\":1825,\"x2\":1265,\"y2\":1890,\"codigo\":\"CE\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Caja de Centrum acostada en la repisa superior, a la derecha de la caja 42, sin caja\"},{\"x1\":300,\"y1\":2450,\"x2\":510,\"y2\":2505,\"codigo\":\"GR\",\"posicion\":\"fondo\",\"confianza\":\"media\",\"razon\":\"Segunda caja de Advil Gripa detrás de r01; se ve la parte de arriba con el logo Advil\"},{\"x1\":790,\"y1\":2340,\"x2\":1010,\"y2\":2400,\"codigo\":\"UL\",\"posicion\":\"fondo\",\"confianza\":\"media\",\"razon\":\"Caja naranja de Advil detrás de la caja 55 (Ultra); se ve la parte de arriba\"},{\"x1\":1010,\"y1\":2290,\"x2\":1290,\"y2\":2330,\"codigo\":\"MX\",\"posicion\":\"fondo\",\"confianza\":\"media\",\"razon\":\"Caja roja de Advil Max detrás de r02; se ve solo la parte de arriba\"},{\"x1\":655,\"y1\":2445,\"x2\":715,\"y2\":2500,\"codigo\":\"EC\",\"posicion\":\"fondo\",\"confianza\":\"baja\",\"razon\":\"Caja morada detrás de la caja 53 y a la izquierda de la 54; por el color parece Advil Espalda y Cuello\"}],\"mal_cortadas\":[{\"caja\":57,\"productos\":2,\"codigos\":[\"VO\",\"VO\"],\"razon\":\"Encierra dos cajas de Voltaren Emulgel acostadas, una encima de la otra\"}],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA",
+      "Multisíntomas"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja gris y blanca de Advil Gripa sin MAX, en la primera fila; detrás hay otra caja igual que no entra en el rectángulo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX",
+      "Dolor Severo y Alivio Hasta por 8 Horas"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja roja de Advil Max sin GRIPA, de frente sobre la repisa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": true,
+     "codigo": "BB",
+     "texto_leido": [
+      "dolex",
+      "Bebés",
+      "1-24"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja verde de Dolex Bebés 1-24 meses con mamá y bebé",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Desodorante en aerosol rojo y plateado de otra marca, en el exhibidor de desodorantes",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 70,
+     "y1": 2245,
+     "x2": 265,
+     "y2": 2720,
+     "codigo": "GM",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Caja grande azul de Dolex Gripa Multi Síntomas (100 tabletas) de pie en el borde izquierdo, sin caja"
+    },
+    {
+     "x1": 1115,
+     "y1": 1825,
+     "x2": 1265,
+     "y2": 1890,
+     "codigo": "CE",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Caja de Centrum acostada en la repisa superior, a la derecha de la caja 42, sin caja"
+    },
+    {
+     "x1": 300,
+     "y1": 2450,
+     "x2": 510,
+     "y2": 2505,
+     "codigo": "GR",
+     "posicion": "fondo",
+     "confianza": "media",
+     "razon": "Segunda caja de Advil Gripa detrás de r01; se ve la parte de arriba con el logo Advil"
+    },
+    {
+     "x1": 790,
+     "y1": 2340,
+     "x2": 1010,
+     "y2": 2400,
+     "codigo": "UL",
+     "posicion": "fondo",
+     "confianza": "media",
+     "razon": "Caja naranja de Advil detrás de la caja 55 (Ultra); se ve la parte de arriba"
+    },
+    {
+     "x1": 1010,
+     "y1": 2290,
+     "x2": 1290,
+     "y2": 2330,
+     "codigo": "MX",
+     "posicion": "fondo",
+     "confianza": "media",
+     "razon": "Caja roja de Advil Max detrás de r02; se ve solo la parte de arriba"
+    },
+    {
+     "x1": 655,
+     "y1": 2445,
+     "x2": 715,
+     "y2": 2500,
+     "codigo": "EC",
+     "posicion": "fondo",
+     "confianza": "baja",
+     "razon": "Caja morada detrás de la caja 53 y a la izquierda de la 54; por el color parece Advil Espalda y Cuello"
+    }
+   ],
+   "mal_cortadas": [
+    {
+     "caja": 57,
+     "productos": 2,
+     "codigos": [
+      "VO",
+      "VO"
+     ],
+     "razon": "Encierra dos cajas de Voltaren Emulgel acostadas, una encima de la otra"
+    }
+   ],
+   "no_haleon": []
+  },
+  "ttft_ms": 2865,
+  "type": "result",
+  "duration_ms": 46535,
+  "uuid": "f52afef2-1116-4cbf-9c66-5c2f31e5fb59",
+  "ttft_stream_ms": 2417,
+  "time_to_request_ms": 100,
+  "first_content_frame_ms": 2417,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

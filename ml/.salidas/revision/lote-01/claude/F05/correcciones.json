@@ -1,0 +1,655 @@
+{
+ "foto": "20261026_082859",
+ "codigo": "F05",
+ "propuestas": "propuestas",
+ "version": 3,
+ "duracion_s": 133.6,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.6677681999999999,
+ "turnos": 64,
+ "recortes": 52,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg"
+ ],
+ "ventana": [
+  5,
+  0,
+  2226,
+  2302
+ ],
+ "cajas": {
+  "2": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca y morada de la repisa de jarabes; no es un empaque Haleon",
+   "confianza": "media",
+   "texto_leido": [
+    "Cranof…"
+   ]
+  },
+  "3": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja naranja con pulmones, igual a la Mucosina vecina",
+   "confianza": "media",
+   "texto_leido": [
+    "Mucosina"
+   ]
+  },
+  "10": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul con letras de colores de una línea infantil de jarabes; no es Haleon",
+   "confianza": "media",
+   "texto_leido": [
+    "KIDS"
+   ]
+  },
+  "15": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja granate borrosa sin texto legible; no tiene el triángulo verde de Dolex Forte",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "17": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco spray con etiqueta Nor… (Noraver o parecido)",
+   "confianza": "media",
+   "texto_leido": [
+    "Nor…"
+   ]
+  },
+  "18": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja granate igual a r04, sin texto legible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "21": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja de jarabe Bronquisol",
+   "confianza": "alta",
+   "texto_leido": [
+    "Bronquisol"
+   ]
+  },
+  "24": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco de jarabe Vick con tapa amarilla",
+   "confianza": "alta",
+   "texto_leido": [
+    "Vick"
+   ]
+  },
+  "25": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja de jarabe Bronquisol",
+   "confianza": "alta",
+   "texto_leido": [
+    "Bronquisol"
+   ]
+  },
+  "27": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco de jarabe Vick 44 con tapa roja",
+   "confianza": "alta",
+   "texto_leido": [
+    "Vick",
+    "44"
+   ]
+  },
+  "28": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja de jarabe Bronquisol",
+   "confianza": "alta",
+   "texto_leido": [
+    "Bronquisol"
+   ]
+  },
+  "29": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca con un perfil de cara, al lado de las Noraver; no se parece a ningún empaque Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "31": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca y verde de jarabe, junto a las Abrilar",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "35": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja rosada y morada de antialérgico (Allegra o parecido)",
+   "confianza": "media",
+   "texto_leido": [
+    "Al…gra"
+   ]
+  },
+  "36": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco spray verde; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "37": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja verde con hoja de hiedra, Abrilar",
+   "confianza": "media",
+   "texto_leido": [
+    "ABRILAR"
+   ]
+  },
+  "40": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja verde con hoja de hiedra, Abrilar",
+   "confianza": "media",
+   "texto_leido": [
+    "ABRILAR"
+   ]
+  },
+  "42": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja pequeña blanca y azul, borrosa",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "44": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja rosada de cuidado femenino; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "47": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja rosada con parte superior morada; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "49": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca con detalle rojo; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "64": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca borrosa; no se ve marca Haleon",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "72": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja turquesa en el riel de Noxpirin",
+   "confianza": "media",
+   "texto_leido": [
+    "KOLA"
+   ]
+  },
+  "74": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde en el riel de Noxpirin",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "75": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Spray Noxpirin",
+   "confianza": "alta",
+   "texto_leido": [
+    "Noxpirin"
+   ]
+  },
+  "77": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja granate y blanca en el riel de Noxpirin",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "78": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja roja y blanca en el riel de Noxpirin",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "81": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "83": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul oscura junto a las cajas LUA",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "86": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca con rojo; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "88": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca con texto Hidroli…",
+   "confianza": "media",
+   "texto_leido": [
+    "Hidroli…"
+   ]
+  },
+  "96": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja Noxpirin",
+   "confianza": "alta",
+   "texto_leido": [
+    "Noxpirin"
+   ]
+  },
+  "100": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja Congestex",
+   "confianza": "alta",
+   "texto_leido": [
+    "CONGESTEX"
+   ]
+  },
+  "102": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja turquesa; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "103": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja de lado, solo se ve el código de barras",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "104": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y amarilla; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "105": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y amarilla igual a r36",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "106": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y gris; no es Haleon",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "109": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja amarilla tapada por el exhibidor azul PAX",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "112": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja amarilla con una cara; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "114": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja amarilla; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "115": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja roja de antiácido",
+   "confianza": "media",
+   "texto_leido": [
+    "Gastr…"
+   ]
+  },
+  "116": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul de antiácido; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "119": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja turquesa y fucsia; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "120": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca; no es Haleon",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "125": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y azul; no es Haleon",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "126": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja detrás del vidrio, en la repisa con riel Noxpirin",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "127": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja detrás del vidrio, en la repisa con riel Noxpirin",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "128": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja angosta detrás del vidrio, en la repisa con riel Noxpirin",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "165": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco blanco de crema corporal con tapa rosada",
+   "confianza": "alta",
+   "texto_leido": []
+  },
+  "176": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco de jabón íntimo",
+   "confianza": "media",
+   "texto_leido": [
+    "INTIBON"
+   ]
+  },
+  "184": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca y naranja de cuidado personal; no es Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    430,
+    1640,
+    910,
+    1915
+   ],
+   "codigo": "SD_PC",
+   "posicion": "apilada",
+   "confianza": "alta",
+   "razon": "Caja horizontal de Sensodyne Protección Completa+ 90 g, acostada encima del Econo Pack y sin caja"
+  },
+  {
+   "caja": [
+    430,
+    1820,
+    910,
+    2170
+   ],
+   "codigo": "SD_PC",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Sensodyne Protección Completa+ Econo Pack 180 g (caja horizontal) sin caja"
+  },
+  {
+   "caja": [
+    2000,
+    1560,
+    2050,
+    1800
+   ],
+   "codigo": "CG_CR",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Corega crema que sigue a la derecha de la caja 141, sin caja"
+  },
+  {
+   "caja": [
+    2050,
+    1560,
+    2110,
+    1790
+   ],
+   "codigo": "CG_CR",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Corega crema en la misma fila, sin caja"
+  },
+  {
+   "caja": [
+    2110,
+    1560,
+    2175,
+    1780
+   ],
+   "codigo": "CG_CR",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Corega crema en la misma fila, junto al borde derecho de la vitrina, sin caja"
+  }
+ ],
+ "avisos": []
+}

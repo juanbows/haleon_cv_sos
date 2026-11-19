@@ -1,0 +1,244 @@
+{
+ "foto": "20261030_092646",
+ "codigo": "F19",
+ "propuestas": "propuestas-curada",
+ "version": 3,
+ "duracion_s": 50.2,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.400591,
+ "turnos": 29,
+ "recortes": 18,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg"
+ ],
+ "ventana": [
+  0,
+  0,
+  1716,
+  3115
+ ],
+ "cajas": {
+  "3": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul de Amoxicilina AG (genérico), no Haleon",
+   "confianza": "alta",
+   "texto_leido": [
+    "Amoxicilina",
+    "AG"
+   ]
+  },
+  "4": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco ámbar con tapa blanca y etiqueta azul y blanca de suspensión genérica, junto a cajas AG; no es Scott (no tiene pescador)",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "5": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco ámbar con etiqueta blanca y azul, suspensión genérica; no es Scott",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "6": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco ámbar igual al de r03, genérico, no Scott",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "19": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul pequeña de la línea genérica AG (Ibuprofeno/Amoxicilina) apilada; no Haleon",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "21": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul pequeña genérica AG, mismo diseño que las vecinas",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "22": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul genérica AG apilada sobre r06",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "27": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro de Tukol, otra marca",
+   "confianza": "alta",
+   "texto_leido": [
+    "Tukol"
+   ]
+  },
+  "28": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja de Tukol, otra marca",
+   "confianza": "alta",
+   "texto_leido": [
+    "Tukol"
+   ]
+  },
+  "29": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja blanca y celeste de un jarabe para la tos de otra marca",
+   "confianza": "media",
+   "texto_leido": [
+    "Bronquisol"
+   ]
+  },
+  "33": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul oscuro con curva blanca, mismo estilo que Tukol; otra marca",
+   "confianza": "media",
+   "texto_leido": [
+    "Coldiar"
+   ]
+  },
+  "34": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul petróleo de la misma línea que r11, otra marca",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "35": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja turquesa de Fluimucil, otra marca; no es AdviTabs",
+   "confianza": "media",
+   "texto_leido": [
+    "FLUIMUCIL"
+   ]
+  },
+  "36": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Dolivium Forte, confusor de la competencia",
+   "confianza": "alta",
+   "texto_leido": [
+    "Dolivium",
+    "FORTE"
+   ]
+  },
+  "41": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja azul y verde de otra marca, en parte tapada por un trapo rojo",
+   "confianza": "media",
+   "texto_leido": [
+    "NERVIOC"
+   ]
+  },
+  "42": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Igual a r15, otra marca",
+   "confianza": "media",
+   "texto_leido": [
+    "NERVIOC"
+   ]
+  },
+  "51": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "región: no Haleon",
+   "razon": "Colgate Sensitive Blanqueador (se lee 'SENSITIVE', 'Colgate'), no es Sensodyne"
+  },
+  "54": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Crema dental Colgate Total, otra marca",
+   "confianza": "alta",
+   "texto_leido": [
+    "Total",
+    "Colgate"
+   ]
+  },
+  "77": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco blanco con franja verde (enjuague/antiséptico) de otra marca, entre Whole Fresh, Farpag y Benzirin",
+   "confianza": "media",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [],
+ "avisos": []
+}

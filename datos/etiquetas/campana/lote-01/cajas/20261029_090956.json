@@ -751,10 +751,10 @@
    ],
    "estado": "haleon",
    "propuesta": "VO",
-   "etiqueta": "VO",
+   "etiqueta": "X",
    "fuente": "claude",
-   "nota": "",
-   "fecha": "2026-11-12"
+   "nota": "une 2 Voltaren Emulgel apilados, lo señaló Claude Code y se confirmó con la lupa",
+   "fecha": "2026-11-19"
   },
   {
    "n": 51,
@@ -2195,6 +2195,36 @@
    "origen": "manual",
    "fuente": "claude",
    "fecha": "2026-11-12"
+  },
+  {
+   "n": 147,
+   "caja": [
+    1089.4,
+    552.8,
+    1217.9,
+    605.9
+   ],
+   "propuesta": null,
+   "etiqueta": "VO",
+   "nota": "Voltaren de arriba de la caja 50",
+   "origen": "manual",
+   "fuente": "claude",
+   "fecha": "2026-11-19"
+  },
+  {
+   "n": 148,
+   "caja": [
+    1089.4,
+    605.9,
+    1217.9,
+    689.5
+   ],
+   "propuesta": null,
+   "etiqueta": "VO",
+   "nota": "Voltaren de abajo de la caja 50",
+   "origen": "manual",
+   "fuente": "claude",
+   "fecha": "2026-11-19"
   }
  ]
 }

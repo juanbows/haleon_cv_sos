@@ -1,0 +1,1097 @@
+{
+ "foto": "20261111_083500",
+ "codigo": "F31",
+ "propuestas": "propuestas-curada",
+ "version": 3,
+ "duracion_s": 133.5,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.76209,
+ "turnos": 78,
+ "recortes": 66,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg",
+  "region_i.jpg"
+ ],
+ "ventana": [
+  0,
+  1159,
+  2246,
+  3412
+ ],
+ "cajas": {
+  "5": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco rojo de Tarrito Rojo, competencia de Scott",
+   "confianza": "alta",
+   "texto_leido": [
+    "Tarrito Rojo"
+   ]
+  },
+  "6": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco de Tarrito Rojo",
+   "confianza": "alta",
+   "texto_leido": [
+    "Tarrito Rojo"
+   ]
+  },
+  "16": {
+   "productos": [
+    "BB"
+   ],
+   "codigo": "BB",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde Dolex con mamá y bebé, 1-24",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "1-24"
+   ]
+  },
+  "17": {
+   "productos": [
+    "BB"
+   ],
+   "codigo": "BB",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Dolex Bebés 1-24",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "1-24"
+   ]
+  },
+  "18": {
+   "productos": [
+    "BB"
+   ],
+   "codigo": "BB",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Dolex Bebés 1-24",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "1-24"
+   ]
+  },
+  "19": {
+   "productos": [
+    "BB"
+   ],
+   "codigo": "BB",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Bebés 1-24",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "1-24"
+   ]
+  },
+  "21": {
+   "productos": [
+    "N2"
+   ],
+   "codigo": "N2",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Dolex Niños 2+ con franja inferior roja (jarabe); no se lee la presentación",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "Niños",
+    "2+"
+   ]
+  },
+  "24": {
+   "productos": [
+    "N2"
+   ],
+   "codigo": "N2",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Niños 2+, franja roja",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "2+"
+   ]
+  },
+  "25": {
+   "productos": [
+    "N2"
+   ],
+   "codigo": "N2",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Niños 2+, franja roja",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "Niños",
+    "2+"
+   ]
+  },
+  "35": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Vitamina B Complex de Healthy America",
+   "confianza": "alta",
+   "texto_leido": [
+    "B-Complex"
+   ]
+  },
+  "42": {
+   "productos": [
+    "AV"
+   ],
+   "codigo": "AV",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja verde pequeña con banda azul 'Avanzado', sin Rápida Acción",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Avanzado"
+   ]
+  },
+  "43": {
+   "productos": [
+    "AG"
+   ],
+   "codigo": "AG",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex ActivGel",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "ActivGEL"
+   ]
+  },
+  "44": {
+   "productos": [
+    "FO"
+   ],
+   "codigo": "FO",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Forte encima de r14",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Forte"
+   ]
+  },
+  "45": {
+   "productos": [
+    "FO"
+   ],
+   "codigo": "FO",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Forte en la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Forte"
+   ]
+  },
+  "46": {
+   "productos": [
+    "FO"
+   ],
+   "codigo": "FO",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Forte encima de r16",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Forte"
+   ]
+  },
+  "47": {
+   "productos": [
+    "FO"
+   ],
+   "codigo": "FO",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Dolex Forte en la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Forte"
+   ]
+  },
+  "48": {
+   "productos": [
+    "FO"
+   ],
+   "codigo": "FO",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Forte encima de r18",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Forte"
+   ]
+  },
+  "49": {
+   "productos": [
+    "FO"
+   ],
+   "codigo": "FO",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Forte en la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Forte"
+   ]
+  },
+  "50": {
+   "productos": [
+    "FO"
+   ],
+   "codigo": "FO",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Forte encima de r20",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Forte"
+   ]
+  },
+  "51": {
+   "productos": [
+    "FO"
+   ],
+   "codigo": "FO",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Dolex Forte en la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Forte"
+   ]
+  },
+  "64": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Energyton, otra marca",
+   "confianza": "alta",
+   "texto_leido": [
+    "Energyton"
+   ]
+  },
+  "68": {
+   "productos": [
+    "UL"
+   ],
+   "codigo": "UL",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja naranja Advil Ultra",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ULTRA"
+   ]
+  },
+  "69": {
+   "productos": [
+    "UL"
+   ],
+   "codigo": "UL",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Advil Ultra encima de r22",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ULTRA"
+   ]
+  },
+  "70": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja morada Advil en el riel de Espalda y Cuello; el texto no se lee",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil"
+   ]
+  },
+  "71": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja morada Advil Espalda y Cuello, encima de r24",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil"
+   ]
+  },
+  "72": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja morada Advil Espalda y Cuello",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil"
+   ]
+  },
+  "73": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja morada Advil Espalda y Cuello, encima de r26",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil"
+   ]
+  },
+  "74": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja morada Advil Espalda y Cuello, encima de otra caja igual",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil"
+   ]
+  },
+  "76": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja Advil Max, encima de r30",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX"
+   ]
+  },
+  "77": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja Advil Max",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX"
+   ]
+  },
+  "78": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Max encima de r32",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX"
+   ]
+  },
+  "79": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Max",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX"
+   ]
+  },
+  "80": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Max",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX"
+   ]
+  },
+  "81": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Max encima de r33",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX"
+   ]
+  },
+  "84": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Cal-Citrate de Healthy America, no es Caltrate",
+   "confianza": "alta",
+   "texto_leido": [
+    "Cal-Citrate",
+    "Complete"
+   ]
+  },
+  "87": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Ginkgo Biloba de Healthy America",
+   "confianza": "alta",
+   "texto_leido": [
+    "Ginkgo Biloba"
+   ]
+  },
+  "96": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro Advil Gripa Max, encima de r38",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX"
+   ]
+  },
+  "97": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa Max azul oscuro",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX"
+   ]
+  },
+  "98": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa Max encima de r40",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX"
+   ]
+  },
+  "99": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa Max",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX"
+   ]
+  },
+  "100": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja gris con burbuja azul clara, Advil Gripa, encima de r42",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "101": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "102": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "103": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa encima de r43",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "104": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "105": {
+   "productos": [
+    "DG"
+   ],
+   "codigo": "DG",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Gripa caja pequeña, encima de r45",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "GRIPA",
+    "MULTI SÍNTOMAS"
+   ]
+  },
+  "106": {
+   "productos": [
+    "GM"
+   ],
+   "codigo": "GM",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Gripa caja grande azul",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "GRIPA",
+    "MULTI SÍNTOMAS"
+   ]
+  },
+  "107": {
+   "productos": [
+    "GM"
+   ],
+   "codigo": "GM",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Gripa caja grande azul",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "GRIPA",
+    "MULTI SÍNTOMAS"
+   ]
+  },
+  "109": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y azul de otra marca, puesta de lado encima de Nutralax",
+   "confianza": "media",
+   "texto_leido": [
+    "Spirulina"
+   ]
+  },
+  "121": {
+   "productos": [
+    "CE"
+   ],
+   "codigo": "CE",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Centrum Advance verde",
+   "confianza": "alta",
+   "texto_leido": [
+    "Centrum",
+    "ADVANCE"
+   ]
+  },
+  "123": {
+   "productos": [
+    "CE"
+   ],
+   "codigo": "CE",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Centrum Women magenta",
+   "confianza": "alta",
+   "texto_leido": [
+    "Centrum",
+    "WOMEN"
+   ]
+  },
+  "124": {
+   "productos": [
+    "CE"
+   ],
+   "codigo": "CE",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Centrum Men azul",
+   "confianza": "alta",
+   "texto_leido": [
+    "Centrum",
+    "MEN"
+   ]
+  },
+  "128": {
+   "productos": [
+    "CE"
+   ],
+   "codigo": "CE",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Centrum Silver Women",
+   "confianza": "alta",
+   "texto_leido": [
+    "Centrum",
+    "WOMEN"
+   ]
+  },
+  "131": {
+   "productos": [
+    "CE"
+   ],
+   "codigo": "CE",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Centrum Silver Men 50+",
+   "confianza": "alta",
+   "texto_leido": [
+    "Centrum",
+    "MEN 50+"
+   ]
+  },
+  "139": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco NAC de otra marca, encima de una caja",
+   "confianza": "alta",
+   "texto_leido": [
+    "NAC"
+   ]
+  },
+  "140": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Vitamina E de Healthy America",
+   "confianza": "alta",
+   "texto_leido": [
+    "Vitamin E"
+   ]
+  },
+  "141": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Vitamina E de Healthy America",
+   "confianza": "alta",
+   "texto_leido": [
+    "Vitamin E"
+   ]
+  },
+  "143": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Methyl B-12 de Healthy America",
+   "confianza": "alta",
+   "texto_leido": [
+    "Methyl B-12",
+    "Complex"
+   ]
+  },
+  "152": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Vitamina E de Healthy America",
+   "confianza": "alta",
+   "texto_leido": [
+    "Vitamin E"
+   ]
+  },
+  "153": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Vitamina E de Healthy America",
+   "confianza": "alta",
+   "texto_leido": [
+    "Vitamin E"
+   ]
+  },
+  "154": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Vitamina E de Healthy America",
+   "confianza": "alta",
+   "texto_leido": [
+    "Vitamin E"
+   ]
+  },
+  "155": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Vitamina D3+K2 de Healthy America",
+   "confianza": "alta",
+   "texto_leido": [
+    "Vitamin D3+K2"
+   ]
+  },
+  "156": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Frasco de vitamina de Healthy America",
+   "confianza": "media",
+   "texto_leido": [
+    "Vitamin C"
+   ]
+  },
+  "161": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Methyl B-12 de Healthy America",
+   "confianza": "alta",
+   "texto_leido": [
+    "Methyl B-12",
+    "Complex"
+   ]
+  },
+  "162": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Zinc de Healthy America",
+   "confianza": "alta",
+   "texto_leido": [
+    "Chelated Zinc"
+   ]
+  },
+  "164": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco de gomitas de otra marca, sin franja de Centrum",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "167": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "región: no Haleon",
+   "razon": "Frasco naranja de gomitas de otra marca, no es Centrum ni Caltrate"
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    494,
+    1627,
+    569,
+    1763
+   ],
+   "codigo": "N2",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Dolex Niños 2+ entre r06 y r07, solo con caja gris"
+  },
+  {
+   "caja": [
+    654,
+    1627,
+    728,
+    1760
+   ],
+   "codigo": "N2",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Dolex Niños 2+ a la derecha de r07, solo con caja gris"
+  },
+  {
+   "caja": [
+    730,
+    1628,
+    800,
+    1761
+   ],
+   "codigo": "N2",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Dolex Niños 2+ a la izquierda de r08, solo con caja gris"
+  },
+  {
+   "caja": [
+    698,
+    2259,
+    823,
+    2334
+   ],
+   "codigo": "EC",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Caja morada Advil Espalda y Cuello debajo de r28, solo con caja gris"
+  },
+  {
+   "caja": [
+    320,
+    2406,
+    453,
+    2491
+   ],
+   "codigo": "AT",
+   "posicion": "apilada",
+   "confianza": "alta",
+   "razon": "Caja AdviTabs Garganta arriba de la pila, solo con caja gris"
+  },
+  {
+   "caja": [
+    320,
+    2495,
+    438,
+    2580
+   ],
+   "codigo": "AT",
+   "posicion": "apilada",
+   "confianza": "alta",
+   "razon": "Caja AdviTabs Garganta apilada, solo con caja gris"
+  },
+  {
+   "caja": [
+    444,
+    2498,
+    564,
+    2580
+   ],
+   "codigo": "AT",
+   "posicion": "apilada",
+   "confianza": "alta",
+   "razon": "Caja AdviTabs Garganta apilada, solo con caja gris"
+  },
+  {
+   "caja": [
+    320,
+    2585,
+    436,
+    2650
+   ],
+   "codigo": "AT",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja AdviTabs Garganta en la repisa, solo con caja gris"
+  },
+  {
+   "caja": [
+    444,
+    2585,
+    565,
+    2650
+   ],
+   "codigo": "AT",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja AdviTabs Garganta en la repisa, solo con caja gris"
+  },
+  {
+   "caja": [
+    807,
+    2825,
+    875,
+    2937
+   ],
+   "codigo": "CE",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Centrum Women entre r50 y r51, solo con caja gris"
+  }
+ ],
+ "avisos": []
+}

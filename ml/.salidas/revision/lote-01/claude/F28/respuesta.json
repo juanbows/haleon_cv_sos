@@ -1,0 +1,415 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 106.2,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 105155,
+  "stop_reason": "tool_use",
+  "session_id": "da1d8ea9-d787-442e-b19f-7c9297e20a28",
+  "total_cost_usd": 0.5674464,
+  "usage": {
+   "input_tokens": 20,
+   "cache_creation_input_tokens": 38415,
+   "cache_read_input_tokens": 217332,
+   "output_tokens": 10829,
+   "output_tokens_details": {
+    "thinking_tokens": 5388
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 38415,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 5910,
+     "cache_read_input_tokens": 36380,
+     "cache_creation_input_tokens": 4832,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 4832
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 20,
+    "outputTokens": 10829,
+    "cacheReadInputTokens": 217332,
+    "cacheCreationInputTokens": 38415,
+    "webSearchRequests": 0,
+    "costUSD": 0.5674464,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 5388,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 38415,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 35,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca angosta de pie detrás de los Dolex Forte, junto a un Clavutec; el texto no se lee. No tiene diseño Haleon visible\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con un logo azul pequeño, en la fila de atrás encima de los Advil Max; no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":true,\"codigo\":\"MX\",\"texto_leido\":[\"Advil\",\"MAX\",\"Dolor Severo y Alivio Hasta por 8 Horas\",\"Advil\"],\"posicion\":\"fondo\",\"apilada\":true,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja roja de Advil Max sin GRIPA, en la fila de atrás encima de otra caja roja (Ibuprofeno); el rectángulo toca también un borde de una caja azul (Cefalexina), pero encierra un solo producto completo\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja verde borrosa en el mueble vecino, fuera del exhibidor Haleon; no se lee nada\",\"productos_en_rectangulo\":1},{\"recorte\":\"r05.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Amoxicilina\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul de Amoxicilina genérica en el mueble vecino\",\"productos_en_rectangulo\":1},{\"recorte\":\"r06.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Amoxicilina\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul de Amoxicilina genérica, pila del mueble vecino\",\"productos_en_rectangulo\":1},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Amoxicilina\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul de Amoxicilina genérica en el mueble vecino\",\"productos_en_rectangulo\":1},{\"recorte\":\"r08.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja verde borrosa en el mueble vecino; no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r09.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja verde borrosa en el mueble vecino; no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r10.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja verde borrosa en el mueble vecino; no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r11.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Amoxicilina\"],\"posicion\":\"frente\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul de Amoxicilina genérica en el mueble vecino\",\"productos_en_rectangulo\":1},{\"recorte\":\"r12.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Amoxicilina\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul de Amoxicilina genérica en el mueble vecino\",\"productos_en_rectangulo\":1},{\"recorte\":\"r13.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul pequeña de pie detrás de los Gripa Max; no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r14.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"TRIMETOPRIM\",\"SULFAMETOXAZOL\"],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja genérica de trimetoprim sulfametoxazol detrás de los Gripa Max\",\"productos_en_rectangulo\":1},{\"recorte\":\"r15.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":true,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con un logo oscuro redondo, sin diseño Haleon, encima de otra igual en la fila de atrás\",\"productos_en_rectangulo\":1},{\"recorte\":\"r16.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca igual a r15, sin diseño Haleon, en la fila de atrás\",\"productos_en_rectangulo\":1},{\"recorte\":\"r17.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul oscura acostada detrás de los AdviTabs; el texto es ilegible y no tiene diseño Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r18.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\",\"Potente alivio de los síntomas de la GRIPA y la TOS\",\"40\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja azul oscura de Advil Gripa Max apoyada en la repisa, con otra encima (76)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r19.jpg\",\"es_haleon\":true,\"codigo\":\"GX\",\"texto_leido\":[\"Advil\",\"GRIPA MAX\",\"Potente alivio de los síntomas de la GRIPA y la TOS\",\"40\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja azul oscura de Advil Gripa Max apoyada en la repisa, con otra encima (81)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r20.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"AG\"],\"posicion\":\"fondo\",\"apilada\":true,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul genérica con logo AG, encima de unas cajas de Ibuprofeno detrás del riel de AdviTabs\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":2095,\"y1\":1575,\"x2\":2345,\"y2\":1960,\"codigo\":\"MX\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Caja grande de Advil Max acostada de lado: el logo Advil va vertical en la banda azul, con 'MAX Dolor Severo y Alivio Hasta por 8 Horas' y '72 Cápsulas Líquidas'. Está entre la caja 85 y la 91 y no tiene caja verde\"},{\"x1\":1205,\"y1\":2120,\"x2\":1290,\"y2\":2200,\"codigo\":\"GR\",\"posicion\":\"fondo\",\"confianza\":\"media\",\"razon\":\"Caja gris de Advil Gripa en la fila de atrás, detrás de la 74; se ven el logo Advil y GRIPA\"},{\"x1\":1290,\"y1\":2120,\"x2\":1360,\"y2\":2200,\"codigo\":\"GR\",\"posicion\":\"fondo\",\"confianza\":\"baja\",\"razon\":\"Otra caja gris con GRIPA al lado de la anterior, detrás de la 74; está muy tapada\"}],\"mal_cortadas\":[],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca angosta de pie detrás de los Dolex Forte, junto a un Clavutec; el texto no se lee. No tiene diseño Haleon visible",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con un logo azul pequeño, en la fila de atrás encima de los Advil Max; no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": true,
+     "codigo": "MX",
+     "texto_leido": [
+      "Advil",
+      "MAX",
+      "Dolor Severo y Alivio Hasta por 8 Horas",
+      "Advil"
+     ],
+     "posicion": "fondo",
+     "apilada": true,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja roja de Advil Max sin GRIPA, en la fila de atrás encima de otra caja roja (Ibuprofeno); el rectángulo toca también un borde de una caja azul (Cefalexina), pero encierra un solo producto completo",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja verde borrosa en el mueble vecino, fuera del exhibidor Haleon; no se lee nada",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Amoxicilina"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul de Amoxicilina genérica en el mueble vecino",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Amoxicilina"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul de Amoxicilina genérica, pila del mueble vecino",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Amoxicilina"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul de Amoxicilina genérica en el mueble vecino",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja verde borrosa en el mueble vecino; no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja verde borrosa en el mueble vecino; no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja verde borrosa en el mueble vecino; no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Amoxicilina"
+     ],
+     "posicion": "frente",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul de Amoxicilina genérica en el mueble vecino",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Amoxicilina"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul de Amoxicilina genérica en el mueble vecino",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul pequeña de pie detrás de los Gripa Max; no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "TRIMETOPRIM",
+      "SULFAMETOXAZOL"
+     ],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja genérica de trimetoprim sulfametoxazol detrás de los Gripa Max",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": true,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con un logo oscuro redondo, sin diseño Haleon, encima de otra igual en la fila de atrás",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca igual a r15, sin diseño Haleon, en la fila de atrás",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul oscura acostada detrás de los AdviTabs; el texto es ilegible y no tiene diseño Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r18.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX",
+      "Potente alivio de los síntomas de la GRIPA y la TOS",
+      "40"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja azul oscura de Advil Gripa Max apoyada en la repisa, con otra encima (76)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r19.jpg",
+     "es_haleon": true,
+     "codigo": "GX",
+     "texto_leido": [
+      "Advil",
+      "GRIPA MAX",
+      "Potente alivio de los síntomas de la GRIPA y la TOS",
+      "40"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja azul oscura de Advil Gripa Max apoyada en la repisa, con otra encima (81)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r20.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "AG"
+     ],
+     "posicion": "fondo",
+     "apilada": true,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul genérica con logo AG, encima de unas cajas de Ibuprofeno detrás del riel de AdviTabs",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 2095,
+     "y1": 1575,
+     "x2": 2345,
+     "y2": 1960,
+     "codigo": "MX",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Caja grande de Advil Max acostada de lado: el logo Advil va vertical en la banda azul, con 'MAX Dolor Severo y Alivio Hasta por 8 Horas' y '72 Cápsulas Líquidas'. Está entre la caja 85 y la 91 y no tiene caja verde"
+    },
+    {
+     "x1": 1205,
+     "y1": 2120,
+     "x2": 1290,
+     "y2": 2200,
+     "codigo": "GR",
+     "posicion": "fondo",
+     "confianza": "media",
+     "razon": "Caja gris de Advil Gripa en la fila de atrás, detrás de la 74; se ven el logo Advil y GRIPA"
+    },
+    {
+     "x1": 1290,
+     "y1": 2120,
+     "x2": 1360,
+     "y2": 2200,
+     "codigo": "GR",
+     "posicion": "fondo",
+     "confianza": "baja",
+     "razon": "Otra caja gris con GRIPA al lado de la anterior, detrás de la 74; está muy tapada"
+    }
+   ],
+   "mal_cortadas": [],
+   "no_haleon": []
+  },
+  "ttft_ms": 3750,
+  "type": "result",
+  "duration_ms": 105437,
+  "uuid": "60b124d5-8afd-47d5-b839-6dfad2c35fa6",
+  "ttft_stream_ms": 3353,
+  "time_to_request_ms": 112,
+  "first_content_frame_ms": 3353,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

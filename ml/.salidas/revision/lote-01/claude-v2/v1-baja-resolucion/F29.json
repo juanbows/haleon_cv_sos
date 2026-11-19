@@ -1,0 +1,242 @@
+{
+ "foto": "f7054216-e17f-47d1-b92b-5bc2dbd77a77",
+ "codigo": "F29",
+ "propuestas": "propuestas-curada",
+ "duracion_s": 62.1,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.2819334,
+ "turnos": 17,
+ "recortes": 12,
+ "imagenes_region": [
+  "region.jpg"
+ ],
+ "ventana": [
+  16,
+  148,
+  900,
+  833
+ ],
+ "cajas": {
+  "8": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y gris con burbuja azul clara, dice GRIPA sin MAX: Advil Gripa, apoyada en la repisa sobre el riel",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "9": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro Advil Gripa Max apoyada en la repisa; tiene otra Gripa Max encima",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX"
+   ]
+  },
+  "10": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro Advil Gripa Max encima de otra Gripa Max",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX"
+   ]
+  },
+  "11": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja AdviTabs Garganta apoyada en la repisa sobre el riel 'Alivio al instante', con otra AdviTabs encima",
+   "confianza": "alta",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "12": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja AdviTabs encima de otra caja AdviTabs",
+   "confianza": "alta",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "13": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja AdviTabs apoyada en la repisa junto a Centrum, sobre el riel 'Alivio al instante'",
+   "confianza": "alta",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "14": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja AdviTabs encima de otra AdviTabs, al lado de Centrum",
+   "confianza": "alta",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "28": {
+   "productos": [
+    "BB"
+   ],
+   "codigo": "BB",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja Dolex con '1-24' y mamá con bebé: Dolex Bebés; el tono se ve rojizo pero marca y texto coinciden",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "Bebés",
+    "1-24"
+   ]
+  },
+  "38": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja morada Advil Espalda y Cuello en la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ESPALDA Y CUELLO"
+   ]
+  },
+  "39": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja morada Advil Espalda y Cuello en la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ESPALDA Y CUELLO"
+   ]
+  },
+  "40": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja Advil Max sin GRIPA, 72 cápsulas",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "Dolor Severo y Alivio Fuerte por 8 Horas",
+    "72"
+   ]
+  },
+  "41": {
+   "productos": [
+    "FE"
+   ],
+   "codigo": "FE",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja rosada Advil Fem con marca Advil legible",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "FEM",
+    "Alivio del Dolor Menstrual"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    340,
+    188,
+    416,
+    242
+   ],
+   "codigo": "AT",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Caja AdviTabs apoyada en la repisa debajo de la caja 12, sin caja verde ni naranja propia visible"
+  },
+  {
+   "caja": [
+    420,
+    130,
+    496,
+    186
+   ],
+   "codigo": "AT",
+   "posicion": "apilada",
+   "confianza": "media",
+   "razon": "Caja AdviTabs encima de la caja 13, sin caja verde ni naranja propia visible"
+  },
+  {
+   "caja": [
+    500,
+    118,
+    578,
+    150
+   ],
+   "codigo": "CE",
+   "posicion": "apilada",
+   "confianza": "baja",
+   "razon": "Parte superior de otra caja Centrum (franja arcoíris) encima de la caja 16, sin caja propia"
+  },
+  {
+   "caja": [
+    640,
+    70,
+    680,
+    240
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Frasco ámbar de Scott detrás y a la izquierda de la caja 19, parcialmente visible"
+  }
+ ],
+ "avisos": []
+}

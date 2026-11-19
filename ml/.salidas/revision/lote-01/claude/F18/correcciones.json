@@ -1,0 +1,135 @@
+{
+ "foto": "20261030_092129",
+ "codigo": "F18",
+ "propuestas": "propuestas-curada",
+ "version": 3,
+ "duracion_s": 52.7,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.292678,
+ "turnos": 13,
+ "recortes": 6,
+ "imagenes_region": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg"
+ ],
+ "ventana": [
+  42,
+  1182,
+  1698,
+  3126
+ ],
+ "cajas": {
+  "25": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja gris de Advil Gripa sin MAX, apoyada en la repisa, con otra Advil Gripa encima",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA",
+    "Multisíntomas"
+   ]
+  },
+  "26": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa (gris, burbuja azul clara, sin MAX) puesta encima de otra Advil Gripa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA",
+    "Multisíntomas",
+    "Efectiva combinación para el alivio de"
+   ]
+  },
+  "27": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro Advil Gripa Max apoyada en la repisa, con dos Gripa Max encima",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX"
+   ]
+  },
+  "47": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "motivo": "región: mal cortada",
+   "razon": "Encierra solo la mitad inferior ('Rápida acción') de la misma caja de Dolex Rápida Acción que ya tiene la caja 48"
+  },
+  "72": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja Advil Max sin GRIPA, en la repisa, con otra Advil Max encima",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "Dolor Severo y Alivio Hasta por 8 Horas",
+    "Potente acción analgésica en 1 cápsula"
+   ]
+  },
+  "83": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Solo se ve el costado blanco de una caja con código de barras y texto ilegible; no se reconoce la marca (al lado hay un producto de otra marca)",
+   "confianza": "media",
+   "texto_leido": []
+  },
+  "84": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Costado blanco de una caja con código de barras; texto ilegible, no se puede saber la marca",
+   "confianza": "media",
+   "texto_leido": []
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    100,
+    2843,
+    328,
+    2988
+   ],
+   "codigo": "UL",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja naranja Advil Ultra en la repisa inferior a la izquierda de la caja 68, sin caja verde"
+  }
+ ],
+ "avisos": []
+}

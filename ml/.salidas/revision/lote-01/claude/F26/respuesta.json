@@ -1,0 +1,149 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 24.0,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 23138,
+  "stop_reason": "tool_use",
+  "session_id": "6ba1fc50-6559-4408-9631-c7bbf9f525cc",
+  "total_cost_usd": 0.24296299999999998,
+  "usage": {
+   "input_tokens": 8,
+   "cache_creation_input_tokens": 24148,
+   "cache_read_input_tokens": 62235,
+   "output_tokens": 1865,
+   "output_tokens_details": {
+    "thinking_tokens": 615
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 24148,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 785,
+     "cache_read_input_tokens": 23225,
+     "cache_creation_input_tokens": 3720,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 3720
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 8,
+    "outputTokens": 1865,
+    "cacheReadInputTokens": 62235,
+    "cacheCreationInputTokens": 24148,
+    "webSearchRequests": 0,
+    "costUSD": 0.24296299999999998,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 615,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 24148,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":true,\"codigo\":\"GR\",\"texto_leido\":[\"Advil\",\"GRIPA\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja Advil gris con burbuja azul clara y 'GRIPA'; no se ve 'MAX' y el tono gris claro es el de Advil Gripa, no el azul oscuro de Gripa Max\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":true,\"codigo\":\"TE\",\"texto_leido\":[\"Advil\",\"TEENS\",\"Ideal para adolescentes y jóvenes\",\"Alivio efectivo en una mini cápsula\",\"Fácil de pasar\",\"Minis\",\"HALEON\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja verde Advil Teens, otro Haleon; acostada de frente sobre la repisa del riel de Espalda y Cuello\",\"productos_en_rectangulo\":1}],\"faltantes\":[],\"mal_cortadas\":[],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": true,
+     "codigo": "GR",
+     "texto_leido": [
+      "Advil",
+      "GRIPA"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja Advil gris con burbuja azul clara y 'GRIPA'; no se ve 'MAX' y el tono gris claro es el de Advil Gripa, no el azul oscuro de Gripa Max",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": true,
+     "codigo": "TE",
+     "texto_leido": [
+      "Advil",
+      "TEENS",
+      "Ideal para adolescentes y jóvenes",
+      "Alivio efectivo en una mini cápsula",
+      "Fácil de pasar",
+      "Minis",
+      "HALEON"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja verde Advil Teens, otro Haleon; acostada de frente sobre la repisa del riel de Espalda y Cuello",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [],
+   "mal_cortadas": [],
+   "no_haleon": []
+  },
+  "ttft_ms": 6013,
+  "type": "result",
+  "duration_ms": 23281,
+  "uuid": "1f637564-0bf9-4275-ac78-e53bf5a8917c",
+  "ttft_stream_ms": 5564,
+  "time_to_request_ms": 106,
+  "first_content_frame_ms": 5564,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

@@ -1,0 +1,257 @@
+{
+ "foto": "cc3cf683-70ec-482d-812f-7ad13514eadd",
+ "codigo": "F33",
+ "propuestas": "propuestas-curada",
+ "duracion_s": 90.5,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.3578506,
+ "turnos": 25,
+ "recortes": 20,
+ "imagenes_region": [
+  "region.jpg"
+ ],
+ "ventana": [
+  161,
+  230,
+  800,
+  694
+ ],
+ "cajas": {
+  "14": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Lateral angosto y borroso junto a una caja Noxpirin; no se lee marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "21": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Se lee Noxpirin en el lateral: competencia",
+   "confianza": "alta",
+   "texto_leido": [
+    "Noxpirin"
+   ]
+  },
+  "27": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul pequeña dentro de una pila, texto ilegible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "28": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja de Advil Max, sin GRIPA",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX"
+   ]
+  },
+  "30": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Lateral blanco con curva verde detrás de otras cajas; no se ve marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "31": {
+   "productos": [
+    "FE"
+   ],
+   "codigo": "FE",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Fem, se lee marca y variante",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "FEM"
+   ]
+  },
+  "32": {
+   "productos": [],
+   "codigo": "NH",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja roja con texto vertical de otra marca; no coincide con ningún Haleon",
+   "confianza": "media",
+   "texto_leido": [
+    "Gental"
+   ]
+  },
+  "38": {
+   "productos": [
+    "CE"
+   ],
+   "codigo": "CE",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca de Centrum puesta encima de otra caja Centrum",
+   "confianza": "media",
+   "texto_leido": [
+    "Centrum"
+   ]
+  },
+  "54": {
+   "productos": [
+    "BB"
+   ],
+   "codigo": "BB",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Bebés 1-24, caja verde con niño",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "1-24"
+   ]
+  },
+  "59": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja rosada con cápsulas rojas debajo de un Dolivium Fem; no se lee la marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "67": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja pálida detrás del vidrio, ilegible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "69": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y roja tras el vidrio, texto ilegible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "70": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja pequeña borrosa tras el vidrio",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "76": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco de jarabe rojo con tapa blanca; no se lee la marca (podría ser Scott u otro)",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "77": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco rojo con tapa blanca, igual a r14; marca ilegible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "78": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco rojo con tapa blanca; marca ilegible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "79": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco rojo con tapa blanca; marca ilegible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "80": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco rojo con tapa blanca; marca ilegible",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "101": {
+   "productos": [],
+   "codigo": "UNK",
+   "revisar": true,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco con etiqueta naranja entre productos Aspirina; no se lee la marca",
+   "confianza": "baja",
+   "texto_leido": []
+  },
+  "103": {
+   "productos": [
+    "SC"
+   ],
+   "codigo": "SC",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Frasco de Scott emulsión, se lee la marca en la etiqueta",
+   "confianza": "media",
+   "texto_leido": [
+    "Scott"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    601,
+    285,
+    631,
+    314
+   ],
+   "codigo": "CE",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Caja Centrum (se lee 'Centrum') debajo de r08, sin caja verde ni morada propia"
+  },
+  {
+   "caja": [
+    263,
+    307,
+    295,
+    319
+   ],
+   "codigo": "EC",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Caja Advil detrás de la caja 25 (Espalda y Cuello); solo se ve el borde superior con 'Advil', variante no confirmada"
+  }
+ ],
+ "avisos": []
+}

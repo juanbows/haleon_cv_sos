@@ -1,0 +1,209 @@
+{
+ "foto": "c5785978-1367-4c38-93a1-dfa422110487",
+ "codigo": "F25",
+ "propuestas": "propuestas-curada",
+ "duracion_s": 69.5,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.2986756,
+ "turnos": 14,
+ "recortes": 10,
+ "imagenes_region": [
+  "region.jpg"
+ ],
+ "ventana": [
+  55,
+  157,
+  496,
+  629
+ ],
+ "cajas": {
+  "4": {
+   "productos": [
+    "UL"
+   ],
+   "codigo": "UL",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja naranja de Advil Ultra acostada sobre la repisa, con la caja 3 encima",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ULTRA"
+   ]
+  },
+  "6": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja roja de Advil Max sin 'GRIPA', puesta de lado (girada, DC-18)",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX"
+   ]
+  },
+  "8": {
+   "productos": [
+    "FE"
+   ],
+   "codigo": "FE",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Parte rosada de una caja de Advil Fem puesta de lado; la banda azul con 'Advil' queda justo a la derecha, fuera del rectángulo",
+   "confianza": "media",
+   "texto_leido": [
+    "FEM"
+   ]
+  },
+  "10": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Parte blanca y gris de una caja de Advil Gripa puesta de lado; su banda 'Advil' es la caja r05",
+   "confianza": "media",
+   "texto_leido": [
+    "GRIPA"
+   ]
+  },
+  "11": {
+   "productos": [],
+   "codigo": "X",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Solo la banda azul con 'Advil' de la misma caja de Advil Gripa de r04: es media caja",
+   "confianza": "media",
+   "texto_leido": [
+    "Advil"
+   ]
+  },
+  "17": {
+   "productos": [
+    "AG"
+   ],
+   "codigo": "AG",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde de Dolex ActivGel puesta de lado; se lee 'Activ' en vertical",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "Activ"
+   ]
+  },
+  "18": {
+   "productos": [
+    "BB"
+   ],
+   "codigo": "BB",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde de Dolex con mamá y bebé, se lee '1-24'",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "1-24"
+   ]
+  },
+  "19": {
+   "productos": [
+    "N2"
+   ],
+   "codigo": "N2",
+   "revisar": false,
+   "motivo": "recorte (duda)",
+   "razon": "Dolex Niños 2+ con niños y franja inferior roja (jarabe)",
+   "confianza": "media",
+   "texto_leido": [
+    "dolex",
+    "Niños",
+    "2+"
+   ]
+  },
+  "34": {
+   "productos": [
+    "CE"
+   ],
+   "codigo": "CE",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja magenta de Centrum Women acostada en la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Centrum",
+    "WOMEN"
+   ]
+  },
+  "35": {
+   "productos": [
+    "CA"
+   ],
+   "codigo": "CA",
+   "revisar": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja rosada de Caltrate 600+D en la primera fila",
+   "confianza": "alta",
+   "texto_leido": [
+    "Caltrate"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    179,
+    239,
+    221,
+    283
+   ],
+   "codigo": "EC",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja morada de Advil Espalda y Cuello puesta de lado; se lee 'ESPALDA Y CUELLO' y 'Advil'. Solo tiene caja gris"
+  },
+  {
+   "caja": [
+    276,
+    215,
+    327,
+    283
+   ],
+   "codigo": "TE",
+   "posicion": "frente",
+   "confianza": "alta",
+   "razon": "Caja verde de Advil Teens puesta de lado; se lee 'TEENS' y 'Advil'. Solo tiene caja gris"
+  },
+  {
+   "caja": [
+    432,
+    216,
+    465,
+    281
+   ],
+   "codigo": "GX",
+   "posicion": "frente",
+   "confianza": "media",
+   "razon": "Caja azul oscuro de Advil Gripa Max de lado; se lee 'GRIPA MAX' y 'Advil'. Solo tiene caja gris y la corta el borde derecho"
+  },
+  {
+   "caja": [
+    350,
+    457,
+    363,
+    487
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Tapa y cuello de un frasco de Scott detrás de la caja 28; solo se ve la parte de arriba"
+  }
+ ],
+ "avisos": []
+}

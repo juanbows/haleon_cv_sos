@@ -1,0 +1,34 @@
+{
+ "foto": "20261106_104546",
+ "ventana": [
+  279,
+  633,
+  3824,
+  1700
+ ],
+ "imagenes": [
+  "region.jpg",
+  "region_a.jpg",
+  "region_b.jpg",
+  "region_c.jpg",
+  "region_d.jpg",
+  "region_e.jpg",
+  "region_f.jpg",
+  "region_g.jpg",
+  "region_h.jpg"
+ ],
+ "recortes": [
+  {
+   "recorte": "r01.jpg",
+   "n": 3,
+   "cadena": "GR",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r02.jpg",
+   "n": 8,
+   "cadena": "TE",
+   "motivo": "duda"
+  }
+ ]
+}

@@ -1,0 +1,134 @@
+{
+ "foto": "cc3cf683-70ec-482d-812f-7ad13514eadd",
+ "ventana": [
+  161,
+  230,
+  800,
+  694
+ ],
+ "imagenes": [
+  "region.jpg"
+ ],
+ "recortes": [
+  {
+   "recorte": "r01.jpg",
+   "n": 14,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r02.jpg",
+   "n": 21,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r03.jpg",
+   "n": 27,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r04.jpg",
+   "n": 28,
+   "cadena": "MX",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r05.jpg",
+   "n": 30,
+   "cadena": "GX",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r06.jpg",
+   "n": 31,
+   "cadena": "FE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r07.jpg",
+   "n": 32,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r08.jpg",
+   "n": 38,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r09.jpg",
+   "n": 54,
+   "cadena": "BB",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r10.jpg",
+   "n": 59,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r11.jpg",
+   "n": 67,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r12.jpg",
+   "n": 69,
+   "cadena": "CE",
+   "motivo": "duda"
+  },
+  {
+   "recorte": "r13.jpg",
+   "n": 70,
+   "cadena": "CE",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r14.jpg",
+   "n": 76,
+   "cadena": "SC",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r15.jpg",
+   "n": 77,
+   "cadena": "SC",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r16.jpg",
+   "n": 78,
+   "cadena": "SC",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r17.jpg",
+   "n": 79,
+   "cadena": "SC",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r18.jpg",
+   "n": 80,
+   "cadena": "SC",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r19.jpg",
+   "n": 101,
+   "cadena": "SC",
+   "motivo": "rechazo cercano"
+  },
+  {
+   "recorte": "r20.jpg",
+   "n": 103,
+   "cadena": "SC",
+   "motivo": "rechazo cercano"
+  }
+ ]
+}

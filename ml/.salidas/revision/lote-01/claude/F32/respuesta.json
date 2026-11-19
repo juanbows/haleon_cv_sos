@@ -1,0 +1,594 @@
+{
+ "codigo_salida": 0,
+ "duracion_s": 183.8,
+ "stderr": "",
+ "respuesta": {
+  "duration_api_ms": 182659,
+  "stop_reason": "tool_use",
+  "session_id": "88702f07-bedc-4091-a8d9-5f5bbae4d47f",
+  "total_cost_usd": 0.6558372,
+  "usage": {
+   "input_tokens": 16,
+   "cache_creation_input_tokens": 30991,
+   "cache_read_input_tokens": 158226,
+   "output_tokens": 18810,
+   "output_tokens_details": {
+    "thinking_tokens": 11307
+   },
+   "server_tool_use": {
+    "web_search_requests": 0,
+    "web_fetch_requests": 0
+   },
+   "service_tier": "standard",
+   "cache_creation": {
+    "ephemeral_1h_input_tokens": 30991,
+    "ephemeral_5m_input_tokens": 0
+   },
+   "inference_geo": "global",
+   "iterations": [
+    {
+     "input_tokens": 2,
+     "output_tokens": 15820,
+     "cache_read_input_tokens": 26861,
+     "cache_creation_input_tokens": 6927,
+     "cache_creation": {
+      "ephemeral_5m_input_tokens": 0,
+      "ephemeral_1h_input_tokens": 6927
+     },
+     "type": "message"
+    }
+   ],
+   "speed": "standard",
+   "fallback_credit": null
+  },
+  "modelUsage": {
+   "claude-opus-5-5": {
+    "inputTokens": 16,
+    "outputTokens": 18810,
+    "cacheReadInputTokens": 158226,
+    "cacheCreationInputTokens": 30991,
+    "webSearchRequests": 0,
+    "costUSD": 0.6558372,
+    "contextWindow": 1000000,
+    "maxOutputTokens": 128000,
+    "thinkingTokens": 11307,
+    "cacheCreationEphemeral5mInputTokens": 0,
+    "cacheCreationEphemeral1hInputTokens": 30991,
+    "canonicalModel": "claude-opus-5-5",
+    "provider": "firstParty",
+    "costBasis": "list"
+   }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+   "spawned": 0,
+   "requested": {
+    "background": 0,
+    "foreground": 0,
+    "unset": 0
+   },
+   "started_in_background": 0,
+   "max_depth": 0,
+   "spawned_by_subagents": 0,
+   "completed": 0,
+   "failed": 0,
+   "killed": {
+    "parent": 0,
+    "user": 0,
+    "system": 0
+   },
+   "refused": {
+    "depth_limit": 0,
+    "concurrency_limit": 0,
+    "budget": 0
+   },
+   "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 40,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "{\"revisiones\":[{\"recorte\":\"r01.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca y naranja tapada por el plástico del exhibidor verde y muy borrosa; no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r02.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja blanca con franja azul arriba y letras de colores; no se parece a ningún producto Haleon de la lista\",\"productos_en_rectangulo\":1},{\"recorte\":\"r03.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja naranja y amarilla con código de barras, borrosa; no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r04.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja celeste con un niño de caricatura, igual a r06; producto de otra marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r05.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul con texto amarillo vertical, del mismo estilo que las cajas Noxpirin de esa repisa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r06.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja celeste con niño de caricatura, igual a r04; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r07.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con parte superior azul oscuro, borrosa; no coincide con ningún producto Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r08.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja azul y blanca, borrosa; el diseño no es de ningún producto de la lista\",\"productos_en_rectangulo\":1},{\"recorte\":\"r09.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca y celeste en la repisa superior, cortada por arriba y muy borrosa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r10.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de jarabe oscuro con tapa blanca; no es el frasco de Scott con el pescador\",\"productos_en_rectangulo\":1},{\"recorte\":\"r11.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja amarilla con dibujos; no se parece a ningún producto Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r12.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Frasco o atomizador blanco y verde, muy borroso\",\"productos_en_rectangulo\":1},{\"recorte\":\"r13.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca y verde en la repisa superior, muy borrosa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r14.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja magenta y morada con letras amarillas; no es de ningún producto Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r15.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja amarilla con dibujo de pulmones, en la zona de Noxpirin; no es Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r16.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja roja con parte superior blanca; no se ve el triángulo verde de Dolex Forte y no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r17.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja amarilla y verde con hojas; no es turquesa como AdviTabs, así que es de otra marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r18.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco verde con etiqueta azul y tapa blanca; no es un producto Haleon\",\"productos_en_rectangulo\":1},{\"recorte\":\"r19.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja angosta rosada y blanca, muy borrosa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r20.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con detalle naranja, muy borrosa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r21.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca y rosada con letra cursiva, borrosa; no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r22.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja roja y rosada con parte superior blanca, borrosa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r23.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja alta magenta, borrosa; no se lee la marca (sin franja arcoíris de Centrum)\",\"productos_en_rectangulo\":1},{\"recorte\":\"r24.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Caja azul con texto amarillo vertical, del estilo Noxpirin, sobre el riel de Adorem\",\"productos_en_rectangulo\":1},{\"recorte\":\"r25.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja angosta celeste con figura rosada, entre cajas iguales de la zona Adorem y Noxpirin; no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r26.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja amarilla con dos paneles blancos, borrosa; no se lee la marca\",\"productos_en_rectangulo\":1},{\"recorte\":\"r27.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja amarilla y blanca junto a r26, borrosa; podría ser parte de la misma caja\",\"productos_en_rectangulo\":1},{\"recorte\":\"r28.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Caja blanca con texto morado y verde junto al exhibidor azul PAX, borrosa\",\"productos_en_rectangulo\":1},{\"recorte\":\"r29.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"LeGrip\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"alta\",\"razon\":\"Caja azul de LeGrip, marca de la competencia\",\"productos_en_rectangulo\":1},{\"recorte\":\"r30.jpg\",\"es_haleon\":false,\"codigo\":\"UNK\",\"texto_leido\":[],\"posicion\":\"fondo\",\"apilada\":false,\"parada\":false,\"confianza\":\"baja\",\"razon\":\"Rectángulo grande detrás del vidrio con reflejos; encierra varias cajas borrosas (una azul arriba, una verde abajo)\",\"productos_en_rectangulo\":2},{\"recorte\":\"r31.jpg\",\"es_haleon\":false,\"codigo\":\"NH\",\"texto_leido\":[\"Dove\"],\"posicion\":\"frente\",\"apilada\":false,\"parada\":false,\"confianza\":\"media\",\"razon\":\"Frasco de cuidado personal con tapa morada en la zona Dove; no es Haleon\",\"productos_en_rectangulo\":1}],\"faltantes\":[{\"x1\":874,\"y1\":1700,\"x2\":989,\"y2\":2200,\"codigo\":\"SD_RP\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Caja Sensodyne de pie completa (logo del diente arriba, 'SENSODYNE' vertical abajo); la caja verde 115 solo cubre su mitad inferior\"},{\"x1\":998,\"y1\":1696,\"x2\":1104,\"y2\":2180,\"codigo\":\"SD_RP\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Caja Sensodyne de pie completa; la caja verde 116 solo cubre su mitad inferior\"},{\"x1\":530,\"y1\":1800,\"x2\":866,\"y2\":2003,\"codigo\":\"SD_PC\",\"posicion\":\"apilada\",\"confianza\":\"media\",\"razon\":\"Caja Sensodyne acostada con el anillo multicolor de Protección Completa, encima del Econo Pack, cortada por el borde izquierdo\"},{\"x1\":530,\"y1\":1960,\"x2\":874,\"y2\":2340,\"codigo\":\"SD_PC\",\"posicion\":\"frente\",\"confianza\":\"alta\",\"razon\":\"Sensodyne Econo Pack 180 g acostado ('ECONO PACK 180g', 'SENSODYNE'), sin caja verde, cortado por el borde izquierdo\"},{\"x1\":1790,\"y1\":1630,\"x2\":1858,\"y2\":1975,\"codigo\":\"CG_CR\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Caja de crema Corega de pie ('COREGA' vertical) entre la caja verde 124 y la 125, sin caja propia\"},{\"x1\":2053,\"y1\":1692,\"x2\":2115,\"y2\":1930,\"codigo\":\"CG_CR\",\"posicion\":\"frente\",\"confianza\":\"media\",\"razon\":\"Caja de crema Corega de pie a la derecha de la 127; solo tiene caja gris\"},{\"x1\":2117,\"y1\":1685,\"x2\":2176,\"y2\":1925,\"codigo\":\"CG_CR\",\"posicion\":\"frente\",\"confianza\":\"baja\",\"razon\":\"Otra caja de crema Corega de pie, cortada por el borde derecho de la región\"}],\"mal_cortadas\":[{\"caja\":115,\"productos\":0,\"codigos\":[\"SD_RP\"],\"razon\":\"Solo cubre la mitad inferior de una caja Sensodyne de pie (la de arriba, con el logo, es la misma caja); la caja completa va en faltantes\"},{\"caja\":116,\"productos\":0,\"codigos\":[\"SD_RP\"],\"razon\":\"Solo cubre la mitad inferior de una caja Sensodyne de pie; la caja completa va en faltantes\"},{\"caja\":117,\"productos\":0,\"codigos\":[\"SD_RP\"],\"razon\":\"Es la mitad inferior de la misma caja Sensodyne que ya encierra la 118\"},{\"caja\":119,\"productos\":0,\"codigos\":[\"SD_RP\"],\"razon\":\"Es la mitad inferior de la misma caja Sensodyne que ya encierra la 120\"}],\"no_haleon\":[]}",
+  "structured_output": {
+   "revisiones": [
+    {
+     "recorte": "r01.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca y naranja tapada por el plástico del exhibidor verde y muy borrosa; no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r02.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja blanca con franja azul arriba y letras de colores; no se parece a ningún producto Haleon de la lista",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r03.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja naranja y amarilla con código de barras, borrosa; no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r04.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja celeste con un niño de caricatura, igual a r06; producto de otra marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r05.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul con texto amarillo vertical, del mismo estilo que las cajas Noxpirin de esa repisa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r06.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja celeste con niño de caricatura, igual a r04; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r07.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con parte superior azul oscuro, borrosa; no coincide con ningún producto Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r08.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja azul y blanca, borrosa; el diseño no es de ningún producto de la lista",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r09.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca y celeste en la repisa superior, cortada por arriba y muy borrosa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r10.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de jarabe oscuro con tapa blanca; no es el frasco de Scott con el pescador",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r11.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja amarilla con dibujos; no se parece a ningún producto Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r12.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Frasco o atomizador blanco y verde, muy borroso",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r13.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca y verde en la repisa superior, muy borrosa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r14.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja magenta y morada con letras amarillas; no es de ningún producto Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r15.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja amarilla con dibujo de pulmones, en la zona de Noxpirin; no es Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r16.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja roja con parte superior blanca; no se ve el triángulo verde de Dolex Forte y no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r17.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja amarilla y verde con hojas; no es turquesa como AdviTabs, así que es de otra marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r18.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco verde con etiqueta azul y tapa blanca; no es un producto Haleon",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r19.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja angosta rosada y blanca, muy borrosa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r20.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con detalle naranja, muy borrosa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r21.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca y rosada con letra cursiva, borrosa; no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r22.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja roja y rosada con parte superior blanca, borrosa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r23.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja alta magenta, borrosa; no se lee la marca (sin franja arcoíris de Centrum)",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r24.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Caja azul con texto amarillo vertical, del estilo Noxpirin, sobre el riel de Adorem",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r25.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja angosta celeste con figura rosada, entre cajas iguales de la zona Adorem y Noxpirin; no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r26.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja amarilla con dos paneles blancos, borrosa; no se lee la marca",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r27.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja amarilla y blanca junto a r26, borrosa; podría ser parte de la misma caja",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r28.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Caja blanca con texto morado y verde junto al exhibidor azul PAX, borrosa",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r29.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "LeGrip"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "alta",
+     "razon": "Caja azul de LeGrip, marca de la competencia",
+     "productos_en_rectangulo": 1
+    },
+    {
+     "recorte": "r30.jpg",
+     "es_haleon": false,
+     "codigo": "UNK",
+     "texto_leido": [],
+     "posicion": "fondo",
+     "apilada": false,
+     "parada": false,
+     "confianza": "baja",
+     "razon": "Rectángulo grande detrás del vidrio con reflejos; encierra varias cajas borrosas (una azul arriba, una verde abajo)",
+     "productos_en_rectangulo": 2
+    },
+    {
+     "recorte": "r31.jpg",
+     "es_haleon": false,
+     "codigo": "NH",
+     "texto_leido": [
+      "Dove"
+     ],
+     "posicion": "frente",
+     "apilada": false,
+     "parada": false,
+     "confianza": "media",
+     "razon": "Frasco de cuidado personal con tapa morada en la zona Dove; no es Haleon",
+     "productos_en_rectangulo": 1
+    }
+   ],
+   "faltantes": [
+    {
+     "x1": 874,
+     "y1": 1700,
+     "x2": 989,
+     "y2": 2200,
+     "codigo": "SD_RP",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Caja Sensodyne de pie completa (logo del diente arriba, 'SENSODYNE' vertical abajo); la caja verde 115 solo cubre su mitad inferior"
+    },
+    {
+     "x1": 998,
+     "y1": 1696,
+     "x2": 1104,
+     "y2": 2180,
+     "codigo": "SD_RP",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Caja Sensodyne de pie completa; la caja verde 116 solo cubre su mitad inferior"
+    },
+    {
+     "x1": 530,
+     "y1": 1800,
+     "x2": 866,
+     "y2": 2003,
+     "codigo": "SD_PC",
+     "posicion": "apilada",
+     "confianza": "media",
+     "razon": "Caja Sensodyne acostada con el anillo multicolor de Protección Completa, encima del Econo Pack, cortada por el borde izquierdo"
+    },
+    {
+     "x1": 530,
+     "y1": 1960,
+     "x2": 874,
+     "y2": 2340,
+     "codigo": "SD_PC",
+     "posicion": "frente",
+     "confianza": "alta",
+     "razon": "Sensodyne Econo Pack 180 g acostado ('ECONO PACK 180g', 'SENSODYNE'), sin caja verde, cortado por el borde izquierdo"
+    },
+    {
+     "x1": 1790,
+     "y1": 1630,
+     "x2": 1858,
+     "y2": 1975,
+     "codigo": "CG_CR",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Caja de crema Corega de pie ('COREGA' vertical) entre la caja verde 124 y la 125, sin caja propia"
+    },
+    {
+     "x1": 2053,
+     "y1": 1692,
+     "x2": 2115,
+     "y2": 1930,
+     "codigo": "CG_CR",
+     "posicion": "frente",
+     "confianza": "media",
+     "razon": "Caja de crema Corega de pie a la derecha de la 127; solo tiene caja gris"
+    },
+    {
+     "x1": 2117,
+     "y1": 1685,
+     "x2": 2176,
+     "y2": 1925,
+     "codigo": "CG_CR",
+     "posicion": "frente",
+     "confianza": "baja",
+     "razon": "Otra caja de crema Corega de pie, cortada por el borde derecho de la región"
+    }
+   ],
+   "mal_cortadas": [
+    {
+     "caja": 115,
+     "productos": 0,
+     "codigos": [
+      "SD_RP"
+     ],
+     "razon": "Solo cubre la mitad inferior de una caja Sensodyne de pie (la de arriba, con el logo, es la misma caja); la caja completa va en faltantes"
+    },
+    {
+     "caja": 116,
+     "productos": 0,
+     "codigos": [
+      "SD_RP"
+     ],
+     "razon": "Solo cubre la mitad inferior de una caja Sensodyne de pie; la caja completa va en faltantes"
+    },
+    {
+     "caja": 117,
+     "productos": 0,
+     "codigos": [
+      "SD_RP"
+     ],
+     "razon": "Es la mitad inferior de la misma caja Sensodyne que ya encierra la 118"
+    },
+    {
+     "caja": 119,
+     "productos": 0,
+     "codigos": [
+      "SD_RP"
+     ],
+     "razon": "Es la mitad inferior de la misma caja Sensodyne que ya encierra la 120"
+    }
+   ],
+   "no_haleon": []
+  },
+  "ttft_ms": 2417,
+  "type": "result",
+  "duration_ms": 182845,
+  "uuid": "f9838f35-69cd-4991-a202-712e74d8b2c9",
+  "ttft_stream_ms": 2021,
+  "time_to_request_ms": 94,
+  "first_content_frame_ms": 2021,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "credential_expires_at": "2026-11-25T05:10:53.076Z"
+ }
+}

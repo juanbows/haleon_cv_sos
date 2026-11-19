@@ -1,0 +1,245 @@
+{
+ "foto": "f7054216-e17f-47d1-b92b-5bc2dbd77a77",
+ "codigo": "F29",
+ "propuestas": "propuestas-curada",
+ "version": 3,
+ "duracion_s": 49.0,
+ "modelo": [
+  "claude-opus-5-5"
+ ],
+ "costo_equivalente_usd": 0.27630659999999996,
+ "turnos": 17,
+ "recortes": 12,
+ "imagenes_region": [
+  "region.jpg"
+ ],
+ "ventana": [
+  16,
+  148,
+  900,
+  833
+ ],
+ "cajas": {
+  "8": {
+   "productos": [
+    "GR"
+   ],
+   "codigo": "GR",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja blanca y gris con burbuja azul clara, dice GRIPA sin MAX: Advil Gripa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA"
+   ]
+  },
+  "9": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja azul oscuro Advil Gripa Max apoyada en la repisa",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX",
+    "40"
+   ]
+  },
+  "10": {
+   "productos": [
+    "GX"
+   ],
+   "codigo": "GX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Advil Gripa Max encima de otra caja de Gripa Max (r02)",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "GRIPA MAX",
+    "40"
+   ]
+  },
+  "11": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja AdviTabs Garganta apoyada en la repisa sobre el riel",
+   "confianza": "alta",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "12": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja AdviTabs encima de otra AdviTabs (r04)",
+   "confianza": "alta",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "13": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja AdviTabs apoyada en la repisa, sobre el riel ALIVIO AL INSTANTE",
+   "confianza": "alta",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "14": {
+   "productos": [
+    "AT"
+   ],
+   "codigo": "AT",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (rechazo cercano)",
+   "razon": "Caja AdviTabs encima de otra AdviTabs (r06)",
+   "confianza": "alta",
+   "texto_leido": [
+    "AdviTabs"
+   ]
+  },
+  "28": {
+   "productos": [
+    "BB"
+   ],
+   "codigo": "BB",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja verde Dolex con mamá y bebé, 1-24 meses",
+   "confianza": "alta",
+   "texto_leido": [
+    "dolex",
+    "Bebés",
+    "1-24"
+   ]
+  },
+  "38": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja morada Advil Espalda y Cuello",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ESPALDA Y CUELLO"
+   ]
+  },
+  "39": {
+   "productos": [
+    "EC"
+   ],
+   "codigo": "EC",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja morada Advil Espalda y Cuello",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "ESPALDA Y CUELLO"
+   ]
+  },
+  "40": {
+   "productos": [
+    "MX"
+   ],
+   "codigo": "MX",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja roja Advil Max sin GRIPA",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "MAX",
+    "Dolor Severo y Agudo",
+    "72"
+   ]
+  },
+  "41": {
+   "productos": [
+    "FE"
+   ],
+   "codigo": "FE",
+   "revisar": false,
+   "parte": false,
+   "motivo": "recorte (duda)",
+   "razon": "Caja rosada Advil Fem",
+   "confianza": "alta",
+   "texto_leido": [
+    "Advil",
+    "FEM",
+    "Alivio del Dolor Menstrual"
+   ]
+  }
+ },
+ "nuevas": [
+  {
+   "caja": [
+    655,
+    210,
+    700,
+    400
+   ],
+   "codigo": "SC",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Frasco ámbar de Scott detrás y a la izquierda de la caja 19, sin caja propia"
+  },
+  {
+   "caja": [
+    543,
+    252,
+    600,
+    300
+   ],
+   "codigo": "CE",
+   "posicion": "fondo",
+   "confianza": "media",
+   "razon": "Caja blanca de Centrum con franja de colores asomando detrás de la caja 16"
+  },
+  {
+   "caja": [
+    200,
+    700,
+    330,
+    730
+   ],
+   "codigo": "UL",
+   "posicion": "fondo",
+   "confianza": "baja",
+   "razon": "Caja naranja de Advil detrás de la 36; solo se ve la parte de arriba"
+  }
+ ],
+ "avisos": []
+}
