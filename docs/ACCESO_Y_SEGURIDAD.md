@@ -231,6 +231,26 @@ Decisión del usuario: el enlace solo lo tendrán cargos administrativos que rev
 - **Las cookies de sesión son del navegador**, sin fecha de vencimiento: al cerrar el navegador la sesión se pierde. Recargar una página dentro del panel no saca a nadie.
 - **Pantalla de carga** (`web/src/components/carga/`) al abrir la web, inspirada en [diseno/pantalla-carga-mock.jpeg](diseno/pantalla-carga-mock.jpeg): marco con corchetes de detección; anillo doble (exterior de azul a verde, interior azul) con estelas de energía, volutas, destellos y chispas en la punta; porcentaje con degradado cian → verde; logos en versión neón que se encienden parpadeando, y el texto en dos líneas "Cargando Plan Victoria / Espere un momento…". Ajustada el 2026-10-13 para acercarla al mock. Mientras se ve, la página de abajo queda inerte (`inert`) y el campo de correo recibe el foco solo al terminar: si no, el navegador abría su lista de contraseñas guardadas encima de la animación (`web/src/lib/carga.ts`). Se ve una vez por pestaña: un script en línea la oculta antes de pintar si ya se vio, así recargar no la repite.
 
+## 9. Cuentas otra vez y despliegue en Vercel (2026-11-20)
+
+- **Cuentas reactivadas.** Entre el 2026-11-17 y el 2026-11-20 la app funcionó sin cuentas (`CON_CUENTAS = false` en `web/src/lib/acceso/modo.ts`). Volver a `true` restituye todo lo de §6–§8 sin otros cambios: el proxy exige sesión, las pantallas de acceso vuelven y el panel deja la sesión de demostración.
+- **Despliegue** en https://plan-victoria.vercel.app (proyecto `plan-victoria` de Vercel, funciones en `iad1`, la misma zona que Supabase). Se despliega con la CLI desde `web/`, sin integración con GitHub, para que Vercel no tenga acceso al repositorio entero (fotos, PDF del plan, registros). `web/.vercelignore` deja fuera los `.env*` y las capturas de prueba, y las dos variables públicas de Supabase se cargan en el proyecto de Vercel.
+- **Comprobado en Vercel:** sin sesión, la raíz y todas las páginas del panel redirigen a `/ingresar` (307) y `/registro` responde. Vercel sirve HTTPS con HSTS. El ingreso y el registro se ven bien en 1342 × 600 y en 390 × 844, sin errores de consola (capturas en `web/.pruebas/cuentas/`).
+- **Cuenta de ejemplo, de punta a punta en Vercel.** El correo pedido ya existía: era la única cuenta del proyecto y tenía rol `admin`, sin datos que apuntaran a ella. Se borró por pedido del usuario y se registró de nuevo desde https://plan-victoria.vercel.app/registro. Quedó como supervisor, activa y con el aviso de privacidad aceptado. Luego se probó en producción:
+  - el ingreso con la clave;
+  - el regreso a la página pedida (`?siguiente=`);
+  - las páginas del panel, en escritorio y en teléfono;
+  - el cierre de sesión al abrir la raíz.
+
+  No hubo errores de consola. **Desde entonces el proyecto no tiene administrador.**
+- **HTTPS habilita la captura guiada en teléfonos reales:** la cámara y los sensores del navegador exigen un contexto seguro, que con el servidor local solo existía en el mismo equipo.
+- **Lo que cambia con la web en internet:**
+  - el riesgo aceptado de §7 deja de ser teórico: el registro está abierto y cualquiera con el enlace se crea una cuenta de supervisor;
+  - el dominio de producción de Vercel es público y lo protege solo el inicio de sesión. Las URL propias de cada despliegue sí quedan tras la autenticación de Vercel.
+- **Pendiente:**
+  - en los ajustes de Auth, agregar `https://plan-victoria.vercel.app/**` a las redirecciones y decidir la URL del sitio. Hasta entonces, el enlace de recuperación pedido desde Vercel apunta a localhost;
+  - el plan Hobby de Vercel es para uso no comercial: Pro antes del uso real.
+
 ## Fuentes
 
 - Supabase — Auth en Next.js con SSR: https://supabase.com/docs/guides/auth/server-side/nextjs

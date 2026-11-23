@@ -1,0 +1,8 @@
+# Lo que no se sube a Vercel al desplegar con la CLI desde web/ (vercel deploy).
+# Las variables de Supabase se configuran en el proyecto de Vercel, no se suben en archivos.
+.env*
+!.env.example
+# Capturas y salidas de las pruebas: no hacen falta para compilar.
+.pruebas/
+.next/
+node_modules/

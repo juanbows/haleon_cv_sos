@@ -1301,3 +1301,30 @@ La hoja muestra la respuesta de Claude, lo que empuja a darla por buena: es una 
 3. Validación humana del 10–20 % de las etiquetas (MODELO §16.3), empezando por la fuente `maquina`.
 4. Los lotes siguientes se corren con la galería ampliada y curada (`--galeria tanda-1 tanda-2`) y con la revisión de Claude Code, de a una tanda por ventana de uso.
 5. Pendiente sin probar: cuadrícula cada 50 px también en las partes ampliadas de las fotos grandes, por el corrimiento de F13.
+
+### 11.7 Caso para presentar: F11 (2026-11-23)
+
+El usuario pidió la foto que mejor muestre el resultado, para usarla como caso real en una presentación. `ml/revision/presentacion.py` arma tres láminas de 16:9 (3840 × 2160) con la identidad del Plan Victoria, en `ml/.salidas/revision/lote-01/presentacion/`:
+1. la foto como llega del campo, con tres preguntas: cuántas caras Haleon hay, de qué grupo es cada una y si cumple los mínimos;
+2. la foto en penumbra, con cada cara Haleon contada a plena luz y en corchetes verdes, junto a las cifras y las caras por grupo;
+3. el cumple o no cumple por grupo frente al mínimo de cada categoría.
+
+La foto queda en el mismo lugar en las tres láminas, así que al pasar de una a otra parece que se transforma.
+
+**Cómo se eligió.** Se ordenaron las 33 fotos por su resultado con la revisión versión 3 (`claude/resumen-tanda-*.json`). Nueve salen perfectas: todos los grupos exactos, el dictamen igual a la verdad, todas las Haleon encontradas, ninguna caja por revisar y ningún error frente a la verdad. Entre ellas, F11 es la que tiene más caras Haleon:
+
+| Foto | Haleon | Grupos exactos | Dictamen igual | Por revisar | Por qué no |
+|---|---|---|---|---|---|
+| **F11** | **63** | **11 → 12 de 12** | **43 de 43** | **9 → 0** | elegida |
+| F09 | 38 | 10 → 11 de 11 | 43 de 43 | 6 → 0 | menos producto y más desorden alrededor |
+| F25 | 23 | 3 → 9 de 9 | 28 → 31 de 31 | 10 → 0 | marca de agua con nombre de la droguería, dirección, coordenadas y nombre de una persona |
+| F10 | 13 | 4 → 6 de 6 | 23 → 24 de 24 | 7 → 0 | HEIC y poco producto |
+
+F11 es una góndola completa: tiene los cuatro rieles (Dolex Niños, Dolex, Espalda y Cuello, AdviTabs), además de Scott y Centrum, y cumple todos los mínimos en las cuatro categorías. La tomó un Samsung Galaxy A05 (gama de entrada) a 12 MP, el 27 de octubre de 2026, sin preparación, y no tiene marca de agua ni el nombre de la droguería. Es de la **tanda 1, la prueba ciega**: no se usó para ajustar nada. La cadena sola ya encontró las 63 caras y dejó 9 dudas; la revisión de Claude (79 s) las resolvió y corrigió 3 cajas.
+
+**Cuidados al presentarla:**
+- **Es el mejor caso, no el promedio.** En las 33 fotos, el dictamen igual a la verdad es 98,9 % y los grupos exactos 92 % (§11.6).
+- **La verdad son etiquetas que también revisó Claude** (en el chat). Antes de presentar conviene que una persona cuente los 63 recuadros de la lámina 2.
+- **No se recomienda correrla en vivo desde cero.** La revisión gasta la suscripción, tarda unos 80 s y varía algo entre corridas (§11.6, F31 y F32). Las láminas son el resultado real de esa foto.
+- **Los mínimos de la lámina 3 son los del resto del país**: no se sabe en qué región está la droguería.
+

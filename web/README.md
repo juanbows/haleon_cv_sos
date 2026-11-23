@@ -16,6 +16,20 @@ npm run lint
 
 Requiere Node 20.9 o superior (se recomienda Node 22: `@supabase/supabase-js` dejará de soportar Node 20). Usa **Next.js 16**, que cambia varias APIs: antes de tocar código lee `AGENTS.md`.
 
+## Desplegar
+
+En producción en **https://plan-victoria.vercel.app** (proyecto `plan-victoria` de Vercel). Desde esta carpeta:
+
+```bash
+vercel deploy --prod   # sube web/ (sin lo de .vercelignore) y compila en Vercel
+vercel env ls          # NEXT_PUBLIC_SUPABASE_URL y NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY, cargadas en el proyecto
+```
+
+No hay integración con GitHub: lo desplegado es lo que haya en la carpeta al correr el comando. `vercel link` y
+`vercel env pull` escriben un `VERCEL_OIDC_TOKEN` en `.env.local` y agregan `.env*` al `.gitignore`. Como
+`.env.local` se versiona, hay que deshacerlo con `git checkout -- .env.local .gitignore`. Detalle en
+`docs/ACCESO_Y_SEGURIDAD.md` §9.
+
 ## Conectar Supabase
 
 La app está conectada al proyecto **`svpdgcollmmvyxfvtast`** (región us-east-1). La CLI está vinculada a ese proyecto desde la carpeta `supabase/` de la raíz del repositorio.

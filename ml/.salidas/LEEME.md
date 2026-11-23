@@ -30,5 +30,6 @@ Se versionan desde el 2026-10-26 por pedido del usuario (el repositorio es priva
 | `revision/<lote>/claude/resumen-<tanda>.md`, `.json`, `corrida-<tanda>.log` | Medida de la revisión de Claude en la tanda y registro de la corrida | `ml/revision/medir_claude.py` |
 | `revision/<lote>/claude-v2/` | Copia de las revisiones de Claude Code antes de la versión 3 (tanda 2: F20 y F31 en la versión 1, las comprimidas en la 2), con su resumen y sus hojas de validación | copia a mano (2026-11-19) |
 | `revision/<lote>/claude/validacion-<tanda>/` | Hojas numeradas con la muestra de cambios de Claude para la validación humana, e `items.json` | `ml/revision/validacion_claude.py` |
+| `revision/<lote>/presentacion/` | Láminas de 16:9 (3840 × 2160) de un caso para presentar; F11, el mejor caso del lote 01 (2026-11-23) | `ml/revision/presentacion.py` |
 | `revision/<lote>/tanda-N/` | Hojas de revisión para el chat (identidad, cercanas, muestra de rechazos, mapas numerados) y las notas de la revisión | `ml/revision/paquetes.py` |
 | `revision/<lote>/lupa/` | Vistas a resolución completa de las dudas | `ml/revision/lupa.py` |

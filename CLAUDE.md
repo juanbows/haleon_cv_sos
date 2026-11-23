@@ -2,7 +2,7 @@
 
 Este archivo resume lo necesario para continuar el proyecto en una sesión nueva o en otra máquina. El detalle vive en los documentos enlazados; aquí está el estado, las reglas de trabajo, las decisiones tomadas y lo pendiente.
 
-**Última actualización:** 2026-11-19 (revisión con Claude Code, versión 3, en las 33 fotos; prueba ciega en la tanda 1; hojas de validación humana listas)
+**Última actualización:** 2026-11-23 (caso F11 y láminas para presentar; el 2026-11-20, cuentas reactivadas y web desplegada en Vercel)
 
 ## Qué es
 
@@ -30,7 +30,7 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
   - **E6b** (dentro de la zona del riel): con zona marcada a mano pasa todo (dictamen 96,7 %, IC 95 % [94,0 %, 99,0 %] por visita); con zona automática por OCR no pasa (74 % de zonas).
   - **Revisión independiente** (PRUEBAS_MODELO §8, 2026-10-26): cifras reproducidas; **intruso = competencia dentro del tramo y al frente** (16 en el banco): recall 100 %, precisión 31 % con todas las rechazadas y 76 % con la regla exploratoria de primera fila. El banco tiene 11 visitas. **Ficha por foto** (`ml/experimentos/ficha.py`) y **duda por grupo** (exploratorio): carga de revisión de 20 % a 11 % con el mismo acierto.
   - **Opción guardada: Claude como revisor de dudas con Claude Code en consola** (`claude -p`, suscripción, sin API; MODELO §13.1). Prueba de humo (PRUEBAS_MODELO §10): funciona; 1 foto, 23 recortes, 53 s, ~US$ 0,40 equivalentes. Corrige variantes y Haleon falsos; no ve frente o fondo. E8 real pide validación humana.
-  - **Revisión con Claude Code sobre la cadena en fotos de campo** (PRUEBAS_MODELO §11.6, 2026-11-18/19): dudas con recortes más la región Haleon con cuadrícula (productos sin caja, cajas dobles, no Haleon); las reglas las aplica el código y **Claude identifica, el detector ubica**. **Versión 3 en las 33 fotos del lote 01:** dictamen igual a la verdad de 90,5 % a 98,9 %, grupos exactos de 58 % a 92 %, cajas por revisar de 557 a 29; 41 min y ~US$ 13,5 equivalentes. **Prueba ciega en la tanda 1** (no se usó para ajustar): de 93,6 % a 98,2 % (99,3 % tras corregir errores de la verdad que Claude encontró). Comparación circular: falta la validación humana (74 casillas listas). Una tanda cabe en una ventana de uso de 5 horas de la suscripción; dos seguidas, no.
+  - **Revisión con Claude Code sobre la cadena en fotos de campo** (PRUEBAS_MODELO §11.6, 2026-11-18/19): dudas con recortes más la región Haleon con cuadrícula (productos sin caja, cajas dobles, no Haleon); las reglas las aplica el código y **Claude identifica, el detector ubica**. **Versión 3 en las 33 fotos del lote 01:** dictamen igual a la verdad de 90,5 % a 98,9 %, grupos exactos de 58 % a 92 %, cajas por revisar de 557 a 29; 41 min y ~US$ 13,5 equivalentes. **Prueba ciega en la tanda 1** (no se usó para ajustar): de 93,6 % a 98,2 % (99,3 % tras corregir errores de la verdad que Claude encontró). Comparación circular: falta la validación humana (74 casillas listas). Una tanda cabe en una ventana de uso de 5 horas de la suscripción; dos seguidas, no. **Caso para presentar** (§11.7, 2026-11-23): F11, 63 caras en 12 grupos, todo exacto, en tres láminas de `ml/.salidas/revision/lote-01/presentacion/` (`ml/revision/presentacion.py`); es el mejor caso, no el promedio.
   - **E7** (caras válidas, PRUEBAS_MODELO §9): estructura por geometría + `evaluarCaja` del motor (`web/scripts/evaluar-cajas.ts`). 83,3 % de celdas exactas (66,7 % con cajas visibles), estructura 92,1 %, dictamen 92,5 %: **no pasa** el 95 %. Con base de repisa inclinada (exploratorio): 88,5 %, 97,5 % y 95,1 %.
   - **Hoja de ruta de mejoras** (PRUEBAS_MODELO §7):
     1. zona del riel (detector de rieles E4, separar cabezotes y avisos, alto por sección);
@@ -38,7 +38,7 @@ Sistema de apoyo a la auditoría del **Plan Victoria** de Haleon en droguerías 
     3. ajuste del detector (E3);
     4. galería y calidad;
     5. validez de la medición (campaña de fotos, segundo etiquetador, conteo del auditor). Las fotos de agosto son solo ejemplo del formato: no se entrena con ellas. Cómputo: análisis e inferencia en CPU en este equipo; entrenamiento en otro equipo con GPU y el mismo repositorio. **Primera prueba en CPU** con modelos preentrenados, sin entrenar (`ml/prueba_cpu/`, resultado en MODELO §12): 29/29 rieles leídos por OCR, ~7 s por foto. Fase siguiente: M0, protocolo de captura y campaña de fotos | [docs/PLANTEAMIENTO.md](docs/PLANTEAMIENTO.md) (§0.1 y §2.9), [docs/MODELO.md](docs/MODELO.md) |
-| App web | **Prototipo navegable** con datos de demostración y motor de reglas real. El registro y el inicio de sesión contra Supabase existen, pero están **ocultos por pedido del usuario (2026-11-17)**: `CON_CUENTAS = false` en `web/src/lib/acceso/modo.ts`, y la web abre directo en el Panorama. **Responsive para teléfono y tableta** (barra superior con menú bajo 1024 px). **Captura guiada, fase 1** ([docs/CAPTURA_GUIADA.md](docs/CAPTURA_GUIADA.md)): cámara en vivo con recuadro, nivel e indicadores reales (nivel, de frente, quieto, nitidez calibrada, luz), revisión de cada foto y nombre estándar. **Nueva medición** (seguimiento del analista, CAPTURA_GUIADA §5.4): ficha obligatoria confirmada antes de agregar fotos, fotos por sección (OTC, Cuidado Oral, Today) tomadas en el punto o cargadas, con la misma revisión de calidad y su nombre estándar; sin cuentas, todo queda en el navegador. Pantalla de carga animada al abrir. Las pantallas del panel todavía muestran datos de demostración | [web/README.md](web/README.md), [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md) §6–§8 |
+| App web | **Prototipo navegable** con datos de demostración y motor de reglas real. **Cuentas reactivadas (2026-11-20)**: `CON_CUENTAS = true` en `web/src/lib/acceso/modo.ts`; el panel exige sesión y la web abre en el ingreso (entre el 2026-11-17 y el 2026-11-20 estuvieron ocultas). **Desplegada en Vercel** en https://plan-victoria.vercel.app (proyecto `plan-victoria`, equipo `juanbows-projects`, funciones en `iad1`, junto a Supabase): se despliega con la CLI desde `web/`, no hay integración con GitHub. **Responsive para teléfono y tableta** (barra superior con menú bajo 1024 px). **Captura guiada, fase 1** ([docs/CAPTURA_GUIADA.md](docs/CAPTURA_GUIADA.md)): cámara en vivo con recuadro, nivel e indicadores reales (nivel, de frente, quieto, nitidez calibrada, luz), revisión de cada foto y nombre estándar. **Nueva medición** (seguimiento del analista, CAPTURA_GUIADA §5.4): ficha obligatoria confirmada antes de agregar fotos, fotos por sección (OTC, Cuidado Oral, Today) tomadas en el punto o cargadas, con la misma revisión de calidad y su nombre estándar; todo queda en el navegador (todavía no se sube a Supabase). Pantalla de carga animada al abrir. Las pantallas del panel todavía muestran datos de demostración | [web/README.md](web/README.md), [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md) §6–§8 |
 | Datos | **Fase D0 creada** en el proyecto Supabase `svpdgcollmmvyxfvtast` (us-east-1): 43 tablas en 8 esquemas, todas con RLS, 6 buckets privados, hook de token, registro directo y semilla del Plan Victoria SWAT 3. 54 pruebas de comportamiento pasan y el asesor de Supabase solo avisa de la protección de contraseñas filtradas (plan Pro; la app ya la hace por su cuenta). La app aún **no lee** datos de la base: no hay esquema `api` expuesto (fase D1) | [docs/ARQUITECTURA_DATOS.md](docs/ARQUITECTURA_DATOS.md) §11 |
 | Identidad visual | Haleon `#30EA03` sobre tinta `#0B0D0B`, Eficacia `#1E5DA1`→`#13B8EC`, Archivo + JetBrains Mono. Logos reales en `web/public/brand/` | [docs/diseno/IDENTIDAD_VISUAL.md](docs/diseno/IDENTIDAD_VISUAL.md) |
 
@@ -84,7 +84,7 @@ Detalle y razones en [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md).
 |---|---|
 | Pasarela | Supabase Auth: correo corporativo y contraseña de al menos 12 caracteres. Se rechazan contraseñas filtradas consultando Have I Been Pwned desde el servidor |
 | Registro | **Directo**, sin confirmación de correo ni lista de dominios. El disparador `core.crear_perfil` crea el perfil como **supervisor** del Plan Victoria, con acceso a todas las droguerías. Solo tendrán el enlace cargos administrativos |
-| Administrador principal | El usuario del proyecto: su cuenta se promovió a `admin` con SQL. Para promover a otra persona: `update core.usuario set rol = 'admin' where id = (select id from auth.users where email = '…')` |
+| Administrador principal | **Hoy no hay ninguno (2026-11-20).** La cuenta que se había promovido a `admin` con SQL era la única del proyecto y se borró por pedido del usuario para recrearla como cuenta de ejemplo (queda como supervisor). Para promover a alguien: `update core.usuario set rol = 'admin' where id = (select id from auth.users where email = '…')` |
 | Sesión | Abrir la web (`/`) o `/ingresar` **cierra la sesión** y muestra el ingreso. Las cookies son `HttpOnly`, `SameSite=Lax` y **de navegador**: se pierden al cerrarlo. Recargar dentro del panel no saca a nadie |
 | Cuenta desactivada | `core.usuario.activo = false` corta el acceso de inmediato y muestra `/pendiente` ("Cuenta sin acceso") |
 | Aviso de privacidad | Mínimo: casilla sin marcar al registrarse. **Responsable del tratamiento: Eficacia.** La aceptación (versión y fecha) queda en `user_metadata.aviso_privacidad` |
@@ -93,15 +93,15 @@ Detalle y razones en [docs/ACCESO_Y_SEGURIDAD.md](docs/ACCESO_Y_SEGURIDAD.md).
 **Ajustes vigentes de Auth en Supabase:**
 - confirmación de correo **desactivada**;
 - contraseña mínima de **12** caracteres;
-- redirecciones permitidas a `http://localhost:3000/**`;
+- redirecciones permitidas a `http://localhost:3000/**` (falta `https://plan-victoria.vercel.app/**`);
 - URL del sitio `http://localhost:3000`;
 - hook de token registrado en `pg-functions://postgres/app/custom_access_token_hook`, que lleva rol, programa y nombre al token.
 
-Al desplegar en un dominio real hay que cambiar la URL del sitio y las redirecciones.
+**Pendiente por el despliegue en Vercel:** agregar `https://plan-victoria.vercel.app/**` a las redirecciones y decidir la URL del sitio. Mientras no se haga, el enlace de "recuperar contraseña" pedido desde Vercel apunta a localhost; el ingreso y el registro no dependen de esto.
 
 ## Interfaz de acceso
 
-> **Sin cuentas por ahora (2026-11-17; la rama `frontend` se fusionó en `main` el 2026-11-18):** por pedido del usuario no hay cuentas. `CON_CUENTAS = false` (`web/src/lib/acceso/modo.ts`): las pantallas de acceso redirigen al Panorama y todo el panel usa la sesión de demostración. Lo de abajo sigue implementado y vuelve con `true`.
+> **Con cuentas desde el 2026-11-20** (`CON_CUENTAS = true`, `web/src/lib/acceso/modo.ts`), por pedido del usuario para desplegar en Vercel. Entre el 2026-11-17 y el 2026-11-20 estuvieron apagadas (rama `frontend`): con `false`, las pantallas de acceso redirigen al Panorama y todo el panel usa la sesión de demostración.
 
 - **Pantallas** en `web/src/app/(acceso)/`: `/ingresar`, `/registro`, `/recuperar`, `/restablecer` y `/pendiente`, más `/auth/confirmar`, que canjea el enlace de recuperación.
 - **Diseño de la pantalla de acceso:**
@@ -184,6 +184,7 @@ npm run supabase:tipos    # regenera src/lib/supabase/tipos-bd.ts tras una migra
 npm run semilla           # regenera la migración de semilla del plan desde el dominio
 npm run lint
 npm run build
+vercel deploy --prod   # desde web/: despliega a https://plan-victoria.vercel.app (ver abajo)
 
 # Visión, prueba en CPU: desde la RAÍZ del repositorio, no desde web/ (ver ml/README.md)
 python3 -m venv ml/.venv && ml/.venv/bin/pip install -r ml/requirements-cpu.txt
@@ -213,6 +214,7 @@ ml/.venv/bin/python ml/revision/revision_claude_lote.py datos/campana/lote-01 --
 ml/.venv/bin/python ml/revision/ficha_lote.py datos/campana/lote-01 F20 --claude   # la ficha con la revisión de Claude aplicada
 ml/.venv/bin/python ml/revision/medir_claude.py datos/campana/lote-01 tanda-2      # cadena sola frente a cadena + Claude en la tanda
 ml/.venv/bin/python ml/revision/validacion_claude.py datos/campana/lote-01 tanda-2 # hojas para validar a mano los cambios de Claude
+ml/.venv/bin/python ml/revision/presentacion.py datos/campana/lote-01 F11 --propuestas propuestas   # láminas 16:9 de un caso (fuentes de web/.next: npm run build antes)
 
 # SQL contra la base (desde web/; la CLI encuentra ../supabase)
 npx supabase db query --linked -o json "select …"
@@ -235,6 +237,15 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
    - `cd web && npm install`: también lo necesita la prueba E7, que llama al motor de reglas con `npx tsx`.
    - La herramienta de anotación con Label Studio (sesión del 2026-10-21) está en la rama `respaldo/anotacion-label-studio`, no en `main`.
 7. **En el equipo de entrenamiento (con GPU):** las fotos, etiquetas y pesos viajan por git. Un archivo de más de 100 MB (pesos grandes) necesita Git LFS o copia a mano (`docs/MODELO.md` §6.1).
+
+### Desplegar en Vercel
+
+- **Proyecto `plan-victoria`** en el equipo `juanbows-projects` de Vercel (la CLI ya tiene la sesión). Producción: https://plan-victoria.vercel.app. Ese equipo tiene proyectos de otros clientes: no tocarlos.
+- **Desplegar:** `cd web && vercel deploy --prod`. Sube `web/` sin lo que excluye `web/.vercelignore` (`.env*`, `.pruebas/`, `.next/`, `node_modules/`) y compila en Vercel. Lo desplegado puede no coincidir con lo que hay en git: no hay integración con GitHub, a propósito, para que Vercel no lea el repositorio entero.
+- **Variables:** `NEXT_PUBLIC_SUPABASE_URL` y `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, cargadas en Vercel para producción y desarrollo (`vercel env ls`). Solo la clave publicable.
+- **Cuidado:** `vercel link` (y `vercel env pull`) escribe un `VERCEL_OIDC_TOKEN` en `web/.env.local` y agrega `.env*` a `web/.gitignore`. Como `.env.local` se versiona, hay que deshacer los dos cambios: `git checkout -- web/.env.local web/.gitignore`.
+- **En otra máquina:** `cd web && vercel link --yes --project plan-victoria` (`web/.vercel/` no se versiona) y luego deshacer lo que la CLI cambia en `.env.local` y `.gitignore`.
+- **Protección:** el dominio de producción es público; el panel lo protege el inicio de sesión. Las URL propias de cada despliegue (`plan-victoria-<id>-…vercel.app`) quedan tras la autenticación de Vercel.
 
 ## Pendiente
 
@@ -270,7 +281,7 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
   6. **E5 · dictamen contra el auditor**: liquidación llenada o conteo a ciegas, más la línea base de tiempo.
   7. Integración en la app: carga de fotos, revisión por riesgo, liquidación prellenada.
 - [ ] **Logos vectoriales (SVG) oficiales**, si se consiguen: reemplazan a los PNG generados.
-- [ ] **Token de la CLI de la cuenta anterior** (otra cuenta del usuario, con proyectos de otros clientes) guardado en `~/.supabase/access-token.cuenta-anterior` de la máquina original: borrarlo o revocarlo cuando el usuario confirme que no lo necesita. No mezclar esa cuenta con este proyecto.
+- [ ] **Token de la CLI de la cuenta anterior** (otra cuenta del usuario, con proyectos de otros clientes) guardado en `~/.supabase/access-token.cuenta-anterior` de la máquina original: borrarlo o revocarlo cuando el usuario confirme que no lo necesita. No mezclar esa cuenta con este proyecto. En el equipo actual (WSL) también: el 2026-11-20 se guardó como `~/.supabase/access-token.cuenta-anterior` y la CLI quedó con la cuenta del proyecto. La CLI 2.119 detecta el agente y pasa a salida JSON, donde no puede pedir el código: para iniciar sesión desde Claude Code, `supabase login --no-browser --agent no --output-format text` dentro de `script`, y escribir el código por una FIFO.
 
 **Pendiente técnico de acceso y protección de datos**
 - [ ] Marca de agua en las fotos que muestra la app y registro de descargas (`auditoria.acceso`).
@@ -279,6 +290,9 @@ Resultado esperado de `npm run verificar`: todos los planogramas cumplen, con lo
 - [ ] Plan Pro antes de producción: el plan Free pausa el proyecto a los 7 días sin uso.
 - [ ] Renombrar el proyecto de Supabase, que conserva el nombre por defecto. Ese nombre es un correo personal y queda versionado en `supabase/.temp/linked-project.json` (PRUEBAS_MODELO §8.9): renombrar el proyecto o sacar ese archivo de git, a decisión del usuario.
 - [ ] Pantalla para que el administrador gestione usuarios (rol, activo). Hoy se hace con SQL.
+- [ ] **Sin administrador** desde el 2026-11-20: promover una cuenta con el SQL de "Decisiones de acceso" cuando haga falta. La única cuenta es la de ejemplo (supervisor), creada desde Vercel; su clave la tiene el usuario y no se escribe en el repositorio.
+- [ ] **Registro abierto en internet** (2026-11-20): con la web en Vercel, el riesgo aceptado del 2026-10-06 ya aplica: cualquiera que tenga el enlace se crea una cuenta de supervisor y ve todo, incluidos los planogramas y mínimos del plan. Vigilar quién se registra (`auth.users`).
+- [ ] El plan Hobby de Vercel es para uso personal no comercial: pasar a Pro antes de usarlo con Eficacia y Haleon.
 
 **Siguientes pasos posibles** (solo cuando se pidan)
 - Fase D1: esquema `api` (vistas y RPC), exponerlo en la API de datos y que las pantallas del panel lean de Supabase en lugar de los datos de demostración.
